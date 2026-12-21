@@ -1,0 +1,163 @@
+EXETASIS PEIRA — protocol v3
+Structure-preservation validation and boundary mapping for the Symplectic Cayley Clutch
+
+Status: protocol specification only. Protocol v2 runs remain unmodified at commit
+ce0d43e9a548da746c20fc3c5c8c09d352940ee7 as the evidence that exposed the test-design
+defects fixed here.
+
+Changes from v2 (informed by v2 control failures and docs/prior-art-matrix.md):
+  1. G1 (A1) restated from fixed 1e-12 over 10^5 steps to C * N * eps (C = 10, float64 eps),
+     paired with a separate single-step map assertion at <= 1e-15.
+  2. G2 (A2) replaces the invalid linear slope of the monotonically non-decreasing running
+     maximum with the two-half ratio: max_err(second half) / max_err(first half).
+  3. G3 (A2) conditioned on time symmetry (palindromicity, Iserles 2001) and paired with
+     direct symplectic 2-form measurement ||M^T J M - J|| (Sanz-Serna 1992).
+  4. A2 control labeling corrected: generic seeded skew Omega is a norm-preserving,
+     energy-breaking control (J*Omega asymmetric), not a Hamiltonian positive control.
+     Velocity Verlet serves as the Hamiltonian positive control; explicit Euler as the
+     secular-drift negative control.
+  5. A3 and A5 stiffness/step range extended (kappa up to 1e5, or dt = 0.05) so that
+     dt * sqrt(kappa) crosses the Stormer-Verlet linear stability limit of 2.0 (Skeel 1993).
+  6. A5 adds a mandatory pilot check confirming the grid brackets a pass->fail transition
+     before the full 10x10 sweep runs, and records cond_K, cond_lhs, and min |eig(Cay) + 1|
+     per cell (Higham 2002; Helfrich, Willmott & Ye 2017).
+  7. A4 remains BLOCKED until imf.cuda_clutch_op.fused_cayley_solve_batched exists.
+
+
+0. WHY THE CONTROLS REMAIN THE POINT
+
+A test that cannot fail is not a test. Every arm runs positive and negative controls
+alongside the system under test. In protocol v2, the controls caught three test-design
+faults (G1's sub-ulp per-step budget, G2's monotone running-max slope, and A3/A5's
+parameter ranges stopping short of dt * sqrt(kappa) = 2). Those v2 failures are preserved
+unmodified in git history at ce0d43e9a548da746c20fc3c5c8c09d352940ee7.
+
+
+1. WHAT IS TESTED AND MEASURED
+
+Orthogonality vs symplecticity (Iserles et al. 2000; Sanz-Serna 1992):
+  - norm2 = ||h_high||^2 + ||h_low||^2 tests orthogonality on so(2n), not symplecticity.
+  - Symplecticity is measured directly on the linear step matrix and on the nonlinear
+    kick-clutch-kick Jacobian M via ||M^T J M - J||.
+  - For linear problems, Cayley(J) coincides with implicit midpoint (Dieci et al. 1994);
+    only A2's quartic potential separates them.
+
+Time symmetry (Iserles 2001):
+  - Reversibility is checked directly via ||Cay(-dt) @ Cay(+dt) - I||.
+  - G3 (second-order scaling) is only valid when the step is palindromic. If not, G3
+    reports INCONCLUSIVE rather than falsely failing a correct non-symmetric scheme.
+
+Conditioning & pole proximity (Higham 2002; Helfrich, Willmott & Ye 2017):
+  - cond_lhs = cond(I - 0.5 * dt * Omega)
+  - cond_K   = cond(K)
+  - min_dist_to_minus_one = min |eig(Cayley(Omega, dt)) + 1|
+
+All Section 2 metrics from v2 remain captured to metrics.npz and summarized in results.json
+(missing or non-finite values recorded as null with a reason, never as zero).
+
+
+2. FROZEN SETTINGS (hashed before each run)
+
+  seeds                10, numbered 0..9 (A5: 3 seeds, 0..2)
+  dtype                float64 (eps = 2.220446049250313e-16)
+  dimension            n = 6 coupled oscillators (joint state dimension 2n = 12)
+  step sizes           [0.01, 0.005, 0.0025] for A2 scaling; 0.01 default elsewhere
+                       (or dt = 0.05 in A3/A5 when using kappa <= 1e3)
+  references           implicit midpoint (primary), velocity Verlet (secondary)
+  cosine gate          gamma = -60, tau = 0.25, per_token_gate = False (k = 1 to 1e-15)
+  kernel tolerance     1e-10 absolute on the state vector (plus single-step check first)
+  A1 drift factor      C = 10, eps = 2.220446049250313e-16 (float64)
+                       Explicit per-arm N bounds (C * N * eps, not left symbolic):
+                         - A1 (N = 100,000 steps): 10 * 100,000 * eps = 2.220e-10
+                         - A2 (N = 10,000 steps):  10 * 10,000  * eps = 2.220e-11 (note: clutch-step norm2 per step <= 1e-12)
+                         - A3 (N = 10,000 steps):  10 * 10,000  * eps = 2.220e-11 (clutch-step norm2 per step <= 1e-12)
+                         - A5 (N = 2,000 steps):   10 * 2,000   * eps = 4.441e-12 (clutch-step norm2 per step <= 1e-12)
+  A1 single-step map   <= 1e-15
+  A2 two-half ratio    <= 2.0 (bounded oscillation ~ 1.0; secular drift >> 1.0)
+  A3/A5 kappa range    1e-3 to 1e5 (log-spaced) at dt = 0.01, OR 1e-3 to 1e3 at dt = 0.05
+                       so max(dt * sqrt(kappa)) > 2.0
+  A5 gap range         1e-8 to 1e-1 (log-spaced)
+
+Freeze into settings.json, sha256 it, and record the hash in ledger.csv before any arm runs.
+
+
+3. ARMS
+
+A1 — linear sanity, with controls
+  Pinned generator (Omega = J), quadratic Hamiltonian, N = 100,000 steps at dt = 0.01.
+  Checks:
+    - Single-step map error: max |clutch(z) - Cayley(J, dt) @ z| <= 1e-15.
+    - Multi-step norm2 drift: max_rel_norm2_err <= C * N * eps (C = 10).
+    - Direct map structure: ||M^T M - I|| and ||M^T J M - J|| recorded separately.
+  Positive control: analytic exact rotation flow at dt/100 (must stay <= 1e-12).
+  Negative control: explicit Euler (must fail).
+
+A2 — nonlinear coupled oscillators against references, with controls
+  H = 1/2 p^T p + 1/2 q^T K q + 1/4 sum_i q_i^4, 10,000 steps at dt = 0.01, 0.005, 0.0025.
+  Integrators: clutch (kick-clutch-kick), implicit midpoint, velocity Verlet.
+  Checks:
+    - G2 two-half ratio: R = max_{t >= T/2} |E(t) - E(0)| / max_{t < T/2} |E(t) - E(0)|.
+      Bounded oscillation yields R ~ 1; secular drift yields R >> 1.
+      Pass condition: R <= 2.0 and clutch_step_norm_max_rel_err <= 1e-12.
+    - G3 order estimate: slope of log(max_abs_err) vs log(dt) in [1.5, 2.5], conditioned
+      on is_palindromic = True (Iserles 2001).
+    - Direct nonlinear tangent-map check: ||M^T J M - J|| on the kick-clutch-kick Jacobian.
+  Positive control: velocity Verlet (known symplectic reference, bounded energy).
+  Negative control: explicit Euler (must show secular drift / blowup).
+  Non-Hamiltonian skew control: generic seeded skew Omega (preserves clutch-step norm2
+  where finite, violates J*Omega symmetry, must fail Hamiltonian energy preservation).
+
+A3 — stiff and near-degenerate, with controls
+  Two eigenvalues of K separated by 1e-6. Stiffness set high enough that dt * sqrt(kappa)
+  crosses the Stormer-Verlet stability limit (2.0) on the 10x dt negative control
+  (e.g., kappa = 1e3 at dt = 0.05 -> dt_neg * sqrt(kappa) ~ 15.8; or kappa = 1e5 at dt = 0.01).
+  Regularization explicitly declared: uniform fixed substepping from max eigenvalue of K
+  (preserves symplecticity at n_sub x cost; not a Preto & Tremaine 1999 potential-only
+  adaptive step).
+  Positive control: regularized run (must stay bounded and within 2x Verlet).
+  Negative control: unregularized run with dt forced 10x too large (must fail).
+
+A4 — kernel parity
+  Contract: imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt).
+  Run single-step parity first, then multi-step parity if single-step passes.
+  Currently BLOCKED (module absent from vendor/); reports INCONCLUSIVE, exit code 4.
+  Positive control: numpy vs numpy (<= 1e-10).
+  Negative control: numpy with flipped sign of dt (must disagree > 1e-10).
+
+A5 — boundary map (with mandatory pilot bracket check)
+  Before running the full 10x10 grid (300 runs), run a pilot check at the grid corners
+  and along the extreme kappa edge:
+    - Confirm at least one pilot point passes and at least one pilot point fails/degrades.
+    - If all pilot points pass or all fail, abort the full sweep with INCONCLUSIVE
+      ("grid does not bracket the transition boundary").
+  Full sweep: kappa in [1e-3, 1e5] (10 log-spaced points at dt = 0.01) or [1e-3, 1e3]
+  at dt = 0.05; gap in [1e-8, 1e-1] (10 log-spaced points); seeds 0..2.
+  Every cell records: status (pass/degrade/fail/inconclusive), cond_K, cond_lhs,
+  min_dist_to_minus_one, and artifact_sha256.
+  Deliverable: boundary_map.csv + fitted curve log10(kappa_crit) vs log10(gap) with
+  parameter uncertainties, plus attribution to dynamics vs conditioning.
+
+
+4. GATES
+
+G1  A1   multi-step max_rel_norm2_err <= 2.220e-10 (10 * 100,000 * eps; A2/A3 N=10,000:
+         2.220e-11, A5 N=2,000: 4.441e-12) AND single-step map_err <= 1e-15
+G2  A2   two-half energy error ratio <= 2.0 AND clutch_step_norm_max_rel_err <= 1e-12
+G3  A2   order_estimate in [1.5, 2.5], conditioned on is_palindromic = True
+G4  A3   bounded oscillation with declared regularization, within 2x Verlet; 10x dt fails
+G5  A4   kernel vs numpy max abs diff <= 1e-10 (currently BLOCKED / INCONCLUSIVE)
+G6  A5   pilot brackets transition; 100/100 cells hashed with conditioning axis + fit
+G7  ALL  every arm's positive control PASSES and negative control FAILS
+G8  ALL  sha256 of vendor/symplectic_clutch.py and vendor/triton_clutch_kernel.py match
+         vendor/VENDORED.json
+
+A gate that cannot be evaluated is INCONCLUSIVE, never a pass.
+
+
+5. PROVENANCE AND LEDGER
+
+Unchanged from v2: settings.json hashed before run; ledger.csv columns:
+  arm, gate, control, seed_set, outcome, metric, value, artifact, artifact_sha256,
+  script_sha256, vendored_sha256, imf_commit, commit, command, settings_sha256
+
+No number from this protocol is quotable without its hash.
