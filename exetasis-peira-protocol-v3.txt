@@ -118,7 +118,10 @@ A3 — stiff and near-degenerate, with controls
   Negative control: unregularized run with dt forced 10x too large (must fail).
 
 A4 — kernel parity
-  Contract: imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt).
+  Contract: cuda_cayley_solve_d.fused_cayley_solve_batched(z, omega, dt), implemented
+  directly in this repo (csrc/fused_cayley_solve_d.cu, build/libfused_cayley_solve_d.so).
+  vendor/ remains the unmodified byte-identical IMF originals checked by G8; nothing is
+  merged back into imf.
   Precision decision: Option B — float64 (double) path is required so A4 certifies the
   kernel in the stiff regime tested by A3/A5 (not fenced to float32's cond <= 8.4e3).
   At kappa = 1e5, gap = 1e-8 the inverted operator has cond(I - dt/2*Omega_K) = 7.143e4,
@@ -131,7 +134,6 @@ A4 — kernel parity
   If throughput ever becomes a constraint, use iterative refinement on a float32 factor
   with a float64 residual rather than weakening A4 to float32-only.
   Run single-step parity first, then multi-step parity if single-step passes.
-  Currently BLOCKED (module absent from vendor/); reports INCONCLUSIVE, exit code 4.
   Positive control: defining residual (I - X)C = (I + X), structure check (C^T C = I for
   skew Omega, C^T J C = J for Hamiltonian Omega_K), and 1e-8 perturbation sensitivity.
   Negative control: numpy with flipped sign of dt (must disagree > 1e-10).
