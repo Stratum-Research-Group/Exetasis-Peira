@@ -56,15 +56,31 @@ def main() -> int:
     Z = rng.normal(size=(BATCH_1STEP, 2 * DIM))
     Z_ref = Z @ Cn.T
 
-    # Positive control must be able to fail: compute the reference by a
-    # direct linear solve of the implicit step, not the closed-form Cayley
-    # map, so a wrong closed form would show up here.
-    A_imp = np.eye(2 * DIM) - 0.5 * DT * om
-    B_imp = np.eye(2 * DIM) + 0.5 * DT * om
-    Cn_solve = np.linalg.solve(A_imp, B_imp)
-    pos_err = float(np.max(np.abs(Cn_solve - Cn)))
+    # Positive control must be able to fail. cayley_np() is itself
+    # np.linalg.solve(eye - dt/2*om, eye + dt/2*om), so re-solving the same
+    # system detects nothing. Check the computed matrix against the equation
+    # it must satisfy, against orthogonality, and against an independent
+    # series; then assert each check rejects a 1e-8 perturbation.
+    X = 0.5 * DT * om
+    eye_full = np.eye(2 * DIM)
+    A_imp = eye_full - X
+    B_imp = eye_full + X
+    res_def = float(np.max(np.abs(A_imp @ Cn - B_imp)))
+    res_orth = float(np.max(np.abs(Cn.T @ Cn - eye_full)))
+    S_ser = eye_full.copy()
+    P_ser = eye_full.copy()
+    for _ in range(40):
+        P_ser = P_ser @ X
+        S_ser = S_ser + 2.0 * P_ser
+    res_ser = float(np.max(np.abs(S_ser - Cn)))
+    TOL_CTRL = 1e-12
+    Cn_pert = Cn + 1e-8
+    sens_def = float(np.max(np.abs(A_imp @ Cn_pert - B_imp)))
+    sens_orth = float(np.max(np.abs(Cn_pert.T @ Cn_pert - eye_full)))
+    sens_ok = (sens_def > TOL_CTRL) and (sens_orth > TOL_CTRL)
+    pos_err = max(res_def, res_orth, res_ser)
+    pos_ok = (pos_err <= TOL_CTRL) and sens_ok
     neg_err = float(np.max(np.abs((Z @ v2.cayley_np(om, -DT).T) - Z_ref)))
-    pos_ok = pos_err <= TOL_ABS
     neg_ok = neg_err > TOL_ABS
 
     zt = torch.tensor(Z, dtype=torch.float64, device=device)
@@ -127,7 +143,10 @@ def main() -> int:
             "pass": multi_ok,
         },
         "controls": {
-            "G7_pos_numpy_vs_numpy": {"max_abs_diff": pos_err, "pass": pos_ok},
+            "G7_pos_residual": {"max_abs_diff": res_def, "tol": TOL_CTRL, "pass": res_def <= TOL_CTRL},
+            "G7_pos_orthogonality": {"max_abs_diff": res_orth, "tol": TOL_CTRL, "pass": res_orth <= TOL_CTRL},
+            "G7_pos_series": {"max_abs_diff": res_ser, "tol": TOL_CTRL, "pass": res_ser <= TOL_CTRL},
+            "G7_pos_sensitivity_1e8": {"residual": sens_def, "orthogonality": sens_orth, "pass": sens_ok},
             "G7_neg_flipped_dt": {"max_abs_diff": neg_err, "failed_as_expected": neg_ok},
         },
         "reference_parity_pass": bool(step1_ok and multi_ok and pos_ok and neg_ok),

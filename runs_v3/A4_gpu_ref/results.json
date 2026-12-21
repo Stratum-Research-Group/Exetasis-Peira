@@ -24,8 +24,24 @@
     "pass": true
   },
   "controls": {
-    "G7_pos_numpy_vs_numpy": {
+    "G7_pos_residual": {
       "max_abs_diff": 0.0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    "G7_pos_orthogonality": {
+      "max_abs_diff": 5.3241124243505296e-20,
+      "tol": 1e-12,
+      "pass": true
+    },
+    "G7_pos_series": {
+      "max_abs_diff": 0.0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    "G7_pos_sensitivity_1e8": {
+      "residual": 1.0050000165406914e-08,
+      "orthogonality": 2.0198996475429e-08,
       "pass": true
     },
     "G7_neg_flipped_dt": {
@@ -34,10 +50,10 @@
     }
   },
   "reference_parity_pass": true,
-  "elapsed_seconds": 3.367795944213867,
-  "script_sha256": "01047c7668b83bcff1c176e3924702c84e3ee30f5aad289867d3c07bc511faac",
+  "elapsed_seconds": 2.4716410636901855,
+  "script_sha256": "894350673cf38ddc824ea692523e04356bb6a6e7b8f06ed613cfce930f4f802c",
   "kernel_ref_sha256": "93a0f1089e9ea3a9caa671112d0524abc09bb801e9eb426967752a7efabd0bee",
   "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
-  "commit_parent": "66e281e44213ddc1f65a3978ea5613d155294e8a",
+  "commit_parent": "5d494df8bb3d963adba37ea321165277c0a7dbb0",
   "provenance_note": "hash is the parent commit; this artifact is committed in the following commit"
 }

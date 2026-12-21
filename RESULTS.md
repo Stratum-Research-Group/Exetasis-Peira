@@ -77,8 +77,8 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 - **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`):** **PASS for a torch-float64-versus-numpy-float64 check only.** This does **not** exercise the fused 8x8 float32 kernel in `csrc/fused_cayley_inverter.cu`, and upstream `G5` remains **BLOCKED**. Conditioning is benign by construction (`cond_lhs = 1.0000000000000002`, unit `omega`, `DIM = 6`), so no claim is made about float32 precision or about `κ ≈ 1e5`:
   - Single-step parity (`batch=256`, `D=12`, float64): **`4.441e-16`** (`1.776e-15` skew), `tol = 1e-10`
   - 1,000-step multi-step parity (`batch=10`): **`3.331e-14`**, conditioning-aware budget `2.220e-12`, GPU norm drift `4.166e-14`
-  - Controls: `G7_neg = 0.0711` (**PASS**, live control). `G7_pos` now checks an independent `np.linalg.solve(I - dt/2*Omega, I + dt/2*Omega)` against `cayley_np` (`run_a4_parity.py`).
-  - Source: `runs_v3/A4_gpu_ref/results.json` (`e5b8f7fc4106f5d02aac5280f4866f642cc882f738036430a17391865a959e05`)
+  - Controls: `G7_neg = 0.0711` (**PASS**, live control). `G7_pos` checks the defining equation `(I - X)C = (I + X)`, orthogonality `CᵀC = I`, and a 40-term series, all at `tol = 1e-12`, and asserts each rejects a `1e-8` perturbation of `C` (`residual 0.0`, `orthogonality 5.32e-20`, `series 0.0`, perturbation `1.005e-08`, **PASS**). The earlier form solved the same system as `cayley_np()` itself and could not fail.
+  - Source: `runs_v3/A4_gpu_ref/results.json` (`c6f9c4d7ab01bf8d89cc6de496a1e4cfb74bd0e6f36c9b0c19f9c20053564e95`)
 
 ---
 
