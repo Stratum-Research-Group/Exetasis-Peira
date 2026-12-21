@@ -1,0 +1,188 @@
+EXETASIS PEIRA — protocol v2
+Structure-preservation validation and boundary mapping for the Symplectic Cayley Clutch
+
+Status: protocol only. Nothing here has been run.
+Every number below is a setting, not a result.
+
+Changes from v1: the invariant is corrected to the norm of the joint state; every arm now
+carries a positive and a negative control; the metric set is widened to the full oscillator
+state and its spectrum; and the code under test is vendored into this repo instead of imported
+from IMF.
+
+
+0. WHY THE CONTROLS ARE THE POINT
+
+A test that cannot fail is not a test. Every arm therefore runs two control configurations
+alongside the real one:
+
+  POSITIVE control   a configuration known to preserve the quantity. Must PASS.
+  NEGATIVE control   a configuration known to break it. Must FAIL.
+
+If the negative control passes, the arm is INCONCLUSIVE and the harness is at fault. That
+result is recorded and the arm is not run again until the harness is fixed. A negative control
+that passes is the only way to know that a bounded drift reading means anything.
+
+
+1. WHAT IS ACTUALLY CONSERVED
+
+The shipped step is  z -> (I - dt/2 * Omega)^-1 (I + dt/2 * Omega) z  with Omega skew, built
+from skew blocks whose off-diagonals are exact transposes. The map is therefore orthogonal for
+any step size and any skew generator, and the conserved quantity is
+
+    ||z||^2 = ||h_high||^2 + ||h_low||^2
+
+the Euclidean norm of the joint state. It is NOT the energy of a harmonic system unless the
+generator is pinned to Omega = J. That is the one configuration where the rotation's invariant
+and the harmonic energy coincide, so the harmonic part is pinned there and the exact flow is
+re-timed to 2*atan(h/2).
+
+Stiffness belongs in the potential, carried by the explicit kick, not in the generator.
+
+Symplecticity is conditional, not generic: Cayley(Omega) is symplectic iff J*Omega is
+symmetric, which for this generator means C symmetric and Omega_low = -Omega_high. A numerical
+precondition checks it for the configuration used. Where it does not hold, the arm says
+"cannot prove", not "fails".
+
+
+2. METRICS — capture all of them, every step
+
+State and invariants
+  norm2            ||h_high||^2 + ||h_low||^2          the true invariant
+  energy_quad      1/2 z^T H z, pinned generator only
+  energy_full      energy_quad + quartic potential
+  angular_momentum where the configuration has the symmetry
+  z_max, z_min     envelope over the run
+
+Per mode
+  q_i, p_i         every oscillator, every step
+  mode_energy      1/2 p_i^2 + 1/2 k_i q_i^2
+
+Spectrum
+  psd_i            power spectral density of each mode over the run
+  peak_freq_i      dominant frequency per mode, and its width
+  spectral_leak    energy outside the expected band, as a fraction
+
+Derived, reported per arm and per seed
+  drift_slope      fitted slope of the running maximum of |metric - metric_0|
+  osc_amplitude    peak-to-peak of the same series
+  order_estimate   slope of log(error) against log(dt) across the step-size set
+
+All metrics go to metrics.npz and a summary row to results.json. A metric that cannot be
+computed is recorded as null with a reason, never as zero.
+
+
+3. FROZEN SETTINGS (hashed before the run)
+
+  seeds                10, numbered 0..9, stated in every output
+  dtype                float64
+  step sizes           0.01, 0.005, 0.0025 (scaling gate); 0.01 elsewhere
+  references           implicit midpoint (primary), velocity Verlet (secondary)
+  cosine gate          gamma = -60, tau = 0.25, per_token_gate = False, so k = 1 to 1e-15
+  kernel tolerance     1e-10 absolute on the state vector
+
+Freeze into settings.json, sha256 it, record the hash in the ledger before any arm runs.
+
+
+4. ARMS
+
+A1 — linear sanity, with controls
+  Pinned generator, quadratic Hamiltonian. 100,000 steps at dt = 0.01.
+  Positive control: exact flow at dt/100. Negative control: explicit Euler.
+  A1 passing means the harness works. A1 failing means the harness is wrong.
+
+A2 — nonlinear against references, with controls
+  Six coupled oscillators: H = 1/2 p^T p + 1/2 q^T K q + 1/4 sum_i q_i^4.
+  Clutch, implicit midpoint and Verlet at matched step size, 10,000 steps, each dt.
+  Positive control: the same splitting with a generic seeded skew generator.
+  Negative control: explicit Euler, which must show secular drift.
+  Without the positive control a bounded result cannot be told apart from a blind test.
+
+A3 — stiff and near-degenerate, with controls
+  Two eigenvalues of K separated by 1e-6. Run with and without step-size regularization.
+  Positive control: regularized run. Negative control: the same run with dt forced 10x too
+  large, which must fail. A failure here without regularization is recorded as a stepping
+  failure and is not counted against the clutch.
+  Note: implicit midpoint is unconditionally stable, so at a stiff setting it is a yardstick,
+  not a fair comparison. The binding gate is the clutch within 2x Verlet at every step size.
+
+A4 — kernel parity
+  Batched Cayley solve on the GPU against the numpy path on identical inputs.
+  Contract: fused_cayley_solve_batched(z, omega, dt), one LU per step, batch of right-hand
+  sides. The CUDA op in IMF ships Neumann/Pade step kernels, not this, so the contract is
+  named here and a missing implementation reports BLOCKED, never a pass.
+  Positive control: numpy against numpy. Negative control: a kernel with the sign of dt
+  flipped, which must disagree.
+
+A5 — boundary map
+  stiffness kappa   10 points, log-spaced, 1e-3 to 1e3
+  eigenvalue gap    10 points, log-spaced, 1e-8 to 1e-1
+  seeds             3 per point, 300 short runs
+  Every cell reports pass / degrade / fail / inconclusive with the artifact hash that decides
+  it. Controls run at the corners of the grid. The deliverable is the map plus a fitted
+  boundary with its uncertainty, not a single crossing point.
+
+
+5. GATES
+
+G1  A1  relative norm error at rounding level (<= 1e-12) across all steps, every seed
+G2  A2  running maximum of |norm2 - norm2_0| shows no upward trend over the run
+G3  A2  order_estimate is 2 within its uncertainty; a value near 1 means the scheme is not
+        symplectic
+G4  A3  bounded oscillation with regularization; without it, a recorded stepping failure
+G5  A4  max absolute difference between kernel and numpy <= 1e-10 over the full run
+G6  A5  every cell filled with its artifact hash; the boundary reported as a fitted curve
+G7  ALL every arm's positive control PASSES and negative control FAILS. A control that does
+        not behave invalidates that arm regardless of its other gates.
+
+A gate that cannot be evaluated is INCONCLUSIVE. It is never a pass.
+
+
+6. VENDORED CODE — no cross-contamination with IMF
+
+  The code under test is copied into this repo at a stated commit:
+
+      vendor/symplectic_clutch.py     copied from IMF at the commit recorded below
+      vendor/VENDORED.json            { imf_commit, path, sha256, copied_at }
+
+  Nothing at run time imports from an IMF checkout. A1-A5 run against the vendored copy only.
+
+  Gate G8: the sha256 of vendor/symplectic_clutch.py matches vendor/VENDORED.json. A mismatch
+  is a failure, not a silent drift, and the run does not proceed.
+
+  When IMF's clutch changes, the vendored copy is updated deliberately, VENDORED.json is
+  updated with it, and every A1-A5 result is re-run. A result is only valid for the vendored
+  hash it names.
+
+
+7. PROVENANCE AND LEDGER
+
+  settings.json hashed before the run. Each arm writes results.json, metrics.npz and one
+  artifact per gate. Every artifact is sha256'd and the hash sits in ledger.csv beside the
+  outcome it supports.
+
+  ledger.csv columns:
+      arm, gate, control, seed_set, outcome, metric, value, artifact, artifact_sha256,
+      script_sha256, vendored_sha256, imf_commit, commit, command, settings_sha256
+
+  No number from this protocol is quotable without its hash.
+
+
+8. RUN
+
+  python3 harness.py --arm A1 --out runs/A1 --seeds 0-9
+  python3 harness.py --arm A2 --out runs/A2 --seeds 0-9 --dt 0.01,0.005,0.0025
+  python3 harness.py --arm A3 --out runs/A3 --seeds 0-9
+  python3 harness.py --arm A4 --out runs/A4 --seeds 0-9 --backend gpu
+  python3 harness.py --arm A5 --out runs/A5 --seeds 0-2
+
+  Each arm is independent and resumable. Nothing starts on its own.
+
+
+9. WHAT THIS WILL AND WILL NOT ESTABLISH
+
+  Will: whether the clutch conserves its norm under nonlinear flow, how the energy and the
+  spectrum behave while it does, where the guarantee degrades near degeneracy, and the boundary
+  of the region in which it can be trusted.
+
+  Will not: whether the clutch is a good model of anything. That is a separate claim with its
+  own test.
