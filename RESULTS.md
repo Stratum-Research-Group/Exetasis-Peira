@@ -97,6 +97,14 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
   - `stiff_1e4` (`κ=1e4, gap=1e-6`, `cond(I - dt/2·Ω_K) = 2.002e+03`): 1-step `2.842e-14`, 1,000-step `3.425e-12` (budget `4.444e-09`) — **PASS**
   - `stiff_1e5_g1e8` (`κ=1e5, gap=1e-8`, `cond(I - dt/2·Ω_K) = 7.143e+04`): 1-step `2.842e-13`, 1,000-step `2.159e-11` (budget `1.586e-07`) — **PASS**
   - Source: `runs_v3/A4_gpu_ref/results.json` (`b6cf6a0107c4a3c522f316f266d23f9acd643e814c03ca9b8ffeeaba8227dd50`)
+- **Compiled `sm_120` CUDA kernel (`csrc/fused_cayley_solve_d.cu`, `cuda_cayley_solve_d.py`, `make -C csrc`):** **PASS** (`SOLVE_BATCHED_PATH == "cuda"`, `tests/test_cayley_solve_batched.py` **T1–T8 all PASS**; full suite `17/17 PASS`, `vendor/` untouched so G8 remains 5/5 byte-identical):
+  - `unit_J` (`cond = 1.000e+00`): 1-step `4.441e-16`, 1,000-step `5.906e-14` (budget `2.220e-12`) — **PASS**
+  - `stiff_1e3` (`cond = 2.630e+01`): 1-step `5.329e-15`, 1,000-step `1.194e-12` (budget `5.841e-11`) — **PASS**
+  - `stiff_1e4` (`cond = 2.002e+03`): 1-step `3.553e-14`, 1,000-step `3.254e-12` (budget `4.444e-09`) — **PASS**
+  - `stiff_1e5_g1e8` (`cond = 7.143e+04`): 1-step `1.705e-13`, 1,000-step `2.208e-11` (budget `1.586e-07`) — **PASS**
+  - `T7` CUDA vs torch fallback (`stiff_1e5`): `1.421e-13` (`<= 1e-12`, **PASS**)
+  - `T8` forced full row swap (`piv = [6..11, 0..5]`): `4.441e-16` (**PASS**)
+  - Source: `runs_v3/A4_cuda_d/results.json` (`890acc710643326512b1903411994aa64753f4fd0a82837b2a8c35915f1ef8ac`)
 
 ---
 

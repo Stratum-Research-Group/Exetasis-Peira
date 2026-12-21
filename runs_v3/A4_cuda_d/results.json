@@ -1,0 +1,46 @@
+{
+  "protocol": "exetasis-peira-protocol-v3-a4-cuda-d-sm120",
+  "solve_batched_path": "cuda",
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "kernel_cu_sha256": "44845ef3151e07912483c8bc839c6fa66f10a676b8b2b834efb5116d9fcca448",
+  "so_sha256": "0558dfdb4325331ac800d5399ea1664c677206f2b275116e94bbd03e81fa49f8",
+  "wrapper_sha256": "4f6ab6dcbf970dc7d20ccc05883845d1e422c1e362f7710abc41a2040e632b4a",
+  "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+  "cases": [
+    {
+      "name": "unit_J",
+      "cond_I_minus_dt2_Omega": 1.0000000000000002,
+      "single_step_max_abs_diff": 4.440892098500626e-16,
+      "multi_step_1000_max_abs_diff": 5.906386491005833e-14,
+      "cond_aware_budget": 2.2204460492503135e-12,
+      "pass": true
+    },
+    {
+      "name": "stiff_1e3",
+      "cond_I_minus_dt2_Omega": 26.303470007236704,
+      "single_step_max_abs_diff": 5.329070518200751e-15,
+      "multi_step_1000_max_abs_diff": 1.1937117960769683e-12,
+      "cond_aware_budget": 5.840543605914284e-11,
+      "pass": true
+    },
+    {
+      "name": "stiff_1e4",
+      "cond_I_minus_dt2_Omega": 2001.599520399559,
+      "single_step_max_abs_diff": 3.552713678800501e-14,
+      "multi_step_1000_max_abs_diff": 3.254285729781259e-12,
+      "cond_aware_budget": 4.444443747252522e-09,
+      "pass": true
+    },
+    {
+      "name": "stiff_1e5_g1e8",
+      "cond_I_minus_dt2_Omega": 71429.14285028451,
+      "single_step_max_abs_diff": 1.7053025658242404e-13,
+      "multi_step_1000_max_abs_diff": 2.2083668227423914e-11,
+      "cond_aware_budget": 1.586045580432505e-07,
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "elapsed_seconds": 1.7058589458465576,
+  "commit_parent": "693e9babb89dae82e5739680d04008f55df0cb7f"
+}
