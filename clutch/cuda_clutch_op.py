@@ -424,3 +424,11 @@ def _backward_per_block(ctx, grad_hh: torch.Tensor, grad_hl: torch.Tensor):
 fused_symplectic_clutch_per_block.register_autograd(
     _backward_per_block, setup_context=_setup_per_block_context
 )
+
+# Re-export the exact float64 batched Cayley solve (D <= 32, partial pivoting)
+from clutch.cuda_cayley_solve_d import (  # noqa: E402, F401
+    SOLVE_BATCHED_PATH,
+    factor_cayley_a,
+    fused_cayley_solve_batched,
+    fused_cayley_solve_batched_torch_fallback,
+)

@@ -64,7 +64,7 @@ def _eval_point(cls, n: int, lam: float, tag: str) -> Dict[str, Any]:
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    g8 = v2.verify_vendored()
+    g8 = v2.verify_provenance()
     if g8["outcome"] != "PASS":
         raise RuntimeError("G8 failed")
     cls = v2.load_clutch()
@@ -92,7 +92,7 @@ def main() -> int:
         "points": rows,
         "elapsed_seconds": time.time() - t0,
         "script_sha256": v2.sha256_file(Path(__file__).resolve()),
-        "vendored_sha256": g8["vendored_sha256"],
+        "provenance_sha256": g8["provenance_sha256"],
         "commit_parent": v2.git_commit(v2.REPO_ROOT),
         "provenance_note": "hash is the parent commit; this artifact is committed in the following commit",
     }

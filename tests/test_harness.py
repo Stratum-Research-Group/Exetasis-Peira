@@ -12,10 +12,10 @@ import harness
 
 
 class TestHarnessCore(unittest.TestCase):
-    def test_g8_passes_on_vendored_files(self) -> None:
-        g8 = harness.verify_vendored()
+    def test_g8_passes_on_clutch_provenance(self) -> None:
+        g8 = harness.verify_provenance()
         self.assertEqual(g8["outcome"], "PASS", g8)
-        self.assertEqual(len(g8["files"]), 5)
+        self.assertEqual(len(g8["files"]), 7)
         for entry in g8["files"]:
             self.assertTrue(entry["match"], entry)
 
@@ -63,13 +63,13 @@ class TestHarnessCore(unittest.TestCase):
         self.assertIsNone(summary_iso["angular_momentum"]["reason"])
         self.assertIn("angular_momentum", arrays_iso)
 
-    def test_a4_reports_blocked_with_exit_4(self) -> None:
+    def test_a4_completes_with_g5_pass(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             rc = harness.main(["--arm", "A4", "--out", td, "--seeds", "0-1", "--backend", "gpu"])
-            self.assertEqual(rc, 4)
+            self.assertEqual(rc, 0)
             res = json.loads((Path(td) / "results.json").read_text(encoding="utf-8"))
-            self.assertEqual(res["status"], "BLOCKED")
-            self.assertEqual(res["gates"]["G5"]["outcome"], "INCONCLUSIVE")
+            self.assertEqual(res["status"], "COMPLETE")
+            self.assertEqual(res["gates"]["G5"]["outcome"], "PASS")
             self.assertEqual(res["gates"]["G7_pos"]["outcome"], "PASS")
             self.assertEqual(res["gates"]["G7_neg"]["outcome"], "PASS")
             self.assertEqual(res["gates"]["G8"]["outcome"], "PASS")

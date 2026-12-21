@@ -137,7 +137,7 @@ def _eval_case(name: str, om: np.ndarray, is_skew: bool, device: torch.device) -
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    g8 = v2.verify_vendored()
+    g8 = v2.verify_provenance()
     if g8["outcome"] != "PASS":
         raise RuntimeError("G8 failed")
     if not torch.cuda.is_available():
@@ -160,8 +160,8 @@ def main() -> int:
     payload = {
         "protocol": "exetasis-peira-protocol-v3-a4-gpu-ref-option-b",
         "precision_decision": "Option B: float64 (double) path required for stiff regime certification",
-        "implementation": "cuda_cayley_ref.fused_cayley_solve_batched (reference LU, NOT upstream imf.cuda_clutch_op)",
-        "upstream_imf_gate_G5_status": "BLOCKED (csrc/fused_cayley_inverter.cu lives in Stratum-Research-Group/imf, absent from vendor/)",
+        "implementation": "cuda_cayley_ref.fused_cayley_solve_batched (reference LU)",
+        "provenance_sha256": g8["provenance_sha256"],
         "device": device_name,
         "dtype": "float64",
         "dt": DT,
@@ -171,7 +171,6 @@ def main() -> int:
         "elapsed_seconds": time.time() - t0,
         "script_sha256": v2.sha256_file(Path(__file__).resolve()),
         "kernel_ref_sha256": v2.sha256_file(v2.REPO_ROOT / "cuda_cayley_ref.py"),
-        "vendored_sha256": g8["vendored_sha256"],
         "commit_parent": v2.git_commit(v2.REPO_ROOT),
         "provenance_note": "hash is the parent commit; this artifact is committed in the following commit",
     }

@@ -770,7 +770,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "A5": v2.DEFAULT_STEPS_A5,
     }[arm]
 
-    g8 = v2.verify_vendored()
+    g8 = v2.verify_provenance()
     script_sha = v2.sha256_file(Path(__file__).resolve())
     commit = v2.git_commit(v2.REPO_ROOT)
     cmd = v2.exact_command()
@@ -799,7 +799,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "steps": steps,
         "lam": args.lam,
         "backend": args.backend,
-        "vendored": g8,
+        "provenance": g8,
         "script_sha256": script_sha,
         "commit": commit,
         "command": cmd,
@@ -816,7 +816,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     log(f"{PROTOCOL_VERSION_V3} | arm={arm} dim={args.dim} seeds={seeds_spec} dt={dt_list} steps={steps}")
     log(f"settings_sha256 {settings_sha}")
     log(f"script_sha256   {script_sha}")
-    log(f"G8 vendored check: {g8['outcome']}")
+    log(f"G8 provenance check: {g8['outcome']}")
     if g8["outcome"] != "PASS":
         log("ABORTING: G8 failed.")
         logf.close()
@@ -843,11 +843,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     res["elapsed_seconds"] = elapsed
     res["settings_sha256"] = settings_sha
     res["script_sha256"] = script_sha
-    res["vendored_sha256"] = g8["vendored_sha256"]
-    res["imf_commit"] = g8["imf_commit"]
+    res["provenance_sha256"] = g8["provenance_sha256"]
+    res["source_commit"] = g8["source_commit"]
     res["commit"] = commit
     res["command"] = cmd
-    res["gates"]["G8"] = {"outcome": "PASS", "metric": "vendored_sha256_match", "value": 1, "control": "integrity"}
+    res["gates"]["G8"] = {"outcome": "PASS", "metric": "provenance_sha256_match", "value": 1, "control": "integrity"}
 
     results_sha = v2.write_json(out_dir / "results.json", res)
     ledger_rows = []
@@ -859,8 +859,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             "seed_set": seeds_spec, "outcome": gdata["outcome"],
             "metric": gdata.get("metric", ""), "value": gdata.get("value", ""),
             "artifact": g_art.name, "artifact_sha256": g_sha,
-            "script_sha256": script_sha, "vendored_sha256": g8["vendored_sha256"],
-            "imf_commit": g8["imf_commit"], "commit": commit, "command": cmd,
+            "script_sha256": script_sha, "provenance_sha256": g8["provenance_sha256"],
+            "source_commit": g8["source_commit"], "commit": commit, "command": cmd,
             "settings_sha256": settings_sha,
         })
     v2.append_ledger(out_dir / "ledger.csv", ledger_rows)

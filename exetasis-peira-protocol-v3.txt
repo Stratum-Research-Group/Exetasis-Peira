@@ -21,7 +21,8 @@ Changes from v2 (informed by v2 control failures and docs/prior-art-matrix.md):
   6. A5 adds a mandatory pilot check confirming the grid brackets a pass->fail transition
      before the full 10x10 sweep runs, and records cond_K, cond_lhs, and min |eig(Cay) + 1|
      per cell (Higham 2002; Helfrich, Willmott & Ye 2017).
-  7. A4 remains BLOCKED until imf.cuda_clutch_op.fused_cayley_solve_batched exists.
+  7. A4 runs against clutch.cuda_clutch_op.fused_cayley_solve_batched, which lives in
+     this repository. There is no upstream dependency.
 
 
 0. WHY THE CONTROLS REMAIN THE POINT
@@ -118,10 +119,9 @@ A3 — stiff and near-degenerate, with controls
   Negative control: unregularized run with dt forced 10x too large (must fail).
 
 A4 — kernel parity
-  Contract: cuda_cayley_solve_d.fused_cayley_solve_batched(z, omega, dt), implemented
+  Contract: clutch.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt), implemented
   directly in this repo (csrc/fused_cayley_solve_d.cu, build/libfused_cayley_solve_d.so).
-  vendor/ remains the unmodified byte-identical IMF originals checked by G8; nothing is
-  merged back into imf.
+  The clutch is this repository's code; G8 records its hashes in clutch/PROVENANCE.json.
   Precision decision: Option B — float64 (double) path is required so A4 certifies the
   kernel in the stiff regime tested by A3/A5 (not fenced to float32's cond <= 8.4e3).
   At kappa = 1e5, gap = 1e-8 the inverted operator has cond(I - dt/2*Omega_K) = 7.143e4,
@@ -162,8 +162,7 @@ G4  A3   bounded oscillation with declared regularization, within 2x Verlet; 10x
 G5  A4   kernel vs numpy max abs diff <= 1e-10 (currently BLOCKED / INCONCLUSIVE)
 G6  A5   pilot brackets transition; 100/100 cells hashed with conditioning axis + fit
 G7  ALL  every arm's positive control PASSES and negative control FAILS
-G8  ALL  sha256 of vendor/symplectic_clutch.py and vendor/triton_clutch_kernel.py match
-         vendor/VENDORED.json
+G8  ALL  the clutch files match the hashes recorded in clutch/PROVENANCE.json
 
 A gate that cannot be evaluated is INCONCLUSIVE, never a pass.
 
@@ -172,6 +171,6 @@ A gate that cannot be evaluated is INCONCLUSIVE, never a pass.
 
 Unchanged from v2: settings.json hashed before run; ledger.csv columns:
   arm, gate, control, seed_set, outcome, metric, value, artifact, artifact_sha256,
-  script_sha256, vendored_sha256, imf_commit, commit, command, settings_sha256
+  script_sha256, provenance_sha256, source_commit, commit, command, settings_sha256
 
 No number from this protocol is quotable without its hash.

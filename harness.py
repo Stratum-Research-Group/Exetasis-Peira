@@ -2,8 +2,8 @@
 """
 harness.py — Exetasis Peira protocol v2 validation harness.
 
-Structure-preservation validation and boundary mapping for the vendored
-Symplectic Cayley Clutch (vendor/symplectic_clutch.py).
+Structure-preservation validation and boundary mapping for the Symplectic
+Cayley Clutch (clutch/symplectic_clutch.py).
 
 Usage (from the repo root):
   python3 harness.py --arm A1 --out runs/A1 --seeds 0-9
@@ -15,14 +15,11 @@ Usage (from the repo root):
 Exit codes:
   0  all evaluated gates PASSED (no FAIL, no INCONCLUSIVE)
   1  one or more gates FAILED or INCONCLUSIVE
-  2  G8 vendored hash mismatch or environment/import failure
+  2  G8 provenance hash mismatch or environment/import failure
   3  bad CLI arguments
   4  A4 BLOCKED (missing batched GPU Cayley kernel)
 """
 from __future__ import annotations
-
-from vendor._shim import install as _install_vendor_shim
-_install_vendor_shim()
 
 import argparse
 import csv
@@ -46,8 +43,8 @@ import torch
 # Constants & defaults (protocol v2, Section 3)
 # ----------------------------------------------------------------------------
 REPO_ROOT = Path(__file__).resolve().parent
-VENDOR_DIR = REPO_ROOT / "vendor"
-VENDORED_JSON = VENDOR_DIR / "VENDORED.json"
+CLUTCH_DIR = REPO_ROOT / "clutch"
+PROVENANCE_JSON = CLUTCH_DIR / "PROVENANCE.json"
 
 PROTOCOL_VERSION = "exetasis-peira-protocol-v2"
 DEFAULT_DIM = 6               # Six coupled oscillators -> 12D joint state [p, q]
@@ -67,8 +64,8 @@ ORDER_HIGH = 2.5
 
 LEDGER_COLUMNS = [
     "arm", "gate", "control", "seed_set", "outcome", "metric", "value",
-    "artifact", "artifact_sha256", "script_sha256", "vendored_sha256",
-    "imf_commit", "commit", "command", "settings_sha256",
+    "artifact", "artifact_sha256", "script_sha256", "provenance_sha256",
+    "source_commit", "commit", "command", "settings_sha256",
 ]
 
 
@@ -131,24 +128,26 @@ def parse_dt_list(spec: Optional[str], default: List[float]) -> List[float]:
 
 
 # ----------------------------------------------------------------------------
-# Gate G8: Vendored code hash verification
+# Gate G8: Clutch provenance hash verification
 # ----------------------------------------------------------------------------
-def verify_vendored() -> Dict[str, Any]:
-    if not VENDORED_JSON.is_file():
+def verify_provenance() -> Dict[str, Any]:
+    if not PROVENANCE_JSON.is_file():
         return {
             "outcome": "FAIL",
-            "reason": f"missing {VENDORED_JSON}",
-            "imf_commit": "unknown",
-            "vendored_sha256": "missing",
+            "reason": f"missing {PROVENANCE_JSON}",
+            "forked_from": "unknown",
+            "source_commit": "unknown",
+            "provenance_sha256": "missing",
             "files": [],
         }
-    with open(VENDORED_JSON, "r", encoding="utf-8") as fh:
+    with open(PROVENANCE_JSON, "r", encoding="utf-8") as fh:
         meta = json.load(fh)
     checks = []
     all_ok = True
     primary_sha = "missing"
     for entry in meta.get("files", []):
-        vpath = REPO_ROOT / entry["vendored_path"]
+        rel_path = entry.get("path") or entry.get("vendored_path")
+        vpath = REPO_ROOT / rel_path
         expected = entry["sha256"]
         if not vpath.is_file():
             actual = "MISSING"
@@ -156,11 +155,10 @@ def verify_vendored() -> Dict[str, Any]:
         else:
             actual = sha256_file(vpath)
             ok = (actual == expected)
-        if entry["vendored_path"].endswith("symplectic_clutch.py"):
+        if rel_path.endswith("symplectic_clutch.py"):
             primary_sha = actual
         checks.append({
-            "source_path": entry["source_path"],
-            "vendored_path": entry["vendored_path"],
+            "path": rel_path,
             "expected_sha256": expected,
             "actual_sha256": actual,
             "match": ok,
@@ -168,22 +166,22 @@ def verify_vendored() -> Dict[str, Any]:
         all_ok = all_ok and ok
     return {
         "outcome": "PASS" if all_ok else "FAIL",
-        "reason": None if all_ok else "vendored sha256 mismatch",
-        "imf_repo": meta.get("imf_repo", "unknown"),
-        "imf_commit": meta.get("imf_commit", "unknown"),
-        "vendored_sha256": primary_sha,
+        "reason": None if all_ok else "clutch provenance sha256 mismatch",
+        "forked_from": meta.get("forked_from", "unknown"),
+        "source_commit": meta.get("source_commit", "unknown"),
+        "provenance_sha256": primary_sha,
         "files": checks,
     }
 
 
 def load_clutch():
     try:
-        from imf.symplectic_clutch import SymplecticCayleyClutch
+        from clutch.symplectic_clutch import SymplecticCayleyClutch
         return SymplecticCayleyClutch
     except Exception as exc:  # noqa: BLE001
         print(json.dumps({
             "status": "BLOCKED",
-            "reason": f"cannot import imf.symplectic_clutch: {exc!r}",
+            "reason": f"cannot import clutch.symplectic_clutch: {exc!r}",
         }))
         sys.exit(2)
 
@@ -1249,7 +1247,7 @@ def run_arm_a4(n: int, dt: float, out_dir: Path, backend: str, log) -> Dict[str,
     fn = None
     load_err = None
     try:
-        from imf.cuda_clutch_op import fused_cayley_solve_batched as _fn  # type: ignore
+        from clutch.cuda_clutch_op import fused_cayley_solve_batched as _fn  # type: ignore
         fn = _fn
     except Exception as exc:  # noqa: BLE001
         load_err = repr(exc)
@@ -1286,7 +1284,7 @@ def run_arm_a4(n: int, dt: float, out_dir: Path, backend: str, log) -> Dict[str,
             "status": status,
             "cuda_available": cuda_ok,
             "device": device_name,
-            "contract": "imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)",
+            "contract": "clutch.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)",
             "kernel_resolved": False,
             "resolution_error": load_err,
             "positive_control_numpy_vs_numpy": {"max_abs_diff": pos_err, "pass": pos_ok},
@@ -1581,8 +1579,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     }[arm]
     steps = args.steps if args.steps is not None else default_steps
 
-    # Gate G8: verify vendored hashes BEFORE any run proceeds
-    g8 = verify_vendored()
+    # Gate G8: verify clutch provenance hashes BEFORE any run proceeds
+    g8 = verify_provenance()
     script_sha = sha256_file(Path(__file__).resolve())
     commit = git_commit(REPO_ROOT)
     cmd = exact_command()
@@ -1605,7 +1603,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "kernel_tolerance": KERNEL_TOL,
         "norm_tolerance_a1": NORM_TOL_A1,
         "order_range": [ORDER_LOW, ORDER_HIGH],
-        "vendored": g8,
+        "provenance": g8,
         "script_sha256": script_sha,
         "commit": commit,
         "command": cmd,
@@ -1623,8 +1621,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     log(f"{PROTOCOL_VERSION} | arm={arm} dim={args.dim} (2n={2*args.dim}) seeds={seeds_spec} dt={dt_list} steps={steps}")
     log(f"settings_sha256 {settings_sha}")
     log(f"script_sha256   {script_sha}")
-    log(f"vendored_sha256 {g8['vendored_sha256']}")
-    log(f"G8 vendored check: {g8['outcome']}")
+    log(f"provenance_sha256 {g8['provenance_sha256']}")
+    log(f"G8 provenance check: {g8['outcome']}")
 
     ledger_path = out_dir / "ledger.csv"
     if g8["outcome"] != "PASS":
@@ -1632,10 +1630,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         g8_sha = write_json(g8_art, g8)
         append_ledger(ledger_path, [{
             "arm": arm, "gate": "G8", "control": "integrity", "seed_set": seeds_spec,
-            "outcome": "FAIL", "metric": "vendored_sha256_match", "value": 0,
+            "outcome": "FAIL", "metric": "provenance_sha256_match", "value": 0,
             "artifact": g8_art.name, "artifact_sha256": g8_sha,
-            "script_sha256": script_sha, "vendored_sha256": g8["vendored_sha256"],
-            "imf_commit": g8["imf_commit"], "commit": commit, "command": cmd,
+            "script_sha256": script_sha, "provenance_sha256": g8["provenance_sha256"],
+            "source_commit": g8["source_commit"], "commit": commit, "command": cmd,
             "settings_sha256": settings_sha,
         }])
         log("ABORTING: Gate G8 failed.")
@@ -1662,13 +1660,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     res["elapsed_seconds"] = elapsed
     res["settings_sha256"] = settings_sha
     res["script_sha256"] = script_sha
-    res["vendored_sha256"] = g8["vendored_sha256"]
-    res["imf_commit"] = g8["imf_commit"]
+    res["provenance_sha256"] = g8["provenance_sha256"]
+    res["source_commit"] = g8["source_commit"]
     res["commit"] = commit
     res["command"] = cmd
     res["gates"]["G8"] = {
         "outcome": "PASS",
-        "metric": "vendored_sha256_match",
+        "metric": "provenance_sha256_match",
         "value": 1,
         "control": "integrity",
     }
@@ -1691,8 +1689,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             "artifact": g_art.name,
             "artifact_sha256": g_sha,
             "script_sha256": script_sha,
-            "vendored_sha256": g8["vendored_sha256"],
-            "imf_commit": g8["imf_commit"],
+            "provenance_sha256": g8["provenance_sha256"],
+            "source_commit": g8["source_commit"],
             "commit": commit,
             "command": cmd,
             "settings_sha256": settings_sha,

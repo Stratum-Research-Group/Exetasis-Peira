@@ -6,7 +6,7 @@ import unittest
 import numpy as np
 import torch
 
-import cuda_cayley_solve_d as op
+import clutch.cuda_cayley_solve_d as op
 import harness as v2
 
 

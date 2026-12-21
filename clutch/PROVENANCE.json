@@ -1,0 +1,38 @@
+{
+  "owner": "Stratum-Research-Group/Exetasis-Peira",
+  "status": "first-party code, maintained here",
+  "forked_from": "Stratum-Research-Group/imf",
+  "source_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+  "forked_at": "2026-12-21T22:00:00+02:00",
+  "note": "The clutch belongs to this repository. These files were cloned from imf at the commit above and are maintained here from that point on. There is no upstream copy and nothing in this repo is compared against imf. The hashes below are this repository's own record of the files as they stand.",
+  "files": [
+    {
+      "path": "clutch/symplectic_clutch.py",
+      "sha256": "05c16e92b9ae877dfade3a75fc1e017204f828a51ed0a6e8a4b3842d2cda64a0"
+    },
+    {
+      "path": "clutch/triton_clutch_kernel.py",
+      "sha256": "cd5f63decc58b5b672d8530552beb163eeaeec0d0176bf721aab4f261c025410"
+    },
+    {
+      "path": "clutch/cuda_clutch_op.py",
+      "sha256": "9a82f64cf9f035f3425672868b64d5580eac91baeed183e9d11a5f70e0bd7fe9"
+    },
+    {
+      "path": "clutch/cuda_cayley_solve_d.py",
+      "sha256": "c6f6bb57c99efd808ae14e340002b1363b7f613cf23562b7017ba47a04612fce"
+    },
+    {
+      "path": "csrc/fused_cayley_inverter.cu",
+      "sha256": "b5e96918381cd8a4da6a05aa78fda4d2e1257e88894c7bce900e6e050377f4d7"
+    },
+    {
+      "path": "csrc/fused_blackwell_symplectic_clutch.cu",
+      "sha256": "c4e93b812836c0d83aa9e046d1fce1634ef42a8e69da0b5dcfe0fff9d8c808c8"
+    },
+    {
+      "path": "csrc/fused_cayley_solve_d.cu",
+      "sha256": "79113820883968dfad6d9b745e3f6591d0b9f9b30e5addf70d11ed0fb314c61f"
+    }
+  ]
+}

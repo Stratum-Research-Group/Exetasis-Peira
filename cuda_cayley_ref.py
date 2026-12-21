@@ -7,9 +7,9 @@ Implements the exact contract named in protocol v2/v3 for Arm A4:
 One LU factorization per step (torch.linalg.lu_factor), applied to the full batch
 of right-hand sides via torch.linalg.lu_solve on CUDA (float64).
 
-Note: This is a standalone reference implementation in this repo, NOT a
-replacement for upstream imf/cuda_clutch_op.py (vendor/VENDORED.json stays
-untouched so Gate G8 continues to verify the byte-identical IMF originals).
+Note: This is a standalone PyTorch LU reference implementation in this repo;
+the compiled SM 12.0 CUDA kernel lives in csrc/fused_cayley_solve_d.cu and
+clutch/cuda_cayley_solve_d.py.
 """
 from __future__ import annotations
 

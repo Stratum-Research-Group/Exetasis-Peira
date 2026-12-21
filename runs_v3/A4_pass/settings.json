@@ -1,0 +1,99 @@
+{
+  "protocol": "exetasis-peira-protocol-v3",
+  "arm": "A4",
+  "frozen_before_run": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "dtype": "float64",
+  "eps_f64": 2.220446049250313e-16,
+  "g1_c": 10.0,
+  "g1_explicit_bounds": {
+    "A1_N100000": 2.220446049250313e-10,
+    "A2_N10000": 2.220446049250313e-11,
+    "A3_N10000": 2.220446049250313e-11,
+    "A5_N2000": 4.440892098500626e-12
+  },
+  "g1_single_step_map_tol": 1e-15,
+  "g2_two_half_ratio_max": 2.0,
+  "a3_kappa": 100000.0,
+  "a5_kappa_range": [
+    0.001,
+    100000.0
+  ],
+  "dim_oscillators": 6,
+  "dt_list": [
+    0.01
+  ],
+  "steps": 1,
+  "lam": 1.0,
+  "backend": "gpu",
+  "provenance": {
+    "outcome": "PASS",
+    "reason": null,
+    "forked_from": "Stratum-Research-Group/imf",
+    "source_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+    "provenance_sha256": "05c16e92b9ae877dfade3a75fc1e017204f828a51ed0a6e8a4b3842d2cda64a0",
+    "files": [
+      {
+        "path": "clutch/symplectic_clutch.py",
+        "expected_sha256": "05c16e92b9ae877dfade3a75fc1e017204f828a51ed0a6e8a4b3842d2cda64a0",
+        "actual_sha256": "05c16e92b9ae877dfade3a75fc1e017204f828a51ed0a6e8a4b3842d2cda64a0",
+        "match": true
+      },
+      {
+        "path": "clutch/triton_clutch_kernel.py",
+        "expected_sha256": "cd5f63decc58b5b672d8530552beb163eeaeec0d0176bf721aab4f261c025410",
+        "actual_sha256": "cd5f63decc58b5b672d8530552beb163eeaeec0d0176bf721aab4f261c025410",
+        "match": true
+      },
+      {
+        "path": "clutch/cuda_clutch_op.py",
+        "expected_sha256": "9a82f64cf9f035f3425672868b64d5580eac91baeed183e9d11a5f70e0bd7fe9",
+        "actual_sha256": "9a82f64cf9f035f3425672868b64d5580eac91baeed183e9d11a5f70e0bd7fe9",
+        "match": true
+      },
+      {
+        "path": "clutch/cuda_cayley_solve_d.py",
+        "expected_sha256": "c6f6bb57c99efd808ae14e340002b1363b7f613cf23562b7017ba47a04612fce",
+        "actual_sha256": "c6f6bb57c99efd808ae14e340002b1363b7f613cf23562b7017ba47a04612fce",
+        "match": true
+      },
+      {
+        "path": "csrc/fused_cayley_inverter.cu",
+        "expected_sha256": "b5e96918381cd8a4da6a05aa78fda4d2e1257e88894c7bce900e6e050377f4d7",
+        "actual_sha256": "b5e96918381cd8a4da6a05aa78fda4d2e1257e88894c7bce900e6e050377f4d7",
+        "match": true
+      },
+      {
+        "path": "csrc/fused_blackwell_symplectic_clutch.cu",
+        "expected_sha256": "c4e93b812836c0d83aa9e046d1fce1634ef42a8e69da0b5dcfe0fff9d8c808c8",
+        "actual_sha256": "c4e93b812836c0d83aa9e046d1fce1634ef42a8e69da0b5dcfe0fff9d8c808c8",
+        "match": true
+      },
+      {
+        "path": "csrc/fused_cayley_solve_d.cu",
+        "expected_sha256": "79113820883968dfad6d9b745e3f6591d0b9f9b30e5addf70d11ed0fb314c61f",
+        "actual_sha256": "79113820883968dfad6d9b745e3f6591d0b9f9b30e5addf70d11ed0fb314c61f",
+        "match": true
+      }
+    ]
+  },
+  "script_sha256": "549acaf77698d0c73663bd4131e29a29534bf4d67c9936478862c412bafd8e63",
+  "commit": "532f782775d538c81ee659a7a9ad8dcaf0b1f74c",
+  "command": "harness_v3.py --arm A4 --out runs_v3/A4_pass --seeds 0-9 --backend gpu",
+  "python": "3.14.10",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "started_utc": "2026-12-21T20:11:31Z"
+}

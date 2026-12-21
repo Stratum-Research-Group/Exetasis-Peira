@@ -17,7 +17,7 @@ from typing import Optional, Tuple
 
 import torch
 
-_SO_PATH = Path(__file__).resolve().parent / "build" / "libfused_cayley_solve_d.so"
+_SO_PATH = Path(__file__).resolve().parent.parent / "build" / "libfused_cayley_solve_d.so"
 _LIB: Optional[ctypes.CDLL] = None
 SOLVE_BATCHED_PATH: str = "torch-fallback"
 

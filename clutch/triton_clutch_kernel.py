@@ -174,7 +174,7 @@ def fused_pade2_step(z: torch.Tensor, a_mat: torch.Tensor) -> torch.Tensor:
     if z.is_cuda and z.ndim == 2 and a_mat.ndim == 2 and z.shape[1] == a_mat.shape[0] == a_mat.shape[1]:
         D = z.shape[1]
         if D <= 32:
-            from imf.cuda_clutch_op import fused_symplectic_clutch_op
+            from clutch.cuda_clutch_op import fused_symplectic_clutch_op
             return fused_symplectic_clutch_op(z, a_mat)
         if _HAS_TRITON and D <= 128:
             return _FusedPade2Function.apply(z, a_mat)

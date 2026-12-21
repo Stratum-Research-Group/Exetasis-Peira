@@ -44,12 +44,7 @@ Exit codes: 0 every gate passed, 1 one or more gates failed,
 """
 from __future__ import annotations
 
-# --- Exetasis Peira: load the vendored clutch, not an IMF checkout -------------
-try:
-    from vendor._shim import install as _install_vendor_shim
-    _install_vendor_shim()
-except Exception:  # fall back to an IMF checkout on PYTHONPATH
-    pass
+# --- Exetasis Peira: load the repo's clutch package directly ------------------
 
 import argparse
 import csv
@@ -102,11 +97,11 @@ K_A3 = [0.0, 0.0, 100.0, 101.0, 400.0, 404.0, 25.0, 402.0]
 # ----------------------------------------------------------------------------
 def load_clutch():
     try:
-        from imf.symplectic_clutch import SymplecticCayleyClutch
+        from clutch.symplectic_clutch import SymplecticCayleyClutch
     except Exception as exc:  # noqa: BLE001
         print(json.dumps({
             "status": "BLOCKED",
-            "reason": "cannot import imf.symplectic_clutch: %r" % (exc,),
+            "reason": "cannot import clutch.symplectic_clutch: %r" % (exc,),
             "hint": "run from the repo root with PYTHONPATH=. inside ~/clutch-venv",
         }))
         sys.exit(2)
@@ -453,7 +448,7 @@ def arm_a4(cls, seeds, n, h, N, lam, log):
 def load_kernel_entry():
     """The kernel contract the protocol names. Returns (callable, source_or_error)."""
     try:
-        from imf.cuda_clutch_op import fused_cayley_solve_batched as fn  # type: ignore
+        from clutch.cuda_clutch_op import fused_cayley_solve_batched as fn  # type: ignore
         return fn, inspect.getsourcefile(fn)
     except Exception as exc:  # noqa: BLE001
         return None, repr(exc)
@@ -466,7 +461,7 @@ def kernel_artifact_hashes(module_file):
         out["kernel_module"] = module_file
         out["kernel_module_sha256"] = sha256_file(module_file)
     try:
-        import imf.cuda_clutch_op as m  # type: ignore
+        import clutch.cuda_clutch_op as m  # type: ignore
         for attr in ("_LIB_PATH", "LIB_PATH", "_lib_path"):
             p = getattr(m, attr, None)
             if isinstance(p, str) and os.path.isfile(p):
@@ -511,7 +506,7 @@ def arm_a5(cls, seeds, n, h, N, lam, numpy_run, batch, log):
     # --- kernel present and CUDA available ---
     fn, src = load_kernel_entry()
     res["kernel"] = kernel_artifact_hashes(src if fn else None)
-    res["kernel"]["entry"] = "imf.cuda_clutch_op.fused_cayley_solve_batched"
+    res["kernel"]["entry"] = "clutch.cuda_clutch_op.fused_cayley_solve_batched"
     res["kernel"]["resolved"] = bool(fn is not None)
     res["kernel"]["resolution_error"] = None if fn else str(src)
     cuda_ok = bool(torch.cuda.is_available())
@@ -733,7 +728,7 @@ def main(argv=None):
             "gate": "frozen at 1 (gamma=-60, tau=0.25, per_token_gate=False)",
             "arm_a5_batch": args.kernel_batch,
             "numpy_run": args.numpy_run,
-            "arm_a5_entry": "imf.cuda_clutch_op.fused_cayley_solve_batched",
+            "arm_a5_entry": "clutch.cuda_clutch_op.fused_cayley_solve_batched",
         },
         "tolerances": TOL,
         "command": cmd,

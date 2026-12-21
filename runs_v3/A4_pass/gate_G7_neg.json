@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "neg_flipped_dt_max_abs_diff",
+  "value": 0.0711294817865471,
+  "threshold": 1e-10,
+  "control": "negative"
+}

@@ -1,0 +1,11 @@
+exetasis-peira-protocol-v3 | arm=A4 dim=6 seeds=0-9 dt=[0.01] steps=1
+settings_sha256 81cc91394762a42d24c97380e10fd189127e94c6e62d1f48f675cab38313af96
+script_sha256   549acaf77698d0c73663bd4131e29a29534bf4d67c9936478862c412bafd8e63
+G8 provenance check: PASS
+  A4 controls: pos_err=0.000e+00 (pass=True) | neg_err=7.113e-02 (fail_as_expected=True)
+results.json sha256: c97f6716bf1bec65a38e56f51f95f3e93e1999a3725df7a0820d4674f5f7fec7
+  gate G5          : PASS (max_abs_diff_kernel_vs_numpy=4.440892098500626e-16)
+  gate G7_pos      : PASS (pos_numpy_vs_numpy_max_abs_diff=0.0)
+  gate G7_neg      : PASS (neg_flipped_dt_max_abs_diff=0.0711294817865471)
+  gate G8          : PASS (provenance_sha256_match=1)
+elapsed: 0.25s

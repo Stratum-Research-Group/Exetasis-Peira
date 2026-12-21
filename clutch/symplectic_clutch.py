@@ -13,7 +13,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from imf.triton_clutch_kernel import fused_cosine_gate, fused_pade2_step
+from clutch.triton_clutch_kernel import fused_cosine_gate, fused_pade2_step
 
 
 def _e8_voronoi_snap_ste(x: torch.Tensor) -> torch.Tensor:
@@ -549,13 +549,13 @@ class BlockDiagonalSymplecticClutch(nn.Module):
         # Step 1: Block-diagonal so(32)^k via SM 12.0 warp-shuffle kernel (+ fused transpose in single_step)
         z1 = torch.cat([hh.view(N, self.num_blocks, self.b_high), hl.view(N, self.num_blocks, self.b_low)], dim=-1)
         if self.per_block_weights:
-            from imf.cuda_clutch_op import fused_symplectic_clutch_per_block
+            from clutch.cuda_clutch_op import fused_symplectic_clutch_per_block
             hh_p, hl_p = fused_symplectic_clutch_per_block(
                 z1.reshape(-1, self.b_tot), a_step, self.num_blocks, self.b_high, self.b_low
             )
             return hh_p.reshape(orig_shape_high), hl_p.reshape(orig_shape_low), k_scalar
         if self.single_step:
-            from imf.cuda_clutch_op import fused_symplectic_clutch_transposed
+            from clutch.cuda_clutch_op import fused_symplectic_clutch_transposed
             hh_p, hl_p = fused_symplectic_clutch_transposed(
                 z1.reshape(-1, self.b_tot), a_step, self.num_blocks, self.b_high, self.b_low
             )

@@ -1,9 +1,6 @@
 # Exetasis Peira — Validation Results
 
-**Baseline vendored commit:** `Stratum-Research-Group/imf@334d889a0d06ef8182ac00628080c94ebd721865`  
-**Vendored SHA-256 (Gate G8 — PASS across every run):**
-- `vendor/symplectic_clutch.py`: `9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd`
-- `vendor/triton_clutch_kernel.py`: `48a4b3d6bf1659aee69040f2eae4c220b98cfc3494a49253b1009f2baa338a9e`
+**Provenance:** forked from `Stratum-Research-Group/imf@334d889a0d06ef8182ac00628080c94ebd721865`; the clutch now lives in `clutch/` and `csrc/` and belongs to this repository. Its files and SHA-256 hashes are recorded in [`clutch/PROVENANCE.json`](clutch/PROVENANCE.json) (Gate **G8** — PASS across every run).
 
 Protocol v2 (`exetasis-peira-protocol-v2.txt`, `harness.py`, `runs/`) is preserved unmodified at commit `ce0d43e` as the evidence that exposed three test-design faults caught by the controls. All results below are traceable to their scripts, commits, and SHA-256 artifact hashes. Artifact `commit` fields record the parent commit of the commit that contains the artifact, by construction.
 
@@ -83,21 +80,21 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 | **A1** (100k steps, `0–9`) | `G1_drift`, `G1_map`, `G7`, `G8`: **PASS** | `max_rel_norm2_err = 5.846e-12 <= 2.220e-10` (`10·10⁵·eps`); single-step `map_err = 4.441e-16 <= 1e-15` | `cd3538f3b346a74c8ef6b880b08c7d0a5e382e7e38f5566ef2a00a49fa081f4f` |
 | **A2** (10k steps, 3 `dt`, `0–9`) | `G2`, `G3`, `G7`, `G8`: **PASS** | Two-half ratio `R = 0.872–1.096 <= 2.0`; `order = 2.0322` (`is_palindromic = True`); Euler blew up `10/10` at `dt = 0.01`; skew control failed `30/30` | `4da5788cb32b7a9743ce598dae430beb560128680e5b3bba61ccf57851245899` |
 | **A3** (10k steps, `κ=1e5`, `gap=1e-6`, `0–9`) | `G4`, `G7`, `G8`: **PASS** | `dt·ω = 3.16`, `n_sub = 13`; unregularized clutch & Verlet blew up `10/10`; regularized clutch matched Verlet to 4 sig figs (`1.577e-03–1.462e-02`) | `bccd13f00c7f80bc1db0b4e7fc7255d26a21c8bd6c707859f16ba47eb6b0f9fa` |
-| **A4** (`--backend gpu`, `0–9`) | `G5`: **INCONCLUSIVE (BLOCKED)** | Missing `imf.cuda_clutch_op.fused_cayley_solve_batched`; `G7_pos`, `G7_neg`, `G8`: **PASS** | `5941b13baf52bc89bef831e871a0e9360922c7a717762624fcdeac846c1777de` |
+| **A4** (`--backend gpu`, `0–9`) | `G5`: **INCONCLUSIVE (BLOCKED)** | Historical v3 record (before the clutch moved into this repository); missing `imf.cuda_clutch_op.fused_cayley_solve_batched`; `G7_pos`, `G7_neg`, `G8`: **PASS** | `5941b13baf52bc89bef831e871a0e9360922c7a717762624fcdeac846c1777de` |
 | **A5** (`κ∈[1e-3,1e5]`, `0–2`) | `G6`, `G7`, `G8`: **PASS** | Coarse grid (`P → D` between `1.668e3` and `1.292e4`, `±0.444` in `log10(κ)`); superseded for attribution by `a5_deconfound.py`, `a5_bisect_df.py`, `a5_t_exponent.py` | `84c998741ab99834ff74d87b79ca5c61b609158bad3d3cf273ee210e6c8b5e3e` |
 
 ---
 
 ## Open Gate
 
-- **A4 / G5 (resolved in-repo, `csrc/fused_cayley_solve_d.cu`):** **PASS** on the compiled `sm_120` `float64` CUDA kernel (`cuda_cayley_solve_d.fused_cayley_solve_batched`, `make -C csrc`). The CUDA files cloned in `693e9ba` (`vendor/cuda_clutch_op.py`, `vendor/csrc/fused_cayley_inverter.cu`, `vendor/csrc/fused_blackwell_symplectic_clutch.cu`) are now owned by Exetasis Peira; nothing is merged back into `Stratum-Research-Group/imf`. `vendor/*` hashes remain verified by G8 (5/5 match), and historical v2/v3 runs remain recorded as `BLOCKED` in `runs/` and `runs_v3/A4/`. Precision decision: **Option B (float64/double path required)** so the gate certifies the stiff regime tested by A3/A5 (`κ = 1e5, gap = 1e-8`). At `κ = 1e5, gap = 1e-8` the inverted operator has `cond(I - dt/2·Ω_K) = 7.143e4`, so a float32 factor leaves `7.143e4 × 1.192e-7 = 8.5e-3` relative error, about two significant digits. If throughput is ever needed, use iterative refinement on a float32 factor with a float64 residual rather than weakening A4 to float32-only.
+- **A4 / G5 (in-repo, `csrc/fused_cayley_solve_d.cu`):** **PASS** on the compiled `sm_120` `float64` CUDA kernel (`clutch.cuda_clutch_op.fused_cayley_solve_batched`, `make -C csrc`). The clutch files are this repository's own; G8 records their hashes in `clutch/PROVENANCE.json`. Historical v2/v3 runs remain recorded as `BLOCKED` in `runs/` and `runs_v3/A4/`. Precision decision: **Option B (float64/double path required)** so the gate certifies the stiff regime tested by A3/A5 (`κ = 1e5, gap = 1e-8`). At `κ = 1e5, gap = 1e-8` the inverted operator has `cond(I - dt/2·Ω_K) = 7.143e4`, so a float32 factor leaves `7.143e4 × 1.192e-7 = 8.5e-3` relative error, about two significant digits. If throughput is ever needed, use iterative refinement on a float32 factor with a float64 residual rather than weakening A4 to float32-only.
 - **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`, float64 vs numpy float64):** **PASS across all four stiffness cases (`unit_J` through `κ = 1e5, gap = 1e-8`)**, each with live `G7_pos` (residual, orthogonality/symplecticity, 120-term series where `ρ(X) < 0.9`, and `1e-8` perturbation sensitivity) and `G7_neg` (flipped `-dt`) controls:
   - `unit_J` (`cond(I - dt/2·J) = 1.000e+00`): 1-step `4.441e-16`, 1,000-step `3.331e-14` (budget `2.220e-12`) — **PASS**
   - `stiff_1e3` (`κ=1e3, gap=1e-6`, `cond(I - dt/2·Ω_K) = 2.630e+01`): 1-step `5.329e-15`, 1,000-step `1.386e-12` (budget `5.841e-11`) — **PASS**
   - `stiff_1e4` (`κ=1e4, gap=1e-6`, `cond(I - dt/2·Ω_K) = 2.002e+03`): 1-step `2.842e-14`, 1,000-step `3.425e-12` (budget `4.444e-09`) — **PASS**
   - `stiff_1e5_g1e8` (`κ=1e5, gap=1e-8`, `cond(I - dt/2·Ω_K) = 7.143e+04`): 1-step `2.842e-13`, 1,000-step `2.159e-11` (budget `1.586e-07`) — **PASS**
   - Source: `runs_v3/A4_gpu_ref/results.json` (`b6cf6a0107c4a3c522f316f266d23f9acd643e814c03ca9b8ffeeaba8227dd50`)
-- **Compiled `sm_120` CUDA kernel (`csrc/fused_cayley_solve_d.cu`, `cuda_cayley_solve_d.py`, `make -C csrc`):** **PASS** (`SOLVE_BATCHED_PATH == "cuda"`, `tests/test_cayley_solve_batched.py` **T1–T8 all PASS**; full suite `17/17 PASS`, `vendor/` untouched so G8 remains 5/5 byte-identical):
+- **Compiled `sm_120` CUDA kernel (`csrc/fused_cayley_solve_d.cu`, `clutch/cuda_cayley_solve_d.py`, `make -C csrc`):** **PASS** (`SOLVE_BATCHED_PATH == "cuda"`, `tests/test_cayley_solve_batched.py` **T1–T9 all PASS**; full suite `18/18 PASS`; `clutch/` carries this repo's own kernel and wrapper and G8 records their hashes):
   - `unit_J` (`cond = 1.000e+00`): 1-step `4.441e-16`, 1,000-step `5.906e-14` (budget `2.220e-12`) — **PASS**
   - `stiff_1e3` (`cond = 2.630e+01`): 1-step `5.329e-15`, 1,000-step `1.194e-12` (budget `5.841e-11`) — **PASS**
   - `stiff_1e4` (`cond = 2.002e+03`): 1-step `3.553e-14`, 1,000-step `3.254e-12` (budget `4.444e-09`) — **PASS**

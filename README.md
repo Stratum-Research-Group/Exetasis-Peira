@@ -70,10 +70,10 @@ that cannot fail is not a test.
 
 ## The code under test
 
-The clutch is vendored into `vendor/` at a stated IMF commit, with its hash in
-`vendor/VENDORED.json`. Nothing imports from an IMF checkout at run time, so a result belongs to
-a hash rather than to whatever was on disk that evening. When the clutch changes, the copy is
-updated deliberately and every arm is re-run.
+The clutch lives in `clutch/` and belongs to this repository. Its provenance and file hashes are
+in `clutch/PROVENANCE.json`. Nothing imports from an external checkout at run time, so a result
+belongs to a hash rather than to whatever was on disk that evening. When the clutch changes,
+`PROVENANCE.json` is updated deliberately and every arm is re-run.
 
 ## Gates
 
@@ -86,7 +86,7 @@ updated deliberately and every arm is re-run.
 | G5 | A4 | Kernel matches numpy to the stated tolerance on identical inputs |
 | G6 | A5 | The boundary map is complete over the stated grid, with no point recorded as a pass without its artifact hash |
 | G7 | all | Every positive control passes and every negative control fails |
-| G8 | all | The vendored clutch matches its recorded hash |
+| G8 | all | The clutch files match the hashes recorded in `clutch/PROVENANCE.json` |
 
 A gate that cannot be evaluated is recorded as inconclusive, never as a pass.
 

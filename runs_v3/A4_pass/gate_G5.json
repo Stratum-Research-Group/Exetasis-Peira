@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "max_abs_diff_kernel_vs_numpy",
+  "value": 4.440892098500626e-16,
+  "threshold": 1e-10,
+  "control": "main"
+}
