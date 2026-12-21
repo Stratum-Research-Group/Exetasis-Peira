@@ -7,10 +7,10 @@
 # point for whoever builds Exetasis Peira, not a working harness and not
 # evidence of anything.
 #
-# Provenance: originally written against imf/symplectic_clutch.py at
-# imf@334d889. Those files now live in this repository under clutch/ and csrc/
-# (see clutch/PROVENANCE.json). This file is kept as a historical pre-v2
-# candidate only; use harness_v3.py for verified runs.
+# Provenance: cloned from imf at 334d889a; first-party here under clutch/ and
+# csrc/ (see clutch/PROVENANCE.json), with no upstream copy and nothing
+# compared against imf. Kept as a historical pre-v2 candidate only; use
+# harness_v3.py for verified runs.
 #
 # Known gap against protocol v2/v3: this candidate predates the control matrix
 # in G7, the widened metric set, and the in-repo sm_120 float64 CUDA kernel

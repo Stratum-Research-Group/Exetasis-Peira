@@ -109,7 +109,7 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 
 Fixed `dt·√κ = 0.25`, `κ = 1e3`, `gap = 1e-6`, `T = 10.0`, 30 seeds per point (`runs_v3/A5_c_generalize/results.json`, `17b1fa4767d75b54f11cf013eddc62931476638fe512f56be706f2a5653ee6ae`):
 
-- **`λ` sweep (fixed `n = 6`):** `λ = 0.0 → C = 0.1969 [0.1619, 0.2268]`, `λ = 0.1 → 0.1556 [0.0939, 0.2221]`, `λ = 1.0 → 0.1511 [0.1226, 0.1817]`, `λ = 10.0 → 0.1665 [0.1276, 0.2201]`. **No significant variation detected across `λ` (including pure harmonic `λ = 0`)** — consistent with the amplitude being set primarily by harmonic stiffness splitting rather than the quartic term.
+- **`λ` sweep (fixed `n = 6`):** `λ = 0.0 → C = 0.1969 [0.1619, 0.2268]`, `λ = 0.1 → 0.1556 [0.0939, 0.2221]`, `λ = 1.0 → 0.1511 [0.1226, 0.1817]`, `λ = 10.0 → 0.1665 [0.1276, 0.2201]`. **No significant variation in `C` is detected across `λ` (all 95% CIs overlap), including pure harmonic `λ = 0`** — consistent with the amplitude being set primarily by harmonic stiffness splitting rather than the quartic term.
 - **`n` sweep (fixed `λ = 1.0`):** `n = 4 → C = 0.2390 [0.1881, 0.2445]`, `n = 6 → 0.1511 [0.1226, 0.1817]`, `n = 8 → 0.1598 [0.1321, 0.1830]`, `n = 12 → 0.1449 [0.1061, 0.1732]`.
   - **Flagged quirk (`n = 2`):** `C = 0.0003 [0.0002, 0.0004]` because `build_K_stiff_gap(2, 1000, 1e-6)` pins the only two eigenvalues to `[1.0, 1.0 + 1e-6]`, overwriting the high eigenvalue so `κ ≈ 1` (not `1000`). Excluded from `C` comparison.
 

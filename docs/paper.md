@@ -134,7 +134,7 @@ A weighted least-squares log-log fit of `med_E(T)` against `T` across the five i
 
 At fixed off-contour `dt·√κ = 0.25` (`κ = 1e3, gap = 1e-6, T = 10.0`, 30 seeds per point; `a5_c_generalize.py`):
 
-- **`λ` sweep (`n = 6`):** `λ = 0.0 → C = 0.1969 [0.1619, 0.2268]`, `λ = 0.1 → 0.1556 [0.0939, 0.2221]`, `λ = 1.0 → 0.1511 [0.1226, 0.1817]`, `λ = 10.0 → 0.1665 [0.1276, 0.2201]`. **No significant variation detected across `λ` (including pure harmonic `λ = 0`)**, consistent with the amplitude being set primarily by harmonic stiffness splitting rather than the quartic term.
+- **`λ` sweep (`n = 6`):** `λ = 0.0 → C = 0.1969 [0.1619, 0.2268]`, `λ = 0.1 → 0.1556 [0.0939, 0.2221]`, `λ = 1.0 → 0.1511 [0.1226, 0.1817]`, `λ = 10.0 → 0.1665 [0.1276, 0.2201]`. **No significant variation in `C` is detected across `λ` (all 95% CIs overlap), including pure harmonic `λ = 0`**, consistent with the amplitude being set primarily by harmonic stiffness splitting rather than the quartic term.
 - **`n` sweep (`λ = 1.0`):** `n = 4 → 0.2390 [0.1881, 0.2445]`, `n = 6 → 0.1511 [0.1226, 0.1817]`, `n = 8 → 0.1598 [0.1321, 0.1830]`, `n = 12 → 0.1449 [0.1061, 0.1732]`.
 - *Flagged quirk (`n = 2`):* Excluded from comparison because `build_K_stiff_gap(2, 1000, 1e-6)` pins both eigenvalues to `[1.0, 1.0 + 1e-6]`, yielding `κ ≈ 1` (`C = 0.0003`).
 
