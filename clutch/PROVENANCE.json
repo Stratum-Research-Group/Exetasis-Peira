@@ -8,11 +8,11 @@
   "files": [
     {
       "path": "clutch/symplectic_clutch.py",
-      "sha256": "05c16e92b9ae877dfade3a75fc1e017204f828a51ed0a6e8a4b3842d2cda64a0"
+      "sha256": "42963e3866e9304400949bb433ec497dc0eaa8cdee75aa5e4fd88ba056c499d0"
     },
     {
       "path": "clutch/triton_clutch_kernel.py",
-      "sha256": "cd5f63decc58b5b672d8530552beb163eeaeec0d0176bf721aab4f261c025410"
+      "sha256": "2453ac412e4ada8cfa89e998f72b4f547803dbc91744b16b988ea5a3cfa56cfd"
     },
     {
       "path": "clutch/cuda_clutch_op.py",

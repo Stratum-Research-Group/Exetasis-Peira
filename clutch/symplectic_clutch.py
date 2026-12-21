@@ -1,5 +1,5 @@
 """
-imf/symplectic_clutch.py
+clutch/symplectic_clutch.py
 ========================
 Differentiable Symplectic Cayley Clutch, Dissipative Clutch (Paper-741 baseline),
 Impedance-Matched Amplifier Encoder/Decoder (with optional FFT spectral lift + AGC),

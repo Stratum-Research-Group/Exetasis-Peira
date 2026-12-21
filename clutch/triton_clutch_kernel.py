@@ -1,5 +1,5 @@
 """
-imf/triton_clutch_kernel.py
+clutch/triton_clutch_kernel.py
 ===========================
 Fused Triton 3.9 kernel for computing per-token cosine similarity gates and
 applying pre-solved Cayley orthogonal rotations on CUDA (SM 12.0), with a
