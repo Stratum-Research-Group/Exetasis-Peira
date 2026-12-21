@@ -1,0 +1,24 @@
+{
+  "imf_repo": "Stratum-Research-Group/imf",
+  "imf_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+  "copied_at": "2026-12-21T19:33:00+02:00",
+  "files": [
+    {
+      "source_path": "imf/symplectic_clutch.py",
+      "vendored_path": "vendor/symplectic_clutch.py",
+      "sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+      "modified": false
+    },
+    {
+      "source_path": "imf/triton_clutch_kernel.py",
+      "vendored_path": "vendor/triton_clutch_kernel.py",
+      "sha256": "48a4b3d6bf1659aee69040f2eae4c220b98cfc3494a49253b1009f2baa338a9e",
+      "modified": false
+    }
+  ],
+  "optional_absent": [
+    "imf/cuda_clutch_op.py"
+  ],
+  "import_shim": "vendor/_shim.py registers vendor/ as the 'imf' package so both files load under their original names. Neither file is edited, so both hashes above are the IMF originals.",
+  "note": "Nothing in Exetasis Peira imports from an IMF checkout at run time. imf.cuda_clutch_op is imported lazily inside the clutch and is not vendored because the batched Cayley solve it would provide does not exist yet; A4 reports BLOCKED until it does. Gate G8 fails the run if either sha256 does not match this record."
+}
