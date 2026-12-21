@@ -189,7 +189,9 @@ Items 6 and 8 are protocol edits that should happen before any run, because they
 Items 3, 4 and 9 are design decisions about what the clutch claims, and they are worth settling before the
 boundary map is published, because the map's caption depends on them.
 
-## Status of the 9 openings (verified at `afebbfe`, 21 December 2026)
+## Status of the 9 openings (verified at `a0f9aae`, 21 December 2026)
+
+Openings `#1–#4` and `#6–#8` were verified closed at `afebbfe`; openings `#5` and `#9` closed at `a0f9aae`.
 
 | # | Opening | Status | Evidence |
 | --- | --- | --- | --- |
