@@ -192,14 +192,14 @@ For an energy tolerance `g`, the law implies `dt·√κ = √(g / C)` (`0.527` a
 - **Off-contour test of `C`:** `C` generalization was measured at a single off-contour point (`dt·√κ = 0.25`); testing across a wider grid of `(dt·√κ, g)` would make `√(g/C)` genuinely predictive.
 - **Regularization class:** `A3` uses uniform fixed substepping from `λ_max(K)`, not a potential-only adaptive step in the class of Preto & Tremaine (1999).
 - **Flagged excluded cell:** `T = 1, dt·√κ = 1.80` in the preliminary `T`-scaling sweep (`a5_t_scaling.py`, `6040715`) had `T/dt = 17.57 < 20`, was clamped to `N = 20` (`actual_T = 1.138`), and is excluded from fits of `C`.
-- **Throughput unbenchmarked:** `A4` certifies numerical correctness in `float64`, not GPU throughput.
+- **Throughput regime:** Measured on RTX 5060 Ti (`sm_120`, `runs_v3/bench_throughput/results.json`, `fb9178e013715c264b82589824d68bd39abd3d50b26a0d617e4d382c9f54d163`): the custom `float64` CUDA kernel beats PyTorch GPU LU at small/medium batches (`D ≤ 12, B ≤ 1024`: `1.44×–1.92×`), while PyTorch GPU LU is `2.5×–3.5×` faster at `B = 16384` (`D = 12, 24`). Amortized apply-only (`D = 12, B = 16384`) runs at `0.7188 ms` (`2.28e+07 rows/s`). `float32` LU + `float64` iterative refinement is not yet implemented.
 - **No modeling claim:** This study certifies numerical properties of the integrator only; it makes no claim about downstream physical or ML task performance.
 
 ---
 
 ## 8. Reproducibility and Artifact Manifest
 
-All numbers trace to committed artifacts on `origin/main` (consolidated 35-row master ledger at `runs_v3/ledger.csv`, SHA-256 `1bdf968b4b199958f733c14e75a53d4217050ea9c8f7a3c2a7234f5d3492c04a`):
+All numbers trace to committed artifacts on `origin/main` (consolidated 47-row master ledger at `runs_v3/ledger.csv`, SHA-256 `e3d7b568e5fb262847ce0bfe5743d7b890756a77ca44bc42540bbe4760fc19f6`):
 
 | Artifact | Commit | SHA-256 |
 |---|---|---|

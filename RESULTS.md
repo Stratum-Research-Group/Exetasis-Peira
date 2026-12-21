@@ -126,7 +126,7 @@ Closes the README / prior-art-matrix open item 8 scope gap: `n ∈ {2, 4, 8, 16}
 
 ## Long-Horizon A2 & Eigenvalue `-1` Pole Sweep (Prior-Art Matrix #5 & #9)
 
-All **9 / 9** openings in `docs/prior-art-matrix.md` are now closed. A consolidated 35-row master ledger sits at `runs_v3/ledger.csv` (`1bdf968b4b199958f733c14e75a53d4217050ea9c8f7a3c2a7234f5d3492c04a`).
+All **9 / 9** openings in `docs/prior-art-matrix.md` are now closed. A consolidated 47-row master ledger sits at `runs_v3/ledger.csv` (`e3d7b568e5fb262847ce0bfe5743d7b890756a77ca44bc42540bbe4760fc19f6`).
 
 - **Opening #5 — Long-horizon A2 (`a2_long_horizon.py`, `dt = 0.05`, `λ = 1.0`):**
   - `T = 1,000` (`N = 20,000`, seeds `0–9`): `R = 0.968–1.062`, `norm_step = 5.17e-16–6.73e-16`, final Jacobian `||MᵀJM − J|| = 2.22e-16–3.33e-16`, strictly below Verlet on `10/10` seeds; Euler (200 steps) failed `10/10`.
@@ -153,6 +153,27 @@ Source: `runs_v3/hardening/results.json` (`3dd565e34c1aa2864602b3cf13e54e978dae6
 - **4. Empirical `float32` vs worst-case bound (`κ = 1e5, gap = 1e-8`):** Measured `state_max_abs_err = 1.210e-04`, `row_rel_err_max = 1.752e-06` (`5.76` digits), `matrix_C_rel_err = 1.261e-07` — vs worst-case bound `cond × eps_f32 = 8.5e-3`.
 - **5. Defective (non-diagonalizable Jordan-block) generator (positive result):** Because the Cayley transform is a rational function of `Ω`, it never needs an eigenbasis. On a defective generator with `cond(eigvecs) = 3.24e+33`, the CUDA kernel holds `res_def = 1.110e-16`, 1-step parity `8.882e-16`, and 100-step parity `4.441e-14`.
 - **6. End-to-end dimension chain (`64 → 24 → 8 → 4`):** Per-stage joint norm drift `1.90e-16`, `3.06e-16`, `2.64e-16` (`grads_finite = True`); `NestedDimensionalClutchTower(4, 8, 24, 64)` `max_norm_drift = 1.776e-15` (**PASS**).
+
+---
+
+## Throughput Benchmark (`bench_cuda_throughput.py`)
+
+Source: `runs_v3/bench_throughput/results.json` (`fb9178e013715c264b82589824d68bd39abd3d50b26a0d617e4d382c9f54d163`), RTX 5060 Ti (`sm_120`), `torch 2.15.0+cu132`, `float64`, `max_abs_diff <= 1.78e-15` vs CPU on every shape:
+
+| `D` | `B` | Custom CUDA (ms) | PyTorch GPU LU (ms) | Speedup vs Torch GPU | CUDA `rows/s` | `max_diff` vs CPU |
+|---:|---:|---:|---:|---:|---:|---:|
+| `8` | `64` | `0.1275` | `0.1989` | `1.56×` | `5.02e+05` | `4.44e-16` |
+| `8` | `1024` | `0.1337` | `0.1929` | `1.44×` | `7.66e+06` | `8.88e-16` |
+| `12` | `1` | `0.1466` | `0.2815` | `1.92×` | `6.82e+03` | `4.44e-16` |
+| `12` | `64` | `0.1108` | `0.1608` | `1.45×` | `5.78e+05` | `8.88e-16` |
+| `12` | `1024` | `0.1461` | `0.2165` | `1.48×` | `7.01e+06` | `1.33e-15` |
+| `12` | `16384` | `0.9186` | `0.3671` | `0.40×` | `1.78e+07` | `1.33e-15` |
+| `24` | `64` | `0.2114` | `0.1997` | `0.94×` | `3.03e+05` | `1.33e-15` |
+| `24` | `1024` | `0.3280` | `0.2921` | `0.89×` | `3.12e+06` | `1.78e-15` |
+| `24` | `16384` | `2.3917` | `0.6856` | `0.29×` | `6.85e+06` | `1.78e-15` |
+
+- **Amortized apply-only (`D = 12, B = 16384`):** `0.7188 ms` (`2.28e+07 rows/s`).
+- **Takeaway:** The custom `sm_120` kernel beats PyTorch GPU LU at small/medium batches (`D ≤ 12, B ≤ 1024`: `1.44×–1.92×`, lower launch overhead), whereas PyTorch GPU LU beats the custom kernel at large batches and `D = 24` (`2.5×–3.5×` faster at `B = 16384`). CPU timing (`20–271 ms` at `B ≥ 64`) shows wide OpenBLAS thread-scheduling noise; at `B = 1, D = 12`, CPU (`0.0250 ms`) is `5.9×` faster than GPU due to launch overhead.
 
 ---
 
