@@ -1,7 +1,7 @@
 """
 cuda_cayley_solve_d.py — Exact float64 batched Cayley solve for D <= 32.
 
-Implements the contract specified in imf-cayley-d12-float64-spec.txt:
+Implements the exact float64 batched Cayley solve contract:
     fused_cayley_solve_batched(z, omega, dt) -> Tensor
 
 Uses the compiled CUDA kernel build/libfused_cayley_solve_d.so (LU with partial

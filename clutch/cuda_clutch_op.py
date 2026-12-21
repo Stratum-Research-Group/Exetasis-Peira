@@ -1,5 +1,5 @@
 """
-imf/cuda_clutch_op.py
+clutch/cuda_clutch_op.py
 =====================
 Registers `build/libfused_symplectic_clutch.so` (Blackwell SM 12.0 warp-shuffle
 Pade-(2,2) kernel) as a `torch.library.custom_op` with autograd support so it
@@ -118,7 +118,7 @@ def _get_lib() -> Optional[ctypes.CDLL]:
     return _LIB
 
 
-@torch.library.custom_op("imf::fused_symplectic_clutch", mutates_args=())
+@torch.library.custom_op("clutch::fused_symplectic_clutch", mutates_args=())
 def fused_symplectic_clutch_op(z: torch.Tensor, a_mat: torch.Tensor) -> torch.Tensor:
     N, D = z.shape
     lib = _get_lib()
@@ -189,7 +189,7 @@ def _backward(ctx, grad_out: torch.Tensor):
 fused_symplectic_clutch_op.register_autograd(_backward, setup_context=_setup_context)
 
 
-@torch.library.custom_op("imf::fused_symplectic_clutch_transposed", mutates_args=())
+@torch.library.custom_op("clutch::fused_symplectic_clutch_transposed", mutates_args=())
 def fused_symplectic_clutch_transposed(
     z_blocks: torch.Tensor,
     a_mat: torch.Tensor,
@@ -295,7 +295,7 @@ fused_symplectic_clutch_transposed.register_autograd(
 )
 
 
-@torch.library.custom_op("imf::fused_symplectic_clutch_per_block", mutates_args=())
+@torch.library.custom_op("clutch::fused_symplectic_clutch_per_block", mutates_args=())
 def fused_symplectic_clutch_per_block(
     z_blocks: torch.Tensor,
     a_blocks: torch.Tensor,

@@ -16,11 +16,11 @@
     },
     {
       "path": "clutch/cuda_clutch_op.py",
-      "sha256": "9a82f64cf9f035f3425672868b64d5580eac91baeed183e9d11a5f70e0bd7fe9"
+      "sha256": "2b3dd913a92ef20cbfa40ba3deb0137f21117e6569348bba697c9781005c2247"
     },
     {
       "path": "clutch/cuda_cayley_solve_d.py",
-      "sha256": "c6f6bb57c99efd808ae14e340002b1363b7f613cf23562b7017ba47a04612fce"
+      "sha256": "0b176263df587fe98bea514ea735e220501f62e398f6c484118772b8c11aa9dd"
     },
     {
       "path": "csrc/fused_cayley_inverter.cu",
