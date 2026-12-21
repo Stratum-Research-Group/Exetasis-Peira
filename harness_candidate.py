@@ -25,7 +25,7 @@
 """
 symplectic_cayley_protocol.py
 =============================
-Validation harness for the Symplectic Cayley Clutch (imf/symplectic_clutch.py).
+Validation harness for the Symplectic Cayley Clutch (clutch/symplectic_clutch.py).
 Companion to symplectic-cayley-clutch-validation-protocol-<hash>.txt.
 
 CPU, float64, dense solves only in A1-A4. A5 is the batched GPU Cayley-solve
@@ -494,14 +494,14 @@ def arm_a5(cls, seeds, n, h, N, lam, numpy_run, batch, log):
         "summary_sha256": sha256_file(summ) if ok_pre else "missing",
         "numpy_verdict": verdict,
         "numpy_settings_sha256": settings_sha_np,
-        "numpy_imf_module_sha256": (s.get("imf_module_sha256") if ok_pre else None),
+        "numpy_clutch_module_sha256": (s.get("clutch_module_sha256") if ok_pre else None),
         "passed": bool(ok_pre and verdict == "PASS"),
     }
     res["gates"]["A5.numpy_gates_passed_first"] = res["precondition"]["passed"]
     cur_mod = sha256_file(inspect.getsourcefile(cls))
-    res["precondition"]["current_imf_module_sha256"] = cur_mod
-    res["gates"]["A5.same_imf_module"] = bool(
-        res["precondition"]["numpy_imf_module_sha256"] == cur_mod)
+    res["precondition"]["current_clutch_module_sha256"] = cur_mod
+    res["gates"]["A5.same_clutch_module"] = bool(
+        res["precondition"]["numpy_clutch_module_sha256"] == cur_mod)
 
     # --- kernel present and CUDA available ---
     fn, src = load_kernel_entry()
@@ -700,8 +700,8 @@ def main(argv=None):
 
     cls = load_clutch()
     module_file = inspect.getsourcefile(cls)
-    imf_module_sha = sha256_file(module_file)
-    imf_commit = git_commit(os.path.dirname(os.path.dirname(os.path.abspath(module_file))))
+    clutch_module_sha = sha256_file(module_file)
+    source_commit = git_commit(os.path.dirname(os.path.dirname(os.path.abspath(module_file))))
 
     script_sha = sha256_file(os.path.abspath(__file__))
     commit = git_commit(os.path.dirname(os.path.abspath(__file__)))
@@ -736,9 +736,9 @@ def main(argv=None):
         "script_path": os.path.abspath(__file__),
         "script_sha256": script_sha,
         "repo_commit": commit,
-        "imf_module": os.path.abspath(module_file),
-        "imf_module_sha256": imf_module_sha,
-        "imf_commit": imf_commit,
+        "clutch_module": os.path.abspath(module_file),
+        "clutch_module_sha256": clutch_module_sha,
+        "source_commit": source_commit,
         "python": sys.version.split()[0],
         "torch": torch.__version__,
         "numpy": np.__version__,
@@ -756,8 +756,8 @@ def main(argv=None):
     log("settings_sha256 %s" % settings_sha)
     log("script_sha256   %s" % script_sha)
     log("repo_commit     %s" % commit)
-    log("imf_commit      %s" % imf_commit)
-    log("imf_module_sha  %s" % imf_module_sha)
+    log("source_commit   %s" % source_commit)
+    log("clutch_mod_sha  %s" % clutch_module_sha)
     log("command         %s" % cmd)
 
     pre = preconditions(cls, args.dim, args.dt, args.lam)
@@ -789,7 +789,7 @@ def main(argv=None):
     artifacts = {"settings.json": settings_sha}
     results = {"preconditions": pre, "settings_sha256": settings_sha,
                "script_sha256": script_sha, "repo_commit": commit,
-               "imf_commit": imf_commit, "imf_module_sha256": imf_module_sha,
+               "source_commit": source_commit, "clutch_module_sha256": clutch_module_sha,
                "command": cmd}
 
     if args.arm in ("a1", "all"):
