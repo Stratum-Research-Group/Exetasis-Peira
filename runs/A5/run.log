@@ -1,0 +1,21 @@
+exetasis-peira-protocol-v2 | arm=A5 dim=6 (2n=12) seeds=0-2 dt=[0.01] steps=2000
+settings_sha256 ac97d3c7ca063a456bb53441e4022aa4d55732ec30d7505dc42c05d47517ecf4
+script_sha256   1dc7af04079598d65173f622a38df2c53c5c9cea329d63d5a8978b47e7e9a77c
+vendored_sha256 9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd
+G8 vendored check: PASS
+  A5 kappa=1.000e-03: P P P P P P P P P P
+  A5 kappa=4.642e-03: P P P P P P P P P P
+  A5 kappa=2.154e-02: P P P P P P P P P P
+  A5 kappa=1.000e-01: P P P P P P P P P P
+  A5 kappa=4.642e-01: P P P P P P P P P P
+  A5 kappa=2.154e+00: P P P P P P P P P P
+  A5 kappa=1.000e+01: P P P P P P P P P P
+  A5 kappa=4.642e+01: P P P P P P P P P P
+  A5 kappa=2.154e+02: P P P P P P P P P P
+  A5 kappa=1.000e+03: P P P P P P P P P P
+results.json sha256: a5aacf0602f541147452c566b569aaded0d6670d28482a7677908d74020c3039
+  gate G6     : PASS (grid_cells_completed_with_hash=100)
+  gate G7_pos : PASS (corner_pos_controls_passed=1.0)
+  gate G7_neg : PASS (corner_neg_controls_failed_as_expected=1.0)
+  gate G8     : PASS (vendored_sha256_match=1)
+elapsed: 245.32s

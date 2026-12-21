@@ -1,0 +1,8 @@
+{
+  "outcome": "FAIL",
+  "metric": "clutch_step_norm_max_rel_err_and_energy_bounded",
+  "value": 6.407342407766263e-16,
+  "energy_full_runmax_slope_median": 7.353076955688766e-07,
+  "norm2_runmax_slope_median": 0.005041741418295276,
+  "control": "main"
+}

@@ -1,0 +1,36 @@
+{
+  "ik": 4,
+  "ig": 8,
+  "kappa": 0.46415888336127775,
+  "gap": 0.016681005372000592,
+  "cond_K": 2.1544346900318843,
+  "cond_lhs": 1.0000000000000002,
+  "min_dist_to_minus_one": 1.9999750004687402,
+  "status": "pass",
+  "runs": [
+    {
+      "seed": 0,
+      "status": "pass",
+      "clutch_energy_max_rel": 9.039946055956981e-05,
+      "verlet_energy_max_rel": 0.00010657348212658999,
+      "clutch_norm_step_max_rel": 4.3319201086775314e-16,
+      "finite": true
+    },
+    {
+      "seed": 1,
+      "status": "pass",
+      "clutch_energy_max_rel": 2.776988772000434e-05,
+      "verlet_energy_max_rel": 3.185206991038269e-05,
+      "clutch_norm_step_max_rel": 4.880510984497967e-16,
+      "finite": true
+    },
+    {
+      "seed": 2,
+      "status": "pass",
+      "clutch_energy_max_rel": 1.1424924679289922e-05,
+      "verlet_energy_max_rel": 2.1626237234812554e-05,
+      "clutch_norm_step_max_rel": 5.087508061648355e-16,
+      "finite": true
+    }
+  ]
+}

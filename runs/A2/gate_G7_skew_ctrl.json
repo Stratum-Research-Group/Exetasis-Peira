@@ -1,0 +1,8 @@
+{
+  "outcome": "PASS",
+  "metric": "non_hamiltonian_skew_energy_failed_as_expected",
+  "value": 1.0,
+  "threshold": 1.0,
+  "control": "negative_skew",
+  "note": "Generic seeded skew Omega is orthogonal (preserves norm2 during clutch step where finite) but NOT Hamiltonian (J*Omega asymmetric); energy diverges as expected."
+}

@@ -1,0 +1,6 @@
+{
+  "outcome": "PASS",
+  "metric": "vendored_sha256_match",
+  "value": 1,
+  "control": "integrity"
+}

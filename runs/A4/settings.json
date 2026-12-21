@@ -1,0 +1,68 @@
+{
+  "protocol": "exetasis-peira-protocol-v2",
+  "arm": "A4",
+  "frozen_before_run": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "dtype": "float64",
+  "dim_oscillators": 6,
+  "joint_state_dim": 12,
+  "dt_list": [
+    0.01
+  ],
+  "steps": 1,
+  "lam": 1.0,
+  "backend": "gpu",
+  "cosine_gate": {
+    "gamma": -60.0,
+    "tau": 0.25,
+    "per_token_gate": false
+  },
+  "kernel_tolerance": 1e-10,
+  "norm_tolerance_a1": 1e-12,
+  "order_range": [
+    1.5,
+    2.5
+  ],
+  "vendored": {
+    "outcome": "PASS",
+    "reason": null,
+    "imf_repo": "Stratum-Research-Group/imf",
+    "imf_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+    "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+    "files": [
+      {
+        "source_path": "imf/symplectic_clutch.py",
+        "vendored_path": "vendor/symplectic_clutch.py",
+        "expected_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+        "actual_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+        "match": true
+      },
+      {
+        "source_path": "imf/triton_clutch_kernel.py",
+        "vendored_path": "vendor/triton_clutch_kernel.py",
+        "expected_sha256": "48a4b3d6bf1659aee69040f2eae4c220b98cfc3494a49253b1009f2baa338a9e",
+        "actual_sha256": "48a4b3d6bf1659aee69040f2eae4c220b98cfc3494a49253b1009f2baa338a9e",
+        "match": true
+      }
+    ]
+  },
+  "script_sha256": "1dc7af04079598d65173f622a38df2c53c5c9cea329d63d5a8978b47e7e9a77c",
+  "commit": "bf09cfbcd474b090d809ea351f54c3b163d53cb4",
+  "command": "harness.py --arm A4 --out runs/A4 --seeds 0-9 --backend gpu",
+  "python": "3.14.10",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "started_utc": "2026-12-21T17:41:59Z"
+}

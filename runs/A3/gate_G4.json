@@ -1,0 +1,7 @@
+{
+  "outcome": "INCONCLUSIVE",
+  "metric": "reg_max_rel_energy_err_within_2x_verlet",
+  "value": 0.0005770468234045761,
+  "substeps": 2,
+  "control": "main"
+}

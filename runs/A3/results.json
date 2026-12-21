@@ -1,0 +1,4046 @@
+{
+  "arm": "A3",
+  "kappa": 100.0,
+  "gap": 1e-06,
+  "eigenvalues": [
+    1.0,
+    2.511886431509576,
+    6.309573444801929,
+    6.309574444801927,
+    39.81071705534973,
+    99.99999999999997
+  ],
+  "achieved_min_gap": 9.999999983634211e-07,
+  "cond_K": 99.99999999999991,
+  "conditioning_unreg": {
+    "cond_lhs": 1.0000000000000002,
+    "min_dist_to_minus_one": 1.9999750004687402
+  },
+  "conditioning_reg": {
+    "cond_lhs": 1.0,
+    "min_dist_to_minus_one": 1.9999937500292966
+  },
+  "regularization_type": "uniform_fixed_substepping_from_max_eigenvalue_of_K",
+  "regularization_note": "Uniform fixed substepping preserves symplecticity at n_sub x cost. Not a potential-only adaptive step (Preto & Tremaine 1999).",
+  "substeps": 2,
+  "per_seed": [
+    {
+      "seed": 0,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 5.956189792400864,
+          "max_abs_err": 60.21003075995037,
+          "max_rel_err": 10.108816686259502,
+          "drift_slope": 0.016260616742118154,
+          "osc_amplitude": 60.21003075995037,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.764074985359294,
+          "max_abs_err": 9.512232742146967,
+          "max_rel_err": 0.299465126767625,
+          "drift_slope": 0.10522523184401858,
+          "osc_amplitude": 9.512232742146967,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 33.42814235641199,
+          "max_abs_err": 0.029382282728427356,
+          "max_rel_err": 0.0008789684576292772,
+          "drift_slope": 1.0280720222454079e-05,
+          "osc_amplitude": 0.029382282728427356,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.683092841495438e-16,
+          "mean_rel_err": 9.657781585272279e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.206244738559402,
+        "z_min": -6.485414015601152,
+        "peak_freq": [
+          0.33996600339966,
+          0.44995500449955,
+          0.27997200279972,
+          0.27997200279972,
+          0.33996600339966,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.68993100689931,
+          0.009999000099989996,
+          0.02999700029996999,
+          0.039996000399959986,
+          0.009999000099989996,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6384703671904324,
+          0.4831622599979941,
+          0.4436225533078151,
+          0.5275809308458155,
+          0.33301072304366364,
+          0.5497832211765326
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 5.956189792400864,
+          "max_abs_err": 60.20855589649051,
+          "max_rel_err": 10.108569067645712,
+          "drift_slope": 0.016263928439495205,
+          "osc_amplitude": 60.20855589649051,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.764074985359294,
+          "max_abs_err": 9.513051277015798,
+          "max_rel_err": 0.2994908959697569,
+          "drift_slope": 0.10524142436596601,
+          "osc_amplitude": 9.513051277015798,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 33.42814235641199,
+          "max_abs_err": 0.030094052112218606,
+          "max_rel_err": 0.0009002609774529138,
+          "drift_slope": 1.013911480611663e-05,
+          "osc_amplitude": 0.030094052112218606,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.206196886076769,
+        "z_min": -6.485256180373012,
+        "peak_freq": [
+          0.33996600339966,
+          0.44995500449955,
+          0.27997200279972,
+          0.27997200279972,
+          0.33996600339966,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.68993100689931,
+          0.009999000099989996,
+          0.02999700029996999,
+          0.039996000399959986,
+          0.009999000099989996,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6384581693922355,
+          0.4831960290238547,
+          0.4436609683842302,
+          0.5276252092749163,
+          0.3329931453699948,
+          0.5497916665030333
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 5.956189792400864,
+          "max_abs_err": 60.33875328435106,
+          "max_rel_err": 10.130428241446161,
+          "drift_slope": 0.018592785690157668,
+          "osc_amplitude": 60.33875328435106,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.764074985359294,
+          "max_abs_err": 10.110099655286383,
+          "max_rel_err": 0.31828723675870724,
+          "drift_slope": 0.11428986049945132,
+          "osc_amplitude": 10.110099655286383,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 33.42814235641199,
+          "max_abs_err": 0.007645667892106189,
+          "max_rel_err": 0.00022871949660222872,
+          "drift_slope": 9.087680959508829e-05,
+          "osc_amplitude": 0.007645667892106189,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.144254741807798,
+        "z_min": -6.649957159783193,
+        "peak_freq": [
+          0.41995800419958,
+          0.45995400459954,
+          0.27997200279972,
+          0.27997200279972,
+          0.33996600339966,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.68993100689931,
+          0.009999000099989996,
+          0.009999000099989996,
+          0.009999000099989996,
+          0.009999000099989996,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.7437677639976619,
+          0.35283735633999336,
+          0.45281456899139705,
+          0.5203838678912096,
+          0.5145438384860175,
+          0.5433494176645395
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 5.956189792400864,
+          "max_abs_err": 60.557329293059226,
+          "max_rel_err": 10.167125528860849,
+          "drift_slope": 0.019703324255735823,
+          "osc_amplitude": 60.557329293059226,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.764074985359294,
+          "max_abs_err": 9.66450510382871,
+          "max_rel_err": 0.30425898151554154,
+          "drift_slope": 0.10746160263476047,
+          "osc_amplitude": 9.66450510382871,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 33.42814235641199,
+          "max_abs_err": 0.007348808698921516,
+          "max_rel_err": 0.00021983897940149556,
+          "drift_slope": 2.596949496280735e-06,
+          "osc_amplitude": 0.007348808698921516,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.036829209958671e-16,
+          "mean_rel_err": 1.457032752846395e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.187419003450322,
+        "z_min": -6.5179454668700725,
+        "peak_freq": [
+          0.33996600339966,
+          0.44995500449955,
+          0.27997200279972,
+          0.27997200279972,
+          0.33996600339966,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.68993100689931,
+          0.009999000099989996,
+          0.02999700029996999,
+          0.039996000399959986,
+          0.009999000099989996,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6468783382318279,
+          0.47260318931388556,
+          0.4469754267231315,
+          0.5294721598054082,
+          0.34566224188629,
+          0.5534312475866403
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 5.956189792400864,
+          "max_abs_err": 60.556205446315786,
+          "max_rel_err": 10.166936843345006,
+          "drift_slope": 0.019694853836750337,
+          "osc_amplitude": 60.556205446315786,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.764074985359294,
+          "max_abs_err": 9.664648655571632,
+          "max_rel_err": 0.3042635008268387,
+          "drift_slope": 0.10746596436507727,
+          "osc_amplitude": 9.664648655571632,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 33.42814235641199,
+          "max_abs_err": 0.0075264111063475525,
+          "max_rel_err": 0.00022515194012579884,
+          "drift_slope": 2.5590031455763664e-06,
+          "osc_amplitude": 0.0075264111063475525,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.187456039394212,
+        "z_min": -6.517960307806835,
+        "peak_freq": [
+          0.33996600339966,
+          0.44995500449955,
+          0.27997200279972,
+          0.27997200279972,
+          0.33996600339966,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.68993100689931,
+          0.009999000099989996,
+          0.02999700029996999,
+          0.039996000399959986,
+          0.009999000099989996,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6468717862902862,
+          0.47261084575581136,
+          0.4469850604968564,
+          0.5294822416534412,
+          0.3456526877808065,
+          0.5534336268865023
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 5.956189792400864,
+          "max_abs_err": 54.746715204716494,
+          "max_rel_err": 9.191566607659894,
+          "drift_slope": 0.019827940878444975,
+          "osc_amplitude": 54.746715204716494,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.764074985359294,
+          "max_abs_err": 3.4878971034406163,
+          "max_rel_err": 0.10980634899798779,
+          "drift_slope": 0.011862050806749819,
+          "osc_amplitude": 3.4878971034406163,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 33.42814235641199,
+          "max_abs_err": 2.9200022926952762,
+          "max_rel_err": 0.08735161713630726,
+          "drift_slope": 0.0016143095688279457,
+          "osc_amplitude": 2.9200022926952762,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 4.655594636308389e-16,
+          "mean_rel_err": 9.726036434165036e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 5.8809171217188005,
+        "z_min": -5.694342391400178,
+        "peak_freq": [
+          1.0389610389610389,
+          0.43956043956043955,
+          0.23976023976023975,
+          0.23976023976023975,
+          0.23976023976023975,
+          0.4195804195804196
+        ],
+        "peak_width": [
+          0.6193806193806193,
+          0.1998001998001998,
+          0.00999000999000999,
+          0.00999000999000999,
+          0.00999000999000999,
+          0.6193806193806193
+        ],
+        "spectral_leak": [
+          0.47016576939729215,
+          0.4674505148709882,
+          0.28255223351471215,
+          0.35871573797380707,
+          0.1755745135578789,
+          0.4402025826039342
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": false
+    },
+    {
+      "seed": 1,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.765958642477741,
+          "max_abs_err": 94.1513836467388,
+          "max_rel_err": 19.75497286266653,
+          "drift_slope": 0.0073120044745607245,
+          "osc_amplitude": 94.1513836467388,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 49.61464850713894,
+          "max_abs_err": 0.2568140316239038,
+          "max_rel_err": 0.005176173556625145,
+          "drift_slope": 0.0006992621281635753,
+          "osc_amplitude": 0.2568140316239038,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.69256282877692,
+          "max_abs_err": 0.11464602257846224,
+          "max_rel_err": 0.0023071062559902994,
+          "drift_slope": 6.592984199953115e-06,
+          "osc_amplitude": 0.11464602257846224,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.025470006655442e-16,
+          "mean_rel_err": 1.0189684538813825e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.572052656344013,
+        "z_min": -6.6009048352913045,
+        "peak_freq": [
+          1.58984101589841,
+          1.58984101589841,
+          1.58984101589841,
+          0.18998100189981,
+          0.26997300269973,
+          1.58984101589841
+        ],
+        "peak_width": [
+          0.009999000099989885,
+          0.009999000099989885,
+          0.009999000099989885,
+          0.82991700829917,
+          0.009999000099989996,
+          0.009999000099989885
+        ],
+        "spectral_leak": [
+          0.4152022252517178,
+          0.16353323601785597,
+          0.4125244268167825,
+          0.5521862553059064,
+          0.15932347136421632,
+          0.20501755472555494
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.765958642477741,
+          "max_abs_err": 94.18090201642475,
+          "max_rel_err": 19.761166447609313,
+          "drift_slope": 0.0075182442272679105,
+          "osc_amplitude": 94.18090201642475,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 49.61464850713894,
+          "max_abs_err": 0.257000567627621,
+          "max_rel_err": 0.005179933252790087,
+          "drift_slope": 0.0006992075293077039,
+          "osc_amplitude": 0.257000567627621,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.69256282877692,
+          "max_abs_err": 0.11582520340318325,
+          "max_rel_err": 0.0023308357792347343,
+          "drift_slope": 6.656259859122285e-06,
+          "osc_amplitude": 0.11582520340318325,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.573233516694745,
+        "z_min": -6.602605715678282,
+        "peak_freq": [
+          1.58984101589841,
+          1.58984101589841,
+          1.58984101589841,
+          0.18998100189981,
+          0.26997300269973,
+          1.58984101589841
+        ],
+        "peak_width": [
+          0.009999000099989885,
+          0.009999000099989885,
+          0.009999000099989885,
+          0.82991700829917,
+          0.009999000099989996,
+          0.009999000099989885
+        ],
+        "spectral_leak": [
+          0.41520642177535316,
+          0.16353553860522652,
+          0.4125277734166659,
+          0.5521860650497341,
+          0.15931930735860145,
+          0.2050220483154176
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.765958642477741,
+          "max_abs_err": 94.25722541162817,
+          "max_rel_err": 19.777180727406698,
+          "drift_slope": 0.005644090397869053,
+          "osc_amplitude": 94.25722541162817,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 49.61464850713894,
+          "max_abs_err": 0.24144124807730094,
+          "max_rel_err": 0.004866329911468798,
+          "drift_slope": 0.0007895072271423677,
+          "osc_amplitude": 0.24144124807730094,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.69256282877692,
+          "max_abs_err": 0.0003993709430787362,
+          "max_rel_err": 8.036835299777713e-06,
+          "drift_slope": 1.5960085452135224e-06,
+          "osc_amplitude": 0.0003993709430787362,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.626920462392492,
+        "z_min": -6.606792855976217,
+        "peak_freq": [
+          1.58984101589841,
+          1.58984101589841,
+          1.58984101589841,
+          0.18998100189981,
+          0.26997300269973,
+          1.58984101589841
+        ],
+        "peak_width": [
+          0.009999000099989885,
+          0.009999000099989885,
+          0.009999000099989885,
+          0.82991700829917,
+          0.009999000099989996,
+          0.009999000099989885
+        ],
+        "spectral_leak": [
+          0.4140559162577736,
+          0.15899726418262228,
+          0.4081173235199189,
+          0.5565873598156031,
+          0.15652308316219488,
+          0.20431755974368648
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.765958642477741,
+          "max_abs_err": 94.30040100016558,
+          "max_rel_err": 19.786239888800296,
+          "drift_slope": 0.007242524130533332,
+          "osc_amplitude": 94.30040100016558,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 49.61464850713894,
+          "max_abs_err": 0.2464506531935129,
+          "max_rel_err": 0.004967296163713659,
+          "drift_slope": 0.0007262729018409548,
+          "osc_amplitude": 0.2464506531935129,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.69256282877692,
+          "max_abs_err": 0.028674935527178036,
+          "max_rel_err": 0.0005770468234045761,
+          "drift_slope": 2.0918256268087488e-06,
+          "osc_amplitude": 0.028674935527178036,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.955248501640685e-16,
+          "mean_rel_err": 1.5371865320086617e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.595532553711076,
+        "z_min": -6.618990890989791,
+        "peak_freq": [
+          1.58984101589841,
+          1.58984101589841,
+          1.58984101589841,
+          0.18998100189981,
+          0.26997300269973,
+          1.58984101589841
+        ],
+        "peak_width": [
+          0.009999000099989885,
+          0.009999000099989885,
+          0.009999000099989885,
+          0.82991700829917,
+          0.009999000099989996,
+          0.009999000099989885
+        ],
+        "spectral_leak": [
+          0.4148632076412464,
+          0.16209998740474751,
+          0.41111322155717234,
+          0.5535484794573977,
+          0.1584119158567554,
+          0.2048425645491606
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.765958642477741,
+          "max_abs_err": 94.29448437243423,
+          "max_rel_err": 19.784998453828827,
+          "drift_slope": 0.0072189340323536065,
+          "osc_amplitude": 94.29448437243423,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 49.61464850713894,
+          "max_abs_err": 0.24650810488437713,
+          "max_rel_err": 0.004968454121949643,
+          "drift_slope": 0.0007267334316751215,
+          "osc_amplitude": 0.24650810488437713,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.69256282877692,
+          "max_abs_err": 0.028972056194731977,
+          "max_rel_err": 0.0005830260011857203,
+          "drift_slope": 2.151304121514613e-06,
+          "osc_amplitude": 0.028972056194731977,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.5952797819179745,
+        "z_min": -6.618966583018172,
+        "peak_freq": [
+          1.58984101589841,
+          1.58984101589841,
+          1.58984101589841,
+          0.18998100189981,
+          0.26997300269973,
+          1.58984101589841
+        ],
+        "peak_width": [
+          0.009999000099989885,
+          0.009999000099989885,
+          0.009999000099989885,
+          0.82991700829917,
+          0.009999000099989996,
+          0.009999000099989885
+        ],
+        "spectral_leak": [
+          0.4148643301129453,
+          0.1621006891971296,
+          0.411114163049874,
+          0.553548382529875,
+          0.15841091689722175,
+          0.20484378145822024
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 4.765958642477741,
+          "max_abs_err": 61.99475049731426,
+          "max_rel_err": 13.007823849911597,
+          "drift_slope": 0.01736255580587376,
+          "osc_amplitude": 61.99475049731426,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 49.61464850713894,
+          "max_abs_err": 9.890976296876218,
+          "max_rel_err": 0.1993559683377184,
+          "drift_slope": 0.002662273192509572,
+          "osc_amplitude": 9.890976296876218,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.69256282877692,
+          "max_abs_err": 9.96084396211414,
+          "max_rel_err": 0.20044939111785604,
+          "drift_slope": 0.002581829929015919,
+          "osc_amplitude": 9.96084396211414,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.373947061816055e-16,
+          "mean_rel_err": 1.0791160879584138e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 5.61057284621533,
+        "z_min": -5.524338986180664,
+        "peak_freq": [
+          1.6683316683316682,
+          1.6683316683316682,
+          1.6683316683316682,
+          0.1798201798201798,
+          0.26973026973026976,
+          1.6683316683316682
+        ],
+        "peak_width": [
+          0.00999000999000999,
+          0.00999000999000999,
+          0.00999000999000999,
+          0.8491508491508492,
+          0.00999000999001004,
+          0.00999000999000999
+        ],
+        "spectral_leak": [
+          0.40602604500033435,
+          0.14450235608276218,
+          0.37781539898841565,
+          0.5934953583479432,
+          0.1364503515423663,
+          0.19463194820675334
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": true
+    },
+    {
+      "seed": 2,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 13.131013113311681,
+          "max_abs_err": 50.678143236178514,
+          "max_rel_err": 3.8594237016489683,
+          "drift_slope": 0.034208312734524224,
+          "osc_amplitude": 50.678143236178514,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.933123828888313,
+          "max_abs_err": 3.328429622746537,
+          "max_rel_err": 0.10423125656549366,
+          "drift_slope": 0.006367274361392335,
+          "osc_amplitude": 3.328429622746537,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 32.28128001726765,
+          "max_abs_err": 0.043494027038136096,
+          "max_rel_err": 0.0013473451800817878,
+          "drift_slope": 4.52106690911674e-06,
+          "osc_amplitude": 0.043494027038136096,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.575950611298878e-16,
+          "mean_rel_err": 9.936162325421937e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.720873512804463,
+        "z_min": -6.75709183848959,
+        "peak_freq": [
+          0.30996900309969,
+          0.30996900309969,
+          0.22997700229977,
+          0.22997700229977,
+          0.30996900309969,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.7099290070992901,
+          1.2898710128987099,
+          0.00999900009999,
+          0.07999200079992,
+          0.00999900009999,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6417998479503745,
+          0.6298747369511044,
+          0.3642933270017248,
+          0.5371072605790632,
+          0.05334512768089339,
+          0.4542000522975548
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 13.131013113311681,
+          "max_abs_err": 50.68654575968816,
+          "max_rel_err": 3.8600636007517366,
+          "drift_slope": 0.03429944316716373,
+          "osc_amplitude": 50.68654575968816,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.933123828888313,
+          "max_abs_err": 3.3289804554224673,
+          "max_rel_err": 0.1042485061361552,
+          "drift_slope": 0.006370199281190284,
+          "osc_amplitude": 3.3289804554224673,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 32.28128001726765,
+          "max_abs_err": 0.0440152102082223,
+          "max_rel_err": 0.0013634902390697653,
+          "drift_slope": 4.574124270831668e-06,
+          "osc_amplitude": 0.0440152102082223,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.721190481099931,
+        "z_min": -6.75695334189863,
+        "peak_freq": [
+          0.30996900309969,
+          0.30996900309969,
+          0.22997700229977,
+          0.22997700229977,
+          0.30996900309969,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.7099290070992901,
+          1.2898710128987099,
+          0.00999900009999,
+          0.07999200079992,
+          0.00999900009999,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6418070766262958,
+          0.6299281560699659,
+          0.36431486864487095,
+          0.537116056597159,
+          0.05335312251292168,
+          0.45421121089393035
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 13.131013113311681,
+          "max_abs_err": 50.449545562713034,
+          "max_rel_err": 3.842014711840426,
+          "drift_slope": 0.029448554989885346,
+          "osc_amplitude": 50.449545562713034,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.933123828888313,
+          "max_abs_err": 3.4131898035430304,
+          "max_rel_err": 0.1068855593906941,
+          "drift_slope": 0.007081463998781469,
+          "osc_amplitude": 3.4131898035430304,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 32.28128001726765,
+          "max_abs_err": 0.0015878177281649641,
+          "max_rel_err": 4.918695068211735e-05,
+          "drift_slope": 8.405394029911636e-06,
+          "osc_amplitude": 0.0015878177281649641,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.491560193608123,
+        "z_min": -6.761581107652618,
+        "peak_freq": [
+          0.30996900309969,
+          0.30996900309969,
+          0.22997700229977,
+          0.22997700229977,
+          0.30996900309969,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.7099290070992901,
+          0.00999900009999,
+          0.00999900009999,
+          0.07999200079992,
+          0.00999900009999,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6435817655161588,
+          0.6263656865363458,
+          0.3507642545377384,
+          0.5241853622304035,
+          0.052265809029845456,
+          0.4544036166716271
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 13.131013113311681,
+          "max_abs_err": 50.42127618009005,
+          "max_rel_err": 3.839861840437508,
+          "drift_slope": 0.029647485731221238,
+          "osc_amplitude": 50.42127618009005,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.933123828888313,
+          "max_abs_err": 3.3492856816404277,
+          "max_rel_err": 0.10488437334184308,
+          "drift_slope": 0.006579827474733751,
+          "osc_amplitude": 3.3492856816404277,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 32.28128001726765,
+          "max_abs_err": 0.010871441972724938,
+          "max_rel_err": 0.00033677233266182977,
+          "drift_slope": 1.1293653718485519e-06,
+          "osc_amplitude": 0.010871441972724938,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.75438433428087e-16,
+          "mean_rel_err": 1.5020933080194377e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.681881508274128,
+        "z_min": -6.7637814504329405,
+        "peak_freq": [
+          0.30996900309969,
+          0.30996900309969,
+          0.22997700229977,
+          0.22997700229977,
+          0.30996900309969,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.7099290070992901,
+          0.00999900009999,
+          0.00999900009999,
+          0.07999200079992,
+          0.00999900009999,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6424332320144286,
+          0.6284839502498208,
+          0.36146573443080154,
+          0.5344409021240819,
+          0.05313271676750464,
+          0.4543560154501013
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 13.131013113311681,
+          "max_abs_err": 50.42016366640606,
+          "max_rel_err": 3.839777116305837,
+          "drift_slope": 0.029640719976818084,
+          "osc_amplitude": 50.42016366640606,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.933123828888313,
+          "max_abs_err": 3.34943386686545,
+          "max_rel_err": 0.10488901382818624,
+          "drift_slope": 0.006580654733189352,
+          "osc_amplitude": 3.34943386686545,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 32.28128001726765,
+          "max_abs_err": 0.011001671182889083,
+          "max_rel_err": 0.0003408065348401351,
+          "drift_slope": 1.1426087789492471e-06,
+          "osc_amplitude": 0.011001671182889083,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.681838141310431,
+        "z_min": -6.763819472273658,
+        "peak_freq": [
+          0.30996900309969,
+          0.30996900309969,
+          0.22997700229977,
+          0.22997700229977,
+          0.30996900309969,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.7099290070992901,
+          0.00999900009999,
+          0.00999900009999,
+          0.07999200079992,
+          0.00999900009999,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.6424352306465084,
+          0.6284963544081393,
+          0.3614707141774668,
+          0.5344429481370335,
+          0.05313471943500403,
+          0.45435910812595015
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 13.131013113311681,
+          "max_abs_err": 40.811379361850065,
+          "max_rel_err": 3.1080145156870773,
+          "drift_slope": 0.03173353003908711,
+          "osc_amplitude": 40.811379361850065,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 31.933123828888313,
+          "max_abs_err": 6.268032348130859,
+          "max_rel_err": 0.19628622560441397,
+          "drift_slope": 0.009089546748014016,
+          "osc_amplitude": 6.268032348130859,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 32.28128001726765,
+          "max_abs_err": 4.1715855594385225,
+          "max_rel_err": 0.12922615079721408,
+          "drift_slope": 0.0029323965788440537,
+          "osc_amplitude": 4.1715855594385225,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.899613340290169e-16,
+          "mean_rel_err": 1.0100252452813962e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 5.8881147728215755,
+        "z_min": -5.839029395523853,
+        "peak_freq": [
+          0.3196803196803197,
+          0.3196803196803197,
+          0.22977022977022976,
+          0.22977022977022976,
+          0.3196803196803197,
+          0.4195804195804196
+        ],
+        "peak_width": [
+          0.7292707292707292,
+          0.009990009990009985,
+          0.00999000999000999,
+          0.08991008991008992,
+          0.009990009990009985,
+          0.009990009990009985
+        ],
+        "spectral_leak": [
+          0.6180211893949273,
+          0.6335141246659675,
+          0.33574532204076035,
+          0.5145317105357705,
+          0.06786754816372886,
+          0.4400928438013858
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": true
+    },
+    {
+      "seed": 3,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 27.545701218531487,
+          "max_abs_err": 491.62859309280805,
+          "max_rel_err": 17.847742890715114,
+          "drift_slope": 0.07059464028386829,
+          "osc_amplitude": 491.62859309280805,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 225.43629356430773,
+          "max_abs_err": 34.52349743970143,
+          "max_rel_err": 0.15314081372551172,
+          "drift_slope": 0.0030333579323942803,
+          "osc_amplitude": 34.52349743970143,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 260.2271718733667,
+          "max_abs_err": 0.29494697900827305,
+          "max_rel_err": 0.001133421144628978,
+          "drift_slope": 0.00014691527584338257,
+          "osc_amplitude": 0.29494697900827305,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.376282878400329e-16,
+          "mean_rel_err": 9.841279010707539e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 17.96930174593734,
+        "z_min": -18.610404069062294,
+        "peak_freq": [
+          1.04989501049895,
+          0.48995100489951,
+          1.04989501049895,
+          1.04989501049895,
+          0.37996200379962,
+          1.04989501049895
+        ],
+        "peak_width": [
+          0.009999000099990107,
+          0.5699430056994299,
+          0.009999000099990107,
+          0.009999000099990107,
+          0.059994000599940034,
+          0.009999000099990107
+        ],
+        "spectral_leak": [
+          0.2604480528103814,
+          0.6077494979801341,
+          0.4803167132389108,
+          0.3905281556014667,
+          0.5517251682560976,
+          0.4652810063302716
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 27.545701218531487,
+          "max_abs_err": 491.6185710314229,
+          "max_rel_err": 17.847379056761294,
+          "drift_slope": 0.06842118731828568,
+          "osc_amplitude": 491.6185710314229,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 225.43629356430773,
+          "max_abs_err": 34.51813525343624,
+          "max_rel_err": 0.15311702790921566,
+          "drift_slope": 0.00304536870442339,
+          "osc_amplitude": 34.51813525343624,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 260.2271718733667,
+          "max_abs_err": 0.30107691341032705,
+          "max_rel_err": 0.0011569772335566822,
+          "drift_slope": 0.0001477812168496064,
+          "osc_amplitude": 0.30107691341032705,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 17.96947370623184,
+        "z_min": -18.60954043454228,
+        "peak_freq": [
+          1.04989501049895,
+          0.48995100489951,
+          1.04989501049895,
+          1.04989501049895,
+          0.37996200379962,
+          1.04989501049895
+        ],
+        "peak_width": [
+          0.009999000099990107,
+          0.5699430056994299,
+          0.009999000099990107,
+          0.009999000099990107,
+          0.059994000599940034,
+          0.009999000099990107
+        ],
+        "spectral_leak": [
+          0.2605140918360699,
+          0.6078738009136568,
+          0.4803658970563215,
+          0.39064936456014343,
+          0.5513357491429622,
+          0.4652836754218109
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 27.545701218531487,
+          "max_abs_err": 490.9147513205821,
+          "max_rel_err": 17.82182807494903,
+          "drift_slope": 0.07349746749583401,
+          "osc_amplitude": 490.9147513205821,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 225.43629356430773,
+          "max_abs_err": 34.74255354805018,
+          "max_rel_err": 0.15411251222571912,
+          "drift_slope": 0.002915498354886707,
+          "osc_amplitude": 34.74255354805018,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 260.2271718733667,
+          "max_abs_err": 0.03631393417470008,
+          "max_rel_err": 0.0001395470500381543,
+          "drift_slope": 9.439789881987135e-05,
+          "osc_amplitude": 0.03631393417470008,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 18.52100370201871,
+        "z_min": -19.377975179918106,
+        "peak_freq": [
+          1.04989501049895,
+          0.48995100489951,
+          1.04989501049895,
+          1.04989501049895,
+          0.42995700429957,
+          1.04989501049895
+        ],
+        "peak_width": [
+          0.009999000099990107,
+          0.009999000099989996,
+          0.009999000099990107,
+          0.009999000099990107,
+          0.03999600039996004,
+          0.5699430056994301
+        ],
+        "spectral_leak": [
+          0.29342071973646444,
+          0.4622371788773433,
+          0.4419865307665177,
+          0.41429373827648885,
+          0.5317705355404251,
+          0.5260263615293976
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 27.545701218531487,
+          "max_abs_err": 491.1890280563663,
+          "max_rel_err": 17.831785227014542,
+          "drift_slope": 0.0647249712218585,
+          "osc_amplitude": 491.1890280563663,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 225.43629356430773,
+          "max_abs_err": 34.72333649822667,
+          "max_rel_err": 0.15402726841018405,
+          "drift_slope": 0.0031833221446839256,
+          "osc_amplitude": 34.72333649822667,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 260.2271718733667,
+          "max_abs_err": 0.07306651523725805,
+          "max_rel_err": 0.00028077973069166705,
+          "drift_slope": 2.7089634642518464e-05,
+          "osc_amplitude": 0.07306651523725805,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.092507125342301e-16,
+          "mean_rel_err": 1.4903154937670371e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 17.949363299586054,
+        "z_min": -18.83717686169086,
+        "peak_freq": [
+          1.04989501049895,
+          0.48995100489951,
+          1.04989501049895,
+          1.04989501049895,
+          0.37996200379962,
+          1.04989501049895
+        ],
+        "peak_width": [
+          0.009999000099990107,
+          0.55994400559944,
+          0.009999000099990107,
+          0.009999000099990107,
+          0.059994000599940034,
+          0.009999000099990107
+        ],
+        "spectral_leak": [
+          0.2700720175050416,
+          0.6033900440450735,
+          0.483233513627938,
+          0.39804515242248084,
+          0.5682136474225445,
+          0.47179553555746834
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 27.545701218531487,
+          "max_abs_err": 491.2144130615253,
+          "max_rel_err": 17.832706786605915,
+          "drift_slope": 0.06476369731862866,
+          "osc_amplitude": 491.2144130615253,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 225.43629356430773,
+          "max_abs_err": 34.72178319139584,
+          "max_rel_err": 0.1540203781849844,
+          "drift_slope": 0.0031831273465224783,
+          "osc_amplitude": 34.72178319139584,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 260.2271718733667,
+          "max_abs_err": 0.07458691516592353,
+          "max_rel_err": 0.00028662231783473964,
+          "drift_slope": 2.728241388823883e-05,
+          "osc_amplitude": 0.07458691516592353,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 17.949314083745445,
+        "z_min": -18.83715160904341,
+        "peak_freq": [
+          1.04989501049895,
+          0.48995100489951,
+          1.04989501049895,
+          1.04989501049895,
+          0.37996200379962,
+          1.04989501049895
+        ],
+        "peak_width": [
+          0.009999000099990107,
+          0.55994400559944,
+          0.009999000099990107,
+          0.009999000099990107,
+          0.059994000599940034,
+          0.009999000099990107
+        ],
+        "spectral_leak": [
+          0.2700747932774654,
+          0.6034014817260326,
+          0.4832160495558022,
+          0.3980358005414706,
+          0.568246493181913,
+          0.47180087777989344
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 27.545701218531487,
+          "max_abs_err": 434.5799064590692,
+          "max_rel_err": 15.776687005038148,
+          "drift_slope": 0.097238775056653,
+          "osc_amplitude": 434.5799064590692,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 225.43629356430773,
+          "max_abs_err": 24.462270068211183,
+          "max_rel_err": 0.10851078893041284,
+          "drift_slope": 0.0291385399849523,
+          "osc_amplitude": 24.462270068211183,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 260.2271718733667,
+          "max_abs_err": 29.39265951044183,
+          "max_rel_err": 0.11295000171905593,
+          "drift_slope": 0.021484638752444416,
+          "osc_amplitude": 29.39265951044183,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 4.807729768179128e-16,
+          "mean_rel_err": 9.700643651989003e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 16.106366656026967,
+        "z_min": -17.676987263446154,
+        "peak_freq": [
+          1.068931068931069,
+          0.4995004995004995,
+          1.068931068931069,
+          1.068931068931069,
+          0.34965034965034963,
+          1.068931068931069
+        ],
+        "peak_width": [
+          0.00999000999000999,
+          0.009990009990009985,
+          0.00999000999000999,
+          0.00999000999000999,
+          0.01998001998001997,
+          0.5694305694305695
+        ],
+        "spectral_leak": [
+          0.2678866357562608,
+          0.370088576857336,
+          0.44789626203042665,
+          0.3469344469798844,
+          0.5630779675471616,
+          0.526236945932795
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": true
+    },
+    {
+      "seed": 4,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 11.945544790644439,
+          "max_abs_err": 136.20127927992277,
+          "max_rel_err": 11.40184743910495,
+          "drift_slope": 0.01301398240168183,
+          "osc_amplitude": 136.20127927992277,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 72.7117470739294,
+          "max_abs_err": 35.045561108037575,
+          "max_rel_err": 0.48197935709624923,
+          "drift_slope": 0.3414711148263771,
+          "osc_amplitude": 35.045561108037575,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 75.96428191101829,
+          "max_abs_err": 0.08521909094541513,
+          "max_rel_err": 0.0011218310606192208,
+          "drift_slope": 3.912370617906455e-05,
+          "osc_amplitude": 0.08521909094541513,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.990089560691831e-16,
+          "mean_rel_err": 1.0053526930911503e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 10.390480247314795,
+        "z_min": -11.173990111259812,
+        "peak_freq": [
+          0.41995800419958,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.43995600439956
+        ],
+        "peak_width": [
+          0.019998000199979993,
+          0.14998500149985006,
+          0.00999900009999,
+          0.009999000099989996,
+          0.04999500049995004,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.33237381157147783,
+          0.6736695807113365,
+          0.2776937044540658,
+          0.42755365323789174,
+          0.582571703854903,
+          0.29987488113039773
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 11.945544790644439,
+          "max_abs_err": 136.19847436803371,
+          "max_rel_err": 11.401612630903381,
+          "drift_slope": 0.013014450637080491,
+          "osc_amplitude": 136.19847436803371,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 72.7117470739294,
+          "max_abs_err": 35.047621684685325,
+          "max_rel_err": 0.48200769607489674,
+          "drift_slope": 0.3414972291575684,
+          "osc_amplitude": 35.047621684685325,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 75.96428191101829,
+          "max_abs_err": 0.08681781877214689,
+          "max_rel_err": 0.0011428768440652414,
+          "drift_slope": 3.629018850243876e-05,
+          "osc_amplitude": 0.08681781877214689,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 10.390021198357832,
+        "z_min": -11.174387001361396,
+        "peak_freq": [
+          0.41995800419958,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.43995600439956
+        ],
+        "peak_width": [
+          0.019998000199979993,
+          0.14998500149985006,
+          0.00999900009999,
+          0.009999000099989996,
+          0.04999500049995004,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.33239661678901955,
+          0.6736503533511171,
+          0.27768551606017877,
+          0.4275474681418139,
+          0.5825516513037408,
+          0.29986220262176944
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 11.945544790644439,
+          "max_abs_err": 136.4867411011099,
+          "max_rel_err": 11.425744366887658,
+          "drift_slope": 0.013372162195407888,
+          "osc_amplitude": 136.4867411011099,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 72.7117470739294,
+          "max_abs_err": 35.61067652637276,
+          "max_rel_err": 0.48975135324648067,
+          "drift_slope": 0.3497090471384854,
+          "osc_amplitude": 35.61067652637276,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 75.96428191101829,
+          "max_abs_err": 0.017204291897556345,
+          "max_rel_err": 0.00022647870110466926,
+          "drift_slope": 0.00016264782424197809,
+          "osc_amplitude": 0.017204291897556345,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 10.54842058206351,
+        "z_min": -11.142661520046268,
+        "peak_freq": [
+          0.42995700429957,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.43995600439956
+        ],
+        "peak_width": [
+          0.019998000199979993,
+          0.14998500149985006,
+          0.009999000099989996,
+          0.009999000099989996,
+          0.04999500049995004,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.31398571033481004,
+          0.6522661194400858,
+          0.26580947759352536,
+          0.420404393196235,
+          0.5681627257584597,
+          0.31800386816019655
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 11.945544790644439,
+          "max_abs_err": 136.32075304373558,
+          "max_rel_err": 11.41184897238842,
+          "drift_slope": 0.013046720444465332,
+          "osc_amplitude": 136.32075304373558,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 72.7117470739294,
+          "max_abs_err": 34.84365643171587,
+          "max_rel_err": 0.4792025750156809,
+          "drift_slope": 0.3393753141594214,
+          "osc_amplitude": 34.84365643171587,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 75.96428191101829,
+          "max_abs_err": 0.02272342931945559,
+          "max_rel_err": 0.00029913307606952653,
+          "drift_slope": 2.105586958777716e-05,
+          "osc_amplitude": 0.02272342931945559,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.18669514830623e-16,
+          "mean_rel_err": 1.5034044901743604e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 10.694723803300276,
+        "z_min": -11.174294039352562,
+        "peak_freq": [
+          0.41995800419958,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.43995600439956
+        ],
+        "peak_width": [
+          0.019998000199979993,
+          0.14998500149985006,
+          0.009999000099989996,
+          0.009999000099989996,
+          0.04999500049995004,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.3268718882105124,
+          0.6690876970273354,
+          0.2704756035491104,
+          0.4182292359371419,
+          0.5667523042182037,
+          0.2934511199904024
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 11.945544790644439,
+          "max_abs_err": 136.32010006712176,
+          "max_rel_err": 11.411794309614535,
+          "drift_slope": 0.01304691063383989,
+          "osc_amplitude": 136.32010006712176,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 72.7117470739294,
+          "max_abs_err": 34.84460617450863,
+          "max_rel_err": 0.4792156367674745,
+          "drift_slope": 0.33938764744534194,
+          "osc_amplitude": 34.84460617450863,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 75.96428191101829,
+          "max_abs_err": 0.02310279106256985,
+          "max_rel_err": 0.0003041270249830255,
+          "drift_slope": 2.0514371924997958e-05,
+          "osc_amplitude": 0.02310279106256985,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 10.695930356286853,
+        "z_min": -11.174428194633737,
+        "peak_freq": [
+          0.41995800419958,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.36996300369963,
+          0.43995600439956
+        ],
+        "peak_width": [
+          0.019998000199979993,
+          0.14998500149985006,
+          0.009999000099989996,
+          0.009999000099989996,
+          0.04999500049995004,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.32687751842515655,
+          0.6690823641905104,
+          0.27047766343510127,
+          0.4182343424842614,
+          0.5667468331865977,
+          0.2934480000351132
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 11.945544790644439,
+          "max_abs_err": 128.4402845861487,
+          "max_rel_err": 10.752149595281839,
+          "drift_slope": 0.0800657924100461,
+          "osc_amplitude": 128.4402845861487,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 72.7117470739294,
+          "max_abs_err": 36.31205707145068,
+          "max_rel_err": 0.4993973949564233,
+          "drift_slope": 0.29564338867347445,
+          "osc_amplitude": 36.31205707145068,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 75.96428191101829,
+          "max_abs_err": 7.660239645480715,
+          "max_rel_err": 0.1008400191876181,
+          "drift_slope": 0.0010580058100929793,
+          "osc_amplitude": 7.660239645480715,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.303567279754015e-16,
+          "mean_rel_err": 9.304549629887368e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 10.743605807943666,
+        "z_min": -10.77852506496458,
+        "peak_freq": [
+          0.42957042957042957,
+          0.5094905094905094,
+          0.3596403596403596,
+          0.3596403596403596,
+          0.3596403596403596,
+          0.43956043956043955
+        ],
+        "peak_width": [
+          0.6393606393606394,
+          0.00999000999000993,
+          0.009990009990009985,
+          0.009990009990009985,
+          0.1598401598401598,
+          0.6393606393606395
+        ],
+        "spectral_leak": [
+          0.5795022273033026,
+          0.4320637391615755,
+          0.2614668598583546,
+          0.38592296245813984,
+          0.5589691583403373,
+          0.5859249066090064
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": true
+    },
+    {
+      "seed": 5,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 9.688053164049636,
+          "max_abs_err": 87.56077202524573,
+          "max_rel_err": 9.038015227885584,
+          "drift_slope": 0.017816245396174792,
+          "osc_amplitude": 87.56077202524573,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 46.590548586931995,
+          "max_abs_err": 2.8021834977506046,
+          "max_rel_err": 0.06014489167308449,
+          "drift_slope": 0.0029571885704942546,
+          "osc_amplitude": 2.8021834977506046,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.15267449752633,
+          "max_abs_err": 0.09689388790079079,
+          "max_rel_err": 0.001971284144582348,
+          "drift_slope": 5.941209346560352e-05,
+          "osc_amplitude": 0.09689388790079079,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.622874043128997e-16,
+          "mean_rel_err": 9.90962717438267e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.835388887588102,
+        "z_min": -7.938666624454007,
+        "peak_freq": [
+          0.41995800419958,
+          1.5998400159983999,
+          0.23997600239976,
+          0.23997600239976,
+          0.23997600239976,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          1.17988201179882,
+          0.00999900009999,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.31730353753921414,
+          0.6439914579098087,
+          0.19698013426761918,
+          0.1535770367585122,
+          0.32679416426549623,
+          0.28455342728965005
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 9.688053164049636,
+          "max_abs_err": 87.59897523646218,
+          "max_rel_err": 9.041958560005005,
+          "drift_slope": 0.018229018442876603,
+          "osc_amplitude": 87.59897523646218,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 46.590548586931995,
+          "max_abs_err": 2.8023691284297314,
+          "max_rel_err": 0.060148875972148505,
+          "drift_slope": 0.0029624285600218002,
+          "osc_amplitude": 2.8023691284297314,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.15267449752633,
+          "max_abs_err": 0.09789920556499965,
+          "max_rel_err": 0.001991737104151404,
+          "drift_slope": 5.831308349773257e-05,
+          "osc_amplitude": 0.09789920556499965,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.835284546136973,
+        "z_min": -7.940455501506261,
+        "peak_freq": [
+          0.41995800419958,
+          1.5998400159983999,
+          0.23997600239976,
+          0.23997600239976,
+          0.23997600239976,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          1.17988201179882,
+          0.00999900009999,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.31730643876078646,
+          0.6439905980644192,
+          0.1969770009627697,
+          0.15357055703455436,
+          0.3267767115435394,
+          0.28455465992564655
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 9.688053164049636,
+          "max_abs_err": 88.0292829155441,
+          "max_rel_err": 9.086374880992869,
+          "drift_slope": 0.022197764837599717,
+          "osc_amplitude": 88.0292829155441,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 46.590548586931995,
+          "max_abs_err": 2.837120742240131,
+          "max_rel_err": 0.06089477004003135,
+          "drift_slope": 0.0027861454683394495,
+          "osc_amplitude": 2.837120742240131,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.15267449752633,
+          "max_abs_err": 0.0023211826952689307,
+          "max_rel_err": 4.722393479088808e-05,
+          "drift_slope": 1.2590849530155754e-05,
+          "osc_amplitude": 0.0023211826952689307,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.839033043321332,
+        "z_min": -7.7667951325067754,
+        "peak_freq": [
+          0.41995800419958,
+          0.43995600439956,
+          0.23997600239976,
+          0.23997600239976,
+          0.23997600239976,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          1.35986401359864,
+          0.00999900009999,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.290916813147282,
+          0.5590457619961203,
+          0.19098669473443153,
+          0.14254984519944758,
+          0.2450850291998139,
+          0.26958436658041796
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 9.688053164049636,
+          "max_abs_err": 87.18796472398337,
+          "max_rel_err": 8.999534090865634,
+          "drift_slope": 0.01271360672801632,
+          "osc_amplitude": 87.18796472398337,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 46.590548586931995,
+          "max_abs_err": 2.806623668320192,
+          "max_rel_err": 0.06024019363247874,
+          "drift_slope": 0.0027125571008523777,
+          "osc_amplitude": 2.806623668320192,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.15267449752633,
+          "max_abs_err": 0.02384891419609403,
+          "max_rel_err": 0.0004852007431924026,
+          "drift_slope": 1.1701997665193565e-05,
+          "osc_amplitude": 0.02384891419609403,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.660828055802563e-16,
+          "mean_rel_err": 1.5434499716224614e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.839450004548576,
+        "z_min": -7.991156112069906,
+        "peak_freq": [
+          0.41995800419958,
+          1.5998400159983999,
+          0.23997600239976,
+          0.23997600239976,
+          0.23997600239976,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          1.16988301169883,
+          0.00999900009999,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.31436586746554507,
+          0.6458346622269069,
+          0.19538999690004566,
+          0.15164756652242017,
+          0.3188074301087731,
+          0.28369182817925265
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 9.688053164049636,
+          "max_abs_err": 87.20239456472335,
+          "max_rel_err": 9.00102353776437,
+          "drift_slope": 0.01287744160103015,
+          "osc_amplitude": 87.20239456472335,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 46.590548586931995,
+          "max_abs_err": 2.806661889735203,
+          "max_rel_err": 0.060241014000904744,
+          "drift_slope": 0.00271409660672915,
+          "osc_amplitude": 2.806661889735203,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.15267449752633,
+          "max_abs_err": 0.024108835442710586,
+          "max_rel_err": 0.0004904887819262794,
+          "drift_slope": 1.1597560717600902e-05,
+          "osc_amplitude": 0.024108835442710586,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.8394242019758265,
+        "z_min": -7.991320120570077,
+        "peak_freq": [
+          0.41995800419958,
+          1.5998400159983999,
+          0.23997600239976,
+          0.23997600239976,
+          0.23997600239976,
+          0.41995800419958
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          1.16988301169883,
+          0.00999900009999,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.3143672012278407,
+          0.6458352519166171,
+          0.19538967173613497,
+          0.1516468603593849,
+          0.3188037144423158,
+          0.2836920092984052
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 9.688053164049636,
+          "max_abs_err": 68.12612505831606,
+          "max_rel_err": 7.0319726682671435,
+          "drift_slope": 0.0694134510878609,
+          "osc_amplitude": 68.12612505831606,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 46.590548586931995,
+          "max_abs_err": 9.345740265598359,
+          "max_rel_err": 0.2005930505016571,
+          "drift_slope": 0.01367142435743984,
+          "osc_amplitude": 9.345740265598359,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 49.15267449752633,
+          "max_abs_err": 9.325982407019318,
+          "max_rel_err": 0.18973499412506353,
+          "drift_slope": 0.009582136536196186,
+          "osc_amplitude": 9.325982407019318,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.622158896476816e-16,
+          "mean_rel_err": 9.991152358074398e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.980860074765588,
+        "z_min": -7.182773541917132,
+        "peak_freq": [
+          0.42957042957042957,
+          1.6783216783216783,
+          0.23976023976023975,
+          0.23976023976023975,
+          0.23976023976023975,
+          0.42957042957042957
+        ],
+        "peak_width": [
+          0.009990009990009985,
+          1.4385614385614387,
+          0.00999000999000999,
+          0.00999000999000999,
+          0.07992007992007993,
+          0.009990009990009985
+        ],
+        "spectral_leak": [
+          0.36239131993346807,
+          0.584897485898009,
+          0.191223688922743,
+          0.1910648441016327,
+          0.4244493763643076,
+          0.2983842746236063
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": true
+    },
+    {
+      "seed": 6,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.90111391480296,
+          "max_abs_err": 51.939516171311496,
+          "max_rel_err": 2.9014683900961704,
+          "drift_slope": 0.03166220265353736,
+          "osc_amplitude": 51.939516171311496,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 33.47386006514495,
+          "max_abs_err": 13.08627468745869,
+          "max_rel_err": 0.3909401145249134,
+          "drift_slope": 0.12906409441879677,
+          "osc_amplitude": 13.08627468745869,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 35.133024040340324,
+          "max_abs_err": 0.020761133914149354,
+          "max_rel_err": 0.0005909293173941155,
+          "drift_slope": 3.4415022222526405e-06,
+          "osc_amplitude": 0.020761133914149354,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.620364400008269e-16,
+          "mean_rel_err": 9.720685832084767e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.409862378827989,
+        "z_min": -6.551266468858336,
+        "peak_freq": [
+          0.37996200379962,
+          0.47995200479952,
+          0.47995200479952,
+          0.37996200379962,
+          0.37996200379962,
+          0.43995600439956
+        ],
+        "peak_width": [
+          0.06999300069993003,
+          0.10998900109989002,
+          0.22997700229977,
+          0.22997700229977,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.5073512461892706,
+          0.5667163067906273,
+          0.7150356043990387,
+          0.7637736954370389,
+          0.33022033680698326,
+          0.21439638345763368
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.90111391480296,
+          "max_abs_err": 51.94065507153567,
+          "max_rel_err": 2.9015320118478445,
+          "drift_slope": 0.03168556177026173,
+          "osc_amplitude": 51.94065507153567,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 33.47386006514495,
+          "max_abs_err": 13.088885933363628,
+          "max_rel_err": 0.391018123033638,
+          "drift_slope": 0.12910331952418985,
+          "osc_amplitude": 13.088885933363628,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 35.133024040340324,
+          "max_abs_err": 0.021419467679621107,
+          "max_rel_err": 0.0006096676350725436,
+          "drift_slope": 3.6701785406611025e-06,
+          "osc_amplitude": 0.021419467679621107,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.409778916879438,
+        "z_min": -6.551203170611705,
+        "peak_freq": [
+          0.37996200379962,
+          0.47995200479952,
+          0.47995200479952,
+          0.37996200379962,
+          0.37996200379962,
+          0.43995600439956
+        ],
+        "peak_width": [
+          0.06999300069993003,
+          0.10998900109989002,
+          0.22997700229977,
+          0.22997700229977,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.5073330392985018,
+          0.5667115142767651,
+          0.7150291145149898,
+          0.763767389458583,
+          0.3302191474261912,
+          0.21439259968195046
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.90111391480296,
+          "max_abs_err": 51.710044765238806,
+          "max_rel_err": 2.8886495561864587,
+          "drift_slope": 0.027484256285953846,
+          "osc_amplitude": 51.710044765238806,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 33.47386006514495,
+          "max_abs_err": 13.664630914782897,
+          "max_rel_err": 0.4082179613641677,
+          "drift_slope": 0.1387556351096706,
+          "osc_amplitude": 13.664630914782897,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 35.133024040340324,
+          "max_abs_err": 0.004765141835136433,
+          "max_rel_err": 0.0001356314170298867,
+          "drift_slope": 3.8100867142226504e-05,
+          "osc_amplitude": 0.004765141835136433,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.297593396777792,
+        "z_min": -6.760282963377698,
+        "peak_freq": [
+          0.37996200379962,
+          0.47995200479952,
+          0.25997400259974,
+          0.25997400259974,
+          0.37996200379962,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.06999300069993003,
+          0.10998900109989002,
+          0.22997700229977,
+          0.12998700129986998,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.4967445963770537,
+          0.5504924325798115,
+          0.5493120331907764,
+          0.5844328202097154,
+          0.35167564043634847,
+          0.21897294058477523
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.90111391480296,
+          "max_abs_err": 51.73390928748512,
+          "max_rel_err": 2.8899826867592204,
+          "drift_slope": 0.028367009483343433,
+          "osc_amplitude": 51.73390928748512,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 33.47386006514495,
+          "max_abs_err": 13.107645990592971,
+          "max_rel_err": 0.3915785620506152,
+          "drift_slope": 0.12995053835718992,
+          "osc_amplitude": 13.107645990592971,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 35.133024040340324,
+          "max_abs_err": 0.005189210358878427,
+          "max_rel_err": 0.00014770178487681813,
+          "drift_slope": 8.582882971121056e-07,
+          "osc_amplitude": 0.005189210358878427,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.727706952379142e-16,
+          "mean_rel_err": 1.426236621761874e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.388868716436065,
+        "z_min": -6.535224467644344,
+        "peak_freq": [
+          0.37996200379962,
+          0.47995200479952,
+          0.47995200479952,
+          0.25997400259974,
+          0.37996200379962,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.06999300069993003,
+          0.10998900109989002,
+          0.22997700229977,
+          0.22997700229977,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.5014646771666309,
+          0.5648303050791056,
+          0.7161169331324997,
+          0.6101568118489704,
+          0.3341318216552973,
+          0.20375115003499045
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.90111391480296,
+          "max_abs_err": 51.732223866340476,
+          "max_rel_err": 2.889888535012426,
+          "drift_slope": 0.028344964245889597,
+          "osc_amplitude": 51.732223866340476,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 33.47386006514495,
+          "max_abs_err": 13.107385803976822,
+          "max_rel_err": 0.39157078922084165,
+          "drift_slope": 0.12994863185269317,
+          "osc_amplitude": 13.107385803976822,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 35.133024040340324,
+          "max_abs_err": 0.005353820474802262,
+          "max_rel_err": 0.00015238712354094302,
+          "drift_slope": 9.155830196580973e-07,
+          "osc_amplitude": 0.005353820474802262,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.38887617811254,
+        "z_min": -6.535220748380702,
+        "peak_freq": [
+          0.37996200379962,
+          0.47995200479952,
+          0.47995200479952,
+          0.25997400259974,
+          0.37996200379962,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.06999300069993003,
+          0.10998900109989002,
+          0.22997700229977,
+          0.22997700229977,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.5014604962183296,
+          0.5648270900182828,
+          0.7161150584528051,
+          0.6101628036534287,
+          0.3341323334809134,
+          0.20375439403147222
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 17.90111391480296,
+          "max_abs_err": 49.039607572660984,
+          "max_rel_err": 2.7394724041227785,
+          "drift_slope": 0.06684070461821263,
+          "osc_amplitude": 49.039607572660984,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 33.47386006514495,
+          "max_abs_err": 13.125950817104048,
+          "max_rel_err": 0.3921254014792157,
+          "drift_slope": 0.1140075653827438,
+          "osc_amplitude": 13.125950817104048,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 35.133024040340324,
+          "max_abs_err": 2.061306122754047,
+          "max_rel_err": 0.058671468769304375,
+          "drift_slope": 0.00047244776118565804,
+          "osc_amplitude": 2.061306122754047,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.370307899461555e-16,
+          "mean_rel_err": 9.600689165071447e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.839878990325622,
+        "z_min": -7.364714574225595,
+        "peak_freq": [
+          0.43956043956043955,
+          0.4695304695304695,
+          0.27972027972027974,
+          0.27972027972027974,
+          0.3596403596403596,
+          0.43956043956043955
+        ],
+        "peak_width": [
+          0.00999000999000999,
+          0.009990009990009985,
+          0.18981018981018977,
+          0.00999000999000999,
+          0.10989010989010989,
+          0.009990009990009985
+        ],
+        "spectral_leak": [
+          0.3664287472986899,
+          0.19142161196953256,
+          0.5131780338610938,
+          0.523980195795044,
+          0.5659655271469932,
+          0.16205277186246514
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": false
+    },
+    {
+      "seed": 7,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.9420082956714495,
+          "max_abs_err": 69.03061565066261,
+          "max_rel_err": 13.968130266216747,
+          "drift_slope": 0.010563990863821909,
+          "osc_amplitude": 69.03061565066261,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 36.36812569783067,
+          "max_abs_err": 0.8420492087236653,
+          "max_rel_err": 0.023153494786064623,
+          "drift_slope": 0.00028151387125876045,
+          "osc_amplitude": 0.8420492087236653,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 37.24486844706068,
+          "max_abs_err": 0.07567542802036087,
+          "max_rel_err": 0.0020318350198477633,
+          "drift_slope": 2.076077311545803e-05,
+          "osc_amplitude": 0.07567542802036087,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.405065022411456e-16,
+          "mean_rel_err": 1.0275722452494754e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.368656657075365,
+        "z_min": -7.1912678971349795,
+        "peak_freq": [
+          1.5998400159983999,
+          0.42995700429957,
+          0.20997900209979,
+          0.20997900209979,
+          0.20997900209979,
+          1.5998400159983999
+        ],
+        "peak_width": [
+          1.18988101189881,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.21997800219978,
+          1.18988101189881
+        ],
+        "spectral_leak": [
+          0.6011522499008246,
+          0.22700358495455164,
+          0.47133129142615404,
+          0.34071768159364857,
+          0.6522771589358529,
+          0.5402667431915995
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.9420082956714495,
+          "max_abs_err": 69.03251475782585,
+          "max_rel_err": 13.968514544641552,
+          "drift_slope": 0.010581276902432445,
+          "osc_amplitude": 69.03251475782585,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 36.36812569783067,
+          "max_abs_err": 0.8418655384997251,
+          "max_rel_err": 0.02314844447840054,
+          "drift_slope": 0.0002832198497893481,
+          "osc_amplitude": 0.8418655384997251,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 37.24486844706068,
+          "max_abs_err": 0.07650120394364279,
+          "max_rel_err": 0.002054006555356223,
+          "drift_slope": 1.9571093398191456e-05,
+          "osc_amplitude": 0.07650120394364279,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.369291638971888,
+        "z_min": -7.1922010370644305,
+        "peak_freq": [
+          1.5998400159983999,
+          0.42995700429957,
+          0.20997900209979,
+          0.20997900209979,
+          0.20997900209979,
+          1.5998400159983999
+        ],
+        "peak_width": [
+          1.18988101189881,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.21997800219978,
+          1.18988101189881
+        ],
+        "spectral_leak": [
+          0.6011548491750616,
+          0.22700387632159524,
+          0.47132728300720295,
+          0.340713969984201,
+          0.6522691933442739,
+          0.5402637671124748
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.9420082956714495,
+          "max_abs_err": 69.2112629300166,
+          "max_rel_err": 14.004683681052617,
+          "drift_slope": 0.01090252227790993,
+          "osc_amplitude": 69.2112629300166,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 36.36812569783067,
+          "max_abs_err": 1.0616427036260347,
+          "max_rel_err": 0.02919157045504165,
+          "drift_slope": 0.0009878555342400224,
+          "osc_amplitude": 1.0616427036260347,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 37.24486844706068,
+          "max_abs_err": 0.001249951913592895,
+          "max_rel_err": 3.356037934110463e-05,
+          "drift_slope": 3.1861157830171156e-06,
+          "osc_amplitude": 0.001249951913592895,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.312857625811215,
+        "z_min": -7.175964987051914,
+        "peak_freq": [
+          1.5998400159983999,
+          0.42995700429957,
+          0.20997900209979,
+          0.20997900209979,
+          0.20997900209979,
+          1.5998400159983999
+        ],
+        "peak_width": [
+          1.18988101189881,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.21997800219978,
+          1.18988101189881
+        ],
+        "spectral_leak": [
+          0.5918727976408626,
+          0.2249478715677058,
+          0.4720974953956565,
+          0.3367879663587011,
+          0.652718750370548,
+          0.534987160169476
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.9420082956714495,
+          "max_abs_err": 69.0978970531502,
+          "max_rel_err": 13.98174444864265,
+          "drift_slope": 0.010373205118388152,
+          "osc_amplitude": 69.0978970531502,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 36.36812569783067,
+          "max_abs_err": 0.8613104504458775,
+          "max_rel_err": 0.023683113548445912,
+          "drift_slope": 0.00023665411955016918,
+          "osc_amplitude": 0.8613104504458775,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 37.24486844706068,
+          "max_abs_err": 0.018925625944703484,
+          "max_rel_err": 0.0005081404964983054,
+          "drift_slope": 6.042479023468303e-06,
+          "osc_amplitude": 0.018925625944703484,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 7.291331973557336e-16,
+          "mean_rel_err": 1.5716464106377294e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.3611156591545015,
+        "z_min": -7.203506191033321,
+        "peak_freq": [
+          1.5998400159983999,
+          0.42995700429957,
+          0.20997900209979,
+          0.20997900209979,
+          0.20997900209979,
+          1.5998400159983999
+        ],
+        "peak_width": [
+          1.18988101189881,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.21997800219978,
+          1.18988101189881
+        ],
+        "spectral_leak": [
+          0.5985982020514926,
+          0.22644167315307218,
+          0.4715809372057569,
+          0.3397013497274478,
+          0.6525000641862806,
+          0.5388894084958776
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 4.9420082956714495,
+          "max_abs_err": 69.09621747001293,
+          "max_rel_err": 13.981404590221377,
+          "drift_slope": 0.010367969923775658,
+          "osc_amplitude": 69.09621747001293,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 36.36812569783067,
+          "max_abs_err": 0.8611452842493534,
+          "max_rel_err": 0.02367857203872126,
+          "drift_slope": 0.00023670261004591261,
+          "osc_amplitude": 0.8611452842493534,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 37.24486844706068,
+          "max_abs_err": 0.019120243506392853,
+          "max_rel_err": 0.0005133658488704314,
+          "drift_slope": 5.763674230012037e-06,
+          "osc_amplitude": 0.019120243506392853,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.361247420473192,
+        "z_min": -7.2034009535586865,
+        "peak_freq": [
+          1.5998400159983999,
+          0.42995700429957,
+          0.20997900209979,
+          0.20997900209979,
+          0.20997900209979,
+          1.5998400159983999
+        ],
+        "peak_width": [
+          1.18988101189881,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.21997800219978,
+          1.18988101189881
+        ],
+        "spectral_leak": [
+          0.5985987895291547,
+          0.22644173689107994,
+          0.4715799530292919,
+          0.33970041684752283,
+          0.6524980948224361,
+          0.5388885720881837
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 4.9420082956714495,
+          "max_abs_err": 54.08773252776002,
+          "max_rel_err": 10.944484365826291,
+          "drift_slope": 0.0480035825230607,
+          "osc_amplitude": 54.08773252776002,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 36.36812569783067,
+          "max_abs_err": 7.0301904095373615,
+          "max_rel_err": 0.19330637129745476,
+          "drift_slope": 0.007405225384730224,
+          "osc_amplitude": 7.0301904095373615,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 37.24486844706068,
+          "max_abs_err": 7.620943830974536,
+          "max_rel_err": 0.2046172841718272,
+          "drift_slope": 0.007276450210495954,
+          "osc_amplitude": 7.620943830974536,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 4.765269379372846e-16,
+          "mean_rel_err": 1.0100051615708067e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 6.464800371909366,
+        "z_min": -6.591027728438331,
+        "peak_freq": [
+          1.6683316683316682,
+          0.42957042957042957,
+          0.2097902097902098,
+          0.2097902097902098,
+          0.27972027972027974,
+          1.6683316683316682
+        ],
+        "peak_width": [
+          1.2687312687312686,
+          0.009990009990009985,
+          0.22977022977022976,
+          0.009990009990009985,
+          0.21978021978021978,
+          1.2587412587412588
+        ],
+        "spectral_leak": [
+          0.5906111617192796,
+          0.24455786026769022,
+          0.5149625156739552,
+          0.37595391215634333,
+          0.5758367191396756,
+          0.5137652196454872
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": true
+    },
+    {
+      "seed": 8,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.32871705148256,
+          "max_abs_err": 119.3333193641322,
+          "max_rel_err": 6.886448604914039,
+          "drift_slope": 0.08082316600406246,
+          "osc_amplitude": 119.3333193641322,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 67.0571896533062,
+          "max_abs_err": 14.548338536032006,
+          "max_rel_err": 0.21695419404315452,
+          "drift_slope": 0.10444129749449992,
+          "osc_amplitude": 14.548338536032006,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 68.66212295885764,
+          "max_abs_err": 0.13191406756320134,
+          "max_rel_err": 0.001921205780984143,
+          "drift_slope": 1.404864775219716e-05,
+          "osc_amplitude": 0.13191406756320134,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.317355261967759e-16,
+          "mean_rel_err": 9.827857688910475e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 9.573830784970434,
+        "z_min": -9.402661843886664,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.30996900309969,
+          0.30996900309969,
+          0.30996900309969,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          1.2998700129987,
+          0.019998000199979993,
+          0.019998000199979993,
+          0.019998000199979993,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.26590320701451675,
+          0.5543779464462978,
+          0.2936220852733281,
+          0.24672441260800304,
+          0.28047277680026217,
+          0.23243407085160284
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.32871705148256,
+          "max_abs_err": 119.31551918116969,
+          "max_rel_err": 6.8854213977117045,
+          "drift_slope": 0.080675740289524,
+          "osc_amplitude": 119.31551918116969,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 67.0571896533062,
+          "max_abs_err": 14.547227979825252,
+          "max_rel_err": 0.21693763271375052,
+          "drift_slope": 0.10436202821465397,
+          "osc_amplitude": 14.547227979825252,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 68.66212295885764,
+          "max_abs_err": 0.13328028651602608,
+          "max_rel_err": 0.0019411034901424132,
+          "drift_slope": 1.3987795886232248e-05,
+          "osc_amplitude": 0.13328028651602608,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 9.573713507628526,
+        "z_min": -9.402085332113234,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.30996900309969,
+          0.30996900309969,
+          0.30996900309969,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          1.2998700129987,
+          0.019998000199979993,
+          0.019998000199979993,
+          0.019998000199979993,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.2660729884742824,
+          0.5543642622550174,
+          0.2935977032136219,
+          0.24670998908925978,
+          0.28044201106392985,
+          0.23241592257503718
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.32871705148256,
+          "max_abs_err": 116.98733178951557,
+          "max_rel_err": 6.751067112582735,
+          "drift_slope": 0.04842674080393589,
+          "osc_amplitude": 116.98733178951557,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 67.0571896533062,
+          "max_abs_err": 18.122223988286592,
+          "max_rel_err": 0.27025027565247944,
+          "drift_slope": 0.10910052710585952,
+          "osc_amplitude": 18.122223988286592,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 68.66212295885764,
+          "max_abs_err": 0.024916035530097247,
+          "max_rel_err": 0.0003628788982395278,
+          "drift_slope": 0.00012152748700370301,
+          "osc_amplitude": 0.024916035530097247,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 9.939033758329986,
+        "z_min": -10.68579854373203,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.27997200279972,
+          0.27997200279972,
+          0.27997200279972,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.00999900009999,
+          1.14988501149885,
+          0.009999000099989996,
+          0.009999000099989996,
+          0.02999700029996999,
+          0.00999900009999
+        ],
+        "spectral_leak": [
+          0.3319770286774152,
+          0.5574298170272547,
+          0.31118286648061355,
+          0.25060739452440783,
+          0.3824492648055031,
+          0.26239991236133775
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.32871705148256,
+          "max_abs_err": 119.58814542571656,
+          "max_rel_err": 6.9011540248725565,
+          "drift_slope": 0.08224948155675185,
+          "osc_amplitude": 119.58814542571656,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 67.0571896533062,
+          "max_abs_err": 13.066757082576828,
+          "max_rel_err": 0.1948598972031716,
+          "drift_slope": 0.08843516708345868,
+          "osc_amplitude": 13.066757082576828,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 68.66212295885764,
+          "max_abs_err": 0.03300006249618548,
+          "max_rel_err": 0.00048061523696200193,
+          "drift_slope": 3.9171510232834565e-06,
+          "osc_amplitude": 0.03300006249618548,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.096063612434962e-16,
+          "mean_rel_err": 1.4892574810352226e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 9.570350609682487,
+        "z_min": -10.482995429851735,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.30996900309969,
+          0.30996900309969,
+          0.30996900309969,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.00999900009999,
+          1.13988601139886,
+          0.019998000199979993,
+          0.019998000199979993,
+          0.02999700029996999,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.27159811278380674,
+          0.569984035533665,
+          0.31228737859116795,
+          0.2701896117254601,
+          0.3348834683736598,
+          0.24967108647844183
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 17.32871705148256,
+          "max_abs_err": 119.5825707434536,
+          "max_rel_err": 6.900832322911216,
+          "drift_slope": 0.08216486092803547,
+          "osc_amplitude": 119.5825707434536,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 67.0571896533062,
+          "max_abs_err": 13.068337775972495,
+          "max_rel_err": 0.19488346952112645,
+          "drift_slope": 0.08845751354898176,
+          "osc_amplitude": 13.068337775972495,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 68.66212295885764,
+          "max_abs_err": 0.03334282110014897,
+          "max_rel_err": 0.00048560719743734104,
+          "drift_slope": 3.923524330088205e-06,
+          "osc_amplitude": 0.03334282110014897,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 9.570402664467693,
+        "z_min": -10.475330098840615,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.30996900309969,
+          0.30996900309969,
+          0.30996900309969,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.00999900009999,
+          1.13988601139886,
+          0.019998000199979993,
+          0.019998000199979993,
+          0.02999700029996999,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.27157659318772964,
+          0.5699344067258327,
+          0.3122135992418461,
+          0.27008799573788755,
+          0.33471375904315237,
+          0.24964350384810585
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 17.32871705148256,
+          "max_abs_err": 94.25377012777354,
+          "max_rel_err": 5.439166087584634,
+          "drift_slope": 0.08458910504804769,
+          "osc_amplitude": 94.25377012777354,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 67.0571896533062,
+          "max_abs_err": 28.094537236576294,
+          "max_rel_err": 0.41896383343573534,
+          "drift_slope": 0.16512949372036176,
+          "osc_amplitude": 28.094537236576294,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 68.66212295885764,
+          "max_abs_err": 12.86643419109921,
+          "max_rel_err": 0.1873876547453795,
+          "drift_slope": 0.007447241829681847,
+          "osc_amplitude": 12.86643419109921,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.477609864129419e-16,
+          "mean_rel_err": 9.772662622717611e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 9.238498356609071,
+        "z_min": -9.770794598964121,
+        "peak_freq": [
+          0.42957042957042957,
+          0.48951048951048953,
+          0.32967032967032966,
+          0.33966033966033965,
+          0.34965034965034963,
+          0.42957042957042957
+        ],
+        "peak_width": [
+          0.00999000999000999,
+          1.2087912087912087,
+          0.03996003996003994,
+          0.03996003996003994,
+          0.009990009990009985,
+          0.00999000999000999
+        ],
+        "spectral_leak": [
+          0.5957776636532603,
+          0.6524033490132441,
+          0.4514519222437602,
+          0.5654786056314007,
+          0.5098223785382361,
+          0.40540108961874277
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": true
+    },
+    {
+      "seed": 9,
+      "clutch_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 12.65792314400564,
+          "max_abs_err": 98.53716676009824,
+          "max_rel_err": 7.784623562575673,
+          "drift_slope": 0.022841345208502235,
+          "osc_amplitude": 98.53716676009824,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 51.68127149878515,
+          "max_abs_err": 7.8569651595719066,
+          "max_rel_err": 0.15202731921478746,
+          "drift_slope": 0.030175630070207828,
+          "osc_amplitude": 7.8569651595719066,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 57.09135232464413,
+          "max_abs_err": 0.10143369566411309,
+          "max_rel_err": 0.0017766910667542217,
+          "drift_slope": 5.143016465343575e-06,
+          "osc_amplitude": 0.10143369566411309,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.206331608943218e-16,
+          "mean_rel_err": 1.0242708567503756e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 8.719618397238799,
+        "z_min": -9.167998919334652,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.27997200279972,
+          0.27997200279972,
+          0.35996400359964,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.51823892391898,
+          0.6060456772632996,
+          0.4378824130990111,
+          0.4985627937986692,
+          0.40721741596861094,
+          0.382983917045552
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 12.65792314400564,
+          "max_abs_err": 98.49819826760175,
+          "max_rel_err": 7.781544977561911,
+          "drift_slope": 0.022219144105245822,
+          "osc_amplitude": 98.49819826760175,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 51.68127149878515,
+          "max_abs_err": 7.8515946020538365,
+          "max_rel_err": 0.1519234023148676,
+          "drift_slope": 0.03016960372307745,
+          "osc_amplitude": 7.8515946020538365,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 57.09135232464413,
+          "max_abs_err": 0.10265113582722307,
+          "max_rel_err": 0.0017980154900431838,
+          "drift_slope": 5.214312134781102e-06,
+          "osc_amplitude": 0.10265113582722307,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 8.721102979336672,
+        "z_min": -9.16831202003014,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.27997200279972,
+          0.27997200279972,
+          0.35996400359964,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.5182365929616723,
+          0.6060634802876133,
+          0.43788766868327067,
+          0.49857425262364763,
+          0.4072044538790104,
+          0.3829829744995469
+        ],
+        "spectrum_reason": null
+      },
+      "midpoint_unreg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 12.65792314400564,
+          "max_abs_err": 101.03580224373994,
+          "max_rel_err": 7.9820205174485555,
+          "drift_slope": 0.042029587533746825,
+          "osc_amplitude": 101.03580224373994,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 51.68127149878515,
+          "max_abs_err": 6.49704733063659,
+          "max_rel_err": 0.12571376713882346,
+          "drift_slope": 0.018486581410879537,
+          "osc_amplitude": 6.49704733063659,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 57.09135232464413,
+          "max_abs_err": 0.010306911149065456,
+          "max_rel_err": 0.00018053366629776542,
+          "drift_slope": 7.676588545382096e-05,
+          "osc_amplitude": 0.010306911149065456,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 8.264042784180193,
+        "z_min": -8.41676286993005,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.27997200279972,
+          0.27997200279972,
+          0.34996500349965,
+          0.43995600439956
+        ],
+        "peak_width": [
+          0.08999100089991002,
+          1.25987401259874,
+          0.009999000099989996,
+          0.06999300069992997,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.5253364232273163,
+          0.6498540726221829,
+          0.42439895282140094,
+          0.493017780777664,
+          0.28206880757293284,
+          0.3771514637524461
+        ],
+        "spectrum_reason": null,
+        "converged": true
+      },
+      "clutch_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 12.65792314400564,
+          "max_abs_err": 98.35397273047552,
+          "max_rel_err": 7.770150885854652,
+          "drift_slope": 0.01688405446521099,
+          "osc_amplitude": 98.35397273047552,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 51.68127149878515,
+          "max_abs_err": 8.198913749492093,
+          "max_rel_err": 0.15864380870901795,
+          "drift_slope": 0.032850762520270194,
+          "osc_amplitude": 8.198913749492093,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 57.09135232464413,
+          "max_abs_err": 0.025357024564094388,
+          "max_rel_err": 0.0004441482559373312,
+          "drift_slope": 1.2853003597695726e-06,
+          "osc_amplitude": 0.025357024564094388,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 6.086340371721169e-16,
+          "mean_rel_err": 1.5334176706413334e-16,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 8.802985956766074,
+        "z_min": -9.243532131385551,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.27997200279972,
+          0.27997200279972,
+          0.35996400359964,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.5178244789541612,
+          0.6184238372280626,
+          0.44845051689741766,
+          0.511292813505811,
+          0.40395233454998913,
+          0.379597717513526
+        ],
+        "spectrum_reason": null
+      },
+      "verlet_reg": {
+        "finite": true,
+        "steps": 10000,
+        "dt": 0.01,
+        "norm2": {
+          "val0": 12.65792314400564,
+          "max_abs_err": 98.35267209455688,
+          "max_rel_err": 7.770048133143654,
+          "drift_slope": 0.01687873312939616,
+          "osc_amplitude": 98.35267209455688,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 51.68127149878515,
+          "max_abs_err": 8.198718945327656,
+          "max_rel_err": 0.1586400393713297,
+          "drift_slope": 0.032853967058673446,
+          "osc_amplitude": 8.198718945327656,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 57.09135232464413,
+          "max_abs_err": 0.02566134038740131,
+          "max_rel_err": 0.0004494785872557498,
+          "drift_slope": 1.3031059974572622e-06,
+          "osc_amplitude": 0.02566134038740131,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": null,
+          "mean_rel_err": null,
+          "reason": "not a clutch integrator"
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 8.803420181470402,
+        "z_min": -9.243892798530444,
+        "peak_freq": [
+          0.42995700429957,
+          0.46995300469953,
+          0.27997200279972,
+          0.27997200279972,
+          0.35996400359964,
+          0.42995700429957
+        ],
+        "peak_width": [
+          0.009999000099989996,
+          0.009999000099989996,
+          0.00999900009999,
+          0.00999900009999,
+          0.009999000099989996,
+          0.009999000099989996
+        ],
+        "spectral_leak": [
+          0.5178243269156857,
+          0.6184264528570991,
+          0.448455212186045,
+          0.5112991109433651,
+          0.40395100095223135,
+          0.3795965228627416
+        ],
+        "spectrum_reason": null
+      },
+      "negative_control_dt10x": {
+        "finite": true,
+        "steps": 1000,
+        "dt": 0.1,
+        "norm2": {
+          "val0": 12.65792314400564,
+          "max_abs_err": 81.94737966977343,
+          "max_rel_err": 6.473998833574915,
+          "drift_slope": 0.09573734865745548,
+          "osc_amplitude": 81.94737966977343,
+          "reason": null
+        },
+        "energy_quad": {
+          "val0": 51.68127149878515,
+          "max_abs_err": 8.903357489999436,
+          "max_rel_err": 0.17227435068443941,
+          "drift_slope": 0.007571052429737805,
+          "osc_amplitude": 8.903357489999436,
+          "reason": null
+        },
+        "energy_full": {
+          "val0": 57.09135232464413,
+          "max_abs_err": 10.244787854851971,
+          "max_rel_err": 0.17944552787252321,
+          "drift_slope": 0.0041076396642229585,
+          "osc_amplitude": 10.244787854851971,
+          "reason": null
+        },
+        "clutch_step_norm": {
+          "max_rel_err": 5.65653745487267e-16,
+          "mean_rel_err": 9.590201878798467e-17,
+          "reason": null
+        },
+        "angular_momentum": {
+          "max_abs_err": null,
+          "reason": "K is not isotropic (no SO(2) rotational symmetry)"
+        },
+        "z_max": 7.979067724401958,
+        "z_min": -8.033000261609887,
+        "peak_freq": [
+          0.43956043956043955,
+          1.6783216783216783,
+          0.24975024975024976,
+          0.24975024975024976,
+          0.33966033966033965,
+          0.43956043956043955
+        ],
+        "peak_width": [
+          0.009990009990009985,
+          1.3386613386613386,
+          0.00999000999000999,
+          0.00999000999000999,
+          0.009990009990009985,
+          0.009990009990009985
+        ],
+        "spectral_leak": [
+          0.3704630622252415,
+          0.6606451947342886,
+          0.32116405632885325,
+          0.4235194344930753,
+          0.13177235683269584,
+          0.24470994858199446
+        ],
+        "spectrum_reason": null
+      },
+      "within_2x_verlet": true,
+      "unreg_stepping_failure": false,
+      "pos_pass": true,
+      "neg_fail": true
+    }
+  ],
+  "gates": {
+    "G4": {
+      "outcome": "INCONCLUSIVE",
+      "metric": "reg_max_rel_energy_err_within_2x_verlet",
+      "value": 0.0005770468234045761,
+      "substeps": 2,
+      "control": "main"
+    },
+    "G7_pos": {
+      "outcome": "PASS",
+      "metric": "pos_regularized_max_rel_energy_err",
+      "value": 0.0005770468234045761,
+      "threshold": 0.01,
+      "control": "positive"
+    },
+    "G7_neg": {
+      "outcome": "FAIL",
+      "metric": "neg_dt10x_failed_as_expected",
+      "value": 0.8,
+      "threshold": 1.0,
+      "control": "negative"
+    },
+    "G8": {
+      "outcome": "PASS",
+      "metric": "vendored_sha256_match",
+      "value": 1,
+      "control": "integrity"
+    }
+  },
+  "metrics_npz": "metrics.npz",
+  "metrics_npz_sha256": "7b20b8a7a072194301039cbfd88f2a0da2486a0704638d0421ae5b799504a0b8",
+  "elapsed_seconds": 155.69270944595337,
+  "settings_sha256": "20f9593cbfb267fb57b481eb96ae2e4dd996752206514661692387a1a7c108f9",
+  "script_sha256": "1dc7af04079598d65173f622a38df2c53c5c9cea329d63d5a8978b47e7e9a77c",
+  "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+  "imf_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+  "commit": "bf09cfbcd474b090d809ea351f54c3b163d53cb4",
+  "command": "harness.py --arm A3 --out runs/A3 --seeds 0-9"
+}

@@ -1,0 +1,7 @@
+{
+  "outcome": "FAIL",
+  "metric": "max_rel_norm2_err",
+  "value": 5.8461929787343956e-12,
+  "threshold": 1e-12,
+  "control": "main"
+}

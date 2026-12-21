@@ -1,0 +1,43 @@
+exetasis-peira-protocol-v2 | arm=A2 dim=6 (2n=12) seeds=0-9 dt=[0.01, 0.005, 0.0025] steps=10000
+settings_sha256 3ef7833790d25882ad4e9d79e8a3cb3be5860e61b8834db8008e398ef712d218
+script_sha256   1dc7af04079598d65173f622a38df2c53c5c9cea329d63d5a8978b47e7e9a77c
+vendored_sha256 9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd
+G8 vendored check: PASS
+  A2 dt=0.01 seed 0: clutch_E=3.087e-05 (slope=1.144e-07, norm_step=4.918e-16) | mid=1.817e-05 | verlet=4.585e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 1: clutch_E=2.019e-05 (slope=1.696e-07, norm_step=4.958e-16) | mid=1.249e-05 | verlet=3.632e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 2: clutch_E=5.483e-05 (slope=1.099e-06, norm_step=4.611e-16) | mid=2.804e-05 | verlet=7.177e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 3: clutch_E=2.768e-04 (slope=4.929e-06, norm_step=6.407e-16) | mid=1.448e-04 | verlet=2.918e-04 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 4: clutch_E=4.220e-05 (slope=8.539e-07, norm_step=4.637e-16) | mid=3.209e-05 | verlet=5.118e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 5: clutch_E=3.715e-05 (slope=2.043e-07, norm_step=5.654e-16) | mid=2.257e-05 | verlet=4.792e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 6: clutch_E=4.427e-05 (slope=7.773e-07, norm_step=5.286e-16) | mid=1.870e-05 | verlet=5.487e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 7: clutch_E=3.036e-05 (slope=1.680e-07, norm_step=5.636e-16) | mid=1.651e-05 | verlet=3.980e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 8: clutch_E=4.247e-05 (slope=1.296e-06, norm_step=4.943e-16) | mid=1.864e-05 | verlet=5.638e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.01 seed 9: clutch_E=8.169e-05 (slope=6.933e-07, norm_step=5.037e-16) | mid=4.755e-05 | verlet=9.253e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.005 seed 0: clutch_E=7.717e-06 (slope=4.450e-08, norm_step=5.450e-16) | mid=4.544e-06 | verlet=1.123e-05 | skew_norm=None skew_E=None | neg_euler=8.740e-01
+  A2 dt=0.005 seed 1: clutch_E=4.605e-06 (slope=1.287e-07, norm_step=5.024e-16) | mid=3.122e-06 | verlet=8.366e-06 | skew_norm=None skew_E=None | neg_euler=7.086e-01
+  A2 dt=0.005 seed 2: clutch_E=1.371e-05 (slope=7.654e-07, norm_step=4.485e-16) | mid=7.012e-06 | verlet=1.795e-05 | skew_norm=None skew_E=None | neg_euler=2.010e+00
+  A2 dt=0.005 seed 3: clutch_E=6.860e-05 (slope=2.055e-06, norm_step=7.009e-16) | mid=3.612e-05 | verlet=7.218e-05 | skew_norm=None skew_E=None | neg_euler=None
+  A2 dt=0.005 seed 4: clutch_E=1.055e-05 (slope=6.628e-07, norm_step=4.848e-16) | mid=8.025e-06 | verlet=1.235e-05 | skew_norm=None skew_E=None | neg_euler=2.827e+00
+  A2 dt=0.005 seed 5: clutch_E=9.259e-06 (slope=1.161e-07, norm_step=6.283e-16) | mid=5.643e-06 | verlet=1.165e-05 | skew_norm=None skew_E=None | neg_euler=1.365e+00
+  A2 dt=0.005 seed 6: clutch_E=1.106e-05 (slope=6.256e-07, norm_step=5.121e-16) | mid=4.328e-06 | verlet=1.371e-05 | skew_norm=None skew_E=None | neg_euler=2.408e+00
+  A2 dt=0.005 seed 7: clutch_E=7.310e-06 (slope=8.682e-08, norm_step=5.123e-16) | mid=3.705e-06 | verlet=9.331e-06 | skew_norm=None skew_E=None | neg_euler=9.985e-01
+  A2 dt=0.005 seed 8: clutch_E=1.062e-05 (slope=1.143e-06, norm_step=5.538e-16) | mid=4.661e-06 | verlet=1.409e-05 | skew_norm=None skew_E=None | neg_euler=1.703e+00
+  A2 dt=0.005 seed 9: clutch_E=2.042e-05 (slope=5.948e-07, norm_step=5.025e-16) | mid=1.189e-05 | verlet=2.314e-05 | skew_norm=None skew_E=None | neg_euler=8.069e+00
+  A2 dt=0.0025 seed 0: clutch_E=1.834e-06 (slope=1.878e-08, norm_step=5.417e-16) | mid=1.136e-06 | verlet=2.738e-06 | skew_norm=None skew_E=None | neg_euler=1.507e-01
+  A2 dt=0.0025 seed 1: clutch_E=1.151e-06 (slope=9.032e-08, norm_step=5.663e-16) | mid=7.805e-07 | verlet=2.091e-06 | skew_norm=None skew_E=None | neg_euler=1.258e-01
+  A2 dt=0.0025 seed 2: clutch_E=2.910e-06 (slope=2.726e-07, norm_step=5.391e-16) | mid=1.324e-06 | verlet=3.931e-06 | skew_norm=None skew_E=None | neg_euler=2.348e-01
+  A2 dt=0.0025 seed 3: clutch_E=1.702e-05 (slope=9.795e-07, norm_step=6.221e-16) | mid=9.032e-06 | verlet=1.798e-05 | skew_norm=None skew_E=None | neg_euler=1.460e+00
+  A2 dt=0.0025 seed 4: clutch_E=2.638e-06 (slope=2.816e-07, norm_step=5.947e-16) | mid=1.795e-06 | verlet=3.087e-06 | skew_norm=None skew_E=None | neg_euler=2.839e-01
+  A2 dt=0.0025 seed 5: clutch_E=2.252e-06 (slope=7.760e-08, norm_step=4.958e-16) | mid=1.411e-06 | verlet=2.913e-06 | skew_norm=None skew_E=None | neg_euler=1.962e-01
+  A2 dt=0.0025 seed 6: clutch_E=2.766e-06 (slope=3.247e-07, norm_step=5.445e-16) | mid=1.082e-06 | verlet=3.428e-06 | skew_norm=None skew_E=None | neg_euler=2.587e-01
+  A2 dt=0.0025 seed 7: clutch_E=1.730e-06 (slope=4.860e-08, norm_step=5.246e-16) | mid=9.264e-07 | verlet=2.302e-06 | skew_norm=None skew_E=None | neg_euler=1.632e-01
+  A2 dt=0.0025 seed 8: clutch_E=2.655e-06 (slope=8.370e-07, norm_step=5.404e-16) | mid=1.165e-06 | verlet=3.524e-06 | skew_norm=None skew_E=None | neg_euler=2.259e-01
+  A2 dt=0.0025 seed 9: clutch_E=5.098e-06 (slope=4.051e-07, norm_step=4.604e-16) | mid=2.961e-06 | verlet=5.784e-06 | skew_norm=None skew_E=None | neg_euler=3.718e-01
+results.json sha256: 31093b6c46f2798faa30f35269ad90444749ae1fb1beb31314659603f32f5637
+  gate G2     : FAIL (clutch_step_norm_max_rel_err_and_energy_bounded=6.407342407766263e-16)
+  gate G3     : PASS (order_estimate=2.0322340857577066)
+  gate G7_pos : PASS (pos_verlet_bounded_fraction=1.0)
+  gate G7_neg : PASS (neg_euler_failed_as_expected=1.0)
+  gate G7_skew_ctrl: PASS (non_hamiltonian_skew_energy_failed_as_expected=1.0)
+  gate G8     : PASS (vendored_sha256_match=1)
+elapsed: 196.57s

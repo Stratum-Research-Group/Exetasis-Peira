@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "pos_max_rel_norm2_err",
+  "value": 5.590764542839443e-16,
+  "threshold": 1e-12,
+  "control": "positive"
+}

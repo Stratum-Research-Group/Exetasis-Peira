@@ -1,0 +1,54 @@
+{
+  "arm": "A4",
+  "status": "BLOCKED",
+  "cuda_available": true,
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "contract": "imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)",
+  "kernel_resolved": false,
+  "resolution_error": "ModuleNotFoundError(\"No module named 'imf.cuda_clutch_op'\")",
+  "positive_control_numpy_vs_numpy": {
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "negative_control_flipped_dt": {
+    "max_abs_diff": 0.0711294817865471,
+    "failed_as_expected": true
+  },
+  "gates": {
+    "G5": {
+      "outcome": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "metric": "max_abs_diff_kernel_vs_numpy",
+      "value": null,
+      "reason": "ModuleNotFoundError(\"No module named 'imf.cuda_clutch_op'\")",
+      "control": "main"
+    },
+    "G7_pos": {
+      "outcome": "PASS",
+      "metric": "pos_numpy_vs_numpy_max_abs_diff",
+      "value": 0.0,
+      "threshold": 1e-10,
+      "control": "positive"
+    },
+    "G7_neg": {
+      "outcome": "PASS",
+      "metric": "neg_flipped_dt_max_abs_diff",
+      "value": 0.0711294817865471,
+      "threshold": 1e-10,
+      "control": "negative"
+    },
+    "G8": {
+      "outcome": "PASS",
+      "metric": "vendored_sha256_match",
+      "value": 1,
+      "control": "integrity"
+    }
+  },
+  "elapsed_seconds": 0.03882622718811035,
+  "settings_sha256": "e984582c3a86e9994246296516003026719b4b0ed9079a19ba9bff62a0021d4a",
+  "script_sha256": "1dc7af04079598d65173f622a38df2c53c5c9cea329d63d5a8978b47e7e9a77c",
+  "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+  "imf_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+  "commit": "bf09cfbcd474b090d809ea351f54c3b163d53cb4",
+  "command": "harness.py --arm A4 --out runs/A4 --seeds 0-9 --backend gpu"
+}

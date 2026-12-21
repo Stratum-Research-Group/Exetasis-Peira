@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "neg_euler_failed_as_expected",
+  "value": 1.0,
+  "threshold": 1.0,
+  "control": "negative"
+}

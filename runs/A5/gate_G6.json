@@ -1,0 +1,8 @@
+{
+  "outcome": "PASS",
+  "metric": "grid_cells_completed_with_hash",
+  "value": 100,
+  "expected": 100,
+  "boundary_n_points": 0,
+  "control": "main"
+}

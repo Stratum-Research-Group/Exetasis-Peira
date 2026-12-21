@@ -1,0 +1,15 @@
+{
+  "outcome": "PASS",
+  "metric": "order_estimate",
+  "value": 2.0322340857577066,
+  "std": 0.0378525340964435,
+  "expected_range": [
+    1.5,
+    2.5
+  ],
+  "is_palindromic": true,
+  "reversibility_err": 5.3241124243505296e-20,
+  "direct_symplectic_form_err": 2.220446049250313e-16,
+  "note": "order 2 is necessary, not sufficient for symplecticity (Sanz-Serna 1992); conditioned on time symmetry (Iserles 2001)",
+  "control": "main"
+}
