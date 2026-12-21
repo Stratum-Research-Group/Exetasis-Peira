@@ -62,6 +62,19 @@ which the clutch keeps its invariant, the region where it degrades gracefully, a
 between them. This arm is the point of the project, and it is the one whose result is worth
 publishing.
 
+## Controls
+
+Every arm runs a positive control that must pass and a negative control that must fail. If a
+negative control passes, that arm is inconclusive and the harness is at fault, because a test
+that cannot fail is not a test.
+
+## The code under test
+
+The clutch is vendored into `vendor/` at a stated IMF commit, with its hash in
+`vendor/VENDORED.json`. Nothing imports from an IMF checkout at run time, so a result belongs to
+a hash rather than to whatever was on disk that evening. When the clutch changes, the copy is
+updated deliberately and every arm is re-run.
+
 ## Gates
 
 | Gate | Arm | Pass condition |
@@ -72,6 +85,8 @@ publishing.
 | G4 | A3 | Bounded oscillation with regularization. Without regularization the arm records a stepping failure, not a clutch failure |
 | G5 | A4 | Kernel matches numpy to the stated tolerance on identical inputs |
 | G6 | A5 | The boundary map is complete over the stated grid, with no point recorded as a pass without its artifact hash |
+| G7 | all | Every positive control passes and every negative control fails |
+| G8 | all | The vendored clutch matches its recorded hash |
 
 A gate that cannot be evaluated is recorded as inconclusive, never as a pass.
 
@@ -85,6 +100,11 @@ A gate that cannot be evaluated is recorded as inconclusive, never as a pass.
 - No number from this harness is quotable without its hash.
 
 ## What this will and will not establish
+
+Metrics captured every step: the joint norm, the quadratic and full energy, per-mode positions,
+momenta and energies, the power spectrum of each mode with its peak and leakage, angular
+momentum where the symmetry holds, and the envelope. Derived per arm: drift slope, oscillation
+amplitude and the measured order.
 
 It will establish whether the clutch preserves what it claims to preserve under nonlinear flow,
 whether it degrades gracefully near degeneracy, and whether a GPU implementation reproduces the
