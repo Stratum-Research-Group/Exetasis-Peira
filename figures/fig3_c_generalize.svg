@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340">
+<title>Generalization of C = med_E / (dt*sqrt(kappa))^2 across lambda and n</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1f2937; }
+  .title { font-size: 15px; font-weight: 600; }
+  .label { font-size: 12px; }
+  .tick  { font-size: 11px; fill: #4b5563; }
+  .grid  { stroke: #e5e7eb; stroke-width: 1; }
+  .axis  { stroke: #374151; stroke-width: 1.2; fill: none; }
+  .legend { font-size: 11px; }
+</style>
+<text x="380.0" y="26" text-anchor="middle" class="title">Coefficient C = med_E / (dt·√κ)² Across λ and n (dt·√κ = 0.25, T = 10, 30 seeds)</text>
+<line x1="62" y1="280.0" x2="362" y2="280.0" class="grid"/>
+<text x="56" y="284.0" text-anchor="end" class="tick">0.00</text>
+<line x1="62" y1="223.0" x2="362" y2="223.0" class="grid"/>
+<text x="56" y="227.0" text-anchor="end" class="tick">0.07</text>
+<line x1="62" y1="166.0" x2="362" y2="166.0" class="grid"/>
+<text x="56" y="170.0" text-anchor="end" class="tick">0.15</text>
+<line x1="62" y1="109.0" x2="362" y2="109.0" class="grid"/>
+<text x="56" y="113.0" text-anchor="end" class="tick">0.22</text>
+<line x1="62" y1="52.0" x2="362" y2="52.0" class="grid"/>
+<text x="56" y="56.0" text-anchor="end" class="tick">0.30</text>
+<line x1="99.5" y1="156.9" x2="99.5" y2="107.6" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="99.5" cy="130.4" r="4.5" fill="#2563eb"/>
+<text x="99.5" y="298" text-anchor="middle" class="tick">0</text>
+<line x1="174.5" y1="208.6" x2="174.5" y2="111.2" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="174.5" cy="161.8" r="4.5" fill="#2563eb"/>
+<text x="174.5" y="298" text-anchor="middle" class="tick">0.1</text>
+<line x1="249.5" y1="186.8" x2="249.5" y2="141.9" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="249.5" cy="165.1" r="4.5" fill="#2563eb"/>
+<text x="249.5" y="298" text-anchor="middle" class="tick">1</text>
+<line x1="324.5" y1="183.0" x2="324.5" y2="112.7" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="324.5" cy="153.5" r="4.5" fill="#2563eb"/>
+<text x="324.5" y="298" text-anchor="middle" class="tick">10</text>
+<rect x="62" y="52" width="300" height="228" class="axis"/>
+<text x="212.0" y="322" text-anchor="middle" class="label">Quartic coupling λ (fixed n = 6)</text>
+<line x1="430" y1="280.0" x2="730" y2="280.0" class="grid"/>
+<text x="424" y="284.0" text-anchor="end" class="tick">0.00</text>
+<line x1="430" y1="223.0" x2="730" y2="223.0" class="grid"/>
+<text x="424" y="227.0" text-anchor="end" class="tick">0.07</text>
+<line x1="430" y1="166.0" x2="730" y2="166.0" class="grid"/>
+<text x="424" y="170.0" text-anchor="end" class="tick">0.15</text>
+<line x1="430" y1="109.0" x2="730" y2="109.0" class="grid"/>
+<text x="424" y="113.0" text-anchor="end" class="tick">0.22</text>
+<line x1="430" y1="52.0" x2="730" y2="52.0" class="grid"/>
+<text x="424" y="56.0" text-anchor="end" class="tick">0.30</text>
+<line x1="460.0" y1="279.9" x2="460.0" y2="279.7" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="460.0" cy="279.8" r="4.5" fill="#2563eb"/>
+<text x="460.0" y="298" text-anchor="middle" class="tick">2</text>
+<line x1="520.0" y1="137.0" x2="520.0" y2="94.2" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="520.0" cy="98.4" r="4.5" fill="#2563eb"/>
+<text x="520.0" y="298" text-anchor="middle" class="tick">4</text>
+<line x1="580.0" y1="186.8" x2="580.0" y2="141.9" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="580.0" cy="165.1" r="4.5" fill="#2563eb"/>
+<text x="580.0" y="298" text-anchor="middle" class="tick">6</text>
+<line x1="640.0" y1="179.6" x2="640.0" y2="140.9" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="640.0" cy="158.5" r="4.5" fill="#2563eb"/>
+<text x="640.0" y="298" text-anchor="middle" class="tick">8</text>
+<line x1="700.0" y1="199.3" x2="700.0" y2="148.4" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="700.0" cy="169.9" r="4.5" fill="#2563eb"/>
+<text x="700.0" y="298" text-anchor="middle" class="tick">12</text>
+<rect x="430" y="52" width="300" height="228" class="axis"/>
+<text x="580.0" y="322" text-anchor="middle" class="label">Oscillator count n (fixed λ = 1.0)</text>
+<text x="18" y="166" text-anchor="middle" transform="rotate(-90 18 166)" class="label">C = med_E / (dt·√κ)²</text>
+</svg>

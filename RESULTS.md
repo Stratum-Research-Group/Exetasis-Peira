@@ -71,7 +71,39 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 
 ## Open Gate
 
-- **A4 / G5:** **BLOCKED** (`INCONCLUSIVE`, exit code `4`). Requires `imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)`, which does not exist yet in `vendor/` or IMF.
+- **A4 / G5 (upstream IMF):** **BLOCKED** (`INCONCLUSIVE`, exit code `4`). Requires `imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)`, which does not exist yet in `vendor/` or IMF.
+- **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`):** **PASS** (standalone LU-per-step reference, `vendor/` untouched):
+  - Single-step parity (`batch=256`, `D=12`, float64): **`4.441e-16`** (`1.776e-15` skew), `tol = 1e-10`
+  - 1,000-step multi-step parity (`batch=10`): **`3.331e-14`**, conditioning-aware budget `2.220e-12`, GPU norm drift `4.166e-14`
+  - Controls: `G7_pos = 0.0` (**PASS**), `G7_neg = 0.0711` (**PASS**)
+  - Source: `runs_v3/A4_gpu_ref/results.json` (`54f390f87fec5e0b07b011356f8001d343c7bcf2921bcb2f8129c181cd11abeb`)
+
+---
+
+## Generalization of `C` Across `λ` and `n` (`a5_c_generalize.py`)
+
+Fixed `dt·√κ = 0.25`, `κ = 1e3`, `gap = 1e-6`, `T = 10.0`, 30 seeds per point (`runs_v3/A5_c_generalize/results.json`, `17b1fa4767d75b54f11cf013eddc62931476638fe512f56be706f2a5653ee6ae`):
+
+- **`λ` sweep (fixed `n = 6`):** `λ = 0.0 → C = 0.1969 [0.1619, 0.2268]`, `λ = 0.1 → 0.1556 [0.0939, 0.2221]`, `λ = 1.0 → 0.1511 [0.1226, 0.1817]`, `λ = 10.0 → 0.1665 [0.1276, 0.2201]`. **`C` is invariant to `λ` (including pure harmonic `λ = 0`)** — it comes from the harmonic stiffness splitting, not the quartic term.
+- **`n` sweep (fixed `λ = 1.0`):** `n = 4 → C = 0.2390 [0.1881, 0.2445]`, `n = 6 → 0.1511 [0.1226, 0.1817]`, `n = 8 → 0.1598 [0.1321, 0.1830]`, `n = 12 → 0.1449 [0.1061, 0.1732]`.
+  - **Flagged quirk (`n = 2`):** `C = 0.0003 [0.0002, 0.0004]` because `build_K_stiff_gap(2, 1000, 1e-6)` pins the only two eigenvalues to `[1.0, 1.0 + 1e-6]`, overwriting the high eigenvalue so `κ ≈ 1` (not `1000`). Excluded from `C` comparison.
+
+---
+
+## Arm A6 — `n`-Body Regime Map (`a6_nbody.py`)
+
+Closes the README / prior-art-matrix open item 8 scope gap: `n ∈ {2, 4, 8, 16}`, `λ ∈ {0.01, 0.1, 1.0, 10.0}`, `T = 10.0`, `dt = 0.01`, seeds `0–9` (`runs_v3/A6_nbody/results.json`, `683e69b789488eb581e044b88ec3607c57247299087c07d44380bff91f93075d`):
+
+- **`16/16` cells PASS**, `160/160` positive controls (Verlet) passed, `160/160` negative controls (Euler) failed as expected.
+- Clutch median energy error sat strictly below Verlet in every cell (`2.025e-06` vs `7.570e-06` at `n = 16, λ = 0.01`; `6.753e-04` vs `6.902e-04` at `n = 16, λ = 10.0`).
+
+---
+
+## Figures (`make_figures.py`)
+
+- `figures/fig1_deconfound.svg` — Pass fraction vs `dt·√κ` at fixed `κ = 1e3` and `1e4` (`T = 10`, seeds `0–9`).
+- `figures/fig2_t_exponent.svg` — `med_E(T)` vs `T` log-log with 95% bootstrap CIs, WLS `α = 0.0132 ± 0.0156`, and `T^0.5` reference.
+- `figures/fig3_c_generalize.svg` — `C = med_E / (dt·√κ)²` across `λ` and `n`.
 
 ---
 

@@ -8,7 +8,7 @@ that happens to shadow the truth for a while, and it cannot tell a stepping arte
 defect in the construction. So this harness tests invariants, scaling and shadowing, and it
 records enough provenance that any number it produces can be re-derived by someone else.
 
-Nothing here is a result yet. The repository holds the protocol and the gates.
+Current validation results, ruled-out explanations, figures, and SHA-256 traceability are recorded in [RESULTS.md](RESULTS.md) and `figures/`. The v2 protocol (`exetasis-peira-protocol-v2.txt`, `runs/`) is preserved unmodified alongside v3 (`exetasis-peira-protocol-v3.txt`, `runs_v3/`).
 
 ## Two things this does
 

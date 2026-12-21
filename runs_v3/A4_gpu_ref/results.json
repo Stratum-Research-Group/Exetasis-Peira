@@ -1,0 +1,42 @@
+{
+  "protocol": "exetasis-peira-protocol-v3-a4-gpu-ref",
+  "implementation": "cuda_cayley_ref.fused_cayley_solve_batched (reference LU, NOT upstream imf.cuda_clutch_op)",
+  "upstream_imf_gate_G5_status": "BLOCKED (imf.cuda_clutch_op absent in vendor/VENDORED.json)",
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "dtype": "float64",
+  "dt": 0.01,
+  "dim_state": 12,
+  "cond_lhs_unit": 1.0000000000000002,
+  "single_step": {
+    "batch": 256,
+    "max_abs_diff": 4.440892098500626e-16,
+    "max_abs_diff_skew": 1.7763568394002505e-15,
+    "tol": 1e-10,
+    "pass": true
+  },
+  "multi_step": {
+    "batch": 10,
+    "steps": 1000,
+    "max_abs_diff": 3.3306690738754696e-14,
+    "tol": 1e-10,
+    "conditioning_aware_budget": 2.2204460492503135e-12,
+    "max_rel_norm_drift_gpu": 4.16614916989053e-14,
+    "pass": true
+  },
+  "controls": {
+    "G7_pos_numpy_vs_numpy": {
+      "max_abs_diff": 0.0,
+      "pass": true
+    },
+    "G7_neg_flipped_dt": {
+      "max_abs_diff": 0.0711294817865471,
+      "failed_as_expected": true
+    }
+  },
+  "reference_parity_pass": true,
+  "elapsed_seconds": 1.405412197113037,
+  "script_sha256": "ced9533639dec9e97e4984188ff46e2857d8d96629c55b4e030f8bf09ffd8b8b",
+  "kernel_ref_sha256": "93a0f1089e9ea3a9caa671112d0524abc09bb801e9eb426967752a7efabd0bee",
+  "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+  "commit": "9f2d0674ed595919972ab3a72ae016f2f718eb17"
+}
