@@ -1,59 +1,199 @@
 {
-  "protocol": "exetasis-peira-protocol-v3-a4-gpu-ref",
+  "protocol": "exetasis-peira-protocol-v3-a4-gpu-ref-option-b",
+  "precision_decision": "Option B: float64 (double) path required for stiff regime certification",
   "implementation": "cuda_cayley_ref.fused_cayley_solve_batched (reference LU, NOT upstream imf.cuda_clutch_op)",
-  "upstream_imf_gate_G5_status": "BLOCKED (imf.cuda_clutch_op absent in vendor/VENDORED.json)",
+  "upstream_imf_gate_G5_status": "BLOCKED (csrc/fused_cayley_inverter.cu lives in Stratum-Research-Group/imf, absent from vendor/)",
   "device": "NVIDIA GeForce RTX 5060 Ti",
   "dtype": "float64",
   "dt": 0.01,
   "dim_state": 12,
-  "cond_lhs_unit": 1.0000000000000002,
-  "single_step": {
-    "batch": 256,
-    "max_abs_diff": 4.440892098500626e-16,
-    "max_abs_diff_skew": 1.7763568394002505e-15,
-    "tol": 1e-10,
-    "pass": true
-  },
-  "multi_step": {
-    "batch": 10,
-    "steps": 1000,
-    "max_abs_diff": 3.3306690738754696e-14,
-    "tol": 1e-10,
-    "conditioning_aware_budget": 2.2204460492503135e-12,
-    "max_rel_norm_drift_gpu": 4.16614916989053e-14,
-    "pass": true
-  },
-  "controls": {
-    "G7_pos_residual": {
-      "max_abs_diff": 0.0,
-      "tol": 1e-12,
+  "cases": [
+    {
+      "name": "unit_J",
+      "is_skew": true,
+      "cond_lhs": 1.0000000000000002,
+      "single_step": {
+        "batch": 256,
+        "max_abs_diff": 4.440892098500626e-16,
+        "tol": 1e-10,
+        "pass": true
+      },
+      "multi_step": {
+        "batch": 10,
+        "steps": 1000,
+        "max_abs_diff": 3.3306690738754696e-14,
+        "conditioning_aware_budget": 2.2204460492503135e-12,
+        "applied_tol": 2.2204460492503135e-12,
+        "pass": true
+      },
+      "controls": {
+        "G7_pos_residual": {
+          "max_abs_diff": 0.0,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_orthogonality": {
+          "max_abs_diff": 5.3241124243505296e-20,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_series": {
+          "max_abs_diff": 0.0,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_sensitivity_1e8": {
+          "residual": 1.0050000165406914e-08,
+          "orthogonality": 2.0198996475429e-08,
+          "pass": true
+        },
+        "G7_neg_flipped_dt": {
+          "max_abs_diff": 0.0711294817865471,
+          "failed_as_expected": true
+        }
+      },
       "pass": true
     },
-    "G7_pos_orthogonality": {
-      "max_abs_diff": 5.3241124243505296e-20,
-      "tol": 1e-12,
+    {
+      "name": "stiff_1e3",
+      "is_skew": false,
+      "cond_lhs": 26.303470007236704,
+      "single_step": {
+        "batch": 256,
+        "max_abs_diff": 5.329070518200751e-15,
+        "tol": 1e-10,
+        "pass": true
+      },
+      "multi_step": {
+        "batch": 10,
+        "steps": 1000,
+        "max_abs_diff": 1.3855583347321954e-12,
+        "conditioning_aware_budget": 5.840543605914284e-11,
+        "applied_tol": 5.840543605914284e-11,
+        "pass": true
+      },
+      "controls": {
+        "G7_pos_residual": {
+          "max_abs_diff": 4.440892098500626e-16,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_symplecticity": {
+          "max_abs_diff": 8.587436890156054e-16,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_series": {
+          "max_abs_diff": 4.440892098500626e-16,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_sensitivity_1e8": {
+          "residual": 3.755775590530419e-08,
+          "symplecticity": 8.14268572228225e-08,
+          "pass": true
+        },
+        "G7_neg_flipped_dt": {
+          "max_abs_diff": 36.150199843843446,
+          "failed_as_expected": true
+        }
+      },
       "pass": true
     },
-    "G7_pos_series": {
-      "max_abs_diff": 0.0,
-      "tol": 1e-12,
+    {
+      "name": "stiff_1e4",
+      "is_skew": false,
+      "cond_lhs": 2001.599520399559,
+      "single_step": {
+        "batch": 256,
+        "max_abs_diff": 2.842170943040401e-14,
+        "tol": 1e-10,
+        "pass": true
+      },
+      "multi_step": {
+        "batch": 10,
+        "steps": 1000,
+        "max_abs_diff": 3.424815986363683e-12,
+        "conditioning_aware_budget": 4.444443747252522e-09,
+        "applied_tol": 4.444443747252522e-09,
+        "pass": true
+      },
+      "controls": {
+        "G7_pos_residual": {
+          "max_abs_diff": 3.552713678800501e-15,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_symplecticity": {
+          "max_abs_diff": 3.570603911107994e-15,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_series": {
+          "max_abs_diff": 1.4210854715202004e-14,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_sensitivity_1e8": {
+          "residual": 2.7729757334782335e-07,
+          "symplecticity": 6.780989606841383e-07,
+          "pass": true
+        },
+        "G7_neg_flipped_dt": {
+          "max_abs_diff": 294.18559252230136,
+          "failed_as_expected": true
+        }
+      },
       "pass": true
     },
-    "G7_pos_sensitivity_1e8": {
-      "residual": 1.0050000165406914e-08,
-      "orthogonality": 2.0198996475429e-08,
+    {
+      "name": "stiff_1e5_g1e8",
+      "is_skew": false,
+      "cond_lhs": 71429.14285028451,
+      "single_step": {
+        "batch": 256,
+        "max_abs_diff": 2.8421709430404007e-13,
+        "tol": 1e-10,
+        "pass": true
+      },
+      "multi_step": {
+        "batch": 10,
+        "steps": 1000,
+        "max_abs_diff": 2.1586288312391844e-11,
+        "conditioning_aware_budget": 1.586045580432505e-07,
+        "applied_tol": 1.586045580432505e-07,
+        "pass": true
+      },
+      "controls": {
+        "G7_pos_residual": {
+          "max_abs_diff": 2.842170943040401e-14,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_symplecticity": {
+          "max_abs_diff": 5.17435934279769e-14,
+          "tol": 1e-12,
+          "pass": true
+        },
+        "G7_pos_series": null,
+        "G7_pos_sensitivity_1e8": {
+          "residual": 2.644355532765985e-06,
+          "symplecticity": 2.392009190179149e-06,
+          "pass": true
+        },
+        "G7_neg_flipped_dt": {
+          "max_abs_diff": 1070.9560262427283,
+          "failed_as_expected": true
+        }
+      },
       "pass": true
-    },
-    "G7_neg_flipped_dt": {
-      "max_abs_diff": 0.0711294817865471,
-      "failed_as_expected": true
     }
-  },
+  ],
   "reference_parity_pass": true,
-  "elapsed_seconds": 2.4716410636901855,
-  "script_sha256": "894350673cf38ddc824ea692523e04356bb6a6e7b8f06ed613cfce930f4f802c",
+  "elapsed_seconds": 2.3904671669006348,
+  "script_sha256": "c2e3e2b3fa32098d106552ab2bbd59f18fd7fa7fb93fa7cb3fc61de542dce6cd",
   "kernel_ref_sha256": "93a0f1089e9ea3a9caa671112d0524abc09bb801e9eb426967752a7efabd0bee",
   "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
-  "commit_parent": "5d494df8bb3d963adba37ea321165277c0a7dbb0",
+  "commit_parent": "3ba486f665fe95f5f80fe5a0604f55dba4299aac",
   "provenance_note": "hash is the parent commit; this artifact is committed in the following commit"
 }

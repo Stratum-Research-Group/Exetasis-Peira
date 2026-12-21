@@ -73,12 +73,13 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 
 ## Open Gate
 
-- **A4 / G5 (upstream IMF):** **BLOCKED** (`INCONCLUSIVE`, exit code `4`). Requires `imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)`, which does not exist yet in `vendor/` or IMF.
-- **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`):** **PASS for a torch-float64-versus-numpy-float64 check only.** This does **not** exercise the fused 8x8 float32 kernel in `csrc/fused_cayley_inverter.cu`, and upstream `G5` remains **BLOCKED**. Conditioning is benign by construction (`cond_lhs = 1.0000000000000002`, unit `omega`, `DIM = 6`), so no claim is made about float32 precision or about `κ ≈ 1e5`:
-  - Single-step parity (`batch=256`, `D=12`, float64): **`4.441e-16`** (`1.776e-15` skew), `tol = 1e-10`
-  - 1,000-step multi-step parity (`batch=10`): **`3.331e-14`**, conditioning-aware budget `2.220e-12`, GPU norm drift `4.166e-14`
-  - Controls: `G7_neg = 0.0711` (**PASS**, live control). `G7_pos` checks the defining equation `(I - X)C = (I + X)`, orthogonality `CᵀC = I`, and a 40-term series, all at `tol = 1e-12`, and asserts each rejects a `1e-8` perturbation of `C` (`residual 0.0`, `orthogonality 5.32e-20`, `series 0.0`, perturbation `1.005e-08`, **PASS**). The earlier form solved the same system as `cayley_np()` itself and could not fail.
-  - Source: `runs_v3/A4_gpu_ref/results.json` (`c6f9c4d7ab01bf8d89cc6de496a1e4cfb74bd0e6f36c9b0c19f9c20053564e95`)
+- **A4 / G5 (upstream IMF):** **BLOCKED** (`INCONCLUSIVE`, exit code `4`). Precision decision: **Option B (float64/double path required)** so the gate certifies the stiff regime tested by A3/A5 (`κ = 1e5, gap = 1e-8`, `cond_lhs(Omega_K) = 7.143e4`). `csrc/fused_cayley_inverter.cu` lives in `Stratum-Research-Group/imf` and is not yet vendored here; if throughput is ever needed, use iterative refinement on a float32 factor with a float64 residual rather than weakening A4 to float32-only.
+- **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`, float64 vs numpy float64):** **PASS across all four stiffness cases (`unit_J` through `κ = 1e5, gap = 1e-8`)**, each with live `G7_pos` (residual, orthogonality/symplecticity, 120-term series where `ρ(X) < 0.9`, and `1e-8` perturbation sensitivity) and `G7_neg` (flipped `-dt`) controls:
+  - `unit_J` (`cond_lhs = 1.000e+00`): 1-step `4.441e-16`, 1,000-step `3.331e-14` (budget `2.220e-12`) — **PASS**
+  - `stiff_1e3` (`κ=1e3, gap=1e-6`, `cond_lhs = 2.630e+01`): 1-step `5.329e-15`, 1,000-step `1.386e-12` (budget `5.841e-11`) — **PASS**
+  - `stiff_1e4` (`κ=1e4, gap=1e-6`, `cond_lhs = 2.002e+03`): 1-step `2.842e-14`, 1,000-step `3.425e-12` (budget `4.444e-09`) — **PASS**
+  - `stiff_1e5_g1e8` (`κ=1e5, gap=1e-8`, `cond_lhs = 7.143e+04`): 1-step `2.842e-13`, 1,000-step `2.159e-11` (budget `1.586e-07`) — **PASS**
+  - Source: `runs_v3/A4_gpu_ref/results.json` (`b6cf6a0107c4a3c522f316f266d23f9acd643e814c03ca9b8ffeeaba8227dd50`)
 
 ---
 
