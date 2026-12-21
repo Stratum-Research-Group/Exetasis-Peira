@@ -197,11 +197,11 @@ boundary map is published, because the map's caption depends on them.
 | **2** | Direct symplectic 2-form `||MᵀJM − J||` (Sanz-Serna 1992) | **Closed** | `5.324e-20` linear (`A1`), `2.220e-16` nonlinear Jacobian (`A2` unit), `0.00232` on generic skew control (`runs_v3/A1`, `runs_v3/A2`). |
 | **3** | A1 orthogonality vs symplecticity (Iserles et al. 2000) | **Closed** | Both `||MᵀM − I||` and `||MᵀJM − J||` reported separately in `A1`/`A2`. |
 | **4** | Independent A2 comparison (Dieci et al. 1994) | **Closed** | Noted in `A1`; `A2` runs quartic term comparing clutch vs implicit midpoint vs Verlet vs non-Hamiltonian skew control (`runs_v3/A2`). |
-| **5** | Long-horizon G2 vs exponential time scale (Benettin & Giorgilli 1994; Hairer & Lubich 1997) | **Open** | `A2` runs `T = 100` (`N = 10,000`); `a5_t_exponent.py` constrains `α ≤ 0.044` (95% rescaled) over `T ∈ [1, 100]`, not yet tested at `T = 1,000–10,000`. |
+| **5** | Long-horizon G2 vs exponential time scale (Benettin & Giorgilli 1994; Hairer & Lubich 1997) | **Closed** | `a2_long_horizon.py` at `dt = 0.05`: `T = 1,000` (`N = 20,000`, seeds `0–9`) holds `R = 0.968–1.062`, `norm_step <= 6.73e-16`, `symp <= 3.33e-16`, Euler fails `10/10`; deep probe `T = 5,000` (`N = 100,000`, seed `0`) holds `clutch_E = 8.767e-04`, `R = 1.008`, `norm_step = 5.85e-16` (`runs_v3/A2_long_horizon`). |
 | **6** | G4 regularization declared (Preto & Tremaine 1999) | **Closed** | `uniform_fixed_substepping_from_max_eigenvalue_of_K` (`n_sub = 13` at `κ = 1e5`), explicitly noted as not a potential-only adaptive step (`runs_v3/A3`). |
 | **7** | Conditioning axis + A4 per-step check (Higham 2002) | **Closed** | 12-row `cond(I − dt/2·Ω_K)` table + fixed-`κ` `dt` sweep (`a5_deconfound.py`, `RESULTS.md`); A4 single-step and 1,000-step parity PASS on compiled `sm_120` `float64` CUDA kernel (`runs_v3/A4_pass`, `runs_v3/A4_cuda_d`). |
 | **8** | `n`-body arm (Aarseth 2003) | **Closed** | `a6_nbody.py` (`16/16` cells PASS across `n ∈ {2,4,8,16}`, `λ ∈ {0.01,0.1,1,10}`, `runs_v3/A6_nbody`). |
-| **9** | Eigenvalue `-1` pole proximity on `Ω_K` (Helfrich, Willmott & Ye 2017) | **Open** | `min |eig(Cay(Ω_K, dt)) + 1| = 1.069` recorded at `κ = 1e5, dt = 0.01`; not yet swept into the `dt·ω → ∞` regime where eigenvalues approach `-1`. |
+| **9** | Eigenvalue `-1` pole proximity on `Ω_K` (Helfrich, Willmott & Ye 2017) | **Closed** | `a5_pole_sweep.py` drives `dt·√κ` from `0.5` to `200.0` (`κ = 1e3, 1e5`): even at `min |eig + 1| = 1.9999e-02` and `cond(I − dt/2·Ω_K) = 9.999e+04`, the compiled `sm_120` `float64` CUDA kernel holds `res_def = 1.82e-12`, `res_symp = 1.48e-12`, 1-step parity `8.08e-12` (`runs_v3/A5_pole_sweep`). |
 
 ## What is closed
 

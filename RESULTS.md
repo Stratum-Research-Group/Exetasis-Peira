@@ -124,6 +124,21 @@ Closes the README / prior-art-matrix open item 8 scope gap: `n ∈ {2, 4, 8, 16}
 
 ---
 
+## Long-Horizon A2 & Eigenvalue `-1` Pole Sweep (Prior-Art Matrix #5 & #9)
+
+All **9 / 9** openings in `docs/prior-art-matrix.md` are now closed. A consolidated 35-row master ledger sits at `runs_v3/ledger.csv` (`1bdf968b4b199958f733c14e75a53d4217050ea9c8f7a3c2a7234f5d3492c04a`).
+
+- **Opening #5 — Long-horizon A2 (`a2_long_horizon.py`, `dt = 0.05`, `λ = 1.0`):**
+  - `T = 1,000` (`N = 20,000`, seeds `0–9`): `R = 0.968–1.062`, `norm_step = 5.17e-16–6.73e-16`, final Jacobian `||MᵀJM − J|| = 2.22e-16–3.33e-16`, strictly below Verlet on `10/10` seeds; Euler (200 steps) failed `10/10`.
+  - Deep probe `T = 5,000` (`N = 100,000`, seed `0`): `clutch_E = 8.767e-04` (vs `8.609e-04` at `T = 1,000`), `R = 1.008`, `norm_step = 5.85e-16`; Verlet `1.255e-03`, `R = 0.977`.
+  - Source: `runs_v3/A2_long_horizon/results.json` (`721e3c0a0253d049a903feeb4cdeab1ba4190e95c2855b19446944f9447f8e90`).
+- **Opening #9 — Eigenvalue `-1` pole sweep on `Ω_K` (`a5_pole_sweep.py`, compiled `sm_120` CUDA kernel):**
+  - Swept `dt·√κ ∈ [0.5, 200.0]` at `κ = 1e3, gap = 1e-6` and `κ = 1e5, gap = 1e-8`.
+  - At the extreme corner (`κ = 1e5, dt·√κ = 200.0`), `min |eig + 1| = 1.9999e-02` and `cond(I − dt/2·Ω_K) = 9.999e+04`, yet the kernel holds `res_def = 1.82e-12`, `res_symp = 1.48e-12`, and 1-step parity `8.08e-12` (`< 1e-10`).
+  - Source: `runs_v3/A5_pole_sweep/results.json` (`38902243a25c7be384f07ea36b734088486582211941def53e13d1e95792798a`).
+
+---
+
 ## Figures (`make_figures.py`)
 
 - `figures/fig1_deconfound.svg` — Pass fraction vs `dt·√κ` at fixed `κ = 1e3` and `1e4` (`T = 10`, seeds `0–9`).
