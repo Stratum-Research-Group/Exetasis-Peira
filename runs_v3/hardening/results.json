@@ -1,0 +1,126 @@
+{
+  "protocol": "exetasis-peira-hardening-battery",
+  "part1_mutations": {
+    "M1_transpose_solve": {
+      "err": 0.03816197350707916,
+      "gate": "G5 (<=1e-10)",
+      "caught": true
+    },
+    "M2_flip_sign": {
+      "err": 0.07631096468530209,
+      "gate": "G5 (<=1e-10)",
+      "caught": true
+    },
+    "M3_drop_pivot": {
+      "err": 444089209850062.06,
+      "gate": "G5/T8 (<=1e-10)",
+      "caught": true
+    },
+    "M4_swap_halves": {
+      "err": 4.023830361011209,
+      "gate": "G5 (<=1e-10) & G1_map (<=1e-15)",
+      "caught": true
+    },
+    "M5_perturb_1e12": {
+      "residual_err": 1.000088900582341e-12,
+      "state_err": 3.815614491031738e-12,
+      "gate": "G1_map (<=1e-15) & G7_pos_res (<=1e-12)",
+      "caught": true
+    },
+    "M6_float32_branch": {
+      "err": 5.214043400769697e-05,
+      "gate": "G5 (<=1e-10)",
+      "caught": true
+    }
+  },
+  "part2_bit_exactness": {
+    "unit_J": {
+      "bit_identical": false,
+      "frac_bit_identical": 0.921875,
+      "max_ulp": 1,
+      "max_abs_diff": 4.440892098500626e-16
+    },
+    "stiff_1e3": {
+      "bit_identical": false,
+      "frac_bit_identical": 0.4986979166666667,
+      "max_ulp": 189,
+      "max_abs_diff": 3.552713678800501e-15
+    },
+    "stiff_1e4": {
+      "bit_identical": false,
+      "frac_bit_identical": 0.46484375,
+      "max_ulp": 20,
+      "max_abs_diff": 2.842170943040401e-14
+    },
+    "stiff_1e5_g1e8": {
+      "bit_identical": false,
+      "frac_bit_identical": 0.29296875,
+      "max_ulp": 705,
+      "max_abs_diff": 2.2737367544323206e-13
+    }
+  },
+  "part4_float32_measurement": {
+    "cond_I_minus_dt2_Omega_K": 71429.14285028451,
+    "eps_f32": 1.1920928955078125e-07,
+    "predicted_cond_times_eps_f32": 0.008515017372403682,
+    "measured_state_max_abs_err": 0.00012096982284504065,
+    "measured_state_max_rel_err": 2.411013233210381e-07,
+    "measured_row_rel_err_max": 1.7521980594543948e-06,
+    "measured_row_rel_err_median": 1.60714088562691e-07,
+    "measured_matrix_C_rel_err": 1.261012870207232e-07,
+    "digits_retained_from_row_max": 5.756416804979274
+  },
+  "part5_defective_generator": {
+    "eigvec_matrix_cond": 3.237604855525943e+33,
+    "confirmed_defective": true,
+    "cond_I_minus_dt2_Omega": 1.005325747937936,
+    "defining_residual": 1.1102230246251565e-16,
+    "cuda_vs_np_1step": 8.881784197001252e-16,
+    "cuda_vs_np_100step": 4.440892098500626e-14,
+    "cayley_succeeds_without_diagonalization": true
+  },
+  "part6_dimension_chain": {
+    "chain_64_24_8_4_stage_drifts": [
+      {
+        "pair": "64->24",
+        "max_rel_joint_norm_drift": 1.897089451614834e-16
+      },
+      {
+        "pair": "24->8",
+        "max_rel_joint_norm_drift": 3.058430070322624e-16
+      },
+      {
+        "pair": "8->4",
+        "max_rel_joint_norm_drift": 2.636757482608647e-16
+      }
+    ],
+    "chain_max_drift": 3.058430070322624e-16,
+    "chain_grads_finite": true,
+    "tower_dims": [
+      4,
+      8,
+      24,
+      64
+    ],
+    "tower_max_norm_drift": 1.7763568394002505e-15,
+    "tower_output_shapes": {
+      "h_top": [
+        4,
+        16,
+        64
+      ],
+      "h_base_out": [
+        4,
+        16,
+        4
+      ]
+    },
+    "tower_grad_finite": true,
+    "pass": true
+  },
+  "elapsed_seconds": 11.242755889892578,
+  "script_sha256": "cc5a22415cc3c311d456a073277756b1a71aae2817a63938c9eb4ef1deb66630",
+  "provenance_sha256": "42963e3866e9304400949bb433ec497dc0eaa8cdee75aa5e4fd88ba056c499d0",
+  "commit_parent": "173bfe7b1128bc4f97990d7f2dcf4a68cf3abb7c",
+  "provenance_note": "hash is the parent commit; this artifact is committed in the following commit"
+}

@@ -1,0 +1,45 @@
+{
+  "arm": "A4",
+  "status": "COMPLETE",
+  "cuda_available": true,
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "kernel_resolved": true,
+  "max_abs_diff": 4.440892098500626e-16,
+  "gates": {
+    "G5": {
+      "outcome": "PASS",
+      "metric": "max_abs_diff_kernel_vs_numpy",
+      "value": 4.440892098500626e-16,
+      "threshold": 1e-10,
+      "control": "main"
+    },
+    "G7_pos": {
+      "outcome": "PASS",
+      "metric": "pos_numpy_vs_numpy_max_abs_diff",
+      "value": 0.0,
+      "threshold": 1e-10,
+      "control": "positive"
+    },
+    "G7_neg": {
+      "outcome": "PASS",
+      "metric": "neg_flipped_dt_max_abs_diff",
+      "value": 0.0711294817865471,
+      "threshold": 1e-10,
+      "control": "negative"
+    },
+    "G8": {
+      "outcome": "PASS",
+      "metric": "provenance_sha256_match",
+      "value": 1,
+      "control": "integrity"
+    }
+  },
+  "protocol": "exetasis-peira-protocol-v3",
+  "elapsed_seconds": 0.5453760623931885,
+  "settings_sha256": "b6dee7c6a8c00d6a06edaaf69d64b621334484bec89addadbe9334b671f88893",
+  "script_sha256": "549acaf77698d0c73663bd4131e29a29534bf4d67c9936478862c412bafd8e63",
+  "provenance_sha256": "42963e3866e9304400949bb433ec497dc0eaa8cdee75aa5e4fd88ba056c499d0",
+  "source_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+  "commit": "173bfe7b1128bc4f97990d7f2dcf4a68cf3abb7c",
+  "command": "harness_v3.py --arm A4 --out runs_v3/fresh_seeds_10_19/A4 --seeds 10-19 --backend gpu"
+}

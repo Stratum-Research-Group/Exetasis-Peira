@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "pos_numpy_vs_numpy_max_abs_diff",
+  "value": 0.0,
+  "threshold": 1e-10,
+  "control": "positive"
+}

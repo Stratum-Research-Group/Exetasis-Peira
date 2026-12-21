@@ -1,0 +1,8 @@
+{
+  "outcome": "PASS",
+  "metric": "reg_max_rel_energy_err_within_2x_verlet",
+  "value": 0.014733797305415405,
+  "substeps": 13,
+  "unreg_stepping_failures": 10,
+  "control": "main"
+}

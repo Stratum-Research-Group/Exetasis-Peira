@@ -107,8 +107,10 @@ momentum where the symmetry holds, and the envelope. Derived per arm: drift slop
 amplitude and the measured order.
 
 It will establish whether the clutch preserves what it claims to preserve under nonlinear flow,
-whether it degrades gracefully near degeneracy, and whether a GPU implementation reproduces the
-reference.
+whether it degrades gracefully near degeneracy, whether it operates without an eigenbasis on
+defective generators (verified at `cond(eigvecs) = 3.24e+33`, residual `1.11e-16`), whether the
+full `64 → 24 → 8 → 4` composition preserves its joint norm (`1.776e-15`), and whether a GPU
+implementation reproduces the reference.
 
 It will not establish that the clutch is a good model of anything. That is a separate claim,
 tested elsewhere.

@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "pos_verlet_bounded_fraction",
+  "value": 1.0,
+  "threshold": 1.0,
+  "control": "positive"
+}

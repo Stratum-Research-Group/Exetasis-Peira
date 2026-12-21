@@ -87,7 +87,7 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 
 ## Open Gate
 
-- **A4 / G5 (in-repo, `csrc/fused_cayley_solve_d.cu`):** **PASS** on the compiled `sm_120` `float64` CUDA kernel (`clutch.cuda_clutch_op.fused_cayley_solve_batched`, `make -C csrc`). The clutch files are this repository's own; G8 records their hashes in `clutch/PROVENANCE.json`. Historical v2/v3 runs remain recorded as `BLOCKED` in `runs/` and `runs_v3/A4/`. Precision decision: **Option B (float64/double path required)** so the gate certifies the stiff regime tested by A3/A5 (`κ = 1e5, gap = 1e-8`). At `κ = 1e5, gap = 1e-8` the inverted operator has `cond(I - dt/2·Ω_K) = 7.143e4`, so a float32 factor leaves `7.143e4 × 1.192e-7 = 8.5e-3` relative error, about two significant digits. If throughput is ever needed, use iterative refinement on a float32 factor with a float64 residual rather than weakening A4 to float32-only.
+- **A4 / G5 (in-repo, `csrc/fused_cayley_solve_d.cu`):** **PASS** on the compiled `sm_120` `float64` CUDA kernel (`clutch.cuda_clutch_op.fused_cayley_solve_batched`, `make -C csrc`). The clutch files are this repository's own; G8 records their hashes in `clutch/PROVENANCE.json`. Historical v2/v3 runs remain recorded as `BLOCKED` in `runs/` and `runs_v3/A4/`. Precision decision: **Option B (float64/double path required)** so the gate certifies the stiff regime tested by A3/A5 (`κ = 1e5, gap = 1e-8`). Empirically, a `float32` solve at `κ = 1e5, gap = 1e-8` gives `state_max_abs_err = 1.210e-04` (`row_rel_err_max = 1.752e-06`, `~5.76` digits; `matrix_C_rel_err = 1.261e-07`), which is still **six orders of magnitude over A4's `1e-10` gate**. The worst-case bound `cond(I − dt/2·Ω_K) × eps_f32 = 7.143e4 × 1.192e-7 = 8.5e-3` (~2 digits) is an upper bound on adversarial perturbations, not the expected error on random states. If throughput is ever needed, use iterative refinement on a float32 factor with a float64 residual rather than weakening A4 to float32-only.
 - **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`, float64 vs numpy float64):** **PASS across all four stiffness cases (`unit_J` through `κ = 1e5, gap = 1e-8`)**, each with live `G7_pos` (residual, orthogonality/symplecticity, 120-term series where `ρ(X) < 0.9`, and `1e-8` perturbation sensitivity) and `G7_neg` (flipped `-dt`) controls:
   - `unit_J` (`cond(I - dt/2·J) = 1.000e+00`): 1-step `4.441e-16`, 1,000-step `3.331e-14` (budget `2.220e-12`) — **PASS**
   - `stiff_1e3` (`κ=1e3, gap=1e-6`, `cond(I - dt/2·Ω_K) = 2.630e+01`): 1-step `5.329e-15`, 1,000-step `1.386e-12` (budget `5.841e-11`) — **PASS**
@@ -136,6 +136,23 @@ All **9 / 9** openings in `docs/prior-art-matrix.md` are now closed. A consolida
   - Swept `dt·√κ ∈ [0.5, 200.0]` at `κ = 1e3, gap = 1e-6` and `κ = 1e5, gap = 1e-8`.
   - At the extreme corner (`κ = 1e5, dt·√κ = 200.0`), `min |eig + 1| = 1.9999e-02` and `cond(I − dt/2·Ω_K) = 9.999e+04`, yet the kernel holds `res_def = 1.82e-12`, `res_symp = 1.48e-12`, and 1-step parity `8.08e-12` (`< 1e-10`).
   - Source: `runs_v3/A5_pole_sweep/results.json` (`38902243a25c7be384f07ea36b734088486582211941def53e13d1e95792798a`).
+
+---
+
+## Hardening Battery (`run_hardening_battery.py`)
+
+Source: `runs_v3/hardening/results.json` (`3dd565e34c1aa2864602b3cf13e54e978dae636a03e29d86380ffe2fa80cbd1c`):
+
+- **1. Mutation battery (`6/6` caught):** `M1` transpose solve (`3.82e-02`), `M2` flipped `-dt` (`7.63e-02`), `M3` dropped pivot (`4.44e+14`), `M4` swapped halves (`4.02`), `M5` single-entry `1e-12` perturbation (`res = 1.00e-12`, `state = 3.82e-12`), `M6` float32 branch (`5.21e-05`). Note that `M5` (`1e-12`) sits below `A1`'s drift budget (`2.22e-10`), so it is caught by `G1_map` (`<= 1e-15`) and `G7_pos_res` (`<= 1e-12`), **not** by the drift gate alone.
+- **2. Bit-exactness (CUDA `sm_120` vs CPU `float64` fallback):** Not bit-identical (reduction order / FMA): `unit_J` `92.2%` identical (`max_ulp = 1`, `max_abs = 4.44e-16`), `stiff_1e3` `49.9%` (`max_ulp = 189` at `|val| = 4.67e-3`, `|diff| = 1.64e-16`, `p99_ulp = 7`, `max_abs = 3.55e-15`), `stiff_1e4` `46.5%` (`max_ulp = 20` at `|val| = 0.341`, `|diff| = 1.11e-15`, `p99_ulp = 8`, `max_abs = 2.84e-14`), `stiff_1e5_g1e8` `29.3%` (`max_ulp = 705` at `|val| = 5.73e-4`, `|diff| = 7.64e-17`, `p99_ulp = 41`, `max_abs = 2.27e-13`). `median_ulp = 1` across all cases; `max_ulp` is non-monotonic solely because the worst-ULP entry lands on a small-magnitude cancellation element, while `p99_ulp` and `max_abs` grow monotonically.
+- **3. Fresh seeds `10–19` (zero gate flips; combined 20-seed `0–19` spreads):** Every gate in `A1`–`A4` remains **PASS** on `runs_v3/fresh_seeds_10_19/{A1..A4}/results.json` (`A1`: `c951ca0b9a4a2514feecbaa06495ea52e4b5d9030bb8736fa09ab2fc8aef45c5`, `A2`: `62293d77a369cfcf54b790f050f0da266f646f0d4aa99768eee199e868bfa139`, `A3`: `eb9813e4cf688e118414c130fffa24921ace7e2313ae01a645e41519e2efc5f5`, `A4`: `fcc442213cf0531d415b746525122b40d628a65c6927dcca81488be3013f5860`):
+  - `A1` (20 seeds): `G1_drift` `5.791e-12` to `5.867e-12` (`≤ 2.220e-10`), `G1_map` `5.551e-17` to `4.441e-16` (`≤ 1.0e-15`), Euler `G7_neg` `20/20`.
+  - `A2` (20 seeds): `G2` two-half ratio `R` at `dt = 0.01` spans `0.872` to `1.236` (`0.722` to `1.236` across all 60 runs / 3 `dt`, gate `≤ 2.0`); `G3` order mean `2.047` (per-seed `2.000` to `2.170`; 10-seed block means `2.032` to `2.062`); Euler `G7_neg` `60/60`, skew control `60/60`.
+  - `A3` (20 seeds): regularized clutch `max_rel_energy_err` `1.577e-03` to `1.473e-02` (matching Verlet `1.577e-03` to `1.473e-02`, `20/20` within `2×`), `dt×10` `G7_neg` `20/20`.
+  - `A4` (20 seeds): `G5` `4.441e-16` (`≤ 1.0e-10`), `G7_pos` `0.0`, `G7_neg` `0.0711`, `G8` `PASS`.
+- **4. Empirical `float32` vs worst-case bound (`κ = 1e5, gap = 1e-8`):** Measured `state_max_abs_err = 1.210e-04`, `row_rel_err_max = 1.752e-06` (`5.76` digits), `matrix_C_rel_err = 1.261e-07` — vs worst-case bound `cond × eps_f32 = 8.5e-3`.
+- **5. Defective (non-diagonalizable Jordan-block) generator (positive result):** Because the Cayley transform is a rational function of `Ω`, it never needs an eigenbasis. On a defective generator with `cond(eigvecs) = 3.24e+33`, the CUDA kernel holds `res_def = 1.110e-16`, 1-step parity `8.882e-16`, and 100-step parity `4.441e-14`.
+- **6. End-to-end dimension chain (`64 → 24 → 8 → 4`):** Per-stage joint norm drift `1.90e-16`, `3.06e-16`, `2.64e-16` (`grads_finite = True`); `NestedDimensionalClutchTower(4, 8, 24, 64)` `max_norm_drift = 1.776e-15` (**PASS**).
 
 ---
 
