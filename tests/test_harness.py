@@ -15,7 +15,7 @@ class TestHarnessCore(unittest.TestCase):
     def test_g8_passes_on_vendored_files(self) -> None:
         g8 = harness.verify_vendored()
         self.assertEqual(g8["outcome"], "PASS", g8)
-        self.assertEqual(len(g8["files"]), 2)
+        self.assertEqual(len(g8["files"]), 5)
         for entry in g8["files"]:
             self.assertTrue(entry["match"], entry)
 
