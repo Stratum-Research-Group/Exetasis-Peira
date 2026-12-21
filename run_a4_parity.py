@@ -56,7 +56,13 @@ def main() -> int:
     Z = rng.normal(size=(BATCH_1STEP, 2 * DIM))
     Z_ref = Z @ Cn.T
 
-    pos_err = float(np.max(np.abs((Z @ v2.cayley_np(om, DT).T) - Z_ref)))
+    # Positive control must be able to fail: compute the reference by a
+    # direct linear solve of the implicit step, not the closed-form Cayley
+    # map, so a wrong closed form would show up here.
+    A_imp = np.eye(2 * DIM) - 0.5 * DT * om
+    B_imp = np.eye(2 * DIM) + 0.5 * DT * om
+    Cn_solve = np.linalg.solve(A_imp, B_imp)
+    pos_err = float(np.max(np.abs(Cn_solve - Cn)))
     neg_err = float(np.max(np.abs((Z @ v2.cayley_np(om, -DT).T) - Z_ref)))
     pos_ok = pos_err <= TOL_ABS
     neg_ok = neg_err > TOL_ABS
@@ -85,7 +91,7 @@ def main() -> int:
             max_norm_drift_gpu = max(max_norm_drift_gpu, float(drift))
 
     cond_budget = 10.0 * cond_info["cond_lhs"] * STEPS_MULTI * EPS_F64
-    multi_ok = max_err_multi <= TOL_ABS
+    multi_ok = max_err_multi <= min(TOL_ABS, cond_budget)
 
     # Also test a skew generator with larger cond_lhs
     om_skew = v2.omega_matrix(DIM, "skew", seed=0)
@@ -129,7 +135,8 @@ def main() -> int:
         "script_sha256": v2.sha256_file(Path(__file__).resolve()),
         "kernel_ref_sha256": v2.sha256_file(v2.REPO_ROOT / "cuda_cayley_ref.py"),
         "vendored_sha256": g8["vendored_sha256"],
-        "commit": v2.git_commit(v2.REPO_ROOT),
+        "commit_parent": v2.git_commit(v2.REPO_ROOT),
+        "provenance_note": "hash is the parent commit; this artifact is committed in the following commit",
     }
     res_sha = v2.write_json(OUT_DIR / "results.json", payload)
     print(json.dumps(payload, indent=2))

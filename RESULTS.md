@@ -5,7 +5,7 @@
 - `vendor/symplectic_clutch.py`: `9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd`
 - `vendor/triton_clutch_kernel.py`: `48a4b3d6bf1659aee69040f2eae4c220b98cfc3494a49253b1009f2baa338a9e`
 
-Protocol v2 (`exetasis-peira-protocol-v2.txt`, `harness.py`, `runs/`) is preserved unmodified at commit `ce0d43e` as the evidence that exposed three test-design faults caught by the controls. All results below are traceable to their scripts, commits, and SHA-256 artifact hashes.
+Protocol v2 (`exetasis-peira-protocol-v2.txt`, `harness.py`, `runs/`) is preserved unmodified at commit `ce0d43e` as the evidence that exposed three test-design faults caught by the controls. All results below are traceable to their scripts, commits, and SHA-256 artifact hashes. Artifact `commit` fields record the parent commit of the commit that contains the artifact, by construction.
 
 ---
 
@@ -16,7 +16,9 @@ Protocol v2 (`exetasis-peira-protocol-v2.txt`, `harness.py`, `runs/`) is preserv
    - **`α = 0.0132 ± 0.0156`** (`χ²/dof = 1.70 / 3 = 0.566`, rescaled by `√0.566 = 0.752`), 95% CI **`[-0.0174, +0.0439]`**, i.e., **`α ≤ 0.044`**.
    - Unscaled bootstrap estimate (conservative by `~1/0.752`): `α = 0.0132 ± 0.0208`, 95% CI `[-0.0275, +0.0539]` (`α ≤ 0.054`).
    - `t` vs `0` = `0.637` (consistent with zero secular drift).
-3. **Gate-dependent usability threshold:** For any energy tolerance `g`, the boundary is **`dt·√κ = √(g / C)`**. At `g = 0.05`, this gives **`0.527`**, matching the observed `50/50` transition right at `0.52`.
+3. **Gate-dependent usability threshold (descriptive, not predictive):** For any energy tolerance `g`, the boundary is `dt·√κ = √(g / C)`. Because `C` is measured at the contour itself (`dt·√κ = 0.52`, where `med_E ≈ g = 0.05`), this relation reproduces the contour by construction and is a consistency identity rather than an independent prediction. The first off-contour measurement (`dt·√κ = 0.25`, `C = 0.151 [0.1226, 0.1817]`, `runs_v3/A5_c_generalize/results.json`) implies a threshold in `[0.525, 0.639]`, consistent with the observed contour but not yet a test of it.
+
+   The contour itself is only bracketed to `0.52 ± 0.11` on the `dt·√κ` grid (per-seed mid, `mean 0.5229`, `std 0.110`, brackets `[0.433, 0.658]`, `runs_v3/A5_deconfound/results.json`), so the agreement between `0.527` and the contour should be quoted as consistency within the contour's own resolution, not as a match to 1%.
 4. **Validation (separate from findings):** The `D → F` failure boundary reproduces the analytical Stormer-Verlet linear stability limit **`dt·√κ ∈ [1.975, 2.000]`** (grid half-width `±0.0125`) at both `κ = 1e3` (`0/10 → 10/10` fail) and `κ = 1e4` (`0/10 → 9/10` fail, `10/10` at `2.025`).
 
 ### Operational Definition of the Boundary
@@ -72,11 +74,11 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 ## Open Gate
 
 - **A4 / G5 (upstream IMF):** **BLOCKED** (`INCONCLUSIVE`, exit code `4`). Requires `imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)`, which does not exist yet in `vendor/` or IMF.
-- **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`):** **PASS** (standalone LU-per-step reference, `vendor/` untouched):
+- **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`):** **PASS for a torch-float64-versus-numpy-float64 check only.** This does **not** exercise the fused 8x8 float32 kernel in `csrc/fused_cayley_inverter.cu`, and upstream `G5` remains **BLOCKED**. Conditioning is benign by construction (`cond_lhs = 1.0000000000000002`, unit `omega`, `DIM = 6`), so no claim is made about float32 precision or about `κ ≈ 1e5`:
   - Single-step parity (`batch=256`, `D=12`, float64): **`4.441e-16`** (`1.776e-15` skew), `tol = 1e-10`
   - 1,000-step multi-step parity (`batch=10`): **`3.331e-14`**, conditioning-aware budget `2.220e-12`, GPU norm drift `4.166e-14`
-  - Controls: `G7_pos = 0.0` (**PASS**), `G7_neg = 0.0711` (**PASS**)
-  - Source: `runs_v3/A4_gpu_ref/results.json` (`54f390f87fec5e0b07b011356f8001d343c7bcf2921bcb2f8129c181cd11abeb`)
+  - Controls: `G7_neg = 0.0711` (**PASS**, live control). `G7_pos` now checks an independent `np.linalg.solve(I - dt/2*Omega, I + dt/2*Omega)` against `cayley_np` (`run_a4_parity.py`).
+  - Source: `runs_v3/A4_gpu_ref/results.json` (`e5b8f7fc4106f5d02aac5280f4866f642cc882f738036430a17391865a959e05`)
 
 ---
 
@@ -95,7 +97,7 @@ Fixed `dt·√κ = 0.25`, `κ = 1e3`, `gap = 1e-6`, `T = 10.0`, 30 seeds per poi
 Closes the README / prior-art-matrix open item 8 scope gap: `n ∈ {2, 4, 8, 16}`, `λ ∈ {0.01, 0.1, 1.0, 10.0}`, `T = 10.0`, `dt = 0.01`, seeds `0–9` (`runs_v3/A6_nbody/results.json`, `683e69b789488eb581e044b88ec3607c57247299087c07d44380bff91f93075d`):
 
 - **`16/16` cells PASS**, `160/160` positive controls (Verlet) passed, `160/160` negative controls (Euler) failed as expected.
-- Clutch median energy error sat strictly below Verlet in every cell (`2.025e-06` vs `7.570e-06` at `n = 16, λ = 0.01`; `6.753e-04` vs `6.902e-04` at `n = 16, λ = 10.0`).
+- Clutch median energy error was below Verlet in all 16 cells, but the margin is strongly `λ`-dependent. Median clutch/Verlet ratio: `0.127–0.267` at `λ = 0.01`, `0.713–0.857` at `λ = 1.0`, `0.962–0.979` at `λ = 10.0`. The advantage is therefore large in the harmonic-stiffness-dominated regime, modest at `λ = 1`, and within the noise of 10 seeds at `λ = 10`. Raw per-seed arrays are now recorded in `a6_nbody.py` for direct paired testing.
 
 ---
 

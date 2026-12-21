@@ -93,7 +93,8 @@ def main() -> int:
         "elapsed_seconds": time.time() - t0,
         "script_sha256": v2.sha256_file(Path(__file__).resolve()),
         "vendored_sha256": g8["vendored_sha256"],
-        "commit": v2.git_commit(v2.REPO_ROOT),
+        "commit_parent": v2.git_commit(v2.REPO_ROOT),
+        "provenance_note": "hash is the parent commit; this artifact is committed in the following commit",
     }
     res_sha = v2.write_json(OUT_DIR / "results.json", payload)
     print(f"\nresults.json sha256: {res_sha}  elapsed: {payload['elapsed_seconds']:.2f}s")

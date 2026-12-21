@@ -104,13 +104,17 @@ def main() -> int:
                 "median_verlet_energy_max_rel": med_v,
                 "pos_ctrl_pass": pos_ok, "neg_ctrl_fail": neg_ok,
                 "status": cell_status,
+                "per_seed_clutch_energy_max_rel": [float(x) for x in c_errs],
+                "per_seed_verlet_energy_max_rel": [float(x) for x in v_errs],
             })
 
     csv_path = OUT_DIR / "nbody_map.csv"
+    csv_cols = [k for k in rows[0].keys() if not k.startswith("per_seed_")]
     with open(csv_path, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(fh, fieldnames=csv_cols)
         w.writeheader()
-        w.writerows(rows)
+        for r in rows:
+            w.writerow({k: r[k] for k in csv_cols})
 
     payload = {
         "protocol": "exetasis-peira-protocol-v3-a6-nbody",
@@ -124,7 +128,8 @@ def main() -> int:
         "elapsed_seconds": time.time() - t0,
         "script_sha256": v2.sha256_file(Path(__file__).resolve()),
         "vendored_sha256": g8["vendored_sha256"],
-        "commit": v2.git_commit(v2.REPO_ROOT),
+        "commit_parent": v2.git_commit(v2.REPO_ROOT),
+        "provenance_note": "hash is the parent commit; this artifact is committed in the following commit",
     }
     res_sha = v2.write_json(OUT_DIR / "results.json", payload)
     print(f"\nresults.json sha256: {res_sha}  elapsed: {payload['elapsed_seconds']:.2f}s")

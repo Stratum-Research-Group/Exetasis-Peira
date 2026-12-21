@@ -151,7 +151,7 @@ def make_fig3() -> None:
         return
     rows = list(csv.DictReader(src.open(encoding="utf-8")))
     lam_rows = [r for r in rows if r["sweep"] == "lambda_sweep"]
-    n_rows = [r for r in rows if r["sweep"] == "n_sweep"]
+    n_rows = [r for r in rows if r["sweep"] == "n_sweep" and int(r["n"]) != 2]
 
     W, H = 760, 340
     out = _svg_header(W, H, "Generalization of C = med_E / (dt*sqrt(kappa))^2 across lambda and n")
@@ -186,7 +186,7 @@ def make_fig3() -> None:
         out.append(f'<text x="{x0+pw/2}" y="{H-18}" text-anchor="middle" class="label">{x_lbl}</text>')
 
     _panel(lam_rows, "lam", "Quartic coupling λ (fixed n = 6)", 62, 300)
-    _panel(n_rows, "n", "Oscillator count n (fixed λ = 1.0)", 430, 300)
+    _panel(n_rows, "n", "Oscillator count n (fixed λ = 1.0; n = 2 excluded, κ ≪ 1000)", 430, 300)
     out.append(f'<text x="18" y="166" text-anchor="middle" transform="rotate(-90 18 166)" class="label">C = med_E / (dt·√κ)²</text>')
     out.append('</svg>')
     (FIG_DIR / "fig3_c_generalize.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
