@@ -1,0 +1,88 @@
+# Exetasis Peira — Validation Results
+
+**Baseline vendored commit:** `Stratum-Research-Group/imf@334d889a0d06ef8182ac00628080c94ebd721865`  
+**Vendored SHA-256 (Gate G8 — PASS across every run):**
+- `vendor/symplectic_clutch.py`: `9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd`
+- `vendor/triton_clutch_kernel.py`: `48a4b3d6bf1659aee69040f2eae4c220b98cfc3494a49253b1009f2baa338a9e`
+
+Protocol v2 (`exetasis-peira-protocol-v2.txt`, `harness.py`, `runs/`) is preserved unmodified at commit `ce0d43e` as the evidence that exposed three test-design faults caught by the controls. All results below are traceable to their scripts, commits, and SHA-256 artifact hashes.
+
+---
+
+## Summary of Main Result (Four Parts)
+
+1. **Amplitude law:** `med_E = C · (dt·√κ)²` with **`C ≈ 0.180`** (range `0.166–0.190`; `0.1801 ± 0.0089` sample std across the **five independent `T` points** — quoted directly from those five independent points, not from a global fit).
+2. **`T`-invariance and secular-drift bound:** Across a `100×` span in physical integration time (`T ∈ [1, 100]`), the WLS log-log fit on 500 independent trajectories (100 disjoint seeds per `T`) gives:
+   - **`α = 0.0132 ± 0.0156`** (`χ²/dof = 1.70 / 3 = 0.566`, rescaled by `√0.566 = 0.752`), 95% CI **`[-0.0174, +0.0439]`**, i.e., **`α ≤ 0.044`**.
+   - Unscaled bootstrap estimate (conservative by `~1/0.752`): `α = 0.0132 ± 0.0208`, 95% CI `[-0.0275, +0.0539]` (`α ≤ 0.054`).
+   - `t` vs `0` = `0.637` (consistent with zero secular drift).
+3. **Gate-dependent usability threshold:** For any energy tolerance `g`, the boundary is **`dt·√κ = √(g / C)`**. At `g = 0.05`, this gives **`0.527`**, matching the observed `50/50` transition right at `0.52`.
+4. **Validation (separate from findings):** The `D → F` failure boundary reproduces the analytical Stormer-Verlet linear stability limit **`dt·√κ ∈ [1.975, 2.000]`** (grid half-width `±0.0125`) at both `κ = 1e3` (`0/10 → 10/10` fail) and `κ = 1e4` (`0/10 → 9/10` fail, `10/10` at `2.025`).
+
+### Operational Definition of the Boundary
+
+At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is **50/50** and stays flat across two decades of physical time `T`:
+
+| `T` | `N` | Disjoint Seeds | `med_E` [95% bootstrap CI] | `C = med_E / (dt·√κ)²` | `P/D/F` |
+|---:|---:|---|---|---:|---|
+| `1.00` | `61` | `0–99` | `5.055e-02` `[3.825e-02, 5.702e-02]` | `0.1869` | `50/50/0` |
+| `3.16` | `192` | `100–199` | `4.702e-02` `[4.232e-02, 5.345e-02]` | `0.1739` | `52/48/0` |
+| `10.00` | `608` | `200–299` | `4.501e-02` `[4.040e-02, 5.489e-02]` | `0.1664` | `54/46/0` |
+| `31.62` | `1923` | `300–399` | `4.953e-02` `[4.408e-02, 5.608e-02]` | `0.1832` | `52/48/0` |
+| `100.00` | `6081` | `400–499` | `5.145e-02` `[4.523e-02, 5.924e-02]` | `0.1903` | `49/51/0` |
+
+`0.52` is a genuine probability-one-half contour across `T ∈ [1, 100]`, not an arbitrary bracket midpoint.
+
+---
+
+## Ruled-Out Explanations (and What Killed Each)
+
+1. **`1/√T` scaling (`α = 0.5`) — ruled out at `23.4σ`:**
+   - WLS `t`-stat vs `α = 0.5` is **`-23.44`** (unscaled bootstrap SE `0.0208`; `T = 1 → 100` would have shifted the boundary from `~1.37` down to `~0.137`, not kept `P/D` at `50/50 → 49/51`).
+   - Source: `a5_t_exponent.py` (`9bda5b4`), `runs_v3/A5_t_exponent/results.json` (`8f1590800eadd45b05f5a63e2f40374dad0801ccd83a9ed383373bf917ed1ace`).
+2. **Matrix conditioning (`cond_K`) as the driver — ruled out by orthogonal `dt` sweep at fixed `κ`:**
+   - Varying `κ` at fixed `dt` left `cond_K` and `dt·√κ` perfectly collinear. Holding `κ` fixed and sweeping `dt` at constant physical time `T = 10.0` broke the degeneracy: both **`κ = 1e3` (`cond_K = 1e3`)** and **`κ = 1e4` (`cond_K = 1e4`)** flip `P → D` at the exact same grid step (`0.351 → 0.534`, with `0.811` all `D`) and flip `D → F` at the exact same grid step (`1.874 → 2.848`).
+   - The `4/10` vs `1/10` pass split at `0.534` is **`z = 1.55, p = 0.12`** (mean midpoint diff `0.068`, `SE = 0.041`, `t = 1.66`): no conditioning effect detected at `n = 10` seeds.
+   - Source: `a5_deconfound.py` (`d948656`), `runs_v3/A5_deconfound/results.json` (`cf6af2481251007212cdf9d89bbfd578d9ac4ac056683cfffc916a23112339e4`).
+3. **Original `cond_lhs` / `min_dist_to_minus_one` exclusion check — vacuous:**
+   - In `harness.py` (`ce0d43e`) and `harness_v3.py` (`13f2e49`), `cond_lhs` and `min_dist_to_minus_one` were evaluated on the **fixed** reference operator `Omega = J`, not the stiffness-coupled operator `Omega_K = [[0, -K], [I, 0]]`.
+   - Perturbation check (`κ: 10 → 1e4`, `gap: 1e-6 → 1e-1`): `cond_lhs(J)` remained identically `1.0000000000000002` and `min_dist_to_minus_one(J)` remained `1.999975`, whereas `cond_lhs(Omega_K)` moved `1.046 → 2.002e3` and `min_dist_to_minus_one(Omega_K)` moved `1.999750 → 1.788854` (`7.143e4` and `1.069045` at `κ = 1e5, gap = 1e-8`).
+   - The exclusion of conditioning rests on the fixed-`κ` `dt` sweep above, **not** on `cond_lhs(J)`.
+
+---
+
+## Flagged / Excluded Cell
+
+- In the earlier `T`-scaling sweep (`a5_t_scaling.py`, `6040715`, `runs_v3/A5_t_scaling/results.json`), the cell **`T = 1, dt·√κ = 1.80`** had raw `T / dt = 17.57 < 20` and was clamped to `N = 20` (`actual_T = 1.138`). It did not affect the `P → D` bracket (`0.38 → 0.52`), and it is **excluded from fits of `C`**.
+
+---
+
+## Protocol v3 Arm Summary (`harness_v3.py`, `13f2e49`)
+
+| Arm | Gate Outcome | Key Measurement | `results.json` SHA-256 |
+|---|---|---|---|
+| **A1** (100k steps, `0–9`) | `G1_drift`, `G1_map`, `G7`, `G8`: **PASS** | `max_rel_norm2_err = 5.846e-12 <= 2.220e-10` (`10·10⁵·eps`); single-step `map_err = 4.441e-16 <= 1e-15` | `cd3538f3b346a74c8ef6b880b08c7d0a5e382e7e38f5566ef2a00a49fa081f4f` |
+| **A2** (10k steps, 3 `dt`, `0–9`) | `G2`, `G3`, `G7`, `G8`: **PASS** | Two-half ratio `R = 0.872–1.096 <= 2.0`; `order = 2.0322` (`is_palindromic = True`); Euler blew up `10/10` at `dt = 0.01`; skew control failed `30/30` | `4da5788cb32b7a9743ce598dae430beb560128680e5b3bba61ccf57851245899` |
+| **A3** (10k steps, `κ=1e5`, `gap=1e-6`, `0–9`) | `G4`, `G7`, `G8`: **PASS** | `dt·ω = 3.16`, `n_sub = 13`; unregularized clutch & Verlet blew up `10/10`; regularized clutch matched Verlet to 4 sig figs (`1.577e-03–1.462e-02`) | `bccd13f00c7f80bc1db0b4e7fc7255d26a21c8bd6c707859f16ba47eb6b0f9fa` |
+| **A4** (`--backend gpu`, `0–9`) | `G5`: **INCONCLUSIVE (BLOCKED)** | Missing `imf.cuda_clutch_op.fused_cayley_solve_batched`; `G7_pos`, `G7_neg`, `G8`: **PASS** | `5941b13baf52bc89bef831e871a0e9360922c7a717762624fcdeac846c1777de` |
+| **A5** (`κ∈[1e-3,1e5]`, `0–2`) | `G6`, `G7`, `G8`: **PASS** | Coarse grid (`P → D` between `1.668e3` and `1.292e4`, `±0.444` in `log10(κ)`); superseded for attribution by `a5_deconfound.py`, `a5_bisect_df.py`, `a5_t_exponent.py` | `84c998741ab99834ff74d87b79ca5c61b609158bad3d3cf273ee210e6c8b5e3e` |
+
+---
+
+## Open Gate
+
+- **A4 / G5:** **BLOCKED** (`INCONCLUSIVE`, exit code `4`). Requires `imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)`, which does not exist yet in `vendor/` or IMF.
+
+---
+
+## Traceability Index
+
+| Commit | Script / File | Purpose |
+|---|---|---|
+| `ce0d43e` | `harness.py`, `runs/` | Unmodified protocol v2 harness, tests, and runs (preserved control failures) |
+| `5ae8cda` | `exetasis-peira-protocol-v3.txt` | Protocol v3 spec with explicit per-arm `N` bounds |
+| `13f2e49` | `harness_v3.py`, `runs_v3/A1–A5/` | Protocol v3 harness and full arm runs |
+| `d948656` | `a5_deconfound.py`, `runs_v3/A5_deconfound/` | Fixed-`T` `dt` sweep at `κ = 1e3` and `1e4` (seeds `0–9`) |
+| `4b4e711` | `a5_bisect_df.py`, `runs_v3/A5_bisect_df/` | Fine `D → F` bisection confirming Stormer-Verlet limit `2.0` (`±0.0125`) |
+| `6040715` | `a5_t_scaling.py`, `runs_v3/A5_t_scaling/` | Initial `T = 1, 10, 100` sweep (contains flagged clamped cell `T = 1, 1.80`) |
+| `9bda5b4` | `a5_t_exponent.py`, `runs_v3/A5_t_exponent/` | 500-run geometric `T`-ladder (`α = 0.0132 ± 0.0156` rescaled, `≤ 0.044` 95%) |
