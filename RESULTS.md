@@ -36,8 +36,8 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 
 ## Ruled-Out Explanations (and What Killed Each)
 
-1. **`1/√T` scaling (`α = 0.5`) — ruled out at `23.4σ`:**
-   - WLS `t`-stat vs `α = 0.5` is **`-23.44`** (unscaled bootstrap SE `0.0208`; `T = 1 → 100` would have shifted the boundary from `~1.37` down to `~0.137`, not kept `P/D` at `50/50 → 49/51`).
+1. **`med_E ∝ √T` scaling (`α = 0.5`, boundary `∝ T^(-0.25)`) — ruled out at `23.4σ` (unscaled SE):**
+   - WLS `t`-stat vs `α = 0.5` is **`-23.44`** (unscaled bootstrap SE `0.0208`; `31.2σ` with rescaled SE `0.0156`). Since `dt·√κ = √(g/C)` and `C ∝ T^α`, `α = 0.5` shifts the boundary as `T^(-0.25)`: over `T = 1 → 100` a factor of `3.162`, from `0.52` down to `~0.164`, not keeping `P/D` at `50/50 → 49/51`.
    - Source: `a5_t_exponent.py` (`9bda5b4`), `runs_v3/A5_t_exponent/results.json` (`8f1590800eadd45b05f5a63e2f40374dad0801ccd83a9ed383373bf917ed1ace`).
 2. **Matrix conditioning (`cond_K`) as the driver — ruled out by orthogonal `dt` sweep at fixed `κ`:**
    - Varying `κ` at fixed `dt` left `cond_K` and `dt·√κ` perfectly collinear. Holding `κ` fixed and sweeping `dt` at constant physical time `T = 10.0` broke that collinearity: both **`κ = 1e3` (`cond_K = 1e3`)** and **`κ = 1e4` (`cond_K = 1e4`)** flip `P → D` at the exact same grid step (`0.351 → 0.534`, with `0.811` all `D`) and flip `D → F` at the exact same grid step (`1.874 → 2.848`). This does not hold the conditioning of the inverted operator fixed: at fixed `dt·√κ`, `cond(I - dt/2·Ω_K)` is `6.3×` to `10×` larger on the `κ = 1e4` slice than on the `κ = 1e3` slice (table below). The claim is therefore a bound, not a null: a `10×` change in `cond(I - dt/2·Ω_K)` at fixed `dt·√κ` does not move either boundary, so any conditioning effect is smaller than what a `10×` change produces.
@@ -109,7 +109,7 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 
 Fixed `dt·√κ = 0.25`, `κ = 1e3`, `gap = 1e-6`, `T = 10.0`, 30 seeds per point (`runs_v3/A5_c_generalize/results.json`, `17b1fa4767d75b54f11cf013eddc62931476638fe512f56be706f2a5653ee6ae`):
 
-- **`λ` sweep (fixed `n = 6`):** `λ = 0.0 → C = 0.1969 [0.1619, 0.2268]`, `λ = 0.1 → 0.1556 [0.0939, 0.2221]`, `λ = 1.0 → 0.1511 [0.1226, 0.1817]`, `λ = 10.0 → 0.1665 [0.1276, 0.2201]`. **`C` is invariant to `λ` (including pure harmonic `λ = 0`)** — it comes from the harmonic stiffness splitting, not the quartic term.
+- **`λ` sweep (fixed `n = 6`):** `λ = 0.0 → C = 0.1969 [0.1619, 0.2268]`, `λ = 0.1 → 0.1556 [0.0939, 0.2221]`, `λ = 1.0 → 0.1511 [0.1226, 0.1817]`, `λ = 10.0 → 0.1665 [0.1276, 0.2201]`. **No significant variation detected across `λ` (including pure harmonic `λ = 0`)** — consistent with the amplitude being set primarily by harmonic stiffness splitting rather than the quartic term.
 - **`n` sweep (fixed `λ = 1.0`):** `n = 4 → C = 0.2390 [0.1881, 0.2445]`, `n = 6 → 0.1511 [0.1226, 0.1817]`, `n = 8 → 0.1598 [0.1321, 0.1830]`, `n = 12 → 0.1449 [0.1061, 0.1732]`.
   - **Flagged quirk (`n = 2`):** `C = 0.0003 [0.0002, 0.0004]` because `build_K_stiff_gap(2, 1000, 1e-6)` pins the only two eigenvalues to `[1.0, 1.0 + 1e-6]`, overwriting the high eigenvalue so `κ ≈ 1` (not `1000`). Excluded from `C` comparison.
 

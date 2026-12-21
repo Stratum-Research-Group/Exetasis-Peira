@@ -3,7 +3,7 @@ clutch/cuda_clutch_op.py
 =====================
 Registers `build/libfused_symplectic_clutch.so` (Blackwell SM 12.0 warp-shuffle
 Pade-(2,2) kernel) as a `torch.library.custom_op` with autograd support so it
-can be called cleanly inside `IMFNextGenPolytopeLM` and `torch.compile`.
+can be called cleanly under `torch.compile`.
 """
 
 import ctypes

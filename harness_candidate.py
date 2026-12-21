@@ -7,20 +7,15 @@
 # point for whoever builds Exetasis Peira, not a working harness and not
 # evidence of anything.
 #
-# Provenance: written against imf/symplectic_clutch.py as shipped at
-# imf@334d889. The clutch is vendored into this repo at that commit (see
-# vendor/VENDORED.json). This file differs from its original in exactly one
-# respect: it installs the vendored import path so it loads
-# vendor/symplectic_clutch.py instead of a checkout of IMF. Nothing else was
-# touched.
+# Provenance: originally written against imf/symplectic_clutch.py at
+# imf@334d889. Those files now live in this repository under clutch/ and csrc/
+# (see clutch/PROVENANCE.json). This file is kept as a historical pre-v2
+# candidate only; use harness_v3.py for verified runs.
 #
-# Its imports of imf.cuda_clutch_op will fail until a batched Cayley solve
-# exists. That is expected: the arm needing it reports BLOCKED and exits 4,
-# which is the correct answer today.
-#
-# Known gap against protocol v2: this candidate predates the vendoring, the
-# control matrix in G7 and the widened metric set in section 2. Treat it as a
-# head start on the mechanics, not as a compliant implementation.
+# Known gap against protocol v2/v3: this candidate predates the control matrix
+# in G7, the widened metric set, and the in-repo sm_120 float64 CUDA kernel
+# (clutch.cuda_clutch_op.fused_cayley_solve_batched). Treat it as historical
+# scaffolding, not as a compliant implementation.
 # =============================================================================
 """
 symplectic_cayley_protocol.py

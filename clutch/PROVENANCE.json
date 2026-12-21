@@ -16,7 +16,7 @@
     },
     {
       "path": "clutch/cuda_clutch_op.py",
-      "sha256": "2b3dd913a92ef20cbfa40ba3deb0137f21117e6569348bba697c9781005c2247"
+      "sha256": "b4e2f73e4d6c52d96601c4d0c412317fa06d04c35bc99f5e6f45224d1809563e"
     },
     {
       "path": "clutch/cuda_cayley_solve_d.py",
