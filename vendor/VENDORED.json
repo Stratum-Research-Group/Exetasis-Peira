@@ -41,5 +41,5 @@
   ],
   "optional_absent": [],
   "import_shim": "vendor/_shim.py registers vendor/ as the 'imf' package so the vendored Python files load under their original names. None of the vendored files are edited, so all sha256 values above are the IMF originals.",
-  "note": "Nothing in Exetasis Peira imports from an IMF checkout at run time. imf/cuda_clutch_op.py, csrc/fused_cayley_inverter.cu, and csrc/fused_blackwell_symplectic_clutch.cu are now vendored verbatim from imf@5253d597. Note that imf/cuda_clutch_op.py does not yet expose fused_cayley_solve_batched, and csrc/fused_cayley_inverter.cu is float32 8x8 only (no double path yet); upstream Gate G5 remains BLOCKED until a float64 batched Cayley solve is implemented. Gate G8 fails the run if any sha256 does not match this record."
+  "note": "Nothing in Exetasis Peira imports from an IMF checkout at run time. imf/cuda_clutch_op.py, csrc/fused_cayley_inverter.cu, and csrc/fused_blackwell_symplectic_clutch.cu were copied from imf@5253d597 and are now owned by Exetasis Peira alongside the local float64 kernel csrc/fused_cayley_solve_d.cu. Nothing is merged back into imf. Gate G8 verifies the recorded sha256 hashes of all vendored files below."
 }
