@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "pos_regularized_max_rel_energy_err",
+  "value": 0.014621612518342068,
+  "threshold": 0.05,
+  "control": "positive"
+}

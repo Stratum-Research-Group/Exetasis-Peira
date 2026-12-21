@@ -1,0 +1,21 @@
+exetasis-peira-protocol-v3 | arm=A5 dim=6 seeds=0-2 dt=[0.01] steps=2000
+settings_sha256 ec7ce0adbd148ede3cbca6f740d7d1e199b895db0daa4ed650fee2ae4c1a9cb9
+script_sha256   439877263bcc79734442d73c0c9626ebfc53b3e0f31c2f0a0230c437461ff122
+G8 vendored check: PASS
+  A5v3 pilot: statuses=['pass', 'pass', 'fail', 'fail'] brackets_transition=True
+  A5v3 kappa=1.000e-03 (dt*sqrt(k)=0.00): P P P P P P P P P P
+  A5v3 kappa=7.743e-03 (dt*sqrt(k)=0.00): P P P P P P P P P P
+  A5v3 kappa=5.995e-02 (dt*sqrt(k)=0.00): P P P P P P P P P P
+  A5v3 kappa=4.642e-01 (dt*sqrt(k)=0.01): P P P P P P P P P P
+  A5v3 kappa=3.594e+00 (dt*sqrt(k)=0.02): P P P P P P P P P P
+  A5v3 kappa=2.783e+01 (dt*sqrt(k)=0.05): P P P P P P P P P P
+  A5v3 kappa=2.154e+02 (dt*sqrt(k)=0.15): P P P P P P P P P P
+  A5v3 kappa=1.668e+03 (dt*sqrt(k)=0.41): P P P P P P P P P P
+  A5v3 kappa=1.292e+04 (dt*sqrt(k)=1.14): D D D D D D D D D D
+  A5v3 kappa=1.000e+05 (dt*sqrt(k)=3.16): F F F F F F F F F F
+results.json sha256: 84c998741ab99834ff74d87b79ca5c61b609158bad3d3cf273ee210e6c8b5e3e
+  gate G6          : PASS (grid_cells_completed_with_transition_fit=100)
+  gate G7_pos      : PASS (corner_pos_controls_passed=1.0)
+  gate G7_neg      : PASS (corner_neg_controls_failed_as_expected=1.0)
+  gate G8          : PASS (vendored_sha256_match=1)
+elapsed: 297.21s

@@ -1,0 +1,71 @@
+{
+  "protocol": "exetasis-peira-protocol-v3",
+  "arm": "A3",
+  "frozen_before_run": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "dtype": "float64",
+  "eps_f64": 2.220446049250313e-16,
+  "g1_c": 10.0,
+  "g1_explicit_bounds": {
+    "A1_N100000": 2.220446049250313e-10,
+    "A2_N10000": 2.220446049250313e-11,
+    "A3_N10000": 2.220446049250313e-11,
+    "A5_N2000": 4.440892098500626e-12
+  },
+  "g1_single_step_map_tol": 1e-15,
+  "g2_two_half_ratio_max": 2.0,
+  "a3_kappa": 100000.0,
+  "a5_kappa_range": [
+    0.001,
+    100000.0
+  ],
+  "dim_oscillators": 6,
+  "dt_list": [
+    0.01
+  ],
+  "steps": 10000,
+  "lam": 1.0,
+  "backend": "gpu",
+  "vendored": {
+    "outcome": "PASS",
+    "reason": null,
+    "imf_repo": "Stratum-Research-Group/imf",
+    "imf_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+    "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+    "files": [
+      {
+        "source_path": "imf/symplectic_clutch.py",
+        "vendored_path": "vendor/symplectic_clutch.py",
+        "expected_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+        "actual_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+        "match": true
+      },
+      {
+        "source_path": "imf/triton_clutch_kernel.py",
+        "vendored_path": "vendor/triton_clutch_kernel.py",
+        "expected_sha256": "48a4b3d6bf1659aee69040f2eae4c220b98cfc3494a49253b1009f2baa338a9e",
+        "actual_sha256": "48a4b3d6bf1659aee69040f2eae4c220b98cfc3494a49253b1009f2baa338a9e",
+        "match": true
+      }
+    ]
+  },
+  "script_sha256": "439877263bcc79734442d73c0c9626ebfc53b3e0f31c2f0a0230c437461ff122",
+  "commit": "5ae8cda85626d9528918e088ad7ea2cf6c372f80",
+  "command": "harness_v3.py --arm A3 --out runs_v3/A3 --seeds 0-9",
+  "python": "3.14.10",
+  "torch": "2.15.0+cu132",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+  "started_utc": "2026-12-21T17:55:19Z"
+}

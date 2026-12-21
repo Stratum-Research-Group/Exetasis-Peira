@@ -1,0 +1,13 @@
+{
+  "outcome": "PASS",
+  "metric": "order_estimate",
+  "value": 2.0322340857577066,
+  "std": 0.0378525340964435,
+  "expected_range": [
+    1.5,
+    2.5
+  ],
+  "is_palindromic": true,
+  "direct_symplectic_form_err": 2.220446049250313e-16,
+  "control": "main"
+}

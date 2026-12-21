@@ -1,0 +1,21 @@
+exetasis-peira-protocol-v3 | arm=A3 dim=6 seeds=0-9 dt=[0.01] steps=10000
+settings_sha256 66a7d1de77a1edb1fe62bf37cabe213c7126118f3d7210384e3f5d08a6a2cff4
+script_sha256   439877263bcc79734442d73c0c9626ebfc53b3e0f31c2f0a0230c437461ff122
+G8 vendored check: PASS
+  A3v3 setup: kappa=1.0e+05 omega_max=316.23 dt*omega=3.16 dt_neg*omega=31.62 n_sub=13
+  A3v3 seed 0: reg clutch=1.577e-03 verlet=1.577e-03 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 1: reg clutch=1.462e-02 verlet=1.462e-02 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 2: reg clutch=1.257e-02 verlet=1.257e-02 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 3: reg clutch=3.618e-03 verlet=3.618e-03 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 4: reg clutch=5.836e-03 verlet=5.836e-03 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 5: reg clutch=1.422e-02 verlet=1.422e-02 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 6: reg clutch=1.690e-03 verlet=1.690e-03 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 7: reg clutch=1.437e-02 verlet=1.437e-02 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 8: reg clutch=1.448e-02 verlet=1.448e-02 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+  A3v3 seed 9: reg clutch=1.461e-02 verlet=1.461e-02 (<=2x:True) | unreg clutch=inf verlet=inf | neg_10x=inf
+results.json sha256: bccd13f00c7f80bc1db0b4e7fc7255d26a21c8bd6c707859f16ba47eb6b0f9fa
+  gate G4          : PASS (reg_max_rel_energy_err_within_2x_verlet=0.014621612518342068)
+  gate G7_pos      : PASS (pos_regularized_max_rel_energy_err=0.014621612518342068)
+  gate G7_neg      : PASS (neg_dt10x_failed_as_expected=1.0)
+  gate G8          : PASS (vendored_sha256_match=1)
+elapsed: 523.97s

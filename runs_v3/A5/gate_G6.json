@@ -1,0 +1,9 @@
+{
+  "outcome": "PASS",
+  "metric": "grid_cells_completed_with_transition_fit",
+  "value": 100,
+  "expected": 100,
+  "boundary_n_points": 10,
+  "pilot_brackets_transition": true,
+  "control": "main"
+}

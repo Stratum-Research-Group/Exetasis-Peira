@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "corner_pos_controls_passed",
+  "value": 1.0,
+  "threshold": 1.0,
+  "control": "positive"
+}

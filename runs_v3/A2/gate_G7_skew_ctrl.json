@@ -1,0 +1,7 @@
+{
+  "outcome": "PASS",
+  "metric": "non_hamiltonian_skew_energy_failed_as_expected",
+  "value": 1.0,
+  "threshold": 1.0,
+  "control": "negative_skew"
+}

@@ -1,0 +1,55 @@
+{
+  "arm": "A4",
+  "status": "BLOCKED",
+  "cuda_available": true,
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "contract": "imf.cuda_clutch_op.fused_cayley_solve_batched(z, omega, dt)",
+  "kernel_resolved": false,
+  "resolution_error": "ModuleNotFoundError(\"No module named 'imf.cuda_clutch_op'\")",
+  "positive_control_numpy_vs_numpy": {
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "negative_control_flipped_dt": {
+    "max_abs_diff": 0.0711294817865471,
+    "failed_as_expected": true
+  },
+  "gates": {
+    "G5": {
+      "outcome": "INCONCLUSIVE",
+      "status": "BLOCKED",
+      "metric": "max_abs_diff_kernel_vs_numpy",
+      "value": null,
+      "reason": "ModuleNotFoundError(\"No module named 'imf.cuda_clutch_op'\")",
+      "control": "main"
+    },
+    "G7_pos": {
+      "outcome": "PASS",
+      "metric": "pos_numpy_vs_numpy_max_abs_diff",
+      "value": 0.0,
+      "threshold": 1e-10,
+      "control": "positive"
+    },
+    "G7_neg": {
+      "outcome": "PASS",
+      "metric": "neg_flipped_dt_max_abs_diff",
+      "value": 0.0711294817865471,
+      "threshold": 1e-10,
+      "control": "negative"
+    },
+    "G8": {
+      "outcome": "PASS",
+      "metric": "vendored_sha256_match",
+      "value": 1,
+      "control": "integrity"
+    }
+  },
+  "protocol": "exetasis-peira-protocol-v3",
+  "elapsed_seconds": 0.027698040008544922,
+  "settings_sha256": "9486cf989be4c9209503dc7dd9f5bc935163d51ee6d7c3126fa9e5a1bb5b41bc",
+  "script_sha256": "439877263bcc79734442d73c0c9626ebfc53b3e0f31c2f0a0230c437461ff122",
+  "vendored_sha256": "9485921525092628f7d5783491f289f7c892d37ff1c156de4f1d1edc7cd69abd",
+  "imf_commit": "334d889a0d06ef8182ac00628080c94ebd721865",
+  "commit": "5ae8cda85626d9528918e088ad7ea2cf6c372f80",
+  "command": "harness_v3.py --arm A4 --out runs_v3/A4 --seeds 0-9 --backend gpu"
+}

@@ -1,0 +1,12 @@
+exetasis-peira-protocol-v3 | arm=A4 dim=6 seeds=0-9 dt=[0.01] steps=1
+settings_sha256 9486cf989be4c9209503dc7dd9f5bc935163d51ee6d7c3126fa9e5a1bb5b41bc
+script_sha256   439877263bcc79734442d73c0c9626ebfc53b3e0f31c2f0a0230c437461ff122
+G8 vendored check: PASS
+  A4 controls: pos_err=0.000e+00 (pass=True) | neg_err=7.113e-02 (fail_as_expected=True)
+  A4 BLOCKED: kernel=ModuleNotFoundError("No module named 'imf.cuda_clutch_op'"), cuda=True (NVIDIA GeForce RTX 5060 Ti)
+results.json sha256: 5941b13baf52bc89bef831e871a0e9360922c7a717762624fcdeac846c1777de
+  gate G5          : INCONCLUSIVE (max_abs_diff_kernel_vs_numpy=None)
+  gate G7_pos      : PASS (pos_numpy_vs_numpy_max_abs_diff=0.0)
+  gate G7_neg      : PASS (neg_flipped_dt_max_abs_diff=0.0711294817865471)
+  gate G8          : PASS (vendored_sha256_match=1)
+elapsed: 0.03s

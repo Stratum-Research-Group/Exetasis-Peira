@@ -1,0 +1,8 @@
+{
+  "outcome": "PASS",
+  "metric": "two_half_energy_error_ratio_max",
+  "value": 1.0963153653806734,
+  "threshold": 2.0,
+  "clutch_step_norm_max_rel_err": 6.407342407766263e-16,
+  "control": "main"
+}

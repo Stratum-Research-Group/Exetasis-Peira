@@ -1,0 +1,9 @@
+{
+  "outcome": "PASS",
+  "metric": "max_rel_norm2_err",
+  "value": 5.8461929787343956e-12,
+  "threshold": 2.220446049250313e-10,
+  "steps_N": 100000,
+  "formula": "10 * 100000 * 2.220446049250313e-16",
+  "control": "main"
+}
