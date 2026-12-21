@@ -43,12 +43,29 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
    - WLS `t`-stat vs `α = 0.5` is **`-23.44`** (unscaled bootstrap SE `0.0208`; `T = 1 → 100` would have shifted the boundary from `~1.37` down to `~0.137`, not kept `P/D` at `50/50 → 49/51`).
    - Source: `a5_t_exponent.py` (`9bda5b4`), `runs_v3/A5_t_exponent/results.json` (`8f1590800eadd45b05f5a63e2f40374dad0801ccd83a9ed383373bf917ed1ace`).
 2. **Matrix conditioning (`cond_K`) as the driver — ruled out by orthogonal `dt` sweep at fixed `κ`:**
-   - Varying `κ` at fixed `dt` left `cond_K` and `dt·√κ` perfectly collinear. Holding `κ` fixed and sweeping `dt` at constant physical time `T = 10.0` broke the degeneracy: both **`κ = 1e3` (`cond_K = 1e3`)** and **`κ = 1e4` (`cond_K = 1e4`)** flip `P → D` at the exact same grid step (`0.351 → 0.534`, with `0.811` all `D`) and flip `D → F` at the exact same grid step (`1.874 → 2.848`).
+   - Varying `κ` at fixed `dt` left `cond_K` and `dt·√κ` perfectly collinear. Holding `κ` fixed and sweeping `dt` at constant physical time `T = 10.0` broke that collinearity: both **`κ = 1e3` (`cond_K = 1e3`)** and **`κ = 1e4` (`cond_K = 1e4`)** flip `P → D` at the exact same grid step (`0.351 → 0.534`, with `0.811` all `D`) and flip `D → F` at the exact same grid step (`1.874 → 2.848`). This does not hold the conditioning of the inverted operator fixed: at fixed `dt·√κ`, `cond(I - dt/2·Ω_K)` is `6.3×` to `10×` larger on the `κ = 1e4` slice than on the `κ = 1e3` slice (table below). The claim is therefore a bound, not a null: a `10×` change in `cond(I - dt/2·Ω_K)` at fixed `dt·√κ` does not move either boundary, so any conditioning effect is smaller than what a `10×` change produces.
    - The `4/10` vs `1/10` pass split at `0.534` is **`z = 1.55, p = 0.12`** (mean midpoint diff `0.068`, `SE = 0.041`, `t = 1.66`): no conditioning effect detected at `n = 10` seeds.
+
+| `dt·√κ` | `cond(I - dt/2·Ω_K)`, `κ = 1e3` | `cond(I - dt/2·Ω_K)`, `κ = 1e4` | ratio |
+|---:|---:|---:|---:|
+| `0.1000` | `4.254e+00` | `2.690e+01` | `6.32` |
+| `0.1520` | `7.599e+00` | `5.939e+01` | `7.82` |
+| `0.2310` | `1.507e+01` | `1.336e+02` | `8.87` |
+| `0.3511` | `3.181e+01` | `3.009e+02` | `9.46` |
+| `0.5337` | `6.832e+01` | `6.665e+02` | `9.76` |
+| `0.8111` | `1.430e+02` | `1.414e+03` | `9.89` |
+| `1.2328` | `2.768e+02` | `2.755e+03` | `9.95` |
+| `1.8738` | `4.685e+02` | `4.676e+03` | `9.98` |
+| `2.8480` | `6.704e+02` | `6.698e+03` | `9.99` |
+| `4.3288` | `8.244e+02` | `8.241e+03` | `10.00` |
+| `6.5793` | `9.156e+02` | `9.154e+03` | `10.00` |
+| `10.0000` | `9.616e+02` | `9.615e+03` | `10.00` |
+
+   Computed with `build_K_stiff_gap(n=6, kappa, 1e-6)` and `dt = grid/sqrt(kappa)`, matching `a5_deconfound.py`.
    - Source: `a5_deconfound.py` (`d948656`), `runs_v3/A5_deconfound/results.json` (`cf6af2481251007212cdf9d89bbfd578d9ac4ac056683cfffc916a23112339e4`).
 3. **Original `cond_lhs` / `min_dist_to_minus_one` exclusion check — vacuous:**
    - In `harness.py` (`ce0d43e`) and `harness_v3.py` (`13f2e49`), `cond_lhs` and `min_dist_to_minus_one` were evaluated on the **fixed** reference operator `Omega = J`, not the stiffness-coupled operator `Omega_K = [[0, -K], [I, 0]]`.
-   - Perturbation check (`κ: 10 → 1e4`, `gap: 1e-6 → 1e-1`): `cond_lhs(J)` remained identically `1.0000000000000002` and `min_dist_to_minus_one(J)` remained `1.999975`, whereas `cond_lhs(Omega_K)` moved `1.046 → 2.002e3` and `min_dist_to_minus_one(Omega_K)` moved `1.999750 → 1.788854` (`7.143e4` and `1.069045` at `κ = 1e5, gap = 1e-8`).
+   - Perturbation check (`κ: 10 → 1e4`, `gap: 1e-6 → 1e-1`): `cond(I - dt/2·J)` remained identically `1.0000000000000002` and `min_dist_to_minus_one(J)` remained `1.999975`, whereas `cond(I - dt/2·Ω_K)` moved `1.046 → 2.002e3` and `min_dist_to_minus_one(Ω_K)` moved `1.999750 → 1.788854` (`7.143e4` and `1.069045` at `κ = 1e5, gap = 1e-8`). Note `cond(Ω_K) = cond(K) = κ` exactly, while `cond(I - dt/2·Ω_K)` is larger because `Ω_K` is not normal; the two are not interchangeable.
    - The exclusion of conditioning rests on the fixed-`κ` `dt` sweep above, **not** on `cond_lhs(J)`.
 
 ---
@@ -73,12 +90,12 @@ At `dt·√κ = 0.52` (`κ = 1e3`, `gap = 1e-6`, `g = 0.05`), the `P/D` split is
 
 ## Open Gate
 
-- **A4 / G5 (upstream IMF):** **BLOCKED** (`INCONCLUSIVE`, exit code `4`). Precision decision: **Option B (float64/double path required)** so the gate certifies the stiff regime tested by A3/A5 (`κ = 1e5, gap = 1e-8`, `cond_lhs(Omega_K) = 7.143e4`). `csrc/fused_cayley_inverter.cu` lives in `Stratum-Research-Group/imf` and is not yet vendored here; if throughput is ever needed, use iterative refinement on a float32 factor with a float64 residual rather than weakening A4 to float32-only.
+- **A4 / G5 (upstream IMF):** **BLOCKED** (`INCONCLUSIVE`, exit code `4`). Precision decision: **Option B (float64/double path required)** so the gate certifies the stiff regime tested by A3/A5 (`κ = 1e5, gap = 1e-8`, `cond(I - dt/2·Ω_K) = 7.143e4`). At `κ = 1e5, gap = 1e-8` the inverted operator has `cond(I - dt/2·Ω_K) = 7.143e4`, so a float32 factor leaves `7.143e4 × 1.192e-7 = 8.5e-3` relative error, about two significant digits. That is the quantitative basis for requiring the float64 path rather than restricting A4 to the soft regime. `csrc/fused_cayley_inverter.cu` lives in `Stratum-Research-Group/imf` and is not yet vendored here; if throughput is ever needed, use iterative refinement on a float32 factor with a float64 residual rather than weakening A4 to float32-only.
 - **A4 reference GPU parity (RTX 5060 Ti, `cuda_cayley_ref.py`, `run_a4_parity.py`, float64 vs numpy float64):** **PASS across all four stiffness cases (`unit_J` through `κ = 1e5, gap = 1e-8`)**, each with live `G7_pos` (residual, orthogonality/symplecticity, 120-term series where `ρ(X) < 0.9`, and `1e-8` perturbation sensitivity) and `G7_neg` (flipped `-dt`) controls:
-  - `unit_J` (`cond_lhs = 1.000e+00`): 1-step `4.441e-16`, 1,000-step `3.331e-14` (budget `2.220e-12`) — **PASS**
-  - `stiff_1e3` (`κ=1e3, gap=1e-6`, `cond_lhs = 2.630e+01`): 1-step `5.329e-15`, 1,000-step `1.386e-12` (budget `5.841e-11`) — **PASS**
-  - `stiff_1e4` (`κ=1e4, gap=1e-6`, `cond_lhs = 2.002e+03`): 1-step `2.842e-14`, 1,000-step `3.425e-12` (budget `4.444e-09`) — **PASS**
-  - `stiff_1e5_g1e8` (`κ=1e5, gap=1e-8`, `cond_lhs = 7.143e+04`): 1-step `2.842e-13`, 1,000-step `2.159e-11` (budget `1.586e-07`) — **PASS**
+  - `unit_J` (`cond(I - dt/2·J) = 1.000e+00`): 1-step `4.441e-16`, 1,000-step `3.331e-14` (budget `2.220e-12`) — **PASS**
+  - `stiff_1e3` (`κ=1e3, gap=1e-6`, `cond(I - dt/2·Ω_K) = 2.630e+01`): 1-step `5.329e-15`, 1,000-step `1.386e-12` (budget `5.841e-11`) — **PASS**
+  - `stiff_1e4` (`κ=1e4, gap=1e-6`, `cond(I - dt/2·Ω_K) = 2.002e+03`): 1-step `2.842e-14`, 1,000-step `3.425e-12` (budget `4.444e-09`) — **PASS**
+  - `stiff_1e5_g1e8` (`κ=1e5, gap=1e-8`, `cond(I - dt/2·Ω_K) = 7.143e+04`): 1-step `2.842e-13`, 1,000-step `2.159e-11` (budget `1.586e-07`) — **PASS**
   - Source: `runs_v3/A4_gpu_ref/results.json` (`b6cf6a0107c4a3c522f316f266d23f9acd643e814c03ca9b8ffeeaba8227dd50`)
 
 ---
