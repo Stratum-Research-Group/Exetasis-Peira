@@ -182,6 +182,19 @@ class TestCayleySolveBatched(unittest.TestCase):
         print(f"  T8 max_abs_err={err:.3e}")
         self.assertLessEqual(err, 1e-10)
 
+    def test_t9_singular_matrix_raises(self) -> None:
+        if not torch.cuda.is_available():
+            self.skipTest("CUDA not available")
+        # Construct omega so A = I - 0.5*dt*omega has a zero row/column (singular)
+        dt = 0.01
+        D = 4
+        om = np.zeros((D, D), dtype=np.float64)
+        om[0, 0] = 2.0 / dt   # A[0, 0] = 1 - 1 = 0, entire row/col 0 is zero
+        z = torch.ones((2, D), dtype=torch.float64, device="cuda")
+        ot = torch.tensor(om, dtype=torch.float64, device="cuda")
+        with self.assertRaisesRegex(ValueError, "singular matrix"):
+            op.fused_cayley_solve_batched(z, ot, dt)
+
 
 if __name__ == "__main__":
     unittest.main()

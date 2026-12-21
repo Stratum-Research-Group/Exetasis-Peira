@@ -33,6 +33,7 @@ def _load_lib() -> Optional[ctypes.CDLL]:
                 ctypes.c_void_p,
                 ctypes.c_void_p,
                 ctypes.c_void_p,
+                ctypes.c_void_p,
             ]
             lib.fused_cayley_solve_d_factor.restype = ctypes.c_int
             lib.fused_cayley_solve_d_apply.argtypes = [
@@ -94,12 +95,15 @@ def factor_cayley_a(omega: torch.Tensor, dt: float) -> Tuple[torch.Tensor, torch
         raise RuntimeError("CUDA library unavailable for factor_cayley_a")
     LU = torch.empty_like(A)
     piv = torch.empty((D,), device=omega.device, dtype=torch.int32)
+    singular_flag = torch.zeros((1,), device=omega.device, dtype=torch.int32)
     stream = torch.cuda.current_stream(omega.device).cuda_stream
     rc = lib.fused_cayley_solve_d_factor(
-        A.data_ptr(), D, LU.data_ptr(), piv.data_ptr(), stream
+        A.data_ptr(), D, LU.data_ptr(), piv.data_ptr(), singular_flag.data_ptr(), stream
     )
     if rc != 0:
         raise RuntimeError(f"fused_cayley_solve_d_factor failed with cudaError={rc}")
+    if int(singular_flag.item()) != 0:
+        raise ValueError("singular matrix in fused_cayley_solve_d_factor (zero pivot encountered)")
     return LU, piv, Bm
 
 

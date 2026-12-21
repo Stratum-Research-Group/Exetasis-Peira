@@ -19,13 +19,18 @@ __global__ void fused_cayley_solve_d_factor_kernel(
     const double* __restrict__ A,
     int D,
     double* __restrict__ LU,
-    int* __restrict__ piv
+    int* __restrict__ piv,
+    int* __restrict__ singular_flag
 ) {
     __shared__ double sLU[MAX_D][MAX_D];
     __shared__ int spiv[MAX_D];
     __shared__ int spivot_row;
 
     int tid = threadIdx.x; // 0..31
+
+    if (tid == 0) {
+        *singular_flag = 0;
+    }
 
     // Load A into shared memory and initialize identity permutation
     for (int r = 0; r < D; ++r) {
@@ -70,18 +75,23 @@ __global__ void fused_cayley_solve_d_factor_kernel(
         }
 
         double pivot = sLU[k][k];
-        if (pivot != 0.0) {
-            for (int i = k + 1; i < D; ++i) {
-                double lik = sLU[i][k] / pivot;
-                if (tid > k && tid < D) {
-                    sLU[i][tid] -= lik * sLU[k][tid];
-                }
-                __syncthreads();
-                if (tid == 0) {
-                    sLU[i][k] = lik;
-                }
-                __syncthreads();
+        if (pivot == 0.0) {
+            if (tid == 0) {
+                *singular_flag = 1;
             }
+            __syncthreads();
+            return;
+        }
+        for (int i = k + 1; i < D; ++i) {
+            double lik = sLU[i][k] / pivot;
+            if (tid > k && tid < D) {
+                sLU[i][tid] -= lik * sLU[k][tid];
+            }
+            __syncthreads();
+            if (tid == 0) {
+                sLU[i][k] = lik;
+            }
+            __syncthreads();
         }
     }
 
@@ -192,10 +202,11 @@ extern "C" int fused_cayley_solve_d_factor(
     int D,
     double* LU,
     int* piv,
+    int* singular_flag,
     cudaStream_t stream
 ) {
     if (D < 1 || D > MAX_D) return 1;
-    fused_cayley_solve_d_factor_kernel<<<1, 32, 0, stream>>>(A, D, LU, piv);
+    fused_cayley_solve_d_factor_kernel<<<1, 32, 0, stream>>>(A, D, LU, piv, singular_flag);
     return (int)cudaGetLastError();
 }
 
