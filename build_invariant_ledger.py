@@ -72,6 +72,8 @@ SCHEMA_FIELDS = [
     "command",
     "settings_sha256",
     "invariants_source",
+    "is_current",
+    "supersedes_artifact_sha256",
 ]
 
 
@@ -326,6 +328,27 @@ def main() -> int:
             if v != "":
                 float(v)  # raises ValueError if any range/string sneaked in
 
+    # Enforce unique row identity: (invariant_key_sha256, gate, control, seed_set, commit)
+    # and mark supersedes / is_current across (invariant_key_sha256, gate, control, seed_set).
+    seen_identity = set()
+    latest_by_group: Dict[tuple, int] = {}
+    for i, r in enumerate(out_rows):
+        r["is_current"] = "true"
+        r["supersedes_artifact_sha256"] = ""
+        if r["invariant_key_sha256"]:
+            ident = (r["invariant_key_sha256"], r["gate"], r["control"], r["seed_set"], r["commit"])
+            if ident in seen_identity:
+                raise ValueError(f"Duplicate row identity at index {i}: {ident}")
+            seen_identity.add(ident)
+            grp = (r["invariant_key_sha256"], r["gate"], r["control"], r["seed_set"])
+            if grp in latest_by_group:
+                prev_i = latest_by_group[grp]
+                out_rows[prev_i]["is_current"] = "false"
+                r["supersedes_artifact_sha256"] = out_rows[prev_i]["artifact_sha256"]
+            latest_by_group[grp] = i
+
+    n_superseded = sum(1 for r in out_rows if r["is_current"] == "false")
+
     with open(OUT_LEDGER, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=SCHEMA_FIELDS)
         w.writeheader()
@@ -348,7 +371,8 @@ def main() -> int:
     print(f"Source ledger untouched: {SRC_LEDGER.name} ({len(rows)} rows, sha256={src_sha_after[:16]}...)")
     print(f"Sidecar written:         {OUT_LEDGER.name} ({len(out_rows)} rows, sha256={out_sha})")
     print(f"invariants_source:       {counts}")
-    print(f"unique invariant keys:   {len(unique_keys)} (all numeric key columns strictly typed float/int or null)")
+    print(f"unique invariant keys:   {len(unique_keys)} | superseded rows (is_current=false): {n_superseded}")
+    print(f"unique row identities:   {len(seen_identity)}/{len(seen_identity)} keyed rows")
     return 0
 
 

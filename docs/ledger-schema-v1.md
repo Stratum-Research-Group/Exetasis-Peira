@@ -30,7 +30,7 @@
 `gate`, `control`, `outcome`, `metric`, `value`
 
 ### 3. Provenance (Secondary — Kept Beside the Key)
-`arm`, `seed_set`, `artifact`, `artifact_sha256`, `script_sha256`, `provenance_sha256`, `source_commit`, `commit`, `command`, `settings_sha256`, `invariants_source`
+`arm`, `seed_set`, `artifact`, `artifact_sha256`, `script_sha256`, `provenance_sha256`, `source_commit`, `commit`, `command`, `settings_sha256`, `invariants_source`, `is_current`, `supersedes_artifact_sha256`
 
 ### `invariants_source` Values
 - `recomputed_from_generator` — `cond_omega`, `cond_lhs`, `cond_eigvecs`, `is_defective`, and `min_dist_to_minus_one` computed directly from the reconstructed generator matrix `Omega` and `dt`; `invariant_key_sha256` populated.
@@ -38,6 +38,8 @@
 - `not_applicable_meta` — integrity/provenance (`G8`) or multi-stage architectural check (`dimension_tower_64_to_4`) without a single matrix generator.
 
 ## Guarantees
+- **Row identity (unique constraint):** `(invariant_key_sha256, gate, control, seed_set, commit)` is unique across all keyed rows (enforced at write time).
+- **Superseding policy (no silent double-counting):** Historical rows are never deleted. When multiple rows share `(invariant_key_sha256, gate, control, seed_set)`, only the latest row has `is_current = true` (with `supersedes_artifact_sha256` pointing to the prior row's `artifact_sha256`), and earlier rows have `is_current = false`. Downstream aggregates filter on `is_current = true`.
 - `runs_v3/ledger.csv` is **never modified** by `build_invariant_ledger.py`.
 - Every numeric key column parses strictly as `float`/`int` or empty null (enforced at write time).
 - Row count in `runs_v3/ledger_invariants.csv` equals `runs_v3/ledger.csv` (47 data rows + header).
