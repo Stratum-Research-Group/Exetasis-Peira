@@ -85,7 +85,7 @@ def _print_table(results: List[Dict[str, Any]]) -> None:
     print(f"cond_omega     : {inv0['cond_omega']:.3e} | cond_eigvecs={inv0['cond_eigvecs']:.3e} | defective={inv0['is_defective']}")
     print(f"key(first dt)  : {r0['invariant_key_sha256'][:16]}... (basis-dependent)")
     print()
-    gate_names = ["G_def", "G_sym", "G_orth", "G_symp", "G_pole_guard", "G_neg_flipped_dt", "G_cuda_parity"]
+    gate_names = ["G_def", "G_sym", "G_orth", "G_symp", "G_pole_guard", "G_cond_guard", "G_neg_flipped_dt", "G_cuda_parity"]
     header = f"{'dt':>10} {'cond_lhs':>10} {'d(-1)':>9} | " + " ".join(f"{g[:7]:>7}" for g in gate_names)
     print(header)
     print("-" * len(header))
@@ -111,6 +111,7 @@ def main(argv: List[str] | None = None) -> int:
     dt_grp.add_argument("--dt-sweep", help="Comma-separated dt values, e.g. 1e-3,1e-2,1e-1.")
     dt_grp.add_argument("--dt-logspace", help="Log-spaced dt sweep: lo,hi,count (e.g. 1e-3,1.0,6).")
     parser.add_argument("--steps", type=int, default=100, help="Nominal step count recorded in ledger rows.")
+    parser.add_argument("--cond-warn", type=float, default=1e12, help="cond_lhs usability warning threshold (default: 1e12).")
     parser.add_argument("--no-cuda", action="store_true", help="Disable CUDA parity check (CPU numpy only).")
     parser.add_argument("--json-out", help="Write full structured JSON report to this path.")
     parser.add_argument("--append-ledger", help="Append schema-v1 rows to this CSV (refuses runs_v3/ledger.csv).")
@@ -125,7 +126,10 @@ def main(argv: List[str] | None = None) -> int:
 
     dts = _parse_dt_list(args)
     results = [
-        gp.probe_generator(omega, dt=d, generator_id=gen_id, steps_N=args.steps, use_cuda=(not args.no_cuda))
+        gp.probe_generator(
+            omega, dt=d, generator_id=gen_id, steps_N=args.steps,
+            use_cuda=(not args.no_cuda), cond_warn_threshold=args.cond_warn,
+        )
         for d in dts
     ]
 

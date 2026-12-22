@@ -165,6 +165,7 @@ def probe_generator(
     steps_N: int = 100,
     seed: int = 0,
     use_cuda: bool = True,
+    cond_warn_threshold: float = 1e12,
 ) -> Dict[str, Any]:
     """Run the standard gate battery on an arbitrary generator matrix."""
     inv = analyze_generator(omega, dt)
@@ -212,6 +213,12 @@ def probe_generator(
             "metric": "min_dist_to_minus_one",
             "value": inv["min_dist_to_minus_one"],
             "threshold": 1e-3,
+        },
+        "G_cond_guard": {
+            "outcome": "PASS" if inv["cond_lhs"] < cond_warn_threshold else "WARN",
+            "metric": "cond_lhs",
+            "value": inv["cond_lhs"],
+            "threshold": cond_warn_threshold,
         },
     }
 

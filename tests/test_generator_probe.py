@@ -77,6 +77,17 @@ class TestGeneratorProbe(unittest.TestCase):
 
     # ---- Negative controls: every gate must be observed FAIL / WARN ----
 
+    def test_neg_cond_guard_warns_above_1e12(self) -> None:
+        # Diagonal-scaled skew pair giving cond_lhs > 1e12
+        n = 6
+        K = np.diag([1.0, 1.0, 1.0, 1.0, 1.0, 1e14])
+        Z = np.zeros((n, n), dtype=np.float64)
+        I = np.eye(n, dtype=np.float64)
+        om = np.block([[Z, -K], [I, Z]])
+        r = gp.probe_generator(om, dt=0.01, generator_id="cond_over_1e12", use_cuda=False)
+        self.assertGreaterEqual(r["invariants"]["cond_lhs"], 1e12)
+        self.assertEqual(r["gates"]["G_cond_guard"]["outcome"], "WARN")
+
     def test_neg_pole_guard_warns_near_minus_one(self) -> None:
         # J * 5000 at dt=1.0 puts eigenvalues of Cayley(Omega, dt) within 1e-3 of -1
         om = gp.make_reference_J(12) * 5000.0

@@ -33,7 +33,7 @@ class TestExetasisCLI(unittest.TestCase):
 
             with open(lpath, "r", newline="", encoding="utf-8") as fh:
                 rows = list(csv.DictReader(fh))
-            self.assertEqual(len(rows), 3 * 7)
+            self.assertEqual(len(rows), 3 * 8)
             self.assertEqual(list(rows[0].keys()), SCHEMA_FIELDS)
 
     def test_matrix_npy_input(self) -> None:
