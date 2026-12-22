@@ -138,9 +138,20 @@ def compute_generator_invariants(omega: np.ndarray, dt: float) -> Dict[str, Any]
     }
 
 
+def _build_K_stiff_gap(n: int, kappa: float, gap: float) -> np.ndarray:
+    """Pure-numpy copy of harness.build_K_stiff_gap (keeps backfill CLI torch-free)."""
+    rng = np.random.default_rng(20260401)
+    Q, _ = np.linalg.qr(rng.normal(size=(n, n)))
+    eigs = np.geomspace(1.0, max(kappa, 1.0 + 2.0 * gap), n) if kappa >= 1.0 else np.geomspace(kappa, 1.0, n)
+    eigs = np.sort(eigs)
+    mid = n // 2 - 1 if n >= 2 else 0
+    if n >= 2:
+        eigs[mid + 1] = eigs[mid] + gap
+    return (Q * eigs) @ Q.T
+
+
 def _build_omega_K(n: int, kappa: float, gap: float) -> np.ndarray:
-    import harness as v2  # lazy import: only needed by historical backfill CLI
-    K = v2.build_K_stiff_gap(n, kappa=kappa, gap=gap)
+    K = _build_K_stiff_gap(n, kappa=kappa, gap=gap)
     Z = np.zeros((n, n), dtype=np.float64)
     I = np.eye(n, dtype=np.float64)
     return np.block([[Z, -K], [I, Z]])
