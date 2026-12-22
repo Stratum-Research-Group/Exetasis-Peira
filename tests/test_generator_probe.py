@@ -77,6 +77,14 @@ class TestGeneratorProbe(unittest.TestCase):
 
     # ---- Negative controls: every gate must be observed FAIL / WARN ----
 
+    def test_j_so12_large_dt_scaled_def_budget(self) -> None:
+        # cond_lhs is 1.0 at all dt, but rounding in (I - dt/2*Omega)C - (I + dt/2*Omega)
+        # scales with ||dt*Omega||/2; G_def must PASS at dt=1e5 (not false-FAIL).
+        r = gp.probe_generator(gp.make_reference_J(12), dt=1e5, generator_id="J_so12_dt1e5", use_cuda=False)
+        self.assertAlmostEqual(r["invariants"]["cond_lhs"], 1.0, places=12)
+        self.assertEqual(r["gates"]["G_def"]["outcome"], "PASS")
+        self.assertEqual(r["gates"]["G_pole_guard"]["outcome"], "WARN")
+
     def test_neg_cond_guard_warns_above_1e12(self) -> None:
         # Diagonal-scaled skew pair giving cond_lhs > 1e12
         n = 6

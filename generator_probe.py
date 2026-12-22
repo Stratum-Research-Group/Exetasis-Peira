@@ -171,8 +171,11 @@ def probe_generator(
     inv = analyze_generator(omega, dt)
     D = inv["dim"]
     is_complex = inv["is_complex"]
+    op_norm_half = 0.5 * abs(dt) * float(np.linalg.norm(np.asarray(omega), ord=2))
     eps = np.finfo(np.float64).eps
-    def_budget = max(1e-12, 100.0 * inv["cond_lhs"] * eps)
+    # Scale defining-equation budget by ||dt*Omega/2|| (lhs @ C - rhs grows with operand norm)
+    def_budget = max(1e-12, 100.0 * inv["cond_lhs"] * eps * max(1.0, op_norm_half))
+    struct_budget = max(1e-12, 100.0 * inv["cond_lhs"] * eps)
 
     # Gates
     gates: Dict[str, Dict[str, Any]] = {
@@ -190,23 +193,23 @@ def probe_generator(
         },
         "G_orth": {
             "outcome": (
-                ("PASS" if inv["orthogonality_err"] <= def_budget else "FAIL")
+                ("PASS" if inv["orthogonality_err"] <= struct_budget else "FAIL")
                 if (inv["is_skew"] or inv["is_skew_hermitian"])
                 else "NOT_APPLICABLE"
             ),
             "metric": "orthogonality_err",
             "value": inv["orthogonality_err"],
-            "threshold": def_budget if (inv["is_skew"] or inv["is_skew_hermitian"]) else None,
+            "threshold": struct_budget if (inv["is_skew"] or inv["is_skew_hermitian"]) else None,
         },
         "G_symp": {
             "outcome": (
-                ("PASS" if (inv["symplectic_err"] is not None and inv["symplectic_err"] <= def_budget) else "FAIL")
+                ("PASS" if (inv["symplectic_err"] is not None and inv["symplectic_err"] <= struct_budget) else "FAIL")
                 if inv["is_hamiltonian"]
                 else "NOT_APPLICABLE"
             ),
             "metric": "symplectic_err",
             "value": inv["symplectic_err"],
-            "threshold": def_budget if inv["is_hamiltonian"] else None,
+            "threshold": struct_budget if inv["is_hamiltonian"] else None,
         },
         "G_pole_guard": {
             "outcome": "PASS" if inv["min_dist_to_minus_one"] >= 1e-3 else "WARN",
