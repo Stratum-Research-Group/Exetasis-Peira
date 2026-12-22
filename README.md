@@ -1,6 +1,19 @@
+<p align="center">
+  <img src="assets/exetasis_peira_logo.jpg" alt="Exetasis Peira — Stratum Research Group" width="700" />
+</p>
+
 # Exetasis Peira
 
-Structure-preservation validation harness, arbitrary-generator Cayley instrument, and static 3D/4D/6D point-cloud viewers for the **Symplectic Cayley Clutch**.
+**Structure-Preservation Validation Harness, Arbitrary-Generator Cayley Instrument & 3D/4D/6D Viewers for the Symplectic Cayley Clutch**  
+*Developed and maintained by **Stratum Research Group**.*
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B%20%7C%20NumPy-3776AB.svg)](exetasis_cli.py)
+[![CUDA](https://img.shields.io/badge/CUDA-sm__120%20%7C%20float64%20LU-76B900.svg)](csrc/)
+[![Protocol v3](https://img.shields.io/badge/Protocol%20v3-A1--A6%20%7C%2047%2F47%20Tests%20PASS-brightgreen.svg)](RESULTS.md)
+[![Provenance](https://img.shields.io/badge/Ledger-SHA--256%20Hash--Locked-success.svg)](docs/ledger-schema-v1.md)
+[![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/Exetasis-Peira)
+
+`symplectic-integrators` · `cayley-transform` · `structure-preservation` · `hamiltonian-dynamics` · `numerical-analysis` · `cuda-float64` · `scientific-computing` · `reproducible-research`
 
 A scheme that claims to preserve structure has to be tested against that claim, not against a reference trajectory. Trajectory matching cannot separate a correct integrator from a wrong one that happens to shadow the truth for a while, and it cannot tell a stepping artefact from a defect in the construction. This repository tests invariants, scaling, and arithmetic directly, preserves its own control failures (`runs/` at `ce0d43e`), and records enough provenance that any number it produces can be traced back to its exact script, commit, and SHA-256 artifact hash.
 
@@ -52,6 +65,7 @@ A scheme that claims to preserve structure has to be tested against that claim, 
 | `generator_probe.py`, `exetasis_cli.py` | Arbitrary-generator probe and thin CLI instrument (pure numpy by default; optional CUDA parity). |
 | `make_figures.py`, `exetasis_view.py`, `figures/` | Publication SVGs (`fig1–3`) and static 3D/4D/6D point-cloud SVG viewers (`view_*`) + JSON sidecars. |
 | `tests/` | Torch-free suites (`test_generator_probe.py`, `test_exetasis_cli.py`, `test_exetasis_view.py`) and torch/CUDA suites (`test_harness.py`, `test_cayley_solve_batched.py`). |
+| `assets/`, `scripts/build_logos.py` | Stratum Research Group visual identity mark (`assets/exetasis_peira_logo.jpg`) and 4x-supersampled concept logo generator. |
 | `docs/` | `paper.md`, `prior-art-matrix.md`, `ledger-schema-v1.md`, `viewer-encoding.md`. |
 
 ---
