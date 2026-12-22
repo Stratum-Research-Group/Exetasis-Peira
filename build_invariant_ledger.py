@@ -24,9 +24,7 @@ from typing import Any, Dict, Optional
 
 import numpy as np
 
-import harness as v2
-
-REPO_ROOT = v2.REPO_ROOT
+REPO_ROOT = Path(__file__).resolve().parent
 SRC_LEDGER = REPO_ROOT / "runs_v3" / "ledger.csv"
 OUT_LEDGER = REPO_ROOT / "runs_v3" / "ledger_invariants.csv"
 OUT_MANIFEST = REPO_ROOT / "runs_v3" / "ledger_invariants.MANIFEST.sha256"
@@ -109,7 +107,7 @@ def compute_generator_invariants(omega: np.ndarray, dt: float) -> Dict[str, Any]
     cond_eigvecs = float(np.linalg.cond(eigvecs_om))
     is_defective = bool(cond_eigvecs > 1e6 or not math.isfinite(cond_eigvecs))
 
-    C = v2.cayley_np(omega, dt)
+    C = np.linalg.solve(lhs, eye + 0.5 * dt * omega)
     eig_C = np.linalg.eigvals(C)
     min_dist_m1 = float(np.min(np.abs(eig_C + 1.0)))
 
@@ -140,6 +138,7 @@ def compute_generator_invariants(omega: np.ndarray, dt: float) -> Dict[str, Any]
 
 
 def _build_omega_K(n: int, kappa: float, gap: float) -> np.ndarray:
+    import harness as v2  # lazy import: only needed by historical backfill CLI
     K = v2.build_K_stiff_gap(n, kappa=kappa, gap=gap)
     Z = np.zeros((n, n), dtype=np.float64)
     I = np.eye(n, dtype=np.float64)
