@@ -24,6 +24,7 @@ import csv
 import hashlib
 import json
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -167,7 +168,7 @@ def _print_table(results: List[Dict[str, Any]]) -> None:
     print(f"key(first dt)  : {r0['invariant_key_sha256'][:16]}... (basis-dependent)")
     print()
     gate_names = ["G_def", "G_sym", "G_orth", "G_symp", "G_pole_guard", "G_cond_guard", "G_neg_flipped_dt", "G_cuda_parity"]
-    header = f"{'dt':>10} {'cond_lhs':>10} {'d(-1)':>9} | " + " ".join(f"{g[:7]:>7}" for g in gate_names)
+    header = f"{'dt':>10} {'cond_lhs':>10} {'d(-1)':>10} | " + " ".join(f"{g[:7]:>7}" for g in gate_names)
     print(header)
     print("-" * len(header))
     for r in results:
@@ -177,7 +178,7 @@ def _print_table(results: List[Dict[str, Any]]) -> None:
             oc = r["gates"][g]["outcome"]
             short = {"NOT_APPLICABLE": "N/A", "SKIPPED": "SKIP"}.get(oc, oc)
             cells.append(f"{short:>7}")
-        print(f"{r['dt']:>10.4g} {inv['cond_lhs']:>10.3e} {inv['min_dist_to_minus_one']:>9.4f} | " + " ".join(cells))
+        print(f"{r['dt']:>10.4g} {inv['cond_lhs']:>10.3e} {inv['min_dist_to_minus_one']:>10.3e} | " + " ".join(cells))
 
 
 def main(argv: List[str] | None = None) -> int:
@@ -225,17 +226,48 @@ def main(argv: List[str] | None = None) -> int:
     }
     payload_bytes = (json.dumps(payload, indent=2) + "\n").encode("utf-8")
     payload_sha = _sha256_bytes(payload_bytes)
-    artifact_label = f"inline:{gen_id}:{payload_sha[:12]}"
 
+    raw_argv = list(argv) if argv is not None else sys.argv[1:]
+    cmd_str = " ".join(["exetasis_cli.py", *raw_argv])
+    script_sha = _sha256_bytes(Path(__file__).resolve().read_bytes())
+    prov_path = REPO_ROOT / "clutch" / "PROVENANCE.json"
+    prov_sha = _sha256_bytes(prov_path.read_bytes()) if prov_path.is_file() else ""
+    settings_obj = {
+        "generator_id": gen_id,
+        "dt_list": dts,
+        "steps": args.steps,
+        "cond_warn": args.cond_warn,
+        "no_cuda": args.no_cuda,
+        "dim": args.dim if args.builtin else int(omega.shape[0]),
+    }
+    settings_sha = _sha256_bytes(json.dumps(settings_obj, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+
+    artifact_label = ""
     if args.json_out:
-        out_p = Path(args.json_out)
+        out_p = Path(args.json_out).resolve()
         out_p.parent.mkdir(parents=True, exist_ok=True)
         out_p.write_bytes(payload_bytes)
         artifact_label = str(out_p)
         print(f"\nWrote JSON report: {out_p} (sha256={payload_sha[:16]}...)")
+    elif args.append_ledger:
+        # Always persist a real on-disk artifact beside the ledger so artifact & sha256 resolve
+        art_dir = Path(args.append_ledger).resolve().parent / "artifacts"
+        art_dir.mkdir(parents=True, exist_ok=True)
+        out_p = art_dir / f"{gen_id}_{payload_sha[:12]}.json"
+        if not out_p.exists():
+            out_p.write_bytes(payload_bytes)
+        artifact_label = str(out_p)
 
     if args.append_ledger:
-        all_rows = [row for r in results for row in r["ledger_rows"]]
+        all_rows = []
+        for r in results:
+            for row in r["ledger_rows"]:
+                enriched = dict(row)
+                enriched["script_sha256"] = script_sha
+                enriched["provenance_sha256"] = prov_sha
+                enriched["command"] = cmd_str
+                enriched["settings_sha256"] = settings_sha
+                all_rows.append(enriched)
         added = _append_ledger(
             Path(args.append_ledger),
             all_rows,

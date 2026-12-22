@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+import io
 import json
 import os
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import numpy as np
@@ -78,9 +81,25 @@ class TestExetasisCLI(unittest.TestCase):
                 os.chdir(old_cwd)
             with open(lpath, "r", newline="", encoding="utf-8") as fh:
                 rows = list(csv.DictReader(fh))
-            self.assertEqual(len(rows[0]["commit"]), 40)
-            self.assertTrue(rows[0]["artifact"])
-            self.assertEqual(len(rows[0]["artifact_sha256"]), 64)
+            r0 = rows[0]
+            self.assertEqual(len(r0["commit"]), 40)
+            art_p = Path(r0["artifact"])
+            self.assertTrue(art_p.is_file(), f"artifact missing on disk: {art_p}")
+            self.assertEqual(hashlib.sha256(art_p.read_bytes()).hexdigest(), r0["artifact_sha256"])
+            self.assertEqual(len(r0["script_sha256"]), 64)
+            self.assertEqual(len(r0["provenance_sha256"]), 64)
+            self.assertEqual(len(r0["settings_sha256"]), 64)
+            self.assertIn("exetasis_cli.py", r0["command"])
+
+    def test_pole_distance_printed_in_scientific_notation(self) -> None:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = cli.main(["--builtin", "J_so12", "--dt", "4e4", "--no-cuda"])
+        self.assertEqual(rc, 0)
+        out = buf.getvalue()
+        self.assertNotIn("0.0000", out)
+        self.assertIn("e-05", out)
+        self.assertIn("WARN", out)
 
     def test_refuses_historical_ledger_and_sidecar_overwrite(self) -> None:
         with self.assertRaises(ValueError):
