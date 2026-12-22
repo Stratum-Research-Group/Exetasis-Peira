@@ -38,7 +38,11 @@ KEY_TUPLE_FIELDS = [
     "lam_quartic",
     "cond_omega",
     "cond_lhs",
-    "cond_eigvecs",
+    # cond_eigvecs is recorded but not keyed: for a defective generator the
+    # eigenvector matrix is numerically singular, so its condition number is
+    # undefined rather than merely ill-conditioned and it differs between
+    # LAPACK builds (3.237605e+33, 2.162707e+33 and blank across three). The
+    # stable boolean is_defective below carries the same information.
     "is_defective",
     "min_dist_to_minus_one",
     "dt",
@@ -51,6 +55,7 @@ SCHEMA_FIELDS = [
     "invariant_key_sha256",
     "generator_id",
     *KEY_TUPLE_FIELDS,
+    "cond_eigvecs",
     "sweep_spec",
     # 2. Gate & measurement
     "gate",
