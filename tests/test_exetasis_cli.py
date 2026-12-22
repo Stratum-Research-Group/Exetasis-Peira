@@ -98,7 +98,7 @@ class TestExetasisCLI(unittest.TestCase):
         self.assertEqual(rc, 0)
         out = buf.getvalue()
         self.assertNotIn("0.0000", out)
-        self.assertIn("e-05", out)
+        self.assertIn("1.000e-04", out)
         self.assertIn("WARN", out)
 
     def test_refuses_historical_ledger_and_sidecar_overwrite(self) -> None:
