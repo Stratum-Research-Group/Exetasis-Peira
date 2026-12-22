@@ -1,0 +1,50 @@
+{
+  "source": "pole",
+  "source_path": "runs_v3/A5_pole_sweep/pole_sweep.csv",
+  "source_sha256": "242af888b3f29c7979b5fd60a260d27d555b87b2a7a03cdb345388bd36b6ab71",
+  "view": "6d",
+  "axes_declared": [
+    "kappa",
+    "gap",
+    "dt_sqrt_kappa",
+    "dt",
+    "min_dist_to_minus_one",
+    "cond_I_minus_dt2_Omega_K"
+  ],
+  "axes_used": [
+    "kappa",
+    "gap",
+    "dt_sqrt_kappa",
+    "dt",
+    "min_dist_to_minus_one",
+    "cond_I_minus_dt2_Omega_K"
+  ],
+  "axes_constant": {},
+  "n_read": 24,
+  "n_dropped": 0,
+  "encoding": {
+    "position": [
+      "kappa",
+      "gap",
+      "dt_sqrt_kappa"
+    ],
+    "colour": "dt",
+    "size": "min_dist_to_minus_one",
+    "opacity": "cond_I_minus_dt2_Omega_K"
+  },
+  "channel_levels": {
+    "colour": 8,
+    "size": 4,
+    "opacity": 3
+  },
+  "retained_distance": {
+    "r": 1.0,
+    "ratio": 1.0,
+    "pairs": 276
+  },
+  "script_sha256": "0a58c93ab5d76959cf1fb07f5aa53a0c714a525a829e549c1a65ab00d608b8df",
+  "commit": "4610c2caeda21c77bf5b006f6c86e7672ed47c24",
+  "command": "exetasis_view.py --source pole --views 3d,4d,6d",
+  "settings_sha256": "ca5e0f2b315ee43648e90f7361ba69e58230f14bdf8feb9c9e652d8633b60e6c",
+  "svg_sha256": "4e197762f1e8314ead58862fad5eb1bb7d21ed26620a29f3ce61876c5d623f0e"
+}

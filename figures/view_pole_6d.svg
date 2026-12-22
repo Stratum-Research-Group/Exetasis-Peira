@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<title>pole 6D view</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1f2937; }
+  .title { font-size: 15px; font-weight: 600; }
+  .title-lg { font-size: 44px; font-weight: 700; }
+  .subtitle-lg { font-size: 22px; fill: #4b5563; }
+  .label { font-size: 12px; }
+  .tick  { font-size: 11px; fill: #4b5563; }
+  .grid  { stroke: #e5e7eb; stroke-width: 1; }
+  .axis  { stroke: #374151; stroke-width: 1.2; fill: none; }
+  .legend { font-size: 11px; }
+</style>
+<text x="180" y="54" class="title-lg">6D view</text>
+<text x="180" y="96" class="subtitle-lg">fifth on size, sixth on opacity</text>
+<rect x="180" y="150" width="720" height="720" fill="#fafafa" stroke="#e5e7eb" stroke-width="1"/>
+<g id="points">
+  <circle cx="662.942" cy="386.522" r="2.65217" fill="#7ea2f1" fill-opacity="0.95"/>
+  <circle cx="662.942" cy="411.021" r="2.95652" fill="#a1bcf4" fill-opacity="0.915217"/>
+  <circle cx="662.942" cy="435.52" r="3.26087" fill="#c5d5f6" fill-opacity="0.880435"/>
+  <circle cx="662.942" cy="460.019" r="3.56522" fill="#e8eff8" fill-opacity="0.845652"/>
+  <circle cx="662.942" cy="484.518" r="3.71739" fill="#eedadd" fill-opacity="0.81087"/>
+  <circle cx="662.942" cy="509.017" r="4.02174" fill="#ebb6b9" fill-opacity="0.776087"/>
+  <circle cx="662.942" cy="533.516" r="4.32609" fill="#e79294" fill-opacity="0.741304"/>
+  <circle cx="417.058" cy="363.988" r="2.5" fill="#2563eb" fill-opacity="0.532609"/>
+  <circle cx="662.942" cy="558.016" r="4.63043" fill="#e36e6f" fill-opacity="0.706522"/>
+  <circle cx="417.058" cy="388.487" r="2.80435" fill="#3770ec" fill-opacity="0.497826"/>
+  <circle cx="662.942" cy="582.515" r="4.93478" fill="#e15c5d" fill-opacity="0.671739"/>
+  <circle cx="417.058" cy="412.986" r="3.1087" fill="#487ced" fill-opacity="0.463043"/>
+  <circle cx="662.942" cy="607.014" r="5.3913" fill="#e04a4b" fill-opacity="0.636957"/>
+  <circle cx="417.058" cy="437.485" r="3.41304" fill="#5a89ef" fill-opacity="0.428261"/>
+  <circle cx="662.942" cy="631.513" r="5.54348" fill="#de3838" fill-opacity="0.602174"/>
+  <circle cx="417.058" cy="461.984" r="3.86957" fill="#6c96f0" fill-opacity="0.393478"/>
+  <circle cx="662.942" cy="656.012" r="6" fill="#dc2626" fill-opacity="0.567391"/>
+  <circle cx="417.058" cy="486.484" r="4.17391" fill="#8faff2" fill-opacity="0.358696"/>
+  <circle cx="417.058" cy="510.983" r="4.47826" fill="#b3c9f5" fill-opacity="0.323913"/>
+  <circle cx="417.058" cy="535.482" r="4.78261" fill="#d6e2f7" fill-opacity="0.28913"/>
+  <circle cx="417.058" cy="559.981" r="5.08696" fill="#f0ecf0" fill-opacity="0.254348"/>
+  <circle cx="417.058" cy="584.48" r="5.23913" fill="#ecc8cb" fill-opacity="0.219565"/>
+  <circle cx="417.058" cy="608.979" r="5.69565" fill="#e9a4a6" fill-opacity="0.184783"/>
+  <circle cx="417.058" cy="633.478" r="5.84783" fill="#e58082" fill-opacity="0.15"/>
+</g>
+<text x="180" y="930" class="label">source: pole (k=24, scale: log10)</text>
+<text x="180" y="956" class="label">distance kept: r = 1.000, mean distance 1.00 x the true one</text>
+<text x="180" y="980" class="tick">channel resolution (declared): colour ~8 levels, size 4, opacity 3</text>
+<text x="180" y="1004" class="tick">position: kappa, gap, dt_sqrt_kappa   colour: dt   size: min_dist_to_minus_one   opacity: cond_I_minus_dt2_Omega_K</text>
+</svg>

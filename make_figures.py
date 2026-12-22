@@ -26,6 +26,8 @@ def _svg_header(w: int, h: int, title: str) -> List[str]:
         '<style>',
         '  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #1f2937; }',
         '  .title { font-size: 15px; font-weight: 600; }',
+        '  .title-lg { font-size: 44px; font-weight: 700; }',
+        '  .subtitle-lg { font-size: 22px; fill: #4b5563; }',
         '  .label { font-size: 12px; }',
         '  .tick  { font-size: 11px; fill: #4b5563; }',
         '  .grid  { stroke: #e5e7eb; stroke-width: 1; }',

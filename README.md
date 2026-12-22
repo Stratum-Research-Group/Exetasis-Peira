@@ -119,3 +119,15 @@ tested elsewhere.
 
 The protocol companion states the exact settings, the run command and the expected runtime for
 each arm. Nothing in this repository starts a run on its own.
+
+## Viewers
+
+Static 3D / 4D / 6D point-cloud SVG views (pure numpy, zero matplotlib dependency; see [`docs/viewer-encoding.md`](docs/viewer-encoding.md)):
+
+```bash
+python3 exetasis_view.py --source boundary --views 3d,4d,6d
+python3 exetasis_view.py --source pole --views 3d,4d,6d
+python3 exetasis_view.py --source demo --views 3d,4d,6d
+```
+
+Each figure prints `distance kept: r = ..., mean distance ... x the true one`, where `r` is the Pearson correlation between pairwise Euclidean distance over all surviving standardised axes and over the axes drawn by the view (`r = 1.000` in 6D by construction whenever every declared axis varies).

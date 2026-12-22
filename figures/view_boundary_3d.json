@@ -1,0 +1,51 @@
+{
+  "source": "boundary",
+  "source_path": "runs/A5/boundary_map.csv + runs/A5/cells/cell_00_00..09_09.json (concatenated in ik,ig order)",
+  "source_sha256": "72abb2201049ca1665826b2f705c538ce16a2c74cac2d65fd6d6bcc1d6f95f80",
+  "view": "3d",
+  "axes_declared": [
+    "kappa",
+    "gap",
+    "cond_K",
+    "med_clutch_err",
+    "med_verlet_err",
+    "min_dist_to_minus_one"
+  ],
+  "axes_used": [
+    "kappa",
+    "gap",
+    "cond_K",
+    "med_clutch_err",
+    "med_verlet_err"
+  ],
+  "axes_constant": {
+    "min_dist_to_minus_one": 1.9999750004687402
+  },
+  "n_read": 100,
+  "n_dropped": 0,
+  "encoding": {
+    "position": [
+      "kappa",
+      "gap",
+      "cond_K"
+    ],
+    "colour": null,
+    "size": null,
+    "opacity": null
+  },
+  "channel_levels": {
+    "colour": 8,
+    "size": 4,
+    "opacity": 3
+  },
+  "retained_distance": {
+    "r": 0.8847595613788244,
+    "ratio": 0.7946941504716015,
+    "pairs": 4950
+  },
+  "script_sha256": "0a58c93ab5d76959cf1fb07f5aa53a0c714a525a829e549c1a65ab00d608b8df",
+  "commit": "4610c2caeda21c77bf5b006f6c86e7672ed47c24",
+  "command": "exetasis_view.py --source boundary --views 3d,4d,6d",
+  "settings_sha256": "1f08cc9f8e761ae23dc55088c992e7196000012cb1f4d025a997b77078fbb042",
+  "svg_sha256": "85a68c911ffbb3962870ac5bb5761b58a84c9e0abedb9531a15d0a6b05113348"
+}

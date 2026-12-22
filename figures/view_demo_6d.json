@@ -1,0 +1,50 @@
+{
+  "source": "demo",
+  "source_path": "demo(seed=0,k=850,N=6,clusters=5)",
+  "source_sha256": "f7dbcbaa8aa845fd03416a1c553e1d9d2a8fe995787ddca7d873fb830352eca4",
+  "view": "6d",
+  "axes_declared": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+  ],
+  "axes_used": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+  ],
+  "axes_constant": {},
+  "n_read": 850,
+  "n_dropped": 0,
+  "encoding": {
+    "position": [
+      "x0",
+      "x1",
+      "x2"
+    ],
+    "colour": "x3",
+    "size": "x4",
+    "opacity": "x5"
+  },
+  "channel_levels": {
+    "colour": 8,
+    "size": 4,
+    "opacity": 3
+  },
+  "retained_distance": {
+    "r": 1.0,
+    "ratio": 1.0,
+    "pairs": 360825
+  },
+  "script_sha256": "0a58c93ab5d76959cf1fb07f5aa53a0c714a525a829e549c1a65ab00d608b8df",
+  "commit": "4610c2caeda21c77bf5b006f6c86e7672ed47c24",
+  "command": "exetasis_view.py --source demo --views 3d,4d,6d",
+  "settings_sha256": "ddad4945edb9960d5cd15d15d8c165e65556c1e9f67b5c30e93abc3c8d9b2f2a",
+  "svg_sha256": "91ccaf9ece5bbc20d5a8b7c07e04b3cd411e025716e5f2aeda7cdb82489bf32c"
+}

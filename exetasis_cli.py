@@ -66,6 +66,9 @@ def _load_matrix(path_str: str) -> np.ndarray:
     raise ValueError(f"Unsupported matrix format '{suf}'; use .npy, .npz, .csv, or .txt")
 
 
+load_matrix = _load_matrix  # public alias for exetasis_view
+
+
 def _parse_dt_list(args: argparse.Namespace) -> List[float]:
     if args.dt_sweep:
         return [float(x.strip()) for x in args.dt_sweep.split(",") if x.strip()]
