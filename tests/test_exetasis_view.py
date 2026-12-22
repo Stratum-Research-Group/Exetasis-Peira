@@ -117,6 +117,19 @@ class TestExetasisView(unittest.TestCase):
         self.assertIn('class="title-lg"', svg)
         self.assertNotIn('font-size="44"', svg)
 
+    def test_10_scale_rule_and_constant_positional_exit1(self) -> None:
+        # Signed matrix renders linear under auto
+        demo_svg, _, _ = ev.render_view(ev._load_demo(0), "3d", scale_mode="auto")
+        self.assertIn("scale: linear", demo_svg)
+        # Strictly positive matrix renders log10 under auto; --scale linear overrides it
+        pos_svg_auto, _, _ = ev.render_view(ev._load_pole(), "3d", scale_mode="auto")
+        pos_svg_lin, _, _ = ev.render_view(ev._load_pole(), "3d", scale_mode="linear")
+        self.assertIn("scale: log10", pos_svg_auto)
+        self.assertIn("scale: linear", pos_svg_lin)
+        # Constant axis requested as positional exits 1
+        rc = ev.main(["--source", "boundary", "--axes", "min_dist_to_minus_one,gap,cond_K", "--view", "3d", "--no-write"])
+        self.assertEqual(rc, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

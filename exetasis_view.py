@@ -612,6 +612,37 @@ def render_view(
     return svg_text, sidecar, caption_summary
 
 
+def _subset_and_check_axes(cloud: Cloud, axes_arg: Optional[str]) -> Cloud:
+    """If --axes is supplied for a built-in source, reorder/subset and exit 1 on missing/constant positional."""
+    if not axes_arg:
+        return cloud
+    req = [x.strip() for x in axes_arg.split(",") if x.strip()]
+    idx = []
+    for name in req:
+        if name not in cloud.axis_names:
+            raise ValueError(f"Requested axis '{name}' missing from source '{cloud.source}'")
+        idx.append(cloud.axis_names.index(name))
+    sub_vals = cloud.values[:, idx]
+    # Check if any of the first 3 (positional) requested axes is constant
+    for j in range(min(3, len(req))):
+        col = sub_vals[:, j]
+        if col.size > 0 and (float(np.std(col, ddof=0)) == 0.0 or bool(np.all(col == col[0]))):
+            raise ValueError(f"Requested positional axis '{req[j]}' is constant (value={float(col[0]):.6g})")
+    return Cloud(
+        source=cloud.source,
+        values=sub_vals,
+        labels=cloud.labels,
+        categories=cloud.categories,
+        axis_names=req,
+        source_path=cloud.source_path,
+        source_sha256=cloud.source_sha256,
+        n_read=cloud.n_read,
+        n_dropped=cloud.n_dropped,
+        drop_reason=cloud.drop_reason,
+        extra_constants=cloud.extra_constants,
+    )
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Exetasis-Peira static 3D/4D/6D SVG point-cloud viewer.")
     parser.add_argument("--source", choices=["boundary", "pole", "nbody", "demo"], default="boundary")
@@ -639,13 +670,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         elif args.matrix:
             cloud = _load_matrix_cloud(args.matrix, args.axes)
         elif args.source == "boundary":
-            cloud = _load_boundary()
+            cloud = _subset_and_check_axes(_load_boundary(), args.axes)
         elif args.source == "pole":
-            cloud = _load_pole()
+            cloud = _subset_and_check_axes(_load_pole(), args.axes)
         elif args.source == "nbody":
-            cloud = _load_nbody()
+            cloud = _subset_and_check_axes(_load_nbody(), args.axes)
         else:
-            cloud = _load_demo(args.seed)
+            cloud = _subset_and_check_axes(_load_demo(args.seed), args.axes)
 
         if cloud.n_dropped > 0:
             print(f"{cloud.n_read} read, {cloud.values.shape[0]} complete, {cloud.n_dropped} dropped ({cloud.drop_reason})")
