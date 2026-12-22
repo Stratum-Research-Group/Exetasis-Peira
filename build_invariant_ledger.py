@@ -58,6 +58,7 @@ SCHEMA_FIELDS = [
     "outcome",
     "metric",
     "value",
+    "threshold",
     # 3. Provenance (secondary)
     "arm",
     "seed_set",
@@ -335,7 +336,7 @@ def main() -> int:
         r["is_current"] = "true"
         r["supersedes_artifact_sha256"] = ""
         if r["invariant_key_sha256"]:
-            ident = (r["invariant_key_sha256"], r["gate"], r["control"], r["seed_set"], r["commit"])
+            ident = (r["invariant_key_sha256"], r["gate"], r["control"], r["seed_set"], r["commit"], r.get("threshold", ""))
             if ident in seen_identity:
                 raise ValueError(f"Duplicate row identity at index {i}: {ident}")
             seen_identity.add(ident)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,7 +12,7 @@ import numpy as np
 
 import exetasis_cli as cli
 import generator_probe as gp
-from build_invariant_ledger import SCHEMA_FIELDS, SRC_LEDGER
+from build_invariant_ledger import OUT_LEDGER, SCHEMA_FIELDS, SRC_LEDGER
 
 
 class TestExetasisCLI(unittest.TestCase):
@@ -43,9 +44,49 @@ class TestExetasisCLI(unittest.TestCase):
             rc = cli.main(["--matrix", str(mpath), "--dt", "0.01", "--no-cuda"])
             self.assertEqual(rc, 0)
 
-    def test_refuses_historical_ledger_overwrite(self) -> None:
+    def test_append_deduplicates_identical_runs(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            lpath = Path(td) / "dedupe.csv"
+            argv = ["--builtin", "J_so12", "--dt", "0.01", "--no-cuda", "--append-ledger", str(lpath)]
+            self.assertEqual(cli.main(argv), 0)
+            self.assertEqual(cli.main(argv), 0)
+            with open(lpath, "r", newline="", encoding="utf-8") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows), 8)  # 8 unique rows, NOT 16
+
+    def test_append_supersedes_on_new_threshold_or_commit(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            lpath = Path(td) / "supersede.csv"
+            self.assertEqual(cli.main(["--builtin", "J_so12", "--dt", "0.01", "--cond-warn", "1e12", "--no-cuda", "--append-ledger", str(lpath)]), 0)
+            self.assertEqual(cli.main(["--builtin", "J_so12", "--dt", "0.01", "--cond-warn", "0.5", "--no-cuda", "--append-ledger", str(lpath)]), 0)
+            with open(lpath, "r", newline="", encoding="utf-8") as fh:
+                rows = [r for r in csv.DictReader(fh) if r["gate"] == "G_cond_guard"]
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[0]["is_current"], "false")
+            self.assertEqual(rows[1]["is_current"], "true")
+            self.assertEqual(rows[1]["supersedes_artifact_sha256"], rows[0]["artifact_sha256"])
+            self.assertNotEqual(rows[0]["threshold"], rows[1]["threshold"])
+
+    def test_commit_captured_from_non_git_cwd(self) -> None:
+        old_cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as td:
+            try:
+                os.chdir(td)
+                lpath = Path(td) / "cwd_test.csv"
+                self.assertEqual(cli.main(["--builtin", "J_so12", "--dt", "0.01", "--no-cuda", "--append-ledger", str(lpath)]), 0)
+            finally:
+                os.chdir(old_cwd)
+            with open(lpath, "r", newline="", encoding="utf-8") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows[0]["commit"]), 40)
+            self.assertTrue(rows[0]["artifact"])
+            self.assertEqual(len(rows[0]["artifact_sha256"]), 64)
+
+    def test_refuses_historical_ledger_and_sidecar_overwrite(self) -> None:
         with self.assertRaises(ValueError):
             cli._append_ledger(SRC_LEDGER, [], commit="deadbeef")
+        with self.assertRaises(ValueError):
+            cli._append_ledger(OUT_LEDGER, [], commit="deadbeef")
 
 
 if __name__ == "__main__":

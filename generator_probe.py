@@ -289,6 +289,7 @@ def probe_generator(
             "outcome": ginfo["outcome"],
             "metric": ginfo["metric"],
             "value": "" if ginfo["value"] is None else f"{ginfo['value']:.6e}",
+            "threshold": "" if ginfo.get("threshold") is None else f"{ginfo['threshold']:.6e}",
             "arm": "instrument_probe",
             "seed_set": f"{seed}-{seed}",
             "invariants_source": "recomputed_from_generator",

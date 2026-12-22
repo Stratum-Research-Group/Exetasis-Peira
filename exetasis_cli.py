@@ -6,32 +6,46 @@ Given any generator matrix (via --builtin or --matrix .npy/.npz/.csv) and
 either a single --dt or a --dt-sweep / --dt-logspace, runs the Stage 2 probe
 battery, prints the invariant header + gate/boundary table, and optionally
 writes JSON output or appends strict schema-v1 rows to an invariant-keyed
-ledger CSV (never modifies runs_v3/ledger.csv).
+ledger CSV.
 
-Pure numpy by default; uses the sm_120 float64 CUDA kernel automatically when
-torch + CUDA + build/libfused_cayley_solve_d.so are available (unless --no-cuda).
+Write-path guarantees:
+  - Commit captured via `git -C <REPO_ROOT> rev-parse HEAD` (independent of cwd).
+  - Every appended row carries `artifact`, `artifact_sha256`, and `threshold`.
+  - Row identity `(invariant_key_sha256, gate, control, seed_set, commit, threshold)`
+    is deduplicated idempotently on append; different commits/thresholds sharing
+    `(invariant_key_sha256, gate, control, seed_set)` supersede prior rows via
+    `is_current=false` and `supersedes_artifact_sha256`.
+  - Refuses to modify `runs_v3/ledger.csv` OR `runs_v3/ledger_invariants.csv`.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import subprocess
-import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 
 import generator_probe as gp
-from build_invariant_ledger import SCHEMA_FIELDS, SRC_LEDGER
+from build_invariant_ledger import OUT_LEDGER, REPO_ROOT, SCHEMA_FIELDS, SRC_LEDGER
 
 
 def _git_head() -> str:
     try:
-        return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
+        return subprocess.check_output(
+            ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
     except Exception:  # noqa: BLE001
         return ""
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
 def _load_matrix(path_str: str) -> np.ndarray:
@@ -60,19 +74,86 @@ def _parse_dt_list(args: argparse.Namespace) -> List[float]:
     return [float(args.dt)]
 
 
-def _append_ledger(csv_path: Path, rows: List[Dict[str, str]], commit: str) -> None:
-    if csv_path.resolve() == SRC_LEDGER.resolve():
+def _row_identity(r: Dict[str, str]) -> tuple:
+    return (
+        r.get("invariant_key_sha256", ""),
+        r.get("gate", ""),
+        r.get("control", ""),
+        r.get("seed_set", ""),
+        r.get("commit", ""),
+        r.get("threshold", ""),
+    )
+
+
+def _row_group(r: Dict[str, str]) -> tuple:
+    return (
+        r.get("invariant_key_sha256", ""),
+        r.get("gate", ""),
+        r.get("control", ""),
+        r.get("seed_set", ""),
+    )
+
+
+def _append_ledger(
+    csv_path: Path,
+    new_rows: List[Dict[str, str]],
+    commit: str,
+    artifact: str = "",
+    artifact_sha256: str = "",
+) -> int:
+    resolved = csv_path.resolve()
+    if resolved == SRC_LEDGER.resolve():
         raise ValueError(f"Refusing to modify historical v3 notebook: {SRC_LEDGER}")
+    if resolved == OUT_LEDGER.resolve():
+        raise ValueError(f"Refusing to append directly into generated sidecar: {OUT_LEDGER}")
+
+    existing: List[Dict[str, str]] = []
+    if csv_path.is_file() and csv_path.stat().st_size > 0:
+        with open(csv_path, "r", newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            for row in reader:
+                padded = {k: row.get(k, "") for k in SCHEMA_FIELDS}
+                existing.append(padded)
+
+    seen_ids = {_row_identity(r) for r in existing if r.get("invariant_key_sha256")}
+    latest_by_group: Dict[tuple, int] = {}
+    for i, r in enumerate(existing):
+        if r.get("invariant_key_sha256"):
+            latest_by_group[_row_group(r)] = i
+
+    added = 0
+    for r in new_rows:
+        out = {k: r.get(k, "") for k in SCHEMA_FIELDS}
+        out["commit"] = commit
+        if artifact:
+            out["artifact"] = artifact
+        if artifact_sha256:
+            out["artifact_sha256"] = artifact_sha256
+        out["is_current"] = "true"
+        out["supersedes_artifact_sha256"] = ""
+
+        if out["invariant_key_sha256"]:
+            ident = _row_identity(out)
+            if ident in seen_ids:
+                # Idempotent: exact same identity already recorded
+                continue
+            grp = _row_group(out)
+            if grp in latest_by_group:
+                prev_i = latest_by_group[grp]
+                existing[prev_i]["is_current"] = "false"
+                out["supersedes_artifact_sha256"] = existing[prev_i]["artifact_sha256"]
+            latest_by_group[grp] = len(existing)
+            seen_ids.add(ident)
+
+        existing.append(out)
+        added += 1
+
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    exists = csv_path.is_file() and csv_path.stat().st_size > 0
-    with open(csv_path, "a", newline="", encoding="utf-8") as fh:
+    with open(csv_path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=SCHEMA_FIELDS)
-        if not exists:
-            w.writeheader()
-        for r in rows:
-            out = dict(r)
-            out["commit"] = commit
-            w.writerow(out)
+        w.writeheader()
+        w.writerows(existing)
+    return added
 
 
 def _print_table(results: List[Dict[str, Any]]) -> None:
@@ -114,7 +195,7 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument("--cond-warn", type=float, default=1e12, help="cond_lhs usability warning threshold (default: 1e12).")
     parser.add_argument("--no-cuda", action="store_true", help="Disable CUDA parity check (CPU numpy only).")
     parser.add_argument("--json-out", help="Write full structured JSON report to this path.")
-    parser.add_argument("--append-ledger", help="Append schema-v1 rows to this CSV (refuses runs_v3/ledger.csv).")
+    parser.add_argument("--append-ledger", help="Append schema-v1 rows to this CSV (refuses runs_v3/ledger.csv and ledger_invariants.csv).")
     args = parser.parse_args(argv)
 
     if args.builtin:
@@ -125,6 +206,7 @@ def main(argv: List[str] | None = None) -> int:
         gen_id = args.generator_id or Path(args.matrix).stem
 
     dts = _parse_dt_list(args)
+    commit = _git_head()
     results = [
         gp.probe_generator(
             omega, dt=d, generator_id=gen_id, steps_N=args.steps,
@@ -135,24 +217,34 @@ def main(argv: List[str] | None = None) -> int:
 
     _print_table(results)
 
+    payload = {
+        "generator_id": gen_id,
+        "commit": commit,
+        "n_points": len(results),
+        "points": [{k: v for k, v in r.items() if k != "ledger_rows"} for r in results],
+    }
+    payload_bytes = (json.dumps(payload, indent=2) + "\n").encode("utf-8")
+    payload_sha = _sha256_bytes(payload_bytes)
+    artifact_label = f"inline:{gen_id}:{payload_sha[:12]}"
+
     if args.json_out:
         out_p = Path(args.json_out)
         out_p.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            "generator_id": gen_id,
-            "commit": _git_head(),
-            "n_points": len(results),
-            "points": [{k: v for k, v in r.items() if k != "ledger_rows"} for r in results],
-        }
-        out_p.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-        print(f"\nWrote JSON report: {out_p}")
+        out_p.write_bytes(payload_bytes)
+        artifact_label = str(out_p)
+        print(f"\nWrote JSON report: {out_p} (sha256={payload_sha[:16]}...)")
 
     if args.append_ledger:
         all_rows = [row for r in results for row in r["ledger_rows"]]
-        _append_ledger(Path(args.append_ledger), all_rows, commit=_git_head())
-        print(f"Appended {len(all_rows)} schema-v1 rows to: {args.append_ledger}")
+        added = _append_ledger(
+            Path(args.append_ledger),
+            all_rows,
+            commit=commit,
+            artifact=artifact_label,
+            artifact_sha256=payload_sha,
+        )
+        print(f"Appended {added}/{len(all_rows)} new schema-v1 rows to: {args.append_ledger}")
 
-    # Non-zero exit only if any applicable main gate actually FAILED
     has_fail = any(
         g["outcome"] == "FAIL"
         for r in results

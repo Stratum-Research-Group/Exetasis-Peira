@@ -27,7 +27,7 @@
 | `sweep_spec` | string | Free-text description of ranges for `sweep_range` or multi-`dt`/`N` rows; empty for exact single-point rows. |
 
 ### 2. Gate & Measurement
-`gate`, `control`, `outcome`, `metric`, `value`
+`gate`, `control`, `outcome`, `metric`, `value`, `threshold`
 
 ### 3. Provenance (Secondary — Kept Beside the Key)
 `arm`, `seed_set`, `artifact`, `artifact_sha256`, `script_sha256`, `provenance_sha256`, `source_commit`, `commit`, `command`, `settings_sha256`, `invariants_source`, `is_current`, `supersedes_artifact_sha256`
@@ -39,9 +39,9 @@
 
 ## Guarantees
 - **Basis dependence of `invariant_key_sha256`:** `cond_omega`, `cond_lhs`, and `cond_eigvecs` in the 2-norm are *not* similarity-invariant (`S Ω S⁻¹` changes all three and therefore changes `invariant_key_sha256`). The key intentionally identifies a **concrete matrix representation in its given basis** — the object whose floating-point solve is actually tested — not an abstract similarity class.
-- **Row identity (unique constraint):** `(invariant_key_sha256, gate, control, seed_set, commit)` is unique across all keyed rows (enforced at write time).
-- **Superseding policy (no silent double-counting):** Historical rows are never deleted. When multiple rows share `(invariant_key_sha256, gate, control, seed_set)`, only the latest row has `is_current = true` (with `supersedes_artifact_sha256` pointing to the prior row's `artifact_sha256`), and earlier rows have `is_current = false`. Downstream aggregates filter on `is_current = true`.
-- `runs_v3/ledger.csv` is **never modified** by `build_invariant_ledger.py`.
+- **Row identity (unique constraint):** `(invariant_key_sha256, gate, control, seed_set, commit, threshold)` is unique across all keyed rows (enforced on both backfill and CLI append).
+- **Superseding policy (no silent double-counting):** Historical rows are never deleted. When multiple rows share `(invariant_key_sha256, gate, control, seed_set)`, only the latest row has `is_current = true` (with `supersedes_artifact_sha256` pointing to the prior row's `artifact_sha256`), and earlier rows have `is_current = false`. Exact-identity re-appends are deduplicated idempotently. Downstream aggregates filter on `is_current = true`.
+- `runs_v3/ledger.csv` and `runs_v3/ledger_invariants.csv` are **protected** from CLI `--append-ledger`.
 - Every numeric key column parses strictly as `float`/`int` or empty null (enforced at write time).
 - Row count in `runs_v3/ledger_invariants.csv` equals `runs_v3/ledger.csv` (47 data rows + header).
 - All future instrument runs (Stage 2 & Stage 3) write directly in this schema.
