@@ -38,6 +38,7 @@
 - `not_applicable_meta` — integrity/provenance (`G8`) or multi-stage architectural check (`dimension_tower_64_to_4`) without a single matrix generator.
 
 ## Guarantees
+- **Basis dependence of `invariant_key_sha256`:** `cond_omega`, `cond_lhs`, and `cond_eigvecs` in the 2-norm are *not* similarity-invariant (`S Ω S⁻¹` changes all three and therefore changes `invariant_key_sha256`). The key intentionally identifies a **concrete matrix representation in its given basis** — the object whose floating-point solve is actually tested — not an abstract similarity class.
 - **Row identity (unique constraint):** `(invariant_key_sha256, gate, control, seed_set, commit)` is unique across all keyed rows (enforced at write time).
 - **Superseding policy (no silent double-counting):** Historical rows are never deleted. When multiple rows share `(invariant_key_sha256, gate, control, seed_set)`, only the latest row has `is_current = true` (with `supersedes_artifact_sha256` pointing to the prior row's `artifact_sha256`), and earlier rows have `is_current = false`. Downstream aggregates filter on `is_current = true`.
 - `runs_v3/ledger.csv` is **never modified** by `build_invariant_ledger.py`.

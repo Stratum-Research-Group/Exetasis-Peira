@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
+
+import numpy as np
 
 import generator_probe as gp
 from build_invariant_ledger import SCHEMA_FIELDS
@@ -71,6 +74,47 @@ class TestGeneratorProbe(unittest.TestCase):
             for col in numeric_cols:
                 if row[col] != "":
                     float(row[col])
+
+    # ---- Negative controls: every gate must be observed FAIL / WARN ----
+
+    def test_neg_pole_guard_warns_near_minus_one(self) -> None:
+        # J * 5000 at dt=1.0 puts eigenvalues of Cayley(Omega, dt) within 1e-3 of -1
+        om = gp.make_reference_J(12) * 5000.0
+        r = gp.probe_generator(om, dt=1.0, generator_id="pole_near_m1", use_cuda=False)
+        self.assertLess(r["invariants"]["min_dist_to_minus_one"], 1e-3)
+        self.assertEqual(r["gates"]["G_pole_guard"]["outcome"], "WARN")
+
+    def test_neg_zero_generator_fails_flipped_dt_control(self) -> None:
+        om = np.zeros((12, 12), dtype=np.float64)
+        r = gp.probe_generator(om, dt=0.01, generator_id="zero_gen", use_cuda=False)
+        self.assertEqual(r["gates"]["G_neg_flipped_dt"]["outcome"], "FAIL")
+
+    def test_neg_almost_skew_breaks_precondition(self) -> None:
+        # Symmetric 1e-6 perturbation breaks skew-symmetry and Hamiltonian structure
+        rng = np.random.default_rng(123)
+        S = rng.standard_normal((12, 12))
+        S = 0.5 * (S + S.T)
+        om = gp.make_reference_J(12) + 1e-6 * S
+        r = gp.probe_generator(om, dt=0.01, generator_id="almost_skew_1e6", use_cuda=False)
+        self.assertFalse(r["invariants"]["is_skew"])
+        self.assertFalse(r["invariants"]["is_hamiltonian"])
+        self.assertEqual(r["invariants"]["symmetry_class"], "general_non_skew")
+        self.assertEqual(r["gates"]["G_orth"]["outcome"], "NOT_APPLICABLE")
+        self.assertEqual(r["gates"]["G_symp"]["outcome"], "NOT_APPLICABLE")
+
+    def test_neg_corrupted_map_fails_def_sym_orth_symp(self) -> None:
+        real_cayley = gp.cayley_exact
+
+        def bad_cayley(om: np.ndarray, dt: float) -> np.ndarray:
+            C = real_cayley(om, dt)
+            return C + 1e-6 * np.eye(C.shape[0], dtype=C.dtype)
+
+        with mock.patch.object(gp, "cayley_exact", side_effect=bad_cayley):
+            r = gp.probe_generator(gp.make_reference_J(12), dt=0.01, generator_id="corrupted_map", use_cuda=False)
+        self.assertEqual(r["gates"]["G_def"]["outcome"], "FAIL")
+        self.assertEqual(r["gates"]["G_sym"]["outcome"], "FAIL")
+        self.assertEqual(r["gates"]["G_orth"]["outcome"], "FAIL")
+        self.assertEqual(r["gates"]["G_symp"]["outcome"], "FAIL")
 
 
 if __name__ == "__main__":
