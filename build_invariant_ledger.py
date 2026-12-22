@@ -78,7 +78,25 @@ SCHEMA_FIELDS = [
     "invariants_source",
     "is_current",
     "supersedes_artifact_sha256",
+    "numpy_blas",
 ]
+
+
+def _numpy_blas_stamp() -> str:
+    """Compact provenance string identifying the numpy + BLAS/LAPACK build."""
+    blas_name = "unknown"
+    try:
+        info = np.show_config(mode="dicts")
+        bd = info.get("Build Dependencies", {})
+        blas_info = bd.get("blas", {}) or bd.get("lapack", {})
+        if isinstance(blas_info, dict):
+            blas_name = str(blas_info.get("name", "unknown"))
+            ver = blas_info.get("version")
+            if ver:
+                blas_name = f"{blas_name}-{ver}"
+    except Exception:  # noqa: BLE001
+        pass
+    return f"numpy={np.__version__};blas={blas_name}"
 
 
 def _sha256(path: Path) -> str:
@@ -332,6 +350,9 @@ def main() -> int:
         rows = list(csv.DictReader(fh))
 
     out_rows = [_backfill_row(r) for r in rows]
+    blas_stamp = _numpy_blas_stamp()
+    for r in out_rows:
+        r["numpy_blas"] = blas_stamp
 
     # Validate strict numeric typing on every key column
     numeric_cols = [

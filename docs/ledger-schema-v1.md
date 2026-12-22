@@ -30,7 +30,7 @@
 `gate`, `control`, `outcome`, `metric`, `value`, `threshold`
 
 ### 3. Provenance (Secondary — Kept Beside the Key)
-`arm`, `seed_set`, `artifact`, `artifact_sha256`, `script_sha256`, `provenance_sha256`, `source_commit`, `commit`, `command`, `settings_sha256`, `invariants_source`, `is_current`, `supersedes_artifact_sha256`
+`arm`, `seed_set`, `artifact`, `artifact_sha256`, `script_sha256`, `provenance_sha256`, `source_commit`, `commit`, `command`, `settings_sha256`, `invariants_source`, `is_current`, `supersedes_artifact_sha256`, `numpy_blas`
 
 ### `invariants_source` Values
 - `recomputed_from_generator` — `cond_omega`, `cond_lhs`, `cond_eigvecs`, `is_defective`, and `min_dist_to_minus_one` computed directly from the reconstructed generator matrix `Omega` and `dt`; `invariant_key_sha256` populated.

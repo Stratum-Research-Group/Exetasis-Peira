@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 
 import generator_probe as gp
-from build_invariant_ledger import OUT_LEDGER, REPO_ROOT, SCHEMA_FIELDS, SRC_LEDGER
+from build_invariant_ledger import OUT_LEDGER, REPO_ROOT, SCHEMA_FIELDS, SRC_LEDGER, _numpy_blas_stamp
 
 
 def _git_head() -> str:
@@ -262,6 +262,7 @@ def main(argv: List[str] | None = None) -> int:
         artifact_label = str(out_p)
 
     if args.append_ledger:
+        blas_stamp = _numpy_blas_stamp()
         all_rows = []
         for r in results:
             for row in r["ledger_rows"]:
@@ -270,6 +271,7 @@ def main(argv: List[str] | None = None) -> int:
                 enriched["provenance_sha256"] = prov_sha
                 enriched["command"] = cmd_str
                 enriched["settings_sha256"] = settings_sha
+                enriched["numpy_blas"] = blas_stamp
                 all_rows.append(enriched)
         added = _append_ledger(
             Path(args.append_ledger),
