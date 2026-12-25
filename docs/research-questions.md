@@ -25,7 +25,16 @@ Consequences:
   $$C \approx \frac{1}{4}\sum_{j=1}^n \frac{\kappa_j - 1}{\kappa_{\max}} \cdot \frac{E_{\mathrm{pot},j}}{E_0} \qquad (\text{for } E_{\mathrm{pot},j} \gg E_{\mathrm{kin},j}).$$
 
 ### Why `C ≈ 0.180` in the Repo Benchmark
-For `build_K_stiff_gap(6, 1000, 1e-6)`, the eigenvalues are `[1.0, 3.98, 15.85, 15.85, 251.19, 1000.0]`. Under isotropic Gaussian initial conditions $z_0 \sim \mathcal{N}(0, I)$, the expected energy share of the stiffest mode alone is $\frac{1000 + 1}{\sum_j (\kappa_j + 1)} = 0.7736$, yielding $0.25 \times 0.7736 = 0.193$.
+For `build_K_stiff_gap(6, 1000, 1e-6)`, the eigenvalues are `[1.0, 3.98, 15.85, 15.85, 251.19, 1000.0]`. Under isotropic Gaussian initial conditions $z_0 \sim \mathcal{N}(0, I)$, the **ratio of expectations** must be distinguished from the **expectation (and median) of the ratio**:
+
+- **Ratio of expectations** (a heuristic only, not $\mathbb{E}[E_{\max}/E_{\mathrm{tot}}]$):
+  $$\frac{\mathbb{E}[E_{\max}]}{\mathbb{E}[E_{\mathrm{tot}}]} = \frac{1000 + 1}{\sum_j (\kappa_j + 1)} = 0.7736 \qquad (0.25 \times 0.7736 = 0.1934).$$
+- **Expectation of the ratio** (200,000 Monte Carlo draws):
+  $$\mathbb{E}\!\left[\frac{E_{\max}}{E_{\mathrm{tot}}}\right] = 0.6112 \qquad (0.25 \times 0.6112 = 0.1528),$$
+  matching the exact single-mode mean `C_stiff = 0.1520` (`C_coh = 0.1703`).
+- **Median of the ratio** (200,000 Monte Carlo draws — the statistic measured in `A5_t_exponent`):
+  $$\operatorname{median}\!\left(\frac{E_{\max}}{E_{\mathrm{tot}}}\right) = 0.7142 \qquad (0.25 \times 0.7142 = 0.1786),$$
+  matching the exact single-mode median `C_stiff = 0.1778` (`C_coh = 0.1908`) and the repo's measured `C = 0.1801 ± 0.0089`. The left tail of small-$q_{\max}$ draws pulls the **mean** below the **median**.
 
 ### Quantitative Verification
 - **Pure stiff-mode check** ($q_0 = Q_{:,-1}, p_0 = 0$): simulated `0.249746` vs exact formula $0.25 \cdot \frac{999}{1000} = 0.249750$.
