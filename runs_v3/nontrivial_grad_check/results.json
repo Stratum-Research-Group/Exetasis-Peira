@@ -1,0 +1,133 @@
+{
+  "protocol": "exetasis-peira-nontrivial-gradient-check",
+  "commit": "f36b0b6698c0e3a336377713a203c91cc784ed51",
+  "script_sha256": "e76348a66382df9b477e54ff36c8503ef83a666047662e042213991d7228cb85",
+  "results": {
+    "L=64": {
+      "symplectic_clutch_adaptive": {
+        "sv_min": 0.6817658815342617,
+        "sv_max": 1.1238852479356969,
+        "sv_cond": 1.6484914812787046,
+        "linear_probe_grad_min": 0.9217795878199152,
+        "linear_probe_grad_mean": 0.9838111460918704,
+        "linear_probe_grad_max": 1.0089553751517155,
+        "mse_grad_norm": 1.950012839674621,
+        "mse_grad_ratio_vs_L0": 1.1088122480394145
+      },
+      "symplectic_clutch_controlled": {
+        "sv_min": 0.9089910654485035,
+        "sv_max": 1.0253950632102746,
+        "sv_cond": 1.1280584619435576,
+        "linear_probe_grad_min": 0.9713298340115438,
+        "linear_probe_grad_mean": 0.9929668403295252,
+        "linear_probe_grad_max": 1.0039872045713714,
+        "mse_grad_norm": 1.94056104439933,
+        "mse_grad_ratio_vs_L0": 1.1034377878543458
+      },
+      "dissipative_clutch": {
+        "sv_min": 3.185419537023703e-10,
+        "sv_max": 0.9984383690628789,
+        "sv_cond": 3134401473.5207214,
+        "linear_probe_grad_min": 0.12900055336254637,
+        "linear_probe_grad_mean": 0.5490835630553615,
+        "linear_probe_grad_max": 0.7713707832138583,
+        "mse_grad_norm": 0.7236123026910498,
+        "mse_grad_ratio_vs_L0": 0.4114589236190466
+      },
+      "tanh_rnn": {
+        "sv_min": 7.304915532718404e-20,
+        "sv_max": 0.035130141127348746,
+        "sv_cond": 4.809109834330369e+17,
+        "linear_probe_grad_min": 0.0025293417441846293,
+        "linear_probe_grad_mean": 0.010330116883918987,
+        "linear_probe_grad_max": 0.02077587825996589,
+        "mse_grad_norm": 0.002451847757550069,
+        "mse_grad_ratio_vs_L0": 0.0013941645760410075
+      }
+    },
+    "L=128": {
+      "symplectic_clutch_adaptive": {
+        "sv_min": 0.7456424563943017,
+        "sv_max": 1.1413856253685672,
+        "sv_cond": 1.53074119583796,
+        "linear_probe_grad_min": 0.9689460904435122,
+        "linear_probe_grad_mean": 0.9916797568570406,
+        "linear_probe_grad_max": 1.0153875347609163,
+        "mse_grad_norm": 1.8249208228404816,
+        "mse_grad_ratio_vs_L0": 1.037682685415206
+      },
+      "symplectic_clutch_controlled": {
+        "sv_min": 0.9082824018320039,
+        "sv_max": 1.0267651888958216,
+        "sv_cond": 1.1304470799223216,
+        "linear_probe_grad_min": 0.9813693481874579,
+        "linear_probe_grad_mean": 0.9936949478510197,
+        "linear_probe_grad_max": 1.0033839302474366,
+        "mse_grad_norm": 1.969248681978856,
+        "mse_grad_ratio_vs_L0": 1.11975009271117
+      },
+      "dissipative_clutch": {
+        "sv_min": 2.1579898605672132e-17,
+        "sv_max": 0.9945929678671885,
+        "sv_cond": 4.608886195627288e+16,
+        "linear_probe_grad_min": 0.1382817653371542,
+        "linear_probe_grad_mean": 0.5324026359189455,
+        "linear_probe_grad_max": 0.6851243929177353,
+        "mse_grad_norm": 0.6571450851240294,
+        "mse_grad_ratio_vs_L0": 0.37366447250983736
+      },
+      "tanh_rnn": {
+        "sv_min": 1.8083715853932203e-24,
+        "sv_max": 1.068890477947304e-06,
+        "sv_cond": 5.910790053222826e+17,
+        "linear_probe_grad_min": 1.0385255961006964e-07,
+        "linear_probe_grad_mean": 3.181385437828034e-07,
+        "linear_probe_grad_max": 6.90624344023397e-07,
+        "mse_grad_norm": 7.946698216285751e-08,
+        "mse_grad_ratio_vs_L0": 4.5186350235318846e-08
+      }
+    },
+    "L=256": {
+      "symplectic_clutch_adaptive": {
+        "sv_min": 0.38558703034911723,
+        "sv_max": 3.0473211891539567,
+        "sv_cond": 7.903069733426611,
+        "linear_probe_grad_min": 0.9849454715286463,
+        "linear_probe_grad_mean": 1.2669720135711051,
+        "linear_probe_grad_max": 1.451114989815474,
+        "mse_grad_norm": 1.08883460700874,
+        "mse_grad_ratio_vs_L0": 0.6191308712315584
+      },
+      "symplectic_clutch_controlled": {
+        "sv_min": 0.8929116445286662,
+        "sv_max": 1.158693919444895,
+        "sv_cond": 1.2976579783059332,
+        "linear_probe_grad_min": 0.9838875685672541,
+        "linear_probe_grad_mean": 1.009789901878431,
+        "linear_probe_grad_max": 1.0749023257640131,
+        "mse_grad_norm": 1.654859756174493,
+        "mse_grad_ratio_vs_L0": 0.9409829151381244
+      },
+      "dissipative_clutch": {
+        "sv_min": 1.0347190308956494e-17,
+        "sv_max": 0.9850788659530294,
+        "sv_cond": 9.520254644397024e+16,
+        "linear_probe_grad_min": 0.22444976024395982,
+        "linear_probe_grad_mean": 0.4697466966233075,
+        "linear_probe_grad_max": 0.6909810567522278,
+        "mse_grad_norm": 0.3842886920608215,
+        "mse_grad_ratio_vs_L0": 0.2185134373839228
+      },
+      "tanh_rnn": {
+        "sv_min": 6.122273065201084e-34,
+        "sv_max": 2.4508011483048098e-15,
+        "sv_cond": 2450801148304809.5,
+        "linear_probe_grad_min": 2.3583650392814007e-16,
+        "linear_probe_grad_mean": 7.298950135969941e-16,
+        "linear_probe_grad_max": 1.5840572343504145e-15,
+        "mse_grad_norm": 1.8128926198070622e-16,
+        "mse_grad_ratio_vs_L0": 1.0308432336054499e-16
+      }
+    }
+  }
+}

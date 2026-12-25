@@ -90,3 +90,32 @@ With a **distinct random skew generator $\Omega_t$ at every step** (`200` steps,
 | `tanh`-RNN | `4.56e-01` | `0.7877` | `L=1,024`: `norm_ratio = 1.616` (saturated / lossy) |
 
 **Honest takeaway:** At the short trained horizon `L = 64`, `DissipativeClutch` actually achieved a lower MSE (`3.03e-06` vs `4.91e-04`), but its explicit Euler update became unstable and blew up by `594,218×` at `L = 1,024`. The trained `SymplecticCayleyClutch` stays completely lossless at `L = 65,536` (`cond = 1 + 1.05e-11`, `sv_min = 1 - 5.6e-12`).
+
+---
+
+## 6. Correction: Gradient Preservation Under Nontrivial Losses (`nontrivial_grad_check.py`)
+
+Because the squared-norm loss $\mathcal{L} = \|z_L\|_2^2$ has gradient identically equal to $2 z_0$ for *any* norm-preserving map, it cannot detect tangent-space distortion. [`nontrivial_grad_check.py`](../nontrivial_grad_check.py) (`runs_v3/nontrivial_grad_check/results.json`, SHA-256 `ac6077d4b3ddae89d5faede1ba387e2a1c205bd167922f53f9b59379e8af366a`) replaces it with three nontrivial diagnostics across `L ∈ {64, 128, 256}`:
+
+1. Full $L$-step Jacobian $J_L = \partial z_L / \partial z_0$ singular value spectrum (`sv_min`, `sv_max`, `cond`).
+2. Random directional probe loss $\mathcal{L} = v^T z_L$ with $v \perp z_L$ (8 unit vectors).
+3. Linear readout task loss $\mathcal{L} = \mathrm{MSE}(W z_L, y_{\text{target}})$ (gradient norm ratio vs `L = 0`).
+
+| Depth `L` | Model | `sv_min` | `sv_max` | `cond(J_L)` | Probe Grad Mean | MSE Grad Ratio |
+|---:|---|---:|---:|---:|---:|---:|
+| `64` | `symplectic_clutch_adaptive` (`tau=0.25, dt=0.1`) | `6.82e-01` | `1.12e+00` | `1.65e+00` | `9.84e-01` | `1.11e+00` |
+| `64` | `symplectic_clutch_controlled` (`tau=2.0, dt=0.05`) | `9.09e-01` | `1.03e+00` | **`1.13e+00`** | **`9.93e-01`** | **`1.10e+00`** |
+| `64` | `dissipative_clutch` | `3.19e-10` | `9.98e-01` | `3.13e+09` | `5.49e-01` | `4.12e-01` |
+| `64` | `tanh_rnn` | `7.31e-20` | `3.51e-02` | `4.81e+17` | `1.03e-02` | `1.39e-03` |
+| `128` | `symplectic_clutch_adaptive` | `7.46e-01` | `1.14e+00` | `1.53e+00` | `9.92e-01` | `1.04e+00` |
+| `128` | `symplectic_clutch_controlled` | `9.08e-01` | `1.03e+00` | **`1.13e+00`** | **`9.94e-01`** | **`1.12e+00`** |
+| `128` | `dissipative_clutch` | `2.16e-17` | `9.95e-01` | `4.61e+16` | `5.32e-01` | `3.74e-01` |
+| `128` | `tanh_rnn` | `1.81e-24` | `1.07e-06` | `5.91e+17` | `3.18e-07` | `4.52e-08` |
+| `256` | `symplectic_clutch_adaptive` | `3.86e-01` | `3.05e+00` | `7.90e+00` | `1.27e+00` | `6.19e-01` |
+| `256` | `symplectic_clutch_controlled` | `8.93e-01` | `1.16e+00` | **`1.30e+00`** | **`1.01e+00`** | **`9.41e-01`** |
+| `256` | `dissipative_clutch` | `1.04e-17` | `9.85e-01` | `9.52e+16` | `4.70e-01` | `2.19e-01` |
+| `256` | `tanh_rnn` | `6.12e-34` | `2.45e-15` | `2.45e+15` | `7.30e-16` | `1.03e-16` |
+
+- The squared-norm loss *did* mask real tangent distortion: at `L = 256`, the uncontrolled adaptive clutch (`tau=0.25, dt=0.1`) has `cond(J_256) = 7.90` (`sv ∈ [0.386, 3.047]`).
+- Tightening `tau=2.0, dt=0.05` (per the §1 rank-1 bound) keeps **`cond(J_256) = 1.30`** (`sv ∈ [0.893, 1.159]`, `probe_grad = 1.010`, `mse_ratio = 0.941`).
+- At the same depth, `DissipativeClutch` collapses in damped directions (`cond = 9.52e+16`) and `tanh`-RNN vanishes (`mse_ratio = 1.03e-16`).
