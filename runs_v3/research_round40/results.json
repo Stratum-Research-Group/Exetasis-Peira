@@ -1,0 +1,185 @@
+{
+  "protocol": "research_round40_v1",
+  "commit": "82e7e10ac9040b1fb7c2d09fdef7a4a4ac6beeda",
+  "script_sha256": "fa4f33423eb88bfb3351749fc43a28a913d63d28f6aa0403fda5a2f6760e2849",
+  "dataset": "AI2 SciFact release/latest claims_dev.jsonl",
+  "data_root": "/home/akarta/.cache/exetasis_data",
+  "extractor_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "nli_model": "cross-encoder/nli-MiniLM2-L6-H768",
+  "n_pairs": 209,
+  "n_support": 138,
+  "n_contradict": 71,
+  "qwen_sv_parsed_count": 2,
+  "qwen_sv_parse_rate": 0.009569377990430622,
+  "metrics": {
+    "bare_sv": {
+      "n": 209,
+      "decided": 0,
+      "coverage": 0.0,
+      "abstained": 209,
+      "accuracy_over_all": 0.0,
+      "accuracy_when_decided": 0.0,
+      "macro_f1_when_decided": 0.0,
+      "support_f1_decided": 0.0,
+      "contradict_f1_decided": 0.0,
+      "confusion": {
+        "tp_sup": 0,
+        "fn_sup_pred_con": 0,
+        "fp_con_pred_sup": 0,
+        "tn_con": 0
+      }
+    },
+    "rule_extractor_sv": {
+      "n": 209,
+      "decided": 0,
+      "coverage": 0.0,
+      "abstained": 209,
+      "accuracy_over_all": 0.0,
+      "accuracy_when_decided": 0.0,
+      "macro_f1_when_decided": 0.0,
+      "support_f1_decided": 0.0,
+      "contradict_f1_decided": 0.0,
+      "confusion": {
+        "tp_sup": 0,
+        "fn_sup_pred_con": 0,
+        "fp_con_pred_sup": 0,
+        "tn_con": 0
+      }
+    },
+    "qwen15b_sv": {
+      "n": 209,
+      "decided": 0,
+      "coverage": 0.0,
+      "abstained": 209,
+      "accuracy_over_all": 0.0,
+      "accuracy_when_decided": 0.0,
+      "macro_f1_when_decided": 0.0,
+      "support_f1_decided": 0.0,
+      "contradict_f1_decided": 0.0,
+      "confusion": {
+        "tp_sup": 0,
+        "fn_sup_pred_con": 0,
+        "fp_con_pred_sup": 0,
+        "tn_con": 0
+      }
+    },
+    "nli_3way": {
+      "n": 209,
+      "decided": 80,
+      "coverage": 0.3827751196172249,
+      "abstained": 129,
+      "accuracy_over_all": 0.3157894736842105,
+      "accuracy_when_decided": 0.825,
+      "macro_f1_when_decided": 0.8245614035087719,
+      "support_f1_decided": 0.8333333333333333,
+      "contradict_f1_decided": 0.8157894736842106,
+      "confusion": {
+        "tp_sup": 35,
+        "fn_sup_pred_con": 11,
+        "fp_con_pred_sup": 3,
+        "tn_con": 31
+      }
+    },
+    "nli_binary": {
+      "n": 209,
+      "decided": 209,
+      "coverage": 1.0,
+      "abstained": 0,
+      "accuracy_over_all": 0.7033492822966507,
+      "accuracy_when_decided": 0.7033492822966507,
+      "macro_f1_when_decided": 0.7021970950542379,
+      "support_f1_decided": 0.7207207207207207,
+      "contradict_f1_decided": 0.6836734693877551,
+      "confusion": {
+        "tp_sup": 80,
+        "fn_sup_pred_con": 58,
+        "fp_con_pred_sup": 4,
+        "tn_con": 67
+      }
+    },
+    "hybrid_qwen_sv_then_nli": {
+      "n": 209,
+      "decided": 209,
+      "coverage": 1.0,
+      "abstained": 0,
+      "accuracy_over_all": 0.7033492822966507,
+      "accuracy_when_decided": 0.7033492822966507,
+      "macro_f1_when_decided": 0.7021970950542379,
+      "support_f1_decided": 0.7207207207207207,
+      "contradict_f1_decided": 0.6836734693877551,
+      "confusion": {
+        "tp_sup": 80,
+        "fn_sup_pred_con": 58,
+        "fp_con_pred_sup": 4,
+        "tn_con": 67
+      }
+    }
+  },
+  "qwen_samples": [
+    {
+      "gold": "supported",
+      "claim": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+      "qwen_evidence": null,
+      "qwen_claim": null,
+      "sv_label": "insufficient",
+      "sv_reason": "qwen_json_parse_failed"
+    },
+    {
+      "gold": "supported",
+      "claim": "1/2000 in UK have abnormal PrP positivity.",
+      "qwen_evidence": "RESULTS Of the 32,441 appendix samples 16 were positive for abnormal PrP, indicating an overall prevalence of 493 per million population (95% confidence interval 282 to 801 per million).",
+      "qwen_claim": "1/2000 in UK have abnormal PrP positivity.",
+      "sv_label": "insufficient",
+      "sv_reason": "unparsed_or_invalid_statement"
+    },
+    {
+      "gold": "contradicted",
+      "claim": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+      "qwen_evidence": "Individuals homozygous for alpha(+)-thalassaemia have microcytosis and an increased erythrocyte count.",
+      "qwen_claim": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)-thalassemia trait subjects.",
+      "sv_label": "insufficient",
+      "sv_reason": "unparsed_or_invalid_statement"
+    },
+    {
+      "gold": "contradicted",
+      "claim": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+      "qwen_evidence": "RESULTS Of the 32,441 appendix samples 16 were positive for abnormal PrP, indicating an overall prevalence of 493 per million population (95% confidence interval 282 to 801 per million).",
+      "qwen_claim": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+      "sv_label": "insufficient",
+      "sv_reason": "unparsed_or_invalid_statement"
+    },
+    {
+      "gold": "supported",
+      "claim": "ADAR1 binds to Dicer to cleave pre-miRNA.",
+      "qwen_evidence": null,
+      "qwen_claim": null,
+      "sv_label": "insufficient",
+      "sv_reason": "qwen_json_parse_failed"
+    },
+    {
+      "gold": "supported",
+      "claim": "AIRE is expressed in some skin tumors.",
+      "qwen_evidence": "We report that autoimmune regulator (Aire), a transcriptional regulator, is inducibly expressed in human and mouse tumor keratinocytes in a K17-dependent manner and is required for timely onset of Gli2-induced skin tumorigenesis in mice.",
+      "qwen_claim": "AIRE is expressed in some skin tumors.",
+      "sv_label": "insufficient",
+      "sv_reason": "unparsed_or_invalid_statement"
+    },
+    {
+      "gold": "contradicted",
+      "claim": "ALDH1 expression is associated with better breast cancer outcomes.",
+      "qwen_evidence": "In a series of 577 breast carcinomas, expression of ALDH1 detected by immunostaining correlated with poor prognosis.",
+      "qwen_claim": "ALDH1 expression is associated with worse breast cancer outcomes.",
+      "sv_label": "insufficient",
+      "sv_reason": "unparsed_or_invalid_statement"
+    },
+    {
+      "gold": "supported",
+      "claim": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+      "qwen_evidence": "In a series of 577 breast carcinomas, expression of ALDH1 detected by immunostaining correlated with poor prognosis.",
+      "qwen_claim": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+      "sv_label": "insufficient",
+      "sv_reason": "unparsed_or_invalid_statement"
+    }
+  ],
+  "elapsed_seconds": 399.09288972799993
+}
