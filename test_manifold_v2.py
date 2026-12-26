@@ -113,6 +113,37 @@ class TestManifoldV2(unittest.TestCase):
         self.assertAlmostEqual(float(pred[0]), -0.30, places=12)
         self.assertIsNone(cands)
 
+    def test_direct_reject_clears_older_stage(self) -> None:
+        # Exact 453e41d repro: start at [0,0], stage v1=[1,1], directly reject v2,
+        # save/reload -> read(0) MUST be [0,0] (NOT [0.2125, 0.2125]!)
+        import json
+        pm = VersionedProvisionalMemoryV2(np.zeros((1, 2), dtype=np.float64))
+        self.assertTrue(pm.stage(0, 1, np.array([1.0, 1.0])))
+        self.assertTrue(pm.resolve_versioned(0, 2, False, np.array([0.0, 0.0])))
+        pm2 = VersionedProvisionalMemoryV2.load_state(json.loads(json.dumps(pm.save_state())))
+        pred, cands = pm2.read(0)
+        np.testing.assert_allclose(pred, [0.0, 0.0], atol=1e-12)
+        self.assertIsNone(cands)
+        self.assertNotIn(0, pm2.prov)
+
+    def test_publish_batch_atomic_failure_leaves_version_intact(self) -> None:
+        rng = np.random.default_rng(77)
+        X = _norm_rows(rng.normal(size=(40, 8)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(40, 8)).astype(np.float32))
+        mig = RollingIndexMigrator().fit(X, Y, n_probe_q=10)
+        mask = np.ones(40, dtype=bool)
+        store = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), mask)
+        v0, s0 = store.snapshot_and_score(Y[:2])
+        with self.assertRaises(ValueError):
+            store.publish_batch(np.array([0, 1]), np.zeros((3, 8), dtype=np.float32))
+        with self.assertRaises(ValueError):
+            store.publish_batch(np.array([0]), np.full((1, 8), np.nan, dtype=np.float32))
+        with self.assertRaises(IndexError):
+            store.publish_batch(np.array([99]), np.zeros((1, 8), dtype=np.float32))
+        v_after, s_after = store.snapshot_and_score(Y[:2])
+        self.assertEqual(v0, v_after)
+        np.testing.assert_allclose(s0, s_after, atol=1e-7)
+
     def test_invalid_shape_does_not_consume_retry_id(self) -> None:
         # Exact 7ae7400 repro: 3-elem vector for 2-elem fact raises ValueError
         # without recording (0, 1) in seen_commit_ids, so valid retry succeeds!

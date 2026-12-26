@@ -72,6 +72,19 @@ def fit_pooled_whitener(rep_diffs: np.ndarray) -> np.ndarray:
     return W.astype(np.float32)
 
 
+def input_dependent_T(R_m: np.ndarray, X_m: np.ndarray, u_hat: np.ndarray) -> float:
+    """Input-dependent residual statistic along dominant noise direction u_hat (453e41d):
+        T = ||X^T e||^2 / ||e||^2 - 1,  e = R u_hat
+    Returns 0.0 on zero/negligible residuals.
+    """
+    e = np.asarray(R_m, dtype=np.float64) @ np.asarray(u_hat, dtype=np.float64)
+    ee = float(np.dot(e, e))
+    if ee < 1e-12:
+        return 0.0
+    xe = np.asarray(X_m, dtype=np.float64).T @ e
+    return float(np.dot(xe, xe) / ee - 1.0)
+
+
 @dataclass
 class RecallGateV2:
     """Composite recall verification gate combining S = d^2*T, all-direction
@@ -354,7 +367,8 @@ class VersionedProvisionalMemoryV2:
                 self.max_accepted_vid[fid] = max(last_a, vid)
                 if clear_older_on_accept and cur_s <= vid:
                     self.prov.pop(fid, None)
-            elif cur_s == vid:
+            elif clear_older_on_accept and cur_s <= vid:
+                # Rejecting v2 also supersedes older staged v1 barred from commit
                 self.prov.pop(fid, None)
         return True
 
@@ -400,11 +414,19 @@ class ImmutableIndexStoreV2:
         self._mask = np.array(mask_init, dtype=bool, copy=True)
 
     def publish_batch(self, indices: np.ndarray, new_vecs: np.ndarray) -> int:
+        idx = np.asarray(indices, dtype=np.int64)
+        vecs = np.asarray(new_vecs, dtype=np.float32)
+        if idx.ndim != 1 or vecs.ndim != 2 or vecs.shape[0] != idx.shape[0] or vecs.shape[1] != self._Y.shape[1]:
+            raise ValueError(f"Invalid batch shapes: indices={idx.shape}, new_vecs={vecs.shape}")
+        if idx.size > 0 and (int(idx.min()) < 0 or int(idx.max()) >= self._Y.shape[0]):
+            raise IndexError("Batch index out of bounds")
+        if not np.all(np.isfinite(vecs)):
+            raise ValueError("new_vecs contains non-finite values")
         with self._lock:
             nY = self._Y.copy()
             nM = self._mask.copy()
-            nY[indices] = new_vecs
-            nM[indices] = False
+            nY[idx] = vecs
+            nM[idx] = False
             self._Y = nY
             self._mask = nM
             self._version += 1
