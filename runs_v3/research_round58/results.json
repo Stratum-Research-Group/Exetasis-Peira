@@ -1,0 +1,158 @@
+{
+  "protocol": "research_round58_v1",
+  "commit": "bb41352e6aa9e5bf369fb30b9b0881c0ee60e1a9",
+  "script_sha256": "95c61f263469c35e7805fc8f992861252fa9ed1a68cdd2d347e59c8fa19f14d2",
+  "R8_hierarchical_memory": {
+    "max_nesting_error_PiPj_minus_Pj": 1.0209830771514652e-15,
+    "cross_domain_interference_flat": 1.8054651410728448,
+    "cross_domain_interference_hierarchical": 4.2489682893263983e-16,
+    "zero_interference_verified": true
+  },
+  "R9_geometric_uncertainty": {
+    "auroc_combined_U": 1.0,
+    "auroc_residual_only": 0.65536,
+    "brier_score": 0.15765709964055974,
+    "mean_U_by_condition": {
+      "familiar_verified": 0.0325,
+      "familiar_incorrect": 0.25750000000000006,
+      "unfamiliar": 0.535,
+      "contradictory": 0.3225,
+      "corrupted": 0.5914134921915372,
+      "outdated": 0.2850000000000001
+    }
+  },
+  "R12_emergent_geometry": {
+    "d": 32,
+    "dH_evolution": {
+      "t=150": {
+        "structured_dH": 5.72082461437171,
+        "shuffled_dH": 15.585448379396862,
+        "n_clusters_seen": 1
+      },
+      "t=300": {
+        "structured_dH": 5.567816532092093,
+        "shuffled_dH": 15.34471186300646,
+        "n_clusters_seen": 2
+      },
+      "t=450": {
+        "structured_dH": 5.840688515214929,
+        "shuffled_dH": 14.193588997564733,
+        "n_clusters_seen": 3
+      },
+      "t=600": {
+        "structured_dH": 6.1046459327849165,
+        "shuffled_dH": 14.565032072663868,
+        "n_clusters_seen": 4
+      }
+    },
+    "top12_variance_captured": 0.9285877440720048
+  },
+  "R14_memory_compression": {
+    "d": 64,
+    "rows": [
+      {
+        "ratio": "2x",
+        "rank_k": 16,
+        "svd_total_frob": 2.2509838561791136,
+        "imp_total_frob": 2.276357198991796,
+        "svd_rare_err": 0.3779303604801058,
+        "imp_rare_err": 0.0017775475252485482
+      },
+      {
+        "ratio": "4x",
+        "rank_k": 8,
+        "svd_total_frob": 3.1300128070076907,
+        "imp_total_frob": 11.192093068272257,
+        "svd_rare_err": 1.5405331762067562,
+        "imp_rare_err": 0.379701479430423
+      },
+      {
+        "ratio": "8x",
+        "rank_k": 4,
+        "svd_total_frob": 12.645735246237361,
+        "imp_total_frob": 17.81196883061205,
+        "svd_rare_err": 1.5494559876227902,
+        "imp_rare_err": 0.7715633419994047
+      },
+      {
+        "ratio": "16x",
+        "rank_k": 2,
+        "svd_total_frob": 17.20653646534217,
+        "imp_total_frob": 21.586097576028795,
+        "svd_rare_err": 1.56138140628421,
+        "imp_rare_err": 0.93181452745081
+      },
+      {
+        "ratio": "32x",
+        "rank_k": 1,
+        "svd_total_frob": 19.528330905766897,
+        "imp_total_frob": 21.731009464376097,
+        "svd_rare_err": 1.5648536227922152,
+        "imp_rare_err": 1.279128847734716
+      }
+    ]
+  },
+  "R15_geometric_addressing": {
+    "N_total": 16000,
+    "n_regions": 16,
+    "n_queries": 200,
+    "routing_recall_at_1": 1.0,
+    "routing_recall_at_3": 1.0,
+    "exhaustive_ms_per_q": 0.05960002004485432,
+    "routed_ms_per_q": 0.07958675998452236,
+    "speedup": 0.7488685311029754
+  },
+  "R16_temporal_causal": {
+    "true_causal_effect": 0.5,
+    "observational_beta_P_Y_given_X": 1.706735604857494,
+    "interventional_beta_P_Y_do_X": 0.5358328536690935,
+    "obs_bias": 1.206735604857494,
+    "do_bias": 0.0358328536690935,
+    "temporal_fwd_pred_err": 0.13423111917434516
+  },
+  "R18_cross_manifold_transfer": {
+    "rows": [
+      {
+        "n_align": 8,
+        "cos_32_to_32_procrustes": 0.26330693214183337,
+        "cos_32_to_16_linear": 0.5135234514998946
+      },
+      {
+        "n_align": 16,
+        "cos_32_to_32_procrustes": 0.4895678119892476,
+        "cos_32_to_16_linear": 0.7023993889175979
+      },
+      {
+        "n_align": 32,
+        "cos_32_to_32_procrustes": 0.9992974531776937,
+        "cos_32_to_16_linear": 0.9612304236790952
+      },
+      {
+        "n_align": 64,
+        "cos_32_to_32_procrustes": 0.9997443720642271,
+        "cos_32_to_16_linear": 0.9991053335111727
+      }
+    ]
+  },
+  "R20_resource_aware": {
+    "n_queries": 200,
+    "summary": {
+      "always_1step": {
+        "acc": 0.985,
+        "mean_cost": 1.0,
+        "acc_per_cost": 0.985
+      },
+      "always_iter20": {
+        "acc": 0.985,
+        "mean_cost": 20.0,
+        "acc_per_cost": 0.04925
+      },
+      "adaptive_budget": {
+        "acc": 0.985,
+        "mean_cost": 3.47,
+        "acc_per_cost": 0.2838616714697406
+      }
+    }
+  },
+  "elapsed_seconds": 0.11727545899975667
+}
