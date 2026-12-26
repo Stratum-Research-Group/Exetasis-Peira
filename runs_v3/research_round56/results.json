@@ -1,0 +1,86 @@
+{
+  "protocol": "research_round56_v1",
+  "commit": "7adb19ac3ebf70d280ace6e178117d80acc4fff4",
+  "script_sha256": "0be6ce1fc49c3e5d3d307eade6303fdec7fa22d2d4c7ff9c2dad1afe03d69016",
+  "Q1_autonomous_procrustes_repair": {
+    "d": 16,
+    "theta_rad": 0.5,
+    "noise_sigma": 0.03,
+    "rows": [
+      {
+        "n_probes": 16,
+        "localization_acc": 1.0,
+        "mean_D_before": 0.0874705086406258,
+        "mean_D_after": 0.026545478739921087,
+        "reduction_ratio": 3.2951188975575367,
+        "mean_T2_frob_err": 0.21236382991939526
+      },
+      {
+        "n_probes": 24,
+        "localization_acc": 1.0,
+        "mean_D_before": 0.08747050864062578,
+        "mean_D_after": 0.010036908780314772,
+        "reduction_ratio": 8.714885285415793,
+        "mean_T2_frob_err": 0.08029527024252821
+      },
+      {
+        "n_probes": 32,
+        "localization_acc": 1.0,
+        "mean_D_before": 0.08747050864062579,
+        "mean_D_after": 0.008364515709546352,
+        "reduction_ratio": 10.457330905696839,
+        "mean_T2_frob_err": 0.06691612567637914
+      }
+    ]
+  },
+  "Q2_correction_durability": {
+    "cos_before_repair": -1.0000000000000002,
+    "cos_after_repair": 1.0000000000000002,
+    "cos_after_80k_reattack_unprotected": -1.0000000000000002,
+    "cos_after_80k_reattack_locked": 1.0000000000000002
+  },
+  "Q3_overlapping_attractors": {
+    "d": 32,
+    "n_mem": 6,
+    "corruption": 0.35,
+    "rows": [
+      {
+        "overlap_rho": 0.0,
+        "acc_1step": 1.0,
+        "acc_iterative": 1.0,
+        "spurious_rate": 0.0,
+        "mean_iters": 16.0
+      },
+      {
+        "overlap_rho": 0.3,
+        "acc_1step": 1.0,
+        "acc_iterative": 1.0,
+        "spurious_rate": 0.0,
+        "mean_iters": 16.0
+      },
+      {
+        "overlap_rho": 0.6,
+        "acc_1step": 1.0,
+        "acc_iterative": 1.0,
+        "spurious_rate": 0.0,
+        "mean_iters": 16.083333333333332
+      },
+      {
+        "overlap_rho": 0.8,
+        "acc_1step": 1.0,
+        "acc_iterative": 0.16666666666666666,
+        "spurious_rate": 0.0,
+        "mean_iters": 30.0
+      }
+    ]
+  },
+  "Q4_budgeted_expansion": {
+    "r_max": 12,
+    "fixed_mean_res": 0.5625624868018831,
+    "budgeted_dyn_mean_res": 0.04859999780525501,
+    "reduction_ratio": 11.575360333474224,
+    "evictions_and_replacements": 15,
+    "final_rank": 12
+  },
+  "elapsed_seconds": 0.5061938710005052
+}
