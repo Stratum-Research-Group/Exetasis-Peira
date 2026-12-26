@@ -214,6 +214,55 @@ class TestManifoldV2(unittest.TestCase):
             self.assertEqual(vl, v1)
             np.testing.assert_allclose(sl, s1, atol=1e-7)
 
+    def test_rangefinder_scale_stability(self) -> None:
+        # Regression for 9a2f375: ||x|| > sqrt(2/0.9) ~ 1.491 previously exploded!
+        rng = np.random.default_rng(93)
+        d = 32
+        U, _ = np.linalg.qr(rng.normal(size=(d, 4)))
+        V, _ = np.linalg.qr(rng.normal(size=(d, 4)))
+        D = U.astype(np.float32) @ V.astype(np.float32).T
+        X_u = _norm_rows(rng.normal(size=(160, d)).astype(np.float32))
+        Y_u = X_u @ D.T
+        for sc in (0.5, 1.0, 2.0, 4.0):
+            rf = InterruptibleRangefinderV2(d=d, r=8)
+            errs = [rf.step(X_u[t] * sc, Y_u[t] * sc)[1] / sc for t in range(len(X_u))]
+            self.assertTrue(all(math.isfinite(e) for e in errs))
+            self.assertLess(float(np.mean(errs[-20:])), 0.30)
+
+    def test_bounded_version_history(self) -> None:
+        pm = VersionedProvisionalMemoryV2(np.zeros((4, 2), dtype=np.float64))
+        for i in range(2000):
+            fid = i % 4
+            pm.resolve_versioned(fid, i + 1, False, np.array([1.0, 0.0]))
+        self.assertLessEqual(len(pm.seen_commit_ids), 16)
+        self.assertFalse(pm.resolve_versioned(0, 10, True, np.array([5.0, 5.0])))
+
+    def test_concurrent_save_checkpoint_no_race(self) -> None:
+        import tempfile, threading
+        from pathlib import Path
+        rng = np.random.default_rng(94)
+        X = _norm_rows(rng.normal(size=(40, 8)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(40, 8)).astype(np.float32))
+        mig = RollingIndexMigrator().fit(X, Y, n_probe_q=10)
+        store = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), np.ones(40, dtype=bool))
+        errs: list[Exception] = []
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / "shared.npz"
+            def _save():
+                for _ in range(10):
+                    try:
+                        store.save_checkpoint(ckpt)
+                    except Exception as e:
+                        errs.append(e)
+            ts = [threading.Thread(target=_save) for _ in range(4)]
+            for t in ts:
+                t.start()
+            for t in ts:
+                t.join()
+            self.assertEqual(errs, [])
+            loaded = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+            self.assertEqual(loaded._version, store._version)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import math
 import os
+import tempfile
 import threading
 from pathlib import Path
 from dataclasses import dataclass, field
@@ -196,7 +197,9 @@ class InterruptibleRangefinderV2:
                 Z_buf = self._Y_buf @ self.U0
                 for _ in range(15):
                     for bi in range(self.fit_window):
-                        self.M += 0.9 * np.outer(Z_buf[bi] - self.M @ self._X_buf[bi], self._X_buf[bi])
+                        xb = self._X_buf[bi]
+                        denom_b = float(np.dot(xb, xb)) + 1e-6
+                        self.M += (0.9 / denom_b) * np.outer(Z_buf[bi] - self.M @ xb, xb)
                 self._X_buf = None
                 self._Y_buf = None
                 self._err_ema = err
@@ -241,7 +244,9 @@ class InterruptibleRangefinderV2:
                 Zc = Yc @ self._Uc
                 for _ in range(10):
                     for bi in range(self.fit_window):
-                        self._Mc += 0.9 * np.outer(Zc[bi] - self._Mc @ Xc[bi], Xc[bi])
+                        xb = Xc[bi]
+                        denom_b = float(np.dot(xb, xb)) + 1e-6
+                        self._Mc += (0.9 / denom_b) * np.outer(Zc[bi] - self._Mc @ xb, xb)
                 self.fits += 1
                 self._c_rows = []
                 self._inc_ev = []
@@ -362,8 +367,13 @@ class VersionedProvisionalMemoryV2:
             self.updates += 1
 
         if commit_write:
-            self.seen_commit_ids.add(key)
             self.max_resolved_vid[fid] = max(last_r, vid)
+            # Prune watermark-dominated commit IDs so memory stays O(n_facts)!
+            if len(self.seen_commit_ids) > 4 * self.mem.shape[0]:
+                self.seen_commit_ids = {
+                    (f_i, v_i) for (f_i, v_i) in self.seen_commit_ids
+                    if v_i > self.max_resolved_vid.get(f_i, -1)
+                }
             if accepted:
                 self.mem[fid] = 0.7 * self.mem[fid] + 0.3 * v_prop
                 self.max_accepted_vid[fid] = max(last_a, vid)
@@ -452,20 +462,29 @@ class ImmutableIndexStoreV2:
         return ver, out
 
     def save_checkpoint(self, path: Path | str) -> int:
-        """Atomically persist current snapshot version via temp file + os.replace."""
+        """Atomically persist current snapshot version via unique temp file + os.replace."""
         dest = Path(path)
-        tmp = dest.with_suffix(dest.suffix + ".tmp.npz")
+        dest.parent.mkdir(parents=True, exist_ok=True)
         with self._lock:
             ver = self._version
             Y_s = self._Y.copy()
             M_s = self._mask.copy()
             X_s = self._X_mig.copy()
             cal = np.asarray(self._cal, dtype=np.float64)
-        with tmp.open("wb") as f:
-            np.savez(f, version=np.asarray([ver], dtype=np.int64), Y=Y_s, mask=M_s, X_mig=X_s, cal=cal)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, dest)
+        fd, tmp_name = tempfile.mkstemp(dir=str(dest.parent), prefix=dest.name + ".", suffix=".tmp.npz")
+        tmp = Path(tmp_name)
+        try:
+            with os.fdopen(fd, "wb") as f:
+                np.savez(f, version=np.asarray([ver], dtype=np.int64), Y=Y_s, mask=M_s, X_mig=X_s, cal=cal)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, dest)
+        except Exception:
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
+            raise
         return ver
 
     @classmethod

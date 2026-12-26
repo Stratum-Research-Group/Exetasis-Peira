@@ -1,0 +1,128 @@
+{
+  "protocol": "research_round93_reviews_7732a09_9a2f375",
+  "commit": "1cdaf3c20de42785fb95e3a39a3c87d93b0a0daa",
+  "script_sha256": "9d2c4250724806dc77143384b4774a92b4dfd9d9010d7bb41a93835a090430d3",
+  "module_v2_sha256": "002ab6053ec1a6d23f8574cee2b91ca0afba09292af2b23b2ebca99d91570431",
+  "Q1_disjoint_real_T": {
+    "SciFact": [
+      {
+        "K": 128,
+        "m": 4,
+        "rho": 0.25,
+        "thr_97.5": 0.6010778781696208,
+        "genuine_ok": "394/400",
+        "genuine_pct": 98.5,
+        "genuine_wilson95": [
+          0.9676653662306245,
+          0.993107708120931
+        ],
+        "wrong_ok": "23/400",
+        "wrong_pct": 5.75,
+        "wrong_wilson95": [
+          0.0386175426370987,
+          0.08480083798029665
+        ]
+      },
+      {
+        "K": 512,
+        "m": 1,
+        "rho": 0.0,
+        "thr_97.5": 0.587163686102284,
+        "genuine_ok": "381/400",
+        "genuine_pct": 95.25,
+        "genuine_wilson95": [
+          0.9270084503505513,
+          0.9693829231423947
+        ],
+        "wrong_ok": "0/400",
+        "wrong_pct": 0.0,
+        "wrong_wilson95": [
+          0.0,
+          0.009512294482932589
+        ]
+      }
+    ],
+    "NFCorpus": [
+      {
+        "K": 128,
+        "m": 4,
+        "rho": 0.25,
+        "thr_97.5": 0.6632583508672156,
+        "genuine_ok": "387/400",
+        "genuine_pct": 96.75,
+        "genuine_wilson95": [
+          0.9451958469585785,
+          0.9809101576998797
+        ],
+        "wrong_ok": "35/400",
+        "wrong_pct": 8.75,
+        "wrong_wilson95": [
+          0.06358691005100905,
+          0.11926073289741035
+        ]
+      },
+      {
+        "K": 512,
+        "m": 1,
+        "rho": 0.0,
+        "thr_97.5": 0.514110504674735,
+        "genuine_ok": "382/400",
+        "genuine_pct": 95.5,
+        "genuine_wilson95": [
+          0.9299952705734252,
+          0.971348541447106
+        ],
+        "wrong_ok": "0/400",
+        "wrong_pct": 0.0,
+        "wrong_wilson95": [
+          0.0,
+          0.009512294482932589
+        ]
+      }
+    ]
+  },
+  "Q2_scale_stability": {
+    "by_scale": [
+      {
+        "input_scale": 0.5,
+        "norm_last40_err": 0.06047578863799572,
+        "all_finite": true
+      },
+      {
+        "input_scale": 1.0,
+        "norm_last40_err": 0.060475792130455376,
+        "all_finite": true
+      },
+      {
+        "input_scale": 1.49,
+        "norm_last40_err": 0.06047578291004936,
+        "all_finite": true
+      },
+      {
+        "input_scale": 2.0,
+        "norm_last40_err": 0.06047578421421349,
+        "all_finite": true
+      },
+      {
+        "input_scale": 4.0,
+        "norm_last40_err": 0.0604757871478796,
+        "all_finite": true
+      }
+    ]
+  },
+  "Q3_bounded_history": {
+    "n_decisions": 100000,
+    "n_facts": 4,
+    "seen_commit_ids_len": 0,
+    "max_resolved_vid_len": 4,
+    "stale_rejected": true
+  },
+  "Q4_concurrent_checkpoints": {
+    "threads": 8,
+    "total_saves": 160,
+    "errors": 0,
+    "stray_tmp_files": 0,
+    "exact_reload": true
+  },
+  "elapsed_seconds": 10.799620240999502
+}
