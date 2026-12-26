@@ -1,0 +1,2579 @@
+{
+  "protocol": "research_round45_v1",
+  "commit": "6078c6ef5f55089bac02c28aa7d3c9c70a97813b",
+  "script_sha256": "a01c0de11342bde9a62295e7e6d6bc285627d61ff746d9dd5d4e67efe47f3d30",
+  "Q1_Q2_disjoint_dormant_vs_control": {
+    "horizons": {
+      "dt=8": {
+        "exp_probe": 0.06342279886205991,
+        "ctrl_probe": 0.49197244048118594,
+        "exp_restored": 0.1258536125222842,
+        "exp_active": 0.14394230743249256,
+        "zero_base": 0.9229984780152639,
+        "exp_minus_ctrl_probe": {
+          "mean_diff": -0.428549641619126,
+          "ci95_lo": -0.4953328263728569,
+          "ci95_hi": -0.37362196915162105
+        }
+      },
+      "dt=64": {
+        "exp_probe": 0.09113228370745977,
+        "ctrl_probe": 0.45934347808361053,
+        "exp_restored": 0.3669560457269351,
+        "exp_active": 0.47576043556133907,
+        "zero_base": 0.9229984780152639,
+        "exp_minus_ctrl_probe": {
+          "mean_diff": -0.36821119437615074,
+          "ci95_lo": -0.4245668193511665,
+          "ci95_hi": -0.31748388055711985
+        }
+      },
+      "dt=256": {
+        "exp_probe": 0.13674923367798328,
+        "ctrl_probe": 0.4679228991270065,
+        "exp_restored": 0.5940453385313352,
+        "exp_active": 0.6955632542570432,
+        "zero_base": 0.9229984780152639,
+        "exp_minus_ctrl_probe": {
+          "mean_diff": -0.33117366544902327,
+          "ci95_lo": -0.38248468085192144,
+          "ci95_hi": -0.2827305617276579
+        }
+      },
+      "dt=640": {
+        "exp_probe": 0.2203804597258568,
+        "ctrl_probe": 0.5021890044212342,
+        "exp_restored": 0.7180785447359085,
+        "exp_active": 0.7875543971856435,
+        "zero_base": 0.9229984780152639,
+        "exp_minus_ctrl_probe": {
+          "mean_diff": -0.28180854469537736,
+          "ci95_lo": -0.32968516582002244,
+          "ci95_hi": -0.23859745907286806
+        }
+      }
+    }
+  },
+  "Q3_Q5_bm25_e2e_and_all_209_trails": {
+    "pipelines": {
+      "dense_top1": {
+        "R@1": 0.5645933014354066,
+        "e2e_bin_acc_all": 0.6411483253588517,
+        "e2e_3way_cov": 0.3875598086124402,
+        "e2e_3way_acc_dec": 0.8271604938271605,
+        "e2e_3way_acc_all": 0.32057416267942584
+      },
+      "hybrid_dense_lex": {
+        "R@1": 0.6124401913875598,
+        "e2e_bin_acc_all": 0.6363636363636364,
+        "e2e_3way_cov": 0.3923444976076555,
+        "e2e_3way_acc_dec": 0.7926829268292683,
+        "e2e_3way_acc_all": 0.31100478468899523
+      },
+      "lexical_bm25lite": {
+        "R@1": 0.6650717703349283,
+        "e2e_bin_acc_all": 0.7081339712918661,
+        "e2e_3way_cov": 0.4258373205741627,
+        "e2e_3way_acc_dec": 0.8426966292134831,
+        "e2e_3way_acc_all": 0.3588516746411483
+      }
+    },
+    "cf_3x3_transition_matrix": {
+      "supported": {
+        "supported": 0,
+        "contradicted": 0,
+        "neutral": 40
+      },
+      "contradicted": {
+        "supported": 0,
+        "contradicted": 14,
+        "neutral": 35
+      },
+      "neutral": {
+        "supported": 0,
+        "contradicted": 8,
+        "neutral": 112
+      }
+    },
+    "all_209_trails": [
+      {
+        "claim_id": 3,
+        "gold": "supported",
+        "gold_doc_id": "14717500",
+        "retrieved_doc_id": "14717500",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 5,
+        "gold": "supported",
+        "gold_doc_id": "13734012",
+        "retrieved_doc_id": "13734012",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 42,
+        "gold": "contradicted",
+        "gold_doc_id": "18174210",
+        "retrieved_doc_id": "18174210",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 48,
+        "gold": "contradicted",
+        "gold_doc_id": "13734012",
+        "retrieved_doc_id": "18617259",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 49,
+        "gold": "supported",
+        "gold_doc_id": "5953485",
+        "retrieved_doc_id": "5953485",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 50,
+        "gold": "supported",
+        "gold_doc_id": "12580014",
+        "retrieved_doc_id": "12580014",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 51,
+        "gold": "contradicted",
+        "gold_doc_id": "45638119",
+        "retrieved_doc_id": "45638119",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 53,
+        "gold": "supported",
+        "gold_doc_id": "45638119",
+        "retrieved_doc_id": "45638119",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 54,
+        "gold": "contradicted",
+        "gold_doc_id": "49556906",
+        "retrieved_doc_id": "3973445",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 56,
+        "gold": "supported",
+        "gold_doc_id": "4709641",
+        "retrieved_doc_id": "4709641",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 57,
+        "gold": "contradicted",
+        "gold_doc_id": "4709641",
+        "retrieved_doc_id": "4709641",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 70,
+        "gold": "supported",
+        "gold_doc_id": "5956380",
+        "retrieved_doc_id": "9169645",
+        "is_gold_doc": false,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 70,
+        "gold": "supported",
+        "gold_doc_id": "4414547",
+        "retrieved_doc_id": "9169645",
+        "is_gold_doc": false,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 100,
+        "gold": "supported",
+        "gold_doc_id": "4381486",
+        "retrieved_doc_id": "4381486",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 113,
+        "gold": "supported",
+        "gold_doc_id": "6157837",
+        "retrieved_doc_id": "6157837",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 115,
+        "gold": "contradicted",
+        "gold_doc_id": "33872649",
+        "retrieved_doc_id": "33872649",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 118,
+        "gold": "supported",
+        "gold_doc_id": "6372244",
+        "retrieved_doc_id": "6372244",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 124,
+        "gold": "supported",
+        "gold_doc_id": "4883040",
+        "retrieved_doc_id": "4883040",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 129,
+        "gold": "contradicted",
+        "gold_doc_id": "27768226",
+        "retrieved_doc_id": "27768226",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 130,
+        "gold": "supported",
+        "gold_doc_id": "27768226",
+        "retrieved_doc_id": "27768226",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 133,
+        "gold": "supported",
+        "gold_doc_id": "16280642",
+        "retrieved_doc_id": "16280642",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 137,
+        "gold": "supported",
+        "gold_doc_id": "26016929",
+        "retrieved_doc_id": "26016929",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 141,
+        "gold": "supported",
+        "gold_doc_id": "14437255",
+        "retrieved_doc_id": "14437255",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 142,
+        "gold": "contradicted",
+        "gold_doc_id": "10582939",
+        "retrieved_doc_id": "10582939",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 143,
+        "gold": "supported",
+        "gold_doc_id": "10582939",
+        "retrieved_doc_id": "10582939",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 146,
+        "gold": "supported",
+        "gold_doc_id": "10582939",
+        "retrieved_doc_id": "10582939",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 148,
+        "gold": "supported",
+        "gold_doc_id": "1084345",
+        "retrieved_doc_id": "1084345",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 163,
+        "gold": "supported",
+        "gold_doc_id": "18872233",
+        "retrieved_doc_id": "18872233",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 171,
+        "gold": "contradicted",
+        "gold_doc_id": "12670680",
+        "retrieved_doc_id": "12670680",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 179,
+        "gold": "supported",
+        "gold_doc_id": "16322674",
+        "retrieved_doc_id": "16322674",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 179,
+        "gold": "supported",
+        "gold_doc_id": "27123743",
+        "retrieved_doc_id": "16322674",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 179,
+        "gold": "supported",
+        "gold_doc_id": "23557241",
+        "retrieved_doc_id": "16322674",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 179,
+        "gold": "supported",
+        "gold_doc_id": "17450673",
+        "retrieved_doc_id": "16322674",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 180,
+        "gold": "contradicted",
+        "gold_doc_id": "16966326",
+        "retrieved_doc_id": "16966326",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 183,
+        "gold": "contradicted",
+        "gold_doc_id": "12827098",
+        "retrieved_doc_id": "8137081",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 185,
+        "gold": "contradicted",
+        "gold_doc_id": "18340282",
+        "retrieved_doc_id": "18340282",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 208,
+        "gold": "supported",
+        "gold_doc_id": "13519661",
+        "retrieved_doc_id": "13519661",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 212,
+        "gold": "contradicted",
+        "gold_doc_id": "22038539",
+        "retrieved_doc_id": "4434951",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 216,
+        "gold": "contradicted",
+        "gold_doc_id": "21366394",
+        "retrieved_doc_id": "21366394",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 217,
+        "gold": "supported",
+        "gold_doc_id": "21366394",
+        "retrieved_doc_id": "21366394",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 218,
+        "gold": "supported",
+        "gold_doc_id": "21366394",
+        "retrieved_doc_id": "21366394",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 219,
+        "gold": "contradicted",
+        "gold_doc_id": "21366394",
+        "retrieved_doc_id": "21366394",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 230,
+        "gold": "supported",
+        "gold_doc_id": "3067015",
+        "retrieved_doc_id": "3067015",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 233,
+        "gold": "contradicted",
+        "gold_doc_id": "4388470",
+        "retrieved_doc_id": "4388470",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 236,
+        "gold": "supported",
+        "gold_doc_id": "4388470",
+        "retrieved_doc_id": "4388470",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 239,
+        "gold": "supported",
+        "gold_doc_id": "14079881",
+        "retrieved_doc_id": "516867",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 248,
+        "gold": "supported",
+        "gold_doc_id": "1568684",
+        "retrieved_doc_id": "1568684",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 249,
+        "gold": "contradicted",
+        "gold_doc_id": "1568684",
+        "retrieved_doc_id": "1568684",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 261,
+        "gold": "supported",
+        "gold_doc_id": "1122279",
+        "retrieved_doc_id": "35271381",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 261,
+        "gold": "supported",
+        "gold_doc_id": "10697096",
+        "retrieved_doc_id": "35271381",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 274,
+        "gold": "contradicted",
+        "gold_doc_id": "11614737",
+        "retrieved_doc_id": "5114940",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 275,
+        "gold": "supported",
+        "gold_doc_id": "4961038",
+        "retrieved_doc_id": "4961038",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "supported"
+      },
+      {
+        "claim_id": 275,
+        "gold": "supported",
+        "gold_doc_id": "14241418",
+        "retrieved_doc_id": "4961038",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "supported"
+      },
+      {
+        "claim_id": 279,
+        "gold": "supported",
+        "gold_doc_id": "14376683",
+        "retrieved_doc_id": "14376683",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 295,
+        "gold": "supported",
+        "gold_doc_id": "20310709",
+        "retrieved_doc_id": "20310709",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 298,
+        "gold": "supported",
+        "gold_doc_id": "39381118",
+        "retrieved_doc_id": "23403754",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 314,
+        "gold": "supported",
+        "gold_doc_id": "4347374",
+        "retrieved_doc_id": "544971",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 327,
+        "gold": "supported",
+        "gold_doc_id": "17997584",
+        "retrieved_doc_id": "17997584",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 338,
+        "gold": "contradicted",
+        "gold_doc_id": "23349986",
+        "retrieved_doc_id": "23349986",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 343,
+        "gold": "supported",
+        "gold_doc_id": "5884524",
+        "retrieved_doc_id": "5884524",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 380,
+        "gold": "supported",
+        "gold_doc_id": "19005293",
+        "retrieved_doc_id": "19005293",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 385,
+        "gold": "supported",
+        "gold_doc_id": "9955779",
+        "retrieved_doc_id": "1032372",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 386,
+        "gold": "supported",
+        "gold_doc_id": "16495649",
+        "retrieved_doc_id": "16495649",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 399,
+        "gold": "supported",
+        "gold_doc_id": "791050",
+        "retrieved_doc_id": "791050",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 415,
+        "gold": "supported",
+        "gold_doc_id": "6309659",
+        "retrieved_doc_id": "12443371",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 431,
+        "gold": "supported",
+        "gold_doc_id": "28937856",
+        "retrieved_doc_id": "25251625",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 436,
+        "gold": "supported",
+        "gold_doc_id": "14637235",
+        "retrieved_doc_id": "14637235",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 443,
+        "gold": "supported",
+        "gold_doc_id": "10165258",
+        "retrieved_doc_id": "10165258",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 452,
+        "gold": "contradicted",
+        "gold_doc_id": "12804937",
+        "retrieved_doc_id": "8290760",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 452,
+        "gold": "contradicted",
+        "gold_doc_id": "464511",
+        "retrieved_doc_id": "8290760",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 475,
+        "gold": "supported",
+        "gold_doc_id": "18678095",
+        "retrieved_doc_id": "23576165",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 501,
+        "gold": "supported",
+        "gold_doc_id": "17930286",
+        "retrieved_doc_id": "17930286",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 513,
+        "gold": "contradicted",
+        "gold_doc_id": "13230773",
+        "retrieved_doc_id": "13230773",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 516,
+        "gold": "contradicted",
+        "gold_doc_id": "29564505",
+        "retrieved_doc_id": "29564505",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 521,
+        "gold": "supported",
+        "gold_doc_id": "34873974",
+        "retrieved_doc_id": "34873974",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 525,
+        "gold": "supported",
+        "gold_doc_id": "13639330",
+        "retrieved_doc_id": "13639330",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 528,
+        "gold": "supported",
+        "gold_doc_id": "5476778",
+        "retrieved_doc_id": "5476778",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 532,
+        "gold": "contradicted",
+        "gold_doc_id": "12991445",
+        "retrieved_doc_id": "12991445",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 533,
+        "gold": "supported",
+        "gold_doc_id": "12991445",
+        "retrieved_doc_id": "12991445",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 536,
+        "gold": "supported",
+        "gold_doc_id": "16056514",
+        "retrieved_doc_id": "16056514",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 539,
+        "gold": "supported",
+        "gold_doc_id": "13282296",
+        "retrieved_doc_id": "13282296",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 540,
+        "gold": "supported",
+        "gold_doc_id": "11886686",
+        "retrieved_doc_id": "17150648",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 549,
+        "gold": "supported",
+        "gold_doc_id": "9433958",
+        "retrieved_doc_id": "9433958",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 569,
+        "gold": "supported",
+        "gold_doc_id": "23460562",
+        "retrieved_doc_id": "23460562",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 578,
+        "gold": "contradicted",
+        "gold_doc_id": "8764879",
+        "retrieved_doc_id": "8764879",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 589,
+        "gold": "supported",
+        "gold_doc_id": "10984005",
+        "retrieved_doc_id": "10984005",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 593,
+        "gold": "supported",
+        "gold_doc_id": "19675911",
+        "retrieved_doc_id": "19675911",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 597,
+        "gold": "supported",
+        "gold_doc_id": "12779444",
+        "retrieved_doc_id": "25742130",
+        "is_gold_doc": false,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 597,
+        "gold": "supported",
+        "gold_doc_id": "36355784",
+        "retrieved_doc_id": "25742130",
+        "is_gold_doc": false,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 597,
+        "gold": "supported",
+        "gold_doc_id": "25742130",
+        "retrieved_doc_id": "25742130",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 598,
+        "gold": "contradicted",
+        "gold_doc_id": "25742130",
+        "retrieved_doc_id": "6561200",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 613,
+        "gold": "supported",
+        "gold_doc_id": "9638032",
+        "retrieved_doc_id": "9638032",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 619,
+        "gold": "contradicted",
+        "gold_doc_id": "20888849",
+        "retrieved_doc_id": "6334188",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 636,
+        "gold": "supported",
+        "gold_doc_id": "24294572",
+        "retrieved_doc_id": "42708716",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 641,
+        "gold": "supported",
+        "gold_doc_id": "5912283",
+        "retrieved_doc_id": "5912283",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 674,
+        "gold": "contradicted",
+        "gold_doc_id": "2095573",
+        "retrieved_doc_id": "2095573",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 692,
+        "gold": "contradicted",
+        "gold_doc_id": "24088502",
+        "retrieved_doc_id": "24088502",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 693,
+        "gold": "supported",
+        "gold_doc_id": "24088502",
+        "retrieved_doc_id": "24088502",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 718,
+        "gold": "contradicted",
+        "gold_doc_id": "17587795",
+        "retrieved_doc_id": "17587795",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 721,
+        "gold": "supported",
+        "gold_doc_id": "1834762",
+        "retrieved_doc_id": "1834762",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 723,
+        "gold": "supported",
+        "gold_doc_id": "5531479",
+        "retrieved_doc_id": "5531479",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 728,
+        "gold": "contradicted",
+        "gold_doc_id": "36444198",
+        "retrieved_doc_id": "7521113",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 729,
+        "gold": "supported",
+        "gold_doc_id": "26851674",
+        "retrieved_doc_id": "18038250",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 742,
+        "gold": "supported",
+        "gold_doc_id": "32159283",
+        "retrieved_doc_id": "32159283",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 743,
+        "gold": "contradicted",
+        "gold_doc_id": "32159283",
+        "retrieved_doc_id": "17897801",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 744,
+        "gold": "supported",
+        "gold_doc_id": "8460275",
+        "retrieved_doc_id": "4138659",
+        "is_gold_doc": false,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 756,
+        "gold": "supported",
+        "gold_doc_id": "2831620",
+        "retrieved_doc_id": "17919731",
+        "is_gold_doc": false,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 759,
+        "gold": "contradicted",
+        "gold_doc_id": "1805641",
+        "retrieved_doc_id": "1805641",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 770,
+        "gold": "supported",
+        "gold_doc_id": "15476777",
+        "retrieved_doc_id": "15476777",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 781,
+        "gold": "contradicted",
+        "gold_doc_id": "24338780",
+        "retrieved_doc_id": "8246922",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 784,
+        "gold": "supported",
+        "gold_doc_id": "2356950",
+        "retrieved_doc_id": "2356950",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 793,
+        "gold": "contradicted",
+        "gold_doc_id": "8551160",
+        "retrieved_doc_id": "34439544",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 805,
+        "gold": "supported",
+        "gold_doc_id": "22180793",
+        "retrieved_doc_id": "22180793",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 808,
+        "gold": "supported",
+        "gold_doc_id": "36606083",
+        "retrieved_doc_id": "36606083",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 811,
+        "gold": "contradicted",
+        "gold_doc_id": "19799455",
+        "retrieved_doc_id": "19799455",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 823,
+        "gold": "supported",
+        "gold_doc_id": "15319019",
+        "retrieved_doc_id": "15319019",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 832,
+        "gold": "supported",
+        "gold_doc_id": "30303335",
+        "retrieved_doc_id": "30303335",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 837,
+        "gold": "supported",
+        "gold_doc_id": "15928989",
+        "retrieved_doc_id": "15928989",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 839,
+        "gold": "supported",
+        "gold_doc_id": "1469751",
+        "retrieved_doc_id": "1469751",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 845,
+        "gold": "supported",
+        "gold_doc_id": "17741440",
+        "retrieved_doc_id": "17741440",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 847,
+        "gold": "contradicted",
+        "gold_doc_id": "16787954",
+        "retrieved_doc_id": "16787954",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 852,
+        "gold": "contradicted",
+        "gold_doc_id": "13843341",
+        "retrieved_doc_id": "13843341",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 859,
+        "gold": "contradicted",
+        "gold_doc_id": "1982286",
+        "retrieved_doc_id": "22049489",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 873,
+        "gold": "contradicted",
+        "gold_doc_id": "1180972",
+        "retrieved_doc_id": "41310252",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 873,
+        "gold": "contradicted",
+        "gold_doc_id": "19307912",
+        "retrieved_doc_id": "41310252",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 873,
+        "gold": "contradicted",
+        "gold_doc_id": "27393799",
+        "retrieved_doc_id": "41310252",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 873,
+        "gold": "contradicted",
+        "gold_doc_id": "29025270",
+        "retrieved_doc_id": "41310252",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 873,
+        "gold": "contradicted",
+        "gold_doc_id": "3315558",
+        "retrieved_doc_id": "41310252",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 879,
+        "gold": "contradicted",
+        "gold_doc_id": "8426046",
+        "retrieved_doc_id": "8426046",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 880,
+        "gold": "supported",
+        "gold_doc_id": "8426046",
+        "retrieved_doc_id": "8426046",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 882,
+        "gold": "contradicted",
+        "gold_doc_id": "14803797",
+        "retrieved_doc_id": "14803797",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 903,
+        "gold": "contradicted",
+        "gold_doc_id": "10648422",
+        "retrieved_doc_id": "10648422",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 904,
+        "gold": "supported",
+        "gold_doc_id": "7370282",
+        "retrieved_doc_id": "7370282",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "supported"
+      },
+      {
+        "claim_id": 911,
+        "gold": "supported",
+        "gold_doc_id": "11254556",
+        "retrieved_doc_id": "11254556",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 921,
+        "gold": "supported",
+        "gold_doc_id": "1642727",
+        "retrieved_doc_id": "1642727",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 922,
+        "gold": "contradicted",
+        "gold_doc_id": "17077004",
+        "retrieved_doc_id": "17077004",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 936,
+        "gold": "supported",
+        "gold_doc_id": "5483793",
+        "retrieved_doc_id": "5483793",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 957,
+        "gold": "supported",
+        "gold_doc_id": "123859",
+        "retrieved_doc_id": "13492264",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 960,
+        "gold": "supported",
+        "gold_doc_id": "8780599",
+        "retrieved_doc_id": "8780599",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 967,
+        "gold": "supported",
+        "gold_doc_id": "8997410",
+        "retrieved_doc_id": "2119889",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 971,
+        "gold": "supported",
+        "gold_doc_id": "46695481",
+        "retrieved_doc_id": "9764256",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 971,
+        "gold": "supported",
+        "gold_doc_id": "27873158",
+        "retrieved_doc_id": "9764256",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 971,
+        "gold": "supported",
+        "gold_doc_id": "28617573",
+        "retrieved_doc_id": "9764256",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 971,
+        "gold": "supported",
+        "gold_doc_id": "9764256",
+        "retrieved_doc_id": "9764256",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 982,
+        "gold": "supported",
+        "gold_doc_id": "2988714",
+        "retrieved_doc_id": "2988714",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 985,
+        "gold": "supported",
+        "gold_doc_id": "6828370",
+        "retrieved_doc_id": "6828370",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 993,
+        "gold": "contradicted",
+        "gold_doc_id": "16472469",
+        "retrieved_doc_id": "25842866",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1012,
+        "gold": "supported",
+        "gold_doc_id": "9745001",
+        "retrieved_doc_id": "9745001",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1019,
+        "gold": "supported",
+        "gold_doc_id": "11603066",
+        "retrieved_doc_id": "11603066",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1020,
+        "gold": "supported",
+        "gold_doc_id": "9433958",
+        "retrieved_doc_id": "10559501",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1021,
+        "gold": "contradicted",
+        "gold_doc_id": "9433958",
+        "retrieved_doc_id": "10559501",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1024,
+        "gold": "supported",
+        "gold_doc_id": "5373138",
+        "retrieved_doc_id": "24995939",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1029,
+        "gold": "contradicted",
+        "gold_doc_id": "13923140",
+        "retrieved_doc_id": "11899391",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1029,
+        "gold": "contradicted",
+        "gold_doc_id": "13940200",
+        "retrieved_doc_id": "11899391",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1029,
+        "gold": "contradicted",
+        "gold_doc_id": "11899391",
+        "retrieved_doc_id": "11899391",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1041,
+        "gold": "contradicted",
+        "gold_doc_id": "25254425",
+        "retrieved_doc_id": "9451052",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1049,
+        "gold": "contradicted",
+        "gold_doc_id": "12486491",
+        "retrieved_doc_id": "24737389",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1062,
+        "gold": "supported",
+        "gold_doc_id": "20381484",
+        "retrieved_doc_id": "20381484",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1086,
+        "gold": "supported",
+        "gold_doc_id": "39281140",
+        "retrieved_doc_id": "39281140",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1088,
+        "gold": "contradicted",
+        "gold_doc_id": "37549932",
+        "retrieved_doc_id": "14863011",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1089,
+        "gold": "supported",
+        "gold_doc_id": "17628888",
+        "retrieved_doc_id": "17628888",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1104,
+        "gold": "supported",
+        "gold_doc_id": "3898784",
+        "retrieved_doc_id": "3898784",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1107,
+        "gold": "supported",
+        "gold_doc_id": "20532591",
+        "retrieved_doc_id": "20532591",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1110,
+        "gold": "contradicted",
+        "gold_doc_id": "13770184",
+        "retrieved_doc_id": "70704988",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1121,
+        "gold": "supported",
+        "gold_doc_id": "4456756",
+        "retrieved_doc_id": "4456756",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1130,
+        "gold": "contradicted",
+        "gold_doc_id": "17997584",
+        "retrieved_doc_id": "17997584",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1132,
+        "gold": "supported",
+        "gold_doc_id": "33499189",
+        "retrieved_doc_id": "2714623",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1137,
+        "gold": "contradicted",
+        "gold_doc_id": "33370",
+        "retrieved_doc_id": "33370",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1140,
+        "gold": "contradicted",
+        "gold_doc_id": "12009265",
+        "retrieved_doc_id": "24581365",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1144,
+        "gold": "contradicted",
+        "gold_doc_id": "10071552",
+        "retrieved_doc_id": "10071552",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1146,
+        "gold": "supported",
+        "gold_doc_id": "13906581",
+        "retrieved_doc_id": "13906581",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1150,
+        "gold": "supported",
+        "gold_doc_id": "11369420",
+        "retrieved_doc_id": "11369420",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1163,
+        "gold": "supported",
+        "gold_doc_id": "15305881",
+        "retrieved_doc_id": "15305881",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1180,
+        "gold": "supported",
+        "gold_doc_id": "31272411",
+        "retrieved_doc_id": "44366096",
+        "is_gold_doc": false,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1185,
+        "gold": "supported",
+        "gold_doc_id": "16737210",
+        "retrieved_doc_id": "16737210",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1187,
+        "gold": "supported",
+        "gold_doc_id": "52873726",
+        "retrieved_doc_id": "52873726",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1202,
+        "gold": "supported",
+        "gold_doc_id": "3475317",
+        "retrieved_doc_id": "3475317",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1216,
+        "gold": "supported",
+        "gold_doc_id": "24142891",
+        "retrieved_doc_id": "24142891",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1221,
+        "gold": "contradicted",
+        "gold_doc_id": "19736671",
+        "retrieved_doc_id": "2402323",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1225,
+        "gold": "supported",
+        "gold_doc_id": "9650982",
+        "retrieved_doc_id": "9650982",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1232,
+        "gold": "contradicted",
+        "gold_doc_id": "13905670",
+        "retrieved_doc_id": "13905670",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1241,
+        "gold": "supported",
+        "gold_doc_id": "4427392",
+        "retrieved_doc_id": "32797183",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1259,
+        "gold": "supported",
+        "gold_doc_id": "24341590",
+        "retrieved_doc_id": "12438901",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1262,
+        "gold": "supported",
+        "gold_doc_id": "44172171",
+        "retrieved_doc_id": "44172171",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1266,
+        "gold": "supported",
+        "gold_doc_id": "37480103",
+        "retrieved_doc_id": "37480103",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1270,
+        "gold": "contradicted",
+        "gold_doc_id": "13900610",
+        "retrieved_doc_id": "13900610",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1271,
+        "gold": "supported",
+        "gold_doc_id": "13768432",
+        "retrieved_doc_id": "13768432",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1273,
+        "gold": "supported",
+        "gold_doc_id": "11041152",
+        "retrieved_doc_id": "11041152",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1274,
+        "gold": "supported",
+        "gold_doc_id": "4406819",
+        "retrieved_doc_id": "7481159",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "supported"
+      },
+      {
+        "claim_id": 1290,
+        "gold": "supported",
+        "gold_doc_id": "4687948",
+        "retrieved_doc_id": "4687948",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1298,
+        "gold": "supported",
+        "gold_doc_id": "11718220",
+        "retrieved_doc_id": "11718220",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1303,
+        "gold": "contradicted",
+        "gold_doc_id": "12631697",
+        "retrieved_doc_id": "12631697",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1319,
+        "gold": "supported",
+        "gold_doc_id": "16284655",
+        "retrieved_doc_id": "14192687",
+        "is_gold_doc": false,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "supported"
+      },
+      {
+        "claim_id": 1320,
+        "gold": "contradicted",
+        "gold_doc_id": "16284655",
+        "retrieved_doc_id": "16284655",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1335,
+        "gold": "supported",
+        "gold_doc_id": "27910499",
+        "retrieved_doc_id": "27910499",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1336,
+        "gold": "contradicted",
+        "gold_doc_id": "27910499",
+        "retrieved_doc_id": "27910499",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1337,
+        "gold": "supported",
+        "gold_doc_id": "20231138",
+        "retrieved_doc_id": "20231138",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1339,
+        "gold": "contradicted",
+        "gold_doc_id": "15482274",
+        "retrieved_doc_id": "15482274",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1352,
+        "gold": "supported",
+        "gold_doc_id": "12885341",
+        "retrieved_doc_id": "12885341",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1359,
+        "gold": "contradicted",
+        "gold_doc_id": "11614737",
+        "retrieved_doc_id": "5114940",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1368,
+        "gold": "supported",
+        "gold_doc_id": "2425364",
+        "retrieved_doc_id": "8856690",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1370,
+        "gold": "contradicted",
+        "gold_doc_id": "2425364",
+        "retrieved_doc_id": "2425364",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "contradicted",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1379,
+        "gold": "supported",
+        "gold_doc_id": "16322674",
+        "retrieved_doc_id": "17450673",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1379,
+        "gold": "supported",
+        "gold_doc_id": "27123743",
+        "retrieved_doc_id": "17450673",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1379,
+        "gold": "supported",
+        "gold_doc_id": "23557241",
+        "retrieved_doc_id": "17450673",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1379,
+        "gold": "supported",
+        "gold_doc_id": "17450673",
+        "retrieved_doc_id": "17450673",
+        "is_gold_doc": true,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1382,
+        "gold": "contradicted",
+        "gold_doc_id": "17755060",
+        "retrieved_doc_id": "3831884",
+        "is_gold_doc": false,
+        "orig_3way": "neutral",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "supported"
+      },
+      {
+        "claim_id": 1385,
+        "gold": "supported",
+        "gold_doc_id": "306006",
+        "retrieved_doc_id": "306006",
+        "is_gold_doc": true,
+        "orig_3way": "contradicted",
+        "orig_bin": "contradicted",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      },
+      {
+        "claim_id": 1389,
+        "gold": "supported",
+        "gold_doc_id": "23895668",
+        "retrieved_doc_id": "23895668",
+        "is_gold_doc": true,
+        "orig_3way": "supported",
+        "orig_bin": "supported",
+        "cf_3way": "neutral",
+        "cf_bin": "contradicted"
+      }
+    ]
+  },
+  "Q4_delay4_vs_v4_hysteresis": {
+    "fresh_rand_spikes": {
+      "summary": {
+        "fixed_0.85": {
+          "ov": 0.9789749838415714,
+          "events": 0.0,
+          "steps": 0.0,
+          "rec": 7.6625
+        },
+        "v3_delay3": {
+          "ov": 0.9780083408765691,
+          "events": 8.5875,
+          "steps": 77.6375,
+          "rec": 5.1125
+        },
+        "v3_delay4": {
+          "ov": 0.9797594049126651,
+          "events": 8.425,
+          "steps": 73.6375,
+          "rec": 5.925
+        },
+        "v4_hyst_fixed": {
+          "ov": 0.9797209477524129,
+          "events": 8.45,
+          "steps": 73.7375,
+          "rec": 5.925
+        }
+      },
+      "v4_minus_delay4_ov": {
+        "mean_diff": -3.8457160252124146e-05,
+        "ci95_lo": -9.51028510645199e-05,
+        "ci95_hi": -5.192436242613952e-06
+      }
+    },
+    "rapid_reversals": {
+      "summary": {
+        "fixed_0.85": {
+          "ov": 0.9781662624812792,
+          "events": 0.0,
+          "steps": 0.0,
+          "rec": 7.65
+        },
+        "v3_delay3": {
+          "ov": 0.9773346457807722,
+          "events": 8.6125,
+          "steps": 74.7375,
+          "rec": 4.875
+        },
+        "v3_delay4": {
+          "ov": 0.9786680307353937,
+          "events": 8.325,
+          "steps": 70.9,
+          "rec": 5.9375
+        },
+        "v4_hyst_fixed": {
+          "ov": 0.9785312220148009,
+          "events": 8.3875,
+          "steps": 71.1375,
+          "rec": 5.9375
+        }
+      },
+      "v4_minus_delay4_ov": {
+        "mean_diff": -0.00013680872059255723,
+        "ci95_lo": -0.0002475346329990516,
+        "ci95_hi": -4.912880250830293e-05
+      }
+    }
+  },
+  "Q6_hard_instability_ckpt": {
+    "H": 16384,
+    "burst_gain": 12.0,
+    "rows": [
+      {
+        "K": 4,
+        "mode": "fixed",
+        "z0_err": 5.018064977606091e-13,
+        "solver_non_conv": 0,
+        "ckpts": [
+          3276,
+          6552,
+          9828,
+          13104
+        ]
+      },
+      {
+        "K": 4,
+        "mode": "adaptive",
+        "z0_err": 9.844042069552834e-14,
+        "solver_non_conv": 0,
+        "ckpts": [
+          2775,
+          6668,
+          11165,
+          14927
+        ]
+      },
+      {
+        "K": 8,
+        "mode": "fixed",
+        "z0_err": 1.2372201551702187e-14,
+        "solver_non_conv": 0,
+        "ckpts": [
+          1820,
+          3640,
+          5460,
+          7280,
+          9100,
+          10920,
+          12740,
+          14560
+        ]
+      },
+      {
+        "K": 8,
+        "mode": "adaptive",
+        "z0_err": 1.4455393164772784e-14,
+        "solver_non_conv": 0,
+        "ckpts": [
+          1744,
+          3486,
+          5701,
+          7353,
+          9365,
+          10836,
+          12743,
+          14251
+        ]
+      },
+      {
+        "K": 16,
+        "mode": "fixed",
+        "z0_err": 4.333217185627297e-14,
+        "solver_non_conv": 0,
+        "ckpts": [
+          963,
+          1926,
+          2889,
+          3852,
+          4815,
+          5778,
+          6741,
+          7704,
+          8667,
+          9630,
+          10593,
+          11556,
+          12519,
+          13482,
+          14445,
+          15408
+        ]
+      },
+      {
+        "K": 16,
+        "mode": "adaptive",
+        "z0_err": 1.8646133932199226e-14,
+        "solver_non_conv": 0,
+        "ckpts": [
+          1291,
+          2332,
+          3726,
+          4612,
+          5183,
+          6087,
+          6983,
+          7860,
+          8513,
+          9201,
+          10525,
+          11184,
+          12569,
+          13562,
+          14563,
+          15569
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 122.3209526540004
+}
