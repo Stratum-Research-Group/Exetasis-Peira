@@ -248,9 +248,10 @@ class InterruptibleRangefinderV2:
 
 
 class VersionedProvisionalMemoryV2:
-    """Versioned provisional store with monotonic committed-version protection,
-    idempotent resolution, separate feedback-ID deduplication, owned array
-    copies, and Hedge blending fed by independent checks.
+    """Versioned provisional store with atomic validation before mutation,
+    separate accepted/resolved version tracking, stale-stage invalidation on
+    commit, idempotent feedback/commit deduplication, save/reload support,
+    and Hedge blending fed by independent checks.
     """
 
     def __init__(self, init_mem: np.ndarray, grid_w: Tuple[float, ...] = (0.00, 0.10, 0.25, 0.50)) -> None:
@@ -258,11 +259,22 @@ class VersionedProvisionalMemoryV2:
         self.grid_w = np.asarray(grid_w, dtype=np.float64)
         self.log_w = np.zeros(len(grid_w), dtype=np.float64)
         self.prov: Dict[int, Tuple[int, np.ndarray]] = {}
-        self.max_committed_vid: Dict[int, int] = {}
+        self.max_accepted_vid: Dict[int, int] = {}
+        self.max_resolved_vid: Dict[int, int] = {}
         self.seen_feedback_ids: set[Tuple[int, int]] = set()
         self.seen_commit_ids: set[Tuple[int, int]] = set()
         self.unresolved_versions = 0
         self.updates = 0
+
+    def _validate_vec(self, fid: int, arr: np.ndarray, name: str) -> np.ndarray:
+        if fid < 0 or fid >= self.mem.shape[0]:
+            raise IndexError(f"Invalid fact id {fid}")
+        v = np.asarray(arr, dtype=np.float64)
+        if v.shape != (self.mem.shape[1],):
+            raise ValueError(f"{name} shape {v.shape} does not match fact dim ({self.mem.shape[1]},)")
+        if not np.all(np.isfinite(v)):
+            raise ValueError(f"{name} contains non-finite values")
+        return v
 
     def current_weight(self) -> float:
         p = np.exp(self.log_w)
@@ -280,13 +292,15 @@ class VersionedProvisionalMemoryV2:
         return (1.0 - w) * m_vec + w * p_vec, cands
 
     def stage(self, fid: int, vid: int, prop: np.ndarray) -> bool:
-        """Stage a copy of `prop` if `vid` is strictly newer than committed & staged."""
-        last_c = self.max_committed_vid.get(fid, -1)
+        """Validate and stage a copy of `prop` if `vid` is strictly newer."""
+        v = self._validate_vec(fid, prop, "prop")
+        last_r = self.max_resolved_vid.get(fid, -1)
+        last_a = self.max_accepted_vid.get(fid, -1)
         cur_s = self.prov[fid][0] if fid in self.prov else -1
-        if vid <= last_c or vid <= cur_s:
+        if vid <= max(last_a, last_r, cur_s):
             self.unresolved_versions += 1
             return False
-        self.prov[fid] = (vid, np.array(prop, dtype=np.float64, copy=True))
+        self.prov[fid] = (vid, v.copy())
         return True
 
     def resolve_versioned(
@@ -298,34 +312,78 @@ class VersionedProvisionalMemoryV2:
         saved_cands: Optional[np.ndarray] = None,
         indep_target: Optional[np.ndarray] = None,
         commit_write: bool = True,
+        clear_older_on_accept: bool = True,
     ) -> bool:
+        # 1. Validate ALL inputs BEFORE touching any ID set or state!
+        v_prop = self._validate_vec(fid, prop, "prop")
+        v_tgt: Optional[np.ndarray] = None
+        if indep_target is not None:
+            v_tgt = self._validate_vec(fid, indep_target, "indep_target")
+        cands_arr: Optional[np.ndarray] = None
+        if saved_cands is not None:
+            cands_arr = np.asarray(saved_cands, dtype=np.float64)
+            if cands_arr.shape != (len(self.grid_w), self.mem.shape[1]) or not np.all(np.isfinite(cands_arr)):
+                raise ValueError(f"saved_cands invalid shape {cands_arr.shape} or non-finite")
+
         key = (fid, vid)
-        last_c = self.max_committed_vid.get(fid, -1)
+        last_a = self.max_accepted_vid.get(fid, -1)
+        last_r = self.max_resolved_vid.get(fid, -1)
         cur_s = self.prov[fid][0] if fid in self.prov else -1
         if commit_write:
-            if vid <= last_c or key in self.seen_commit_ids or (cur_s > vid):
+            if vid <= max(last_a, last_r) or key in self.seen_commit_ids or (cur_s > vid):
                 self.unresolved_versions += 1
                 return False
-            self.seen_commit_ids.add(key)
         else:
             if key in self.seen_feedback_ids:
                 self.unresolved_versions += 1
                 return False
 
-        if saved_cands is not None and indep_target is not None and key not in self.seen_feedback_ids:
-            losses = np.sum((saved_cands - np.asarray(indep_target, dtype=np.float64)[None, :]) ** 2, axis=1)
+        # 2. Apply state transition atomically after all checks pass
+        if cands_arr is not None and v_tgt is not None and key not in self.seen_feedback_ids:
+            losses = np.sum((cands_arr - v_tgt[None, :]) ** 2, axis=1)
             self.log_w = 0.92 * self.log_w - 2.0 * losses
             self.log_w -= np.max(self.log_w)
             self.seen_feedback_ids.add(key)
             self.updates += 1
 
         if commit_write:
+            self.seen_commit_ids.add(key)
+            self.max_resolved_vid[fid] = max(last_r, vid)
             if accepted:
-                self.mem[fid] = 0.7 * self.mem[fid] + 0.3 * np.asarray(prop, dtype=np.float64)
-            self.max_committed_vid[fid] = max(last_c, vid)
-            if cur_s == vid:
+                self.mem[fid] = 0.7 * self.mem[fid] + 0.3 * v_prop
+                self.max_accepted_vid[fid] = max(last_a, vid)
+                if clear_older_on_accept and cur_s <= vid:
+                    self.prov.pop(fid, None)
+            elif cur_s == vid:
                 self.prov.pop(fid, None)
         return True
+
+    def save_state(self) -> Dict[str, Any]:
+        return {
+            "mem": self.mem.tolist(),
+            "grid_w": self.grid_w.tolist(),
+            "log_w": self.log_w.tolist(),
+            "prov": {str(k): [int(v[0]), v[1].tolist()] for k, v in self.prov.items()},
+            "max_accepted_vid": {str(k): int(v) for k, v in self.max_accepted_vid.items()},
+            "max_resolved_vid": {str(k): int(v) for k, v in self.max_resolved_vid.items()},
+            "seen_commit_ids": [list(x) for x in sorted(self.seen_commit_ids)],
+            "seen_feedback_ids": [list(x) for x in sorted(self.seen_feedback_ids)],
+            "updates": int(self.updates),
+            "unresolved_versions": int(self.unresolved_versions),
+        }
+
+    @classmethod
+    def load_state(cls, state: Dict[str, Any]) -> "VersionedProvisionalMemoryV2":
+        obj = cls(np.asarray(state["mem"], dtype=np.float64), tuple(state["grid_w"]))
+        obj.log_w = np.asarray(state["log_w"], dtype=np.float64)
+        obj.prov = {int(k): (int(v[0]), np.asarray(v[1], dtype=np.float64)) for k, v in state["prov"].items()}
+        obj.max_accepted_vid = {int(k): int(v) for k, v in state["max_accepted_vid"].items()}
+        obj.max_resolved_vid = {int(k): int(v) for k, v in state["max_resolved_vid"].items()}
+        obj.seen_commit_ids = {(int(a), int(b)) for a, b in state["seen_commit_ids"]}
+        obj.seen_feedback_ids = {(int(a), int(b)) for a, b in state["seen_feedback_ids"]}
+        obj.updates = int(state["updates"])
+        obj.unresolved_versions = int(state["unresolved_versions"])
+        return obj
 
 
 class ImmutableIndexStoreV2:

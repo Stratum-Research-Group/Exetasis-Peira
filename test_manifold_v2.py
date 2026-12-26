@@ -102,6 +102,39 @@ class TestManifoldV2(unittest.TestCase):
             e_r.append(rf_recyc.step(bx, by)[1])
         np.testing.assert_allclose(e_f, e_r, rtol=1e-6, atol=1e-6)
 
+    def test_direct_accept_clears_older_stage(self) -> None:
+        # Exact 7ae7400 repro: start at 0, stage v1=+1, directly accept v2=-1 ->
+        # read(0) MUST be -0.30 (NOT -0.02375 from stale v1 stage!)
+        pm = VersionedProvisionalMemoryV2(np.array([[0.0]], dtype=np.float64))
+        self.assertTrue(pm.stage(0, 1, np.array([1.0])))
+        self.assertTrue(pm.resolve_versioned(0, 2, True, np.array([-1.0])))
+        self.assertAlmostEqual(float(pm.mem[0, 0]), -0.30, places=12)
+        pred, cands = pm.read(0)
+        self.assertAlmostEqual(float(pred[0]), -0.30, places=12)
+        self.assertIsNone(cands)
+
+    def test_invalid_shape_does_not_consume_retry_id(self) -> None:
+        # Exact 7ae7400 repro: 3-elem vector for 2-elem fact raises ValueError
+        # without recording (0, 1) in seen_commit_ids, so valid retry succeeds!
+        pm = VersionedProvisionalMemoryV2(np.zeros((1, 2), dtype=np.float64))
+        with self.assertRaises(ValueError):
+            pm.resolve_versioned(0, 1, True, np.array([1.0, 2.0, 3.0]))
+        self.assertNotIn((0, 1), pm.seen_commit_ids)
+        self.assertTrue(pm.resolve_versioned(0, 1, True, np.array([1.0, 2.0])))
+        np.testing.assert_allclose(pm.mem[0], [0.3, 0.6], atol=1e-12)
+
+    def test_save_reload_preserves_version_guards(self) -> None:
+        import json
+        pm = VersionedProvisionalMemoryV2(np.zeros((2, 2), dtype=np.float64))
+        self.assertTrue(pm.stage(0, 1, np.array([1.0, 1.0])))
+        self.assertTrue(pm.resolve_versioned(0, 2, True, np.array([2.0, 0.0])))
+        blob = json.dumps(pm.save_state())
+        pm2 = VersionedProvisionalMemoryV2.load_state(json.loads(blob))
+        np.testing.assert_allclose(pm2.mem, pm.mem)
+        self.assertFalse(pm2.resolve_versioned(0, 1, True, np.array([-5.0, -5.0])))
+        self.assertFalse(pm2.resolve_versioned(0, 2, True, np.array([-5.0, -5.0])))
+        self.assertNotIn(0, pm2.prov)
+
     def test_whitener_shape_and_snapshot_store(self) -> None:
         from manifold_v2 import fit_pooled_whitener
         rng = np.random.default_rng(44)

@@ -1,0 +1,105 @@
+{
+  "protocol": "research_round90_review_7ae7400",
+  "commit": "41143f63ec477c93bc91c2e62846e2f9bcc020e9",
+  "script_sha256": "f1f5176dc08ea3d0b6eac55f6d9b3ce4c67eb7bd45c53c82d0c35b7121ec5bac",
+  "module_v2_sha256": "d59b536364ce48a17176cc6a69bc1a2c8772196bfaf46797dcbc4ad39b801c9e",
+  "Q1_atomic_and_reload": {
+    "n_trials": 100,
+    "stale_reads": 0,
+    "poisoned_ids": 0,
+    "reload_errors": 0
+  },
+  "Q2_permanent_quality": {
+    "p_rand=0.02": {
+      "served_mse": 0.2818798383464785,
+      "perm_minus_unchanged": -0.012737271681804083,
+      "useful_corrections": 1.4,
+      "harmful_to_fact": 5.15
+    },
+    "p_rand=0.10": {
+      "served_mse": 0.2710599192749365,
+      "perm_minus_unchanged": -0.009711569011385405,
+      "useful_corrections": 0.925,
+      "harmful_to_fact": 3.125
+    },
+    "p_rand=0.15": {
+      "served_mse": 0.2699503803076026,
+      "perm_minus_unchanged": -0.007225045000710565,
+      "useful_corrections": 0.575,
+      "harmful_to_fact": 1.925
+    },
+    "p_rand=0.25": {
+      "served_mse": 0.2755251541833818,
+      "perm_minus_unchanged": -5.528846537539156e-09,
+      "useful_corrections": 0.0,
+      "harmful_to_fact": 0.0
+    }
+  },
+  "Q3_repeated_observations": {
+    "by_config": [
+      {
+        "m": 1,
+        "K": 64,
+        "total_obs": 64,
+        "rho": 0.0,
+        "genuine_pct": 97.5,
+        "wrong_aligned_pct": 85.5
+      },
+      {
+        "m": 2,
+        "K": 64,
+        "total_obs": 128,
+        "rho": 0.0,
+        "genuine_pct": 97.5,
+        "wrong_aligned_pct": 49.25
+      },
+      {
+        "m": 4,
+        "K": 64,
+        "total_obs": 256,
+        "rho": 0.0,
+        "genuine_pct": 97.5,
+        "wrong_aligned_pct": 4.75
+      },
+      {
+        "m": 8,
+        "K": 64,
+        "total_obs": 512,
+        "rho": 0.0,
+        "genuine_pct": 97.5,
+        "wrong_aligned_pct": 0.0
+      },
+      {
+        "m": 4,
+        "K": 64,
+        "total_obs": 256,
+        "rho": 0.25,
+        "genuine_pct": 97.5,
+        "wrong_aligned_pct": 41.0
+      },
+      {
+        "m": 8,
+        "K": 64,
+        "total_obs": 512,
+        "rho": 0.25,
+        "genuine_pct": 97.5,
+        "wrong_aligned_pct": 22.0
+      },
+      {
+        "m": 1,
+        "K": 512,
+        "total_obs": 512,
+        "rho": 0.0,
+        "genuine_pct": 0.0,
+        "wrong_aligned_pct": 0.0
+      }
+    ]
+  },
+  "Q4_mid_score_interleaving": {
+    "publications": 32,
+    "total_reads": 128,
+    "mismatches": 0,
+    "neg_ctrl_caught": true
+  },
+  "elapsed_seconds": 21.364424555998994
+}
