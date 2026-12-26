@@ -1,0 +1,121 @@
+{
+  "protocol": "research_round30b_v1",
+  "commit": "c090614c9c6a2bcb93b1d1b0a731fdd2116cfd7d",
+  "script_sha256": "4d09f10cd5274450015fbe013d9c15e5afcd621b492c1bbeba11cde2c5a92260",
+  "Q1_causal_Jinv_checkpointing": {
+    "H_16384": {
+      "thr_1e-03": {
+        "n_ckpts": 6,
+        "bytes": 288,
+        "causal_e0": 0.0006114993677533916,
+        "causal_cos": 0.999999934317067,
+        "matched_fixed_e0": 0.00021288166347699995,
+        "matched_fixed_cos": 0.9999999642671071
+      },
+      "thr_1e-02": {
+        "n_ckpts": 4,
+        "bytes": 192,
+        "causal_e0": 0.0014864126258465023,
+        "causal_cos": 0.9999998597268952,
+        "matched_fixed_e0": 0.0005625938593606278,
+        "matched_fixed_cos": 0.999999958080203
+      },
+      "thr_1e-01": {
+        "n_ckpts": 3,
+        "bytes": 144,
+        "causal_e0": 0.025138840179539483,
+        "causal_cos": 0.9999617538559087,
+        "matched_fixed_e0": 0.003729758208614333,
+        "matched_fixed_cos": 0.9999991768274485
+      }
+    },
+    "H_65536": {
+      "thr_1e-03": {
+        "n_ckpts": 25,
+        "bytes": 1200,
+        "causal_e0": 0.0006114993677533916,
+        "causal_cos": 0.999999934317067,
+        "matched_fixed_e0": 0.00014294554270549863,
+        "matched_fixed_cos": 0.9999999357105825
+      },
+      "thr_1e-02": {
+        "n_ckpts": 19,
+        "bytes": 912,
+        "causal_e0": 0.0014864126258465023,
+        "causal_cos": 0.9999998597268952,
+        "matched_fixed_e0": 0.0005625938593606278,
+        "matched_fixed_cos": 0.999999958080203
+      },
+      "thr_1e-01": {
+        "n_ckpts": 16,
+        "bytes": 768,
+        "causal_e0": 0.025138840179539483,
+        "causal_cos": 0.9999617538559087,
+        "matched_fixed_e0": 0.0006061261832510314,
+        "matched_fixed_cos": 0.9999999728135912
+      }
+    }
+  },
+  "Q3_complete_6stage_10k_10M": {
+    "N": 10000000,
+    "d": 384,
+    "batch": 64,
+    "n_queries": 10240,
+    "peak_vram_MB": 5277.962752,
+    "results": {
+      "k_16": {
+        "complete_qps": 1467.4250946274312,
+        "wall_s": 6.978209679997235,
+        "n_queries": 10240,
+        "batch_p50_ms": 36.072762497497024,
+        "batch_p95_ms": 60.220991451569716,
+        "batch_p99_ms": 60.744452330400236,
+        "sha_ok": 1.0
+      },
+      "k_32": {
+        "complete_qps": 1057.7625334958925,
+        "wall_s": 9.680811785001424,
+        "n_queries": 10240,
+        "batch_p50_ms": 59.69509399801609,
+        "batch_p95_ms": 60.656530501364614,
+        "batch_p99_ms": 60.99076310172677,
+        "sha_ok": 1.0
+      }
+    }
+  },
+  "Q5BD_adaptive_and_e2e_geo": {
+    "5B_adaptive_retention": {
+      "noisy_stationary": {
+        "g_0p50": 0.7458554764588674,
+        "g_0p85": 0.9287881851196289,
+        "g_0p95": 0.9686081349849701,
+        "adaptive_gamma": 0.7343074738979339
+      },
+      "abrupt_90deg_shift": {
+        "g_0p50": 0.9995938440163931,
+        "g_0p85": 0.9998835941155751,
+        "g_0p95": 0.9997487882773082,
+        "adaptive_gamma": 0.9998561124006907
+      }
+    },
+    "5D_e2e_autonomous_geo_memory": {
+      "raw_adaptive": {
+        "changed_sub_mse": 0.35856670066714286,
+        "static_sub_mse": 0.17503340728580952
+      },
+      "hedge_per_out": {
+        "changed_sub_mse": 0.39120410233736036,
+        "static_sub_mse": 0.11051224730908871
+      },
+      "auto_geo_memory": {
+        "changed_sub_mse": 0.4068250641226768,
+        "static_sub_mse": 0.12159017492085696
+      },
+      "true_subspace_oracle": {
+        "changed_sub_mse": 0.3658460512757301,
+        "static_sub_mse": 0.07088016290217639
+      }
+    }
+  },
+  "elapsed_seconds": 222.63006390399823
+}
