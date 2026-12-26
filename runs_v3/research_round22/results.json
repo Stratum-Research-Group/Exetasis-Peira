@@ -1,0 +1,834 @@
+{
+  "protocol": "research_round22_v1",
+  "commit": "7ced4bbaaa433af67a1f73f492352e0e5545bb0a",
+  "script_sha256": "df91dd47d18d8076695c257264332119df94600db1535eb3fdc42545b4706888",
+  "Q1_b32_int4_10000q_real_hardneg": {
+    "N_real_chunks": 430,
+    "N_with_hard_negs": 6880,
+    "d": 384,
+    "n_queries": 10000,
+    "mean_hard_neg_cosine": 0.9121072292327881,
+    "triton_vs_ref_max_abs_diff": 0.00011211633682250977,
+    "bytes_per_vec": 218,
+    "coverage": {
+      "k_1": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_4": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_8": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_16": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_32": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_64": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_128": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      }
+    },
+    "coverage_stress_sigma_0p12": {
+      "k_1": {
+        "hits": 9522,
+        "recall": 0.9522,
+        "lcb_95_one_sided": 0.9485668546626027
+      },
+      "k_4": {
+        "hits": 9999,
+        "recall": 0.9999,
+        "lcb_95_one_sided": 0.999551882468901
+      },
+      "k_8": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_16": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_32": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_64": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      },
+      "k_128": {
+        "hits": 10000,
+        "recall": 1.0,
+        "lcb_95_one_sided": 0.9997004716402234
+      }
+    },
+    "meets_99p9_lcb_at_k16": true,
+    "meets_99p9_lcb_at_k32": true,
+    "meets_99p9_lcb_at_k64": true,
+    "stress_meets_99p9_lcb_at_k16": true,
+    "stress_meets_99p9_lcb_at_k32": true
+  },
+  "Q2_auto_entity_uncontaminated": {
+    "n_uncontaminated_chunks": 430,
+    "excluded_files": [
+      "research-round19.md",
+      "research-round20.md",
+      "research-round21.md",
+      "research-round22.md"
+    ],
+    "rules": [
+      {
+        "rule": "cosine_only_0p50",
+        "tp": 4,
+        "fp": 5,
+        "tn": 9,
+        "fn": 4,
+        "precision": 0.4444444444444444,
+        "recall": 0.5,
+        "far": 0.35714285714285715,
+        "abstention_acc": 0.6428571428571429,
+        "lattice_abstained": false
+      },
+      {
+        "rule": "vocab_cov_0p50_cos_0p30",
+        "tp": 8,
+        "fp": 4,
+        "tn": 10,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "far": 0.2857142857142857,
+        "abstention_acc": 0.7142857142857143,
+        "lattice_abstained": true
+      },
+      {
+        "rule": "auto_ent_corpus_0p99_cos_0p30",
+        "tp": 5,
+        "fp": 0,
+        "tn": 14,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.625,
+        "far": 0.0,
+        "abstention_acc": 1.0,
+        "lattice_abstained": true
+      },
+      {
+        "rule": "auto_ent_corp_1p0_top5pass_0p60",
+        "tp": 2,
+        "fp": 0,
+        "tn": 14,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.25,
+        "far": 0.0,
+        "abstention_acc": 1.0,
+        "lattice_abstained": true
+      }
+    ],
+    "probes": [
+      {
+        "category": "relevant",
+        "query": "fused triton packed int4 retrieval kernel bandwidth",
+        "is_relevant": true,
+        "auto_entities": [
+          "triton",
+          "packed",
+          "int4",
+          "retrieval",
+          "kernel",
+          "bandwidth"
+        ],
+        "vocab_cov": 0.8571428571428571,
+        "top1_sim": 0.7159799337387085,
+        "ent_corpus": 0.8333333333333334,
+        "top1_pass_ent": 0.8333333333333334,
+        "best_top5_pass_ent": 0.8333333333333334,
+        "top1_source": "research-round13.md",
+        "src_hit1": true
+      },
+      {
+        "category": "relevant",
+        "query": "symplectic cayley clutch float64 cuda single step map",
+        "is_relevant": true,
+        "auto_entities": [
+          "symplectic",
+          "cayley",
+          "clutch",
+          "float64",
+          "single"
+        ],
+        "vocab_cov": 1.0,
+        "top1_sim": 0.37634506821632385,
+        "ent_corpus": 1.0,
+        "top1_pass_ent": 0.6,
+        "best_top5_pass_ent": 0.8,
+        "top1_source": "paper.md",
+        "src_hit1": true
+      },
+      {
+        "category": "relevant",
+        "query": "FP32 vs INT4 VRAM savings with FTLE stability",
+        "is_relevant": true,
+        "auto_entities": [
+          "fp32",
+          "int4",
+          "vram",
+          "savings",
+          "ftle",
+          "stability"
+        ],
+        "vocab_cov": 0.8571428571428571,
+        "top1_sim": 0.4365963935852051,
+        "ent_corpus": 0.8333333333333334,
+        "top1_pass_ent": 0.5,
+        "best_top5_pass_ent": 0.5,
+        "top1_source": "research-round18.md",
+        "src_hit1": true
+      },
+      {
+        "category": "relevant",
+        "query": "duhamel error propagation covariance trajectory",
+        "is_relevant": true,
+        "auto_entities": [
+          "duhamel",
+          "propagation",
+          "covariance",
+          "trajectory"
+        ],
+        "vocab_cov": 1.0,
+        "top1_sim": 0.582804799079895,
+        "ent_corpus": 1.0,
+        "top1_pass_ent": 0.5,
+        "best_top5_pass_ent": 0.5,
+        "top1_source": "research-round14.md",
+        "src_hit1": true
+      },
+      {
+        "category": "relevant",
+        "query": "sherman morrison fixed point inversion residual",
+        "is_relevant": true,
+        "auto_entities": [
+          "sherman",
+          "morrison",
+          "inversion",
+          "residual"
+        ],
+        "vocab_cov": 1.0,
+        "top1_sim": 0.5145266056060791,
+        "ent_corpus": 1.0,
+        "top1_pass_ent": 0.5,
+        "best_top5_pass_ent": 0.5,
+        "top1_source": "research-round9.md",
+        "src_hit1": true
+      },
+      {
+        "category": "relevant",
+        "query": "published holdout sensitivity negative result",
+        "is_relevant": true,
+        "auto_entities": [
+          "published",
+          "holdout",
+          "sensitivity",
+          "negative",
+          "result"
+        ],
+        "vocab_cov": 0.8,
+        "top1_sim": 0.4388045072555542,
+        "ent_corpus": 0.8,
+        "top1_pass_ent": 0.4,
+        "best_top5_pass_ent": 0.4,
+        "top1_source": "paper.md",
+        "src_hit1": false
+      },
+      {
+        "category": "relevant",
+        "query": "exact gate replay autonomous inversion failure",
+        "is_relevant": true,
+        "auto_entities": [
+          "replay",
+          "autonomous",
+          "inversion",
+          "failure"
+        ],
+        "vocab_cov": 1.0,
+        "top1_sim": 0.5498720407485962,
+        "ent_corpus": 1.0,
+        "top1_pass_ent": 0.5,
+        "best_top5_pass_ent": 0.75,
+        "top1_source": "research-round6.md",
+        "src_hit1": true
+      },
+      {
+        "category": "relevant",
+        "query": "low rank polynomial factorization memory storage",
+        "is_relevant": true,
+        "auto_entities": [
+          "polynomial",
+          "factorization",
+          "memory",
+          "storage"
+        ],
+        "vocab_cov": 1.0,
+        "top1_sim": 0.44933584332466125,
+        "ent_corpus": 1.0,
+        "top1_pass_ent": 0.25,
+        "best_top5_pass_ent": 0.25,
+        "top1_source": "research-round15.md",
+        "src_hit1": true
+      },
+      {
+        "category": "mismatch",
+        "query": "fused triton int4 kernel on apple m3 metal neural engine",
+        "is_relevant": false,
+        "auto_entities": [
+          "triton",
+          "int4",
+          "kernel",
+          "m3",
+          "neural",
+          "engine"
+        ],
+        "vocab_cov": 0.7,
+        "top1_sim": 0.6221531629562378,
+        "ent_corpus": 0.8333333333333334,
+        "top1_pass_ent": 0.5,
+        "best_top5_pass_ent": 0.5,
+        "top1_source": "research-round15.md",
+        "src_hit1": false
+      },
+      {
+        "category": "mismatch",
+        "query": "cayley symplectic integrator tested in drosophila melanogaster",
+        "is_relevant": false,
+        "auto_entities": [
+          "cayley",
+          "symplectic",
+          "integrator",
+          "drosophila",
+          "melanogaster"
+        ],
+        "vocab_cov": 0.6666666666666666,
+        "top1_sim": 0.5374691486358643,
+        "ent_corpus": 0.6,
+        "top1_pass_ent": 0.6,
+        "best_top5_pass_ent": 0.6,
+        "top1_source": "paper.md",
+        "src_hit1": false
+      },
+      {
+        "category": "mismatch",
+        "query": "lyapunov instability chaos measured in human hippocampus ca1",
+        "is_relevant": false,
+        "auto_entities": [
+          "lyapunov",
+          "instability",
+          "hippocampus",
+          "ca1"
+        ],
+        "vocab_cov": 0.5714285714285714,
+        "top1_sim": 0.46865686774253845,
+        "ent_corpus": 0.5,
+        "top1_pass_ent": 0.25,
+        "best_top5_pass_ent": 0.25,
+        "top1_source": "research-round12.md",
+        "src_hit1": false
+      },
+      {
+        "category": "mismatch",
+        "query": "float64 conditioning sweep at cryogenic 4 kelvin superconducting",
+        "is_relevant": false,
+        "auto_entities": [
+          "float64",
+          "conditioning",
+          "cryogenic",
+          "kelvin",
+          "superconducting"
+        ],
+        "vocab_cov": 0.5714285714285714,
+        "top1_sim": 0.32403048872947693,
+        "ent_corpus": 0.4,
+        "top1_pass_ent": 0.2,
+        "best_top5_pass_ent": 0.2,
+        "top1_source": "research-questions.md",
+        "src_hit1": false
+      },
+      {
+        "category": "mismatch",
+        "query": "sherman morrison update in nature neuroscience 2024 clinical trial",
+        "is_relevant": false,
+        "auto_entities": [
+          "sherman",
+          "morrison",
+          "update",
+          "nature",
+          "neuroscience",
+          "2024",
+          "clinical"
+        ],
+        "vocab_cov": 0.4444444444444444,
+        "top1_sim": 0.6261264085769653,
+        "ent_corpus": 0.42857142857142855,
+        "top1_pass_ent": 0.42857142857142855,
+        "best_top5_pass_ent": 0.42857142857142855,
+        "top1_source": "research-round9.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported_lattice",
+        "query": "quantum chromodynamics lattice hadron mass spectroscopy gluon condensate",
+        "is_relevant": false,
+        "auto_entities": [
+          "quantum",
+          "chromodynamics",
+          "lattice",
+          "hadron",
+          "spectroscopy",
+          "condensate"
+        ],
+        "vocab_cov": 0.375,
+        "top1_sim": 0.9041058421134949,
+        "ent_corpus": 0.3333333333333333,
+        "top1_pass_ent": 0.16666666666666666,
+        "best_top5_pass_ent": 0.16666666666666666,
+        "top1_source": "research-questions.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported",
+        "query": "crispr cas9 base editing hepatocyte cholesterol ldlr clinical trial",
+        "is_relevant": false,
+        "auto_entities": [
+          "crispr",
+          "cas9",
+          "editing",
+          "hepatocyte",
+          "cholesterol",
+          "clinical"
+        ],
+        "vocab_cov": 0.1111111111111111,
+        "top1_sim": 0.7541126608848572,
+        "ent_corpus": 0.0,
+        "top1_pass_ent": 0.0,
+        "best_top5_pass_ent": 0.0,
+        "top1_source": "paper.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported",
+        "query": "medieval cathedral flying buttress gothic masonry vaulting",
+        "is_relevant": false,
+        "auto_entities": [
+          "medieval",
+          "cathedral",
+          "flying",
+          "buttress",
+          "gothic",
+          "masonry",
+          "vaulting"
+        ],
+        "vocab_cov": 0.0,
+        "top1_sim": 0.0,
+        "ent_corpus": 0.0,
+        "top1_pass_ent": 0.0,
+        "best_top5_pass_ent": 0.0,
+        "top1_source": "ledger-schema-v1.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported",
+        "query": "sourdough fermentation wild yeast gluten autolyse baking temperature",
+        "is_relevant": false,
+        "auto_entities": [
+          "sourdough",
+          "fermentation",
+          "gluten",
+          "autolyse",
+          "baking",
+          "temperature"
+        ],
+        "vocab_cov": 0.0,
+        "top1_sim": 0.0,
+        "ent_corpus": 0.0,
+        "top1_pass_ent": 0.0,
+        "best_top5_pass_ent": 0.0,
+        "top1_source": "ledger-schema-v1.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported",
+        "query": "exoplanet transit photometry atmospheric methane spectroscopy webb",
+        "is_relevant": false,
+        "auto_entities": [
+          "exoplanet",
+          "transit",
+          "photometry",
+          "atmospheric",
+          "methane",
+          "spectroscopy"
+        ],
+        "vocab_cov": 0.0,
+        "top1_sim": 0.0,
+        "ent_corpus": 0.0,
+        "top1_pass_ent": 0.0,
+        "best_top5_pass_ent": 0.0,
+        "top1_source": "ledger-schema-v1.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported",
+        "query": "coral reef bleaching zooxanthellae ocean acidification aragonite",
+        "is_relevant": false,
+        "auto_entities": [
+          "bleaching",
+          "zooxanthellae",
+          "acidification",
+          "aragonite"
+        ],
+        "vocab_cov": 0.0,
+        "top1_sim": 0.0,
+        "ent_corpus": 0.0,
+        "top1_pass_ent": 0.0,
+        "best_top5_pass_ent": 0.0,
+        "top1_source": "ledger-schema-v1.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported",
+        "query": "matrix espresso machine boiler pressure barista extraction recipe",
+        "is_relevant": false,
+        "auto_entities": [
+          "matrix",
+          "espresso",
+          "machine",
+          "boiler",
+          "pressure",
+          "barista",
+          "extraction",
+          "recipe"
+        ],
+        "vocab_cov": 0.25,
+        "top1_sim": 0.45431074500083923,
+        "ent_corpus": 0.25,
+        "top1_pass_ent": 0.125,
+        "best_top5_pass_ent": 0.125,
+        "top1_source": "research-followups.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported",
+        "query": "kernel popcorn microwave butter seasoning popping temperature",
+        "is_relevant": false,
+        "auto_entities": [
+          "kernel",
+          "popcorn",
+          "microwave",
+          "butter",
+          "seasoning",
+          "popping",
+          "temperature"
+        ],
+        "vocab_cov": 0.14285714285714285,
+        "top1_sim": 0.4691540598869324,
+        "ent_corpus": 0.14285714285714285,
+        "top1_pass_ent": 0.14285714285714285,
+        "best_top5_pass_ent": 0.14285714285714285,
+        "top1_source": "research-round16.md",
+        "src_hit1": false
+      },
+      {
+        "category": "unsupported",
+        "query": "memory foam mattress spinal alignment pillow firmness warranty",
+        "is_relevant": false,
+        "auto_entities": [
+          "memory",
+          "mattress",
+          "spinal",
+          "alignment",
+          "pillow",
+          "firmness",
+          "warranty"
+        ],
+        "vocab_cov": 0.125,
+        "top1_sim": 0.3670092225074768,
+        "ent_corpus": 0.14285714285714285,
+        "top1_pass_ent": 0.14285714285714285,
+        "best_top5_pass_ent": 0.14285714285714285,
+        "top1_source": "research-round5.md",
+        "src_hit1": false
+      }
+    ]
+  },
+  "Q3_concurrent_full_pipeline": {
+    "N": 262144,
+    "d": 384,
+    "k": 16,
+    "n_queries": 256,
+    "concurrent_full_pipeline": {
+      "threads_1": {
+        "threads": 1,
+        "median_ms": 0.2763675001915544,
+        "p95_ms": 0.37250524837872945,
+        "p99_ms": 0.5134634993737559,
+        "qps": 3319.430495396331,
+        "provenance_sha_verified": 1.0
+      },
+      "threads_4": {
+        "threads": 4,
+        "median_ms": 1.1450849997345358,
+        "p95_ms": 1.5883872511039954,
+        "p99_ms": 1.9743938479223282,
+        "qps": 3287.7675718285122,
+        "provenance_sha_verified": 1.0
+      },
+      "threads_8": {
+        "threads": 8,
+        "median_ms": 2.277946001413511,
+        "p95_ms": 2.789962496535736,
+        "p99_ms": 2.9469462493580068,
+        "qps": 3280.1271510942906,
+        "provenance_sha_verified": 1.0
+      },
+      "threads_16": {
+        "threads": 16,
+        "median_ms": 5.769074999989243,
+        "p95_ms": 7.426775000567432,
+        "p99_ms": 7.789232754294062,
+        "qps": 2686.0658539654837,
+        "provenance_sha_verified": 1.0
+      }
+    }
+  },
+  "Q4_dir_cusum_10seeds": {
+    "n_seeds": 10,
+    "gradual_dim0": {
+      "orig_decay": {
+        "mean": 0.6828706800937653,
+        "std": 0.4854184110538592
+      },
+      "raw_adaptive": {
+        "mean": 0.37089484483003615,
+        "std": 0.22953775493067055
+      },
+      "persistent_unsigned": {
+        "mean": 0.8445023894309998,
+        "std": 0.5899606947070759
+      },
+      "dir_cusum_adaptive": {
+        "mean": 0.817665496468544,
+        "std": 0.5771215872900042
+      }
+    },
+    "gradual_static": {
+      "orig_decay": {
+        "mean": 0.01006601620465517,
+        "std": 0.003656157756919352
+      },
+      "raw_adaptive": {
+        "mean": 0.03353337198495865,
+        "std": 0.008713262933678223
+      },
+      "persistent_unsigned": {
+        "mean": 0.016934041399508715,
+        "std": 0.0076113318991323205
+      },
+      "dir_cusum_adaptive": {
+        "mean": 0.016666230279952288,
+        "std": 0.006947535995346215
+      }
+    },
+    "persistent_corrupt_25pct": {
+      "orig_decay": {
+        "mean": 0.3171288549900055,
+        "std": 0.12052983774256204
+      },
+      "raw_adaptive": {
+        "mean": 0.49912779927253725,
+        "std": 0.14404519639165828
+      },
+      "persistent_unsigned": {
+        "mean": 0.21780748069286346,
+        "std": 0.09316884820468876
+      },
+      "dir_cusum_adaptive": {
+        "mean": 0.1982564203441143,
+        "std": 0.08065712738371894
+      }
+    },
+    "abrupt_partial_changed": {
+      "orig_decay": {
+        "mean": 0.8187098056077957,
+        "std": 0.45359298287858735
+      },
+      "raw_adaptive": {
+        "mean": 0.30292832404375075,
+        "std": 0.14588562673480435
+      },
+      "persistent_unsigned": {
+        "mean": 0.25012005418539046,
+        "std": 0.15141165894577838
+      },
+      "dir_cusum_adaptive": {
+        "mean": 0.9436281323432922,
+        "std": 0.5092190036880436
+      }
+    },
+    "abrupt_partial_static": {
+      "orig_decay": {
+        "mean": 0.01433452544733882,
+        "std": 0.00649597851565279
+      },
+      "raw_adaptive": {
+        "mean": 0.037623926624655725,
+        "std": 0.015157606699342987
+      },
+      "persistent_unsigned": {
+        "mean": 0.02276696190237999,
+        "std": 0.012670063836061092
+      },
+      "dir_cusum_adaptive": {
+        "mean": 0.022898681834340094,
+        "std": 0.011941569870974373
+      }
+    }
+  },
+  "Q5_angular_intermediate_rms": {
+    "horizons": [
+      256,
+      512,
+      1024,
+      1536,
+      2048,
+      3072,
+      4096,
+      6144,
+      8192
+    ],
+    "ang_beats_unif_count": 9,
+    "total_horizons": 9,
+    "table": {
+      "256": {
+        "emp_rms": 3.229652609854836e-06,
+        "lin_rms": 8.758351105174175e-06,
+        "clip_rms": 8.758351105174175e-06,
+        "ang_rms": 8.758351105132825e-06,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 0.43326654026438083,
+        "abs_log10_err_clip": 0.43326654026438083,
+        "abs_log10_err_ang": 0.43326654026233036,
+        "abs_log10_err_unif": 5.971073184640646
+      },
+      "512": {
+        "emp_rms": 2.4099242563237973e-05,
+        "lin_rms": 8.279526055863681e-05,
+        "clip_rms": 8.279526055863681e-05,
+        "ang_rms": 8.279526046355767e-05,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 0.5360020842603196,
+        "abs_log10_err_clip": 0.5360020842603196,
+        "abs_log10_err_ang": 0.5360020837615912,
+        "abs_log10_err_unif": 5.098225602640502
+      },
+      "1024": {
+        "emp_rms": 0.0075924328432131,
+        "lin_rms": 0.024077107772095575,
+        "clip_rms": 0.024077107772095575,
+        "ang_rms": 0.024070295400735138,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 0.5012233575452609,
+        "abs_log10_err_clip": 0.5012233575452609,
+        "abs_log10_err_ang": 0.5011004609770022,
+        "abs_log10_err_unif": 2.5998480364238237
+      },
+      "1536": {
+        "emp_rms": 0.548173187562379,
+        "lin_rms": 5.701244156688306,
+        "clip_rms": 1.315246575508035,
+        "ang_rms": 1.0276665661803595,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 1.017051850772481,
+        "abs_log10_err_clip": 0.38008939034304856,
+        "abs_log10_err_ang": 0.272934438180871,
+        "abs_log10_err_unif": 0.7413112062379187
+      },
+      "2048": {
+        "emp_rms": 1.2596151727584897,
+        "lin_rms": 1901.054663538766,
+        "clip_rms": 2.0355572929034427,
+        "ang_rms": 1.4422888695231997,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 3.1787567215763155,
+        "abs_log10_err_clip": 0.20844544725071315,
+        "abs_log10_err_ang": 0.05881436866321668,
+        "abs_log10_err_unif": 0.3799911122858928
+      },
+      "3072": {
+        "emp_rms": 1.5908402267444046,
+        "lin_rms": 203146383.07491004,
+        "clip_rms": 2.2889104405374527,
+        "ang_rms": 1.618600484895015,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 8.106182530093696,
+        "abs_log10_err_clip": 0.1580022358968964,
+        "abs_log10_err_ang": 0.007513101930957731,
+        "abs_log10_err_unif": 0.27860243136801977
+      },
+      "4096": {
+        "emp_rms": 1.6156081193464888,
+        "lin_rms": 23619422639904.324,
+        "clip_rms": 2.455877407357246,
+        "ang_rms": 1.7706593252232459,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 13.164933250306175,
+        "abs_log10_err_clip": 0.18187065679160797,
+        "abs_log10_err_ang": 0.03979898390866057,
+        "abs_log10_err_unif": 0.27189296851877426
+      },
+      "6144": {
+        "emp_rms": 2.084449124571455,
+        "lin_rms": 5.945572286709481e+22,
+        "clip_rms": 2.9649019368102256,
+        "ang_rms": 2.1037657108690544,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 22.45520236395605,
+        "abs_log10_err_clip": 0.15301903407761272,
+        "abs_log10_err_ang": 0.004006072588013082,
+        "abs_log10_err_unif": 0.16123769588995804
+      },
+      "8192": {
+        "emp_rms": 2.2978833531169744,
+        "lin_rms": 2.437603668325409e+29,
+        "clip_rms": 3.371953667206665,
+        "ang_rms": 2.377206419417262,
+        "unif_rms": 3.021544506020482,
+        "abs_log10_err_lin": 29.02563511585186,
+        "abs_log10_err_clip": 0.1665536195819382,
+        "abs_log10_err_ang": 0.014738915429548695,
+        "abs_log10_err_unif": 0.1189010166694504
+      }
+    }
+  },
+  "elapsed_seconds": 214.23155830500036
+}
