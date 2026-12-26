@@ -1,0 +1,70 @@
+{
+  "n": 200,
+  "thresholds": {
+    "single": 0.3889841983636052,
+    "maximum": 0.43427723022307596
+  },
+  "elapsed_s": 21.21256103899941,
+  "accept_0.0": {
+    "first": 0.975,
+    "any16": 1.0,
+    "reject_any16": 0.26
+  },
+  "accept_0.15": {
+    "first": 0.77,
+    "any16": 1.0,
+    "reject_any16": 0.87
+  },
+  "accept_0.3": {
+    "first": 0.095,
+    "any16": 0.695,
+    "reject_any16": 1.0
+  },
+  "axes_null_two": {
+    "one": 0.975,
+    "two": 0.98
+  },
+  "axes_0": {
+    "one": 0.095,
+    "two": 0.13
+  },
+  "axes_30": {
+    "one": 0.215,
+    "two": 0.01
+  },
+  "axes_60": {
+    "one": 0.77,
+    "two": 0.0
+  },
+  "axes_90": {
+    "one": 0.975,
+    "two": 0.0
+  },
+  "shared_common_rare": [
+    0.252261771792723,
+    0.24836820752147104
+  ],
+  "local_common_rare": [
+    0.2516860463187161,
+    0.007340650556498188
+  ],
+  "fixed_common_rare": [
+    0.62015625,
+    0.04515624999999999
+  ],
+  "scale_0.5": {
+    "failures": 0,
+    "median_peak": 0.922174334526062,
+    "median_late": 0.10068285666056909
+  },
+  "scale_1.0": {
+    "failures": 0,
+    "median_peak": 0.9241035580635071,
+    "median_late": 0.10280708206119016
+  },
+  "scale_2.0": {
+    "failures": 0,
+    "median_peak": 3212836096.0,
+    "median_late": 44905.52484512329
+  }
+}
