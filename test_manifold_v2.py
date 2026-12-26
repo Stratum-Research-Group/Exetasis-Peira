@@ -195,6 +195,25 @@ class TestManifoldV2(unittest.TestCase):
         self.assertEqual(v_after, 1)
         self.assertEqual(s0.shape, s1.shape)
 
+    def test_snapshot_checkpoint_roundtrip(self) -> None:
+        import tempfile
+        from pathlib import Path
+        rng = np.random.default_rng(88)
+        X = _norm_rows(rng.normal(size=(50, 12)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(50, 12)).astype(np.float32))
+        mig = RollingIndexMigrator().fit(X, Y, n_probe_q=15)
+        mask = np.ones(50, dtype=bool); mask[:10] = False
+        store = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), mask)
+        v1 = store.publish_batch(np.array([10, 11]), Y[10:12])
+        _, s1 = store.snapshot_and_score(Y[:5])
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / "store.npz"
+            self.assertEqual(store.save_checkpoint(ckpt), v1)
+            loaded = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+            vl, sl = loaded.snapshot_and_score(Y[:5])
+            self.assertEqual(vl, v1)
+            np.testing.assert_allclose(sl, s1, atol=1e-7)
+
 
 if __name__ == "__main__":
     unittest.main()

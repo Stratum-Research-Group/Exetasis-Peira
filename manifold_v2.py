@@ -19,7 +19,9 @@ Round 83–87 upgrades on top of manifold_v1.py:
 from __future__ import annotations
 
 import math
+import os
 import threading
+from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -448,3 +450,30 @@ class ImmutableIndexStoreV2:
         out[:, is_n] = (sn[:, is_n] - mu_n) / sd_n
         out[:, M_s] = (sm[:, M_s] - mu_m) / sd_m
         return ver, out
+
+    def save_checkpoint(self, path: Path | str) -> int:
+        """Atomically persist current snapshot version via temp file + os.replace."""
+        dest = Path(path)
+        tmp = dest.with_suffix(dest.suffix + ".tmp.npz")
+        with self._lock:
+            ver = self._version
+            Y_s = self._Y.copy()
+            M_s = self._mask.copy()
+            X_s = self._X_mig.copy()
+            cal = np.asarray(self._cal, dtype=np.float64)
+        with tmp.open("wb") as f:
+            np.savez(f, version=np.asarray([ver], dtype=np.int64), Y=Y_s, mask=M_s, X_mig=X_s, cal=cal)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, dest)
+        return ver
+
+    @classmethod
+    def load_checkpoint(cls, path: Path | str) -> "ImmutableIndexStoreV2":
+        data = np.load(Path(path), allow_pickle=False)
+        mig = RollingIndexMigrator()
+        cal = data["cal"]
+        mig.mu_nat, mig.sd_nat, mig.mu_mig, mig.sd_mig = float(cal[0]), float(cal[1]), float(cal[2]), float(cal[3])
+        store = cls(mig, data["Y"], data["X_mig"], data["mask"])
+        store._version = int(data["version"][0])
+        return store
