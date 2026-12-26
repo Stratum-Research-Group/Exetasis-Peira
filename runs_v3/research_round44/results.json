@@ -1,0 +1,489 @@
+{
+  "protocol": "research_round44_v1",
+  "commit": "6b510d37ee06eeca0172cf4dfe5a84160b18b012",
+  "script_sha256": "88daecbe75e730f8e9d0076eb134ea28621204e8cbf4a9c47357a983ae9fae43",
+  "Q1_reversible_forgetting": {
+    "pre_erasure_active_old_q0_mse": 0.09529226596156756,
+    "horizons": {
+      "dt=8": {
+        "active_old_q0": 0.14694921895861626,
+        "restored_old_q0": 0.12464316959182421,
+        "probe_old_q0": 0.05457689265410105,
+        "active_q1": 0.11158007010817528,
+        "baseline_zero_q0": 1.0670896212259928,
+        "restored_minus_active": {
+          "mean_diff": -0.022306049366792043,
+          "ci95_lo": -0.029203910517195862,
+          "ci95_hi": -0.016394012601425253
+        },
+        "probe_minus_zero_baseline": {
+          "mean_diff": -1.0125127285718918,
+          "ci95_lo": -1.1799057876132428,
+          "ci95_hi": -0.8666631870934118
+        }
+      },
+      "dt=64": {
+        "active_old_q0": 0.5524508535861969,
+        "restored_old_q0": 0.42428862353165947,
+        "probe_old_q0": 0.09692612687746684,
+        "active_q1": 0.14878371432423593,
+        "baseline_zero_q0": 1.0670896212259928,
+        "restored_minus_active": {
+          "mean_diff": -0.12816223005453745,
+          "ci95_lo": -0.15813681205113728,
+          "ci95_hi": -0.10285835017760596
+        },
+        "probe_minus_zero_baseline": {
+          "mean_diff": -0.970163494348526,
+          "ci95_lo": -1.1227651184611023,
+          "ci95_hi": -0.8298334375924121
+        }
+      },
+      "dt=256": {
+        "active_old_q0": 0.8221949388583502,
+        "restored_old_q0": 0.7124504983425141,
+        "probe_old_q0": 0.17716782291730246,
+        "active_q1": 0.105073398600022,
+        "baseline_zero_q0": 1.0670896212259928,
+        "restored_minus_active": {
+          "mean_diff": -0.10974444051583608,
+          "ci95_lo": -0.12974554603298505,
+          "ci95_hi": -0.09221286607285342
+        },
+        "probe_minus_zero_baseline": {
+          "mean_diff": -0.8899217983086903,
+          "ci95_lo": -1.035427758495013,
+          "ci95_hi": -0.7591358316006761
+        }
+      },
+      "dt=640": {
+        "active_old_q0": 0.9243047624826431,
+        "restored_old_q0": 0.8477609554926554,
+        "probe_old_q0": 0.26421301513910295,
+        "active_q1": 0.09184089961151282,
+        "baseline_zero_q0": 1.0670896212259928,
+        "restored_minus_active": {
+          "mean_diff": -0.0765438069899877,
+          "ci95_lo": -0.09247076846659184,
+          "ci95_hi": -0.06301165300110977
+        },
+        "probe_minus_zero_baseline": {
+          "mean_diff": -0.8028766060868899,
+          "ci95_lo": -0.9438546837245425,
+          "ci95_hi": -0.6773630370448033
+        }
+      }
+    }
+  },
+  "Q2_evidence_integrity": {
+    "2B_gold_doc_n": 128,
+    "2B_gold_doc_bin_acc": 0.734375,
+    "2B_alt_doc_n": 81,
+    "2B_alt_doc_bin_acc": 0.48148148148148145,
+    "2C_counterfactual_n": 209,
+    "2C_3way_unchanged_rate": 0.645933014354067,
+    "2C_3way_to_neutral_rate": 0.9138755980861244,
+    "2C_3way_false_supported_rate": 0.0,
+    "2C_3way_false_contradicted_rate": 0.0861244019138756,
+    "2C_binary_unchanged_rate": 0.6363636363636364,
+    "2A_trail_sample_15": [
+      {
+        "claim_id": 3,
+        "claim": "1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.",
+        "gold": "supported",
+        "gold_doc_id": "14717500",
+        "retrieved_doc_id": "2739854",
+        "is_gold_doc": false,
+        "nli_3way": "neutral",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 5,
+        "claim": "1/2000 in UK have abnormal PrP positivity.",
+        "gold": "supported",
+        "gold_doc_id": "13734012",
+        "retrieved_doc_id": "13734012",
+        "is_gold_doc": true,
+        "nli_3way": "neutral",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 42,
+        "claim": "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+        "gold": "contradicted",
+        "gold_doc_id": "18174210",
+        "retrieved_doc_id": "40913091",
+        "is_gold_doc": false,
+        "nli_3way": "neutral",
+        "nli_binary": "supported",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 48,
+        "claim": "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+        "gold": "contradicted",
+        "gold_doc_id": "13734012",
+        "retrieved_doc_id": "18617259",
+        "is_gold_doc": false,
+        "nli_3way": "neutral",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 49,
+        "claim": "ADAR1 binds to Dicer to cleave pre-miRNA.",
+        "gold": "supported",
+        "gold_doc_id": "5953485",
+        "retrieved_doc_id": "5953485",
+        "is_gold_doc": true,
+        "nli_3way": "neutral",
+        "nli_binary": "supported",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 50,
+        "claim": "AIRE is expressed in some skin tumors.",
+        "gold": "supported",
+        "gold_doc_id": "12580014",
+        "retrieved_doc_id": "12580014",
+        "is_gold_doc": true,
+        "nli_3way": "supported",
+        "nli_binary": "supported",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 51,
+        "claim": "ALDH1 expression is associated with better breast cancer outcomes.",
+        "gold": "contradicted",
+        "gold_doc_id": "45638119",
+        "retrieved_doc_id": "45638119",
+        "is_gold_doc": true,
+        "nli_3way": "contradicted",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 53,
+        "claim": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+        "gold": "supported",
+        "gold_doc_id": "45638119",
+        "retrieved_doc_id": "45638119",
+        "is_gold_doc": true,
+        "nli_3way": "supported",
+        "nli_binary": "supported",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 54,
+        "claim": "AMP-activated protein kinase (AMPK) activation increases inflammation-related fibrosis in the lungs.",
+        "gold": "contradicted",
+        "gold_doc_id": "49556906",
+        "retrieved_doc_id": "49556906",
+        "is_gold_doc": true,
+        "nli_3way": "neutral",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 56,
+        "claim": "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation causing GABA neuron degeneration.",
+        "gold": "supported",
+        "gold_doc_id": "4709641",
+        "retrieved_doc_id": "4709641",
+        "is_gold_doc": true,
+        "nli_3way": "neutral",
+        "nli_binary": "supported",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 57,
+        "claim": "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation, delaying GABA neuron degeneration.",
+        "gold": "contradicted",
+        "gold_doc_id": "4709641",
+        "retrieved_doc_id": "4709641",
+        "is_gold_doc": true,
+        "nli_3way": "contradicted",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 70,
+        "claim": "Activation of PPM1D suppresses p53 function.",
+        "gold": "supported",
+        "gold_doc_id": "5956380",
+        "retrieved_doc_id": "9483851",
+        "is_gold_doc": false,
+        "nli_3way": "neutral",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 70,
+        "claim": "Activation of PPM1D suppresses p53 function.",
+        "gold": "supported",
+        "gold_doc_id": "4414547",
+        "retrieved_doc_id": "9483851",
+        "is_gold_doc": false,
+        "nli_3way": "neutral",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 100,
+        "claim": "All hematopoietic stem cells segregate their chromosomes randomly.",
+        "gold": "supported",
+        "gold_doc_id": "4381486",
+        "retrieved_doc_id": "4381486",
+        "is_gold_doc": true,
+        "nli_3way": "neutral",
+        "nli_binary": "contradicted",
+        "counterfactual_nli_3way": "contradicted",
+        "counterfactual_nli_binary": "contradicted"
+      },
+      {
+        "claim_id": 113,
+        "claim": "Angiotensin converting enzyme inhibitors are associated with increased risk for functional renal insufficiency.",
+        "gold": "supported",
+        "gold_doc_id": "6157837",
+        "retrieved_doc_id": "6157837",
+        "is_gold_doc": true,
+        "nli_3way": "neutral",
+        "nli_binary": "supported",
+        "counterfactual_nli_3way": "neutral",
+        "counterfactual_nli_binary": "contradicted"
+      }
+    ]
+  },
+  "Q3_autonomous_hysteresis": {
+    "n_seeds": 80,
+    "summary": {
+      "fixed_0.85": {
+        "ov": 0.9859563085226186,
+        "events": 0.0,
+        "steps": 0.0,
+        "rec": 7.625,
+        "ms": 21.5568649249974
+      },
+      "v2_no_delay": {
+        "ov": 0.9817146863205742,
+        "events": 7.9875,
+        "steps": 57.9625,
+        "rec": 3.3625,
+        "ms": 23.59391703751612
+      },
+      "v3_delay_only": {
+        "ov": 0.9860483402801392,
+        "events": 7.7125,
+        "steps": 50.1125,
+        "rec": 4.875,
+        "ms": 22.231267962484935
+      },
+      "v4_hyst_fixed": {
+        "ov": 0.9874142343924781,
+        "events": 7.4,
+        "steps": 46.3625,
+        "rec": 5.675,
+        "ms": 21.773553562513825
+      },
+      "v5_auto_hyst": {
+        "ov": 0.9862858563309839,
+        "events": 7.65,
+        "steps": 49.45,
+        "rec": 5.1,
+        "ms": 21.8050762249959
+      }
+    }
+  },
+  "Q4_checkpoint_efficiency": {
+    "H": 65536,
+    "d": 8,
+    "rows": [
+      {
+        "regime": "uniform",
+        "K": 8,
+        "mode": "fixed",
+        "bytes": 512,
+        "fwd_ms": 489.28730299985546,
+        "rev_ms": 3626.691764000043,
+        "total_ms": 4115.979066999898,
+        "solver_non_conv": 0,
+        "z0_err": 2.525763084634077e-13
+      },
+      {
+        "regime": "uniform",
+        "K": 8,
+        "mode": "adaptive",
+        "bytes": 512,
+        "fwd_ms": 1010.9685920001539,
+        "rev_ms": 3553.0669509998916,
+        "total_ms": 4564.035543000045,
+        "solver_non_conv": 0,
+        "z0_err": 4.80779615070731e-13
+      },
+      {
+        "regime": "uniform",
+        "K": 16,
+        "mode": "fixed",
+        "bytes": 1024,
+        "fwd_ms": 464.23211799992714,
+        "rev_ms": 3473.2359979998364,
+        "total_ms": 3937.4681159997635,
+        "solver_non_conv": 0,
+        "z0_err": 7.245988424932623e-14
+      },
+      {
+        "regime": "uniform",
+        "K": 16,
+        "mode": "adaptive",
+        "bytes": 1024,
+        "fwd_ms": 1119.7994469998775,
+        "rev_ms": 3867.359284000031,
+        "total_ms": 4987.158730999909,
+        "solver_non_conv": 0,
+        "z0_err": 2.3337998572413133e-13
+      },
+      {
+        "regime": "uniform",
+        "K": 32,
+        "mode": "fixed",
+        "bytes": 2048,
+        "fwd_ms": 473.10882700003276,
+        "rev_ms": 3550.446202999865,
+        "total_ms": 4023.5550299998977,
+        "solver_non_conv": 0,
+        "z0_err": 8.393404868642809e-14
+      },
+      {
+        "regime": "uniform",
+        "K": 32,
+        "mode": "adaptive",
+        "bytes": 2048,
+        "fwd_ms": 1008.7119390000225,
+        "rev_ms": 3661.7325440001878,
+        "total_ms": 4670.44448300021,
+        "solver_non_conv": 0,
+        "z0_err": 5.70807722875725e-14
+      },
+      {
+        "regime": "clustered",
+        "K": 8,
+        "mode": "fixed",
+        "bytes": 512,
+        "fwd_ms": 477.4899770000047,
+        "rev_ms": 3536.2451500000134,
+        "total_ms": 4013.735127000018,
+        "solver_non_conv": 0,
+        "z0_err": 2.525763084634077e-13
+      },
+      {
+        "regime": "clustered",
+        "K": 8,
+        "mode": "adaptive",
+        "bytes": 512,
+        "fwd_ms": 1005.5262400001084,
+        "rev_ms": 3599.6717210000497,
+        "total_ms": 4605.197961000158,
+        "solver_non_conv": 0,
+        "z0_err": 2.3596410353289226e-13
+      },
+      {
+        "regime": "clustered",
+        "K": 16,
+        "mode": "fixed",
+        "bytes": 1024,
+        "fwd_ms": 489.96302199975617,
+        "rev_ms": 3683.8622529999157,
+        "total_ms": 4173.825274999672,
+        "solver_non_conv": 0,
+        "z0_err": 7.245988424932623e-14
+      },
+      {
+        "regime": "clustered",
+        "K": 16,
+        "mode": "adaptive",
+        "bytes": 1024,
+        "fwd_ms": 1028.6483130003035,
+        "rev_ms": 3583.0168530001174,
+        "total_ms": 4611.665166000421,
+        "solver_non_conv": 0,
+        "z0_err": 2.3337998572413133e-13
+      },
+      {
+        "regime": "clustered",
+        "K": 32,
+        "mode": "fixed",
+        "bytes": 2048,
+        "fwd_ms": 498.95265399982236,
+        "rev_ms": 3549.7359490000235,
+        "total_ms": 4048.688602999846,
+        "solver_non_conv": 0,
+        "z0_err": 8.393404868642809e-14
+      },
+      {
+        "regime": "clustered",
+        "K": 32,
+        "mode": "adaptive",
+        "bytes": 2048,
+        "fwd_ms": 1040.5437699996583,
+        "rev_ms": 3612.6285989998905,
+        "total_ms": 4653.172368999549,
+        "solver_non_conv": 0,
+        "z0_err": 5.70807722875725e-14
+      }
+    ]
+  },
+  "Q5_reranking_and_funnel": {
+    "rerankers": {
+      "dense_top10": {
+        "R@1": 0.5645933014354066,
+        "R@5": 0.8421052631578947,
+        "R@10": 0.8995215311004785,
+        "MRR@10": 0.6768303334092808,
+        "rerank_ms_per_q": 0.0
+      },
+      "lexical_bm25lite": {
+        "R@1": 0.6650717703349283,
+        "R@5": 0.8373205741626795,
+        "R@10": 0.8995215311004785,
+        "MRR@10": 0.7426406926406924,
+        "rerank_ms_per_q": 0.054109004784758934
+      },
+      "hybrid_dense_lex": {
+        "R@1": 0.6124401913875598,
+        "R@5": 0.8516746411483254,
+        "R@10": 0.8995215311004785,
+        "MRR@10": 0.7113066757803599,
+        "rerank_ms_per_q": 0.054109004784758934
+      },
+      "nli_relevance_rerank": {
+        "R@1": 0.4688995215311005,
+        "R@5": 0.6985645933014354,
+        "R@10": 0.8995215311004785,
+        "MRR@10": 0.5765246449456977,
+        "rerank_ms_per_q": 20.1947082440206
+      }
+    },
+    "5B_failure_funnel": {
+      "doc_miss": 81,
+      "doc_hit_nli_neutral": 65,
+      "doc_hit_nli_wrong_pol": 10,
+      "doc_hit_nli_correct": 53
+    }
+  },
+  "elapsed_seconds": 143.48470920599993
+}
