@@ -1,0 +1,471 @@
+{
+  "protocol": "research_round39_v1",
+  "commit": "1718bd3d210898b437f3fb9437a0a2176cd13d31",
+  "script_sha256": "8b4089a47d39d84b652a5aad14382210510d82368eaaeb370a1358abcc380f05",
+  "Q1_causal_decimation_65k": {
+    "horizon": 65536,
+    "d": 8,
+    "alpha": 0.25,
+    "uses_future_info": false,
+    "policy": "online_min_merged_span_decimation",
+    "summary": {
+      "K=16": {
+        "fixed_med_max_err": 6.82319197399842e-12,
+        "causal_med_max_err": 1.325862454653548e-12,
+        "median_per_model_gain": 1.1719407468498753,
+        "causal_wins_out_of_5": 4
+      },
+      "K=32": {
+        "fixed_med_max_err": 3.37405251295532e-12,
+        "causal_med_max_err": 2.899813768273853e-12,
+        "median_per_model_gain": 0.9991371559957213,
+        "causal_wins_out_of_5": 2
+      }
+    },
+    "models": [
+      {
+        "model_id": 0,
+        "seed": 39100,
+        "total_cum_lg": 6223.832718682017,
+        "budgets": {
+          "K=16": {
+            "K_eff": 16,
+            "causal_ck_first5": [
+              4733,
+              11082,
+              14665,
+              18272,
+              20964
+            ],
+            "causal_ck_last5": [
+              47044,
+              50071,
+              54586,
+              59131,
+              63672
+            ],
+            "causal": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 1.5651715048624037e-08,
+              "actual_z0_err": 1.2826122452851808e-13,
+              "actual_z0_cos": 1.0000000000000004
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 1.5464321815228053e-08,
+              "actual_z0_err": 3.9746544234744824e-13,
+              "actual_z0_cos": 1.0000000000000002
+            },
+            "gain_fixed_over_causal": 0.9880273035374192
+          },
+          "K=32": {
+            "K_eff": 32,
+            "causal_ck_first5": [
+              1105,
+              3437,
+              4975,
+              7007,
+              10273
+            ],
+            "causal_ck_last5": [
+              57352,
+              59363,
+              61401,
+              63411,
+              65436
+            ],
+            "causal": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 1.5527481804734076e-08,
+              "actual_z0_err": 5.758938162130542e-14,
+              "actual_z0_cos": 1.0
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 1.5514084010157314e-08,
+              "actual_z0_err": 1.4822797025500535e-13,
+              "actual_z0_cos": 1.0000000000000002
+            },
+            "gain_fixed_over_causal": 0.9991371559957213
+          }
+        }
+      },
+      {
+        "model_id": 1,
+        "seed": 39101,
+        "total_cum_lg": 2863.585047153452,
+        "budgets": {
+          "K=16": {
+            "K_eff": 16,
+            "causal_ck_first5": [
+              2886,
+              6885,
+              9492,
+              13167,
+              16389
+            ],
+            "causal_ck_last5": [
+              45392,
+              48493,
+              52062,
+              56672,
+              61327
+            ],
+            "causal": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 1.0999459104404792e-12,
+              "actual_z0_err": 3.5841699847711183e-14,
+              "actual_z0_cos": 1.0
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 3.2434587494907573e-12,
+              "actual_z0_err": 3.916778951126163e-14,
+              "actual_z0_cos": 1.0
+            },
+            "gain_fixed_over_causal": 2.9487438597702473
+          },
+          "K=32": {
+            "K_eff": 32,
+            "causal_ck_first5": [
+              1339,
+              3471,
+              4689,
+              6781,
+              8907
+            ],
+            "causal_ck_last5": [
+              55673,
+              57740,
+              59807,
+              61876,
+              63945
+            ],
+            "causal": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 1.2928919570240034e-12,
+              "actual_z0_err": 1.0267190352138799e-14,
+              "actual_z0_cos": 1.0
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 3.37405251295532e-12,
+              "actual_z0_err": 2.9684182011180365e-14,
+              "actual_z0_cos": 1.0
+            },
+            "gain_fixed_over_causal": 2.609694100597362
+          }
+        }
+      },
+      {
+        "model_id": 2,
+        "seed": 39102,
+        "total_cum_lg": 2014.7348331715452,
+        "budgets": {
+          "K=16": {
+            "K_eff": 16,
+            "causal_ck_first5": [
+              3595,
+              8022,
+              8992,
+              12301,
+              15128
+            ],
+            "causal_ck_last5": [
+              47794,
+              51490,
+              54443,
+              59231,
+              64013
+            ],
+            "causal": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 2.047792307704566e-13,
+              "actual_z0_err": 1.3956096069640507e-14,
+              "actual_z0_cos": 1.0000000000000002
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 2.399891246484719e-13,
+              "actual_z0_err": 1.7760625896647706e-14,
+              "actual_z0_cos": 1.0000000000000002
+            },
+            "gain_fixed_over_causal": 1.1719407468498753
+          },
+          "K=32": {
+            "K_eff": 32,
+            "causal_ck_first5": [
+              2556,
+              5597,
+              7935,
+              8529,
+              9119
+            ],
+            "causal_ck_last5": [
+              54903,
+              57031,
+              59156,
+              61283,
+              64468
+            ],
+            "causal": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 5.751085370347363e-14,
+              "actual_z0_err": 1.3143981347314235e-14,
+              "actual_z0_cos": 1.0000000000000002
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 1.43733952052735e-13,
+              "actual_z0_err": 1.338620544082532e-14,
+              "actual_z0_cos": 1.0000000000000004
+            },
+            "gain_fixed_over_causal": 2.4992491468450155
+          }
+        }
+      },
+      {
+        "model_id": 3,
+        "seed": 39103,
+        "total_cum_lg": 6550.513751479277,
+        "budgets": {
+          "K=16": {
+            "K_eff": 16,
+            "causal_ck_first5": [
+              4299,
+              7216,
+              10774,
+              14891,
+              19008
+            ],
+            "causal_ck_last5": [
+              46179,
+              49266,
+              52808,
+              57435,
+              62065
+            ],
+            "causal": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 1.325862454653548e-12,
+              "actual_z0_err": 2.4338930330654897e-13,
+              "actual_z0_cos": 1.0000000000000002
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 6.82319197399842e-12,
+              "actual_z0_err": 1.0948257782307707e-13,
+              "actual_z0_cos": 1.0
+            },
+            "gain_fixed_over_causal": 5.146229120562389
+          },
+          "K=32": {
+            "K_eff": 32,
+            "causal_ck_first5": [
+              1582,
+              4689,
+              6770,
+              8162,
+              9104
+            ],
+            "causal_ck_last5": [
+              55717,
+              57777,
+              59833,
+              61893,
+              63950
+            ],
+            "causal": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 2.899813768273853e-12,
+              "actual_z0_err": 7.629920179710809e-14,
+              "actual_z0_cos": 1.0000000000000002
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 9.121765631994092e-13,
+              "actual_z0_err": 8.796123116521736e-14,
+              "actual_z0_cos": 1.0000000000000002
+            },
+            "gain_fixed_over_causal": 0.3145638430920316
+          }
+        }
+      },
+      {
+        "model_id": 4,
+        "seed": 39104,
+        "total_cum_lg": 6762.109737846495,
+        "budgets": {
+          "K=16": {
+            "K_eff": 16,
+            "causal_ck_first5": [
+              4334,
+              7818,
+              12688,
+              18048,
+              22378
+            ],
+            "causal_ck_last5": [
+              45768,
+              49940,
+              54541,
+              58713,
+              62889
+            ],
+            "causal": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 7.060321513184936e-06,
+              "actual_z0_err": 5.194389529132608e-13,
+              "actual_z0_cos": 1.0
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 16,
+              "bytes_stored": 1024,
+              "actual_max_seg_err": 7.060359559746551e-06,
+              "actual_z0_err": 1.5424558103329933e-12,
+              "actual_z0_cos": 1.0
+            },
+            "gain_fixed_over_causal": 1.0000053887859843
+          },
+          "K=32": {
+            "K_eff": 32,
+            "causal_ck_first5": [
+              2094,
+              3968,
+              6251,
+              9140,
+              11004
+            ],
+            "causal_ck_last5": [
+              56669,
+              58524,
+              60380,
+              62236,
+              65018
+            ],
+            "causal": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 7.060326503188367e-06,
+              "actual_z0_err": 1.2767191199743563e-12,
+              "actual_z0_cos": 1.0
+            },
+            "fixed_matched_K": {
+              "n_ckpts": 32,
+              "bytes_stored": 2048,
+              "actual_max_seg_err": 5.126067777093877e-06,
+              "actual_z0_err": 5.705865911347327e-13,
+              "actual_z0_cos": 1.0
+            },
+            "gain_fixed_over_causal": 0.7260383460706811
+          }
+        }
+      }
+    ]
+  },
+  "Q2_extraction_aligned_scifact_100": {
+    "n_pairs": 100,
+    "bare_sv_parsed": 3,
+    "ext_exact_sv_parsed": 25,
+    "ext_entity_aligned_count": 2,
+    "exact_verdicts": {
+      "insufficient": 25
+    },
+    "aligned_verdicts": {
+      "contradicted": 1,
+      "insufficient": 1
+    },
+    "aligned_samples": [
+      {
+        "claim": "Antibiotic induced alterations in the gut microbiome reduce resistance against Clostridium difficile",
+        "ev_extracted": "the mouse gut microbiome and metabolome increases susceptibility to Clostridium difficile infection Antibiotics.",
+        "cl_extracted": "Antibiotic induced alterations in the gut microbiome decreases resistance against Clostridium difficile.",
+        "aligned_label": "contradicted",
+        "aligned_reason": "antonym_relation_same_conditions"
+      },
+      {
+        "claim": "Thigh-length graduated compression stockings (GCS) did not reduce deep vein thrombosis in patients admitted to hospital who are immobile because of acute stroke.",
+        "ev_extracted": "Effectiveness of thigh-length graduated compression stockings to decreases the risk of deep vein thrombosis.",
+        "cl_extracted": "Thigh-length graduated compression stockings (GCS does not inhibit deep vein thrombosis in patients admitted.",
+        "aligned_label": "insufficient",
+        "aligned_reason": "relation_mismatch"
+      }
+    ],
+    "note": "BEIR SciFact provides relevance qrels (not SUPPORT/CONTRADICT polarity labels), so this measures parse coverage and alignment rate, not classification F1."
+  },
+  "Q3_unified_v2_paired_cis": {
+    "n_seeds_per_regime": 80,
+    "per_regime": {
+      "stationary_noise": {
+        "fixed_0.85": 0.9971892085945866,
+        "unified_v2": 0.9980514335135824,
+        "uni_minus_fix": {
+          "mean_diff": 0.0008622249189956771,
+          "ci95_lo": 0.0008479581941458395,
+          "ci95_hi": 0.0008767827666053254
+        }
+      },
+      "gradual_rot": {
+        "fixed_0.85": 0.9961438110359078,
+        "unified_v2": 0.9961159877082665,
+        "uni_minus_fix": {
+          "mean_diff": -2.7823327641317287e-05,
+          "ci95_lo": -4.987554552998819e-05,
+          "ci95_hi": -6.169080682595252e-06
+        }
+      },
+      "abrupt_shift": {
+        "fixed_0.85": 0.9942587988131791,
+        "unified_v2": 0.9965923311453387,
+        "uni_minus_fix": {
+          "mean_diff": 0.0023335323321598696,
+          "ci95_lo": 0.0022162321996517763,
+          "ci95_hi": 0.0024525492662288
+        }
+      },
+      "periodic_rot": {
+        "fixed_0.85": 0.9890576067666963,
+        "unified_v2": 0.989674250671898,
+        "uni_minus_fix": {
+          "mean_diff": 0.0006166439052015249,
+          "ci95_lo": 0.0004436074211812818,
+          "ci95_hi": 0.0007944236092959916
+        }
+      },
+      "reversing_rot": {
+        "fixed_0.85": 0.9956901843344047,
+        "unified_v2": 0.9955892766443609,
+        "uni_minus_fix": {
+          "mean_diff": -0.00010090769004389294,
+          "ci95_lo": -0.00012318288826915336,
+          "ci95_hi": -7.904790262004757e-05
+        }
+      }
+    },
+    "overall_fixed_0.85": 0.9944679219089548,
+    "overall_unified_v2": 0.9952046559366892,
+    "overall_uni_minus_fix": {
+      "mean_diff": 0.0007367340277343723,
+      "ci95_lo": 0.0006424249578880902,
+      "ci95_hi": 0.0008332455723396245
+    }
+  },
+  "elapsed_seconds": 149.4715684670009
+}
