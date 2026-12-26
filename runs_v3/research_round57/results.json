@@ -1,0 +1,80 @@
+{
+  "protocol": "research_round57_v1",
+  "commit": "cb119e2f964704bee76a4362e4b13c2bf8c7804a",
+  "script_sha256": "5cdf55cac806e551ab5a88fa869022398f39dc8a4a5814553c53dfb5767fd0ca",
+  "Q1_repair_acceptance_gate": {
+    "n_trials": 90,
+    "accuracy": 1.0,
+    "confusion": {
+      "genuine": {
+        "REPAIR": 30,
+        "REJECT": 0,
+        "ABSTAIN": 0
+      },
+      "adversarial": {
+        "REPAIR": 0,
+        "REJECT": 30,
+        "ABSTAIN": 0
+      },
+      "undersampled": {
+        "REPAIR": 0,
+        "REJECT": 0,
+        "ABSTAIN": 30
+      }
+    },
+    "mean_accepted_D_after": 0.008321541136294462,
+    "mean_rejected_D_before": 0.08747050864062579
+  },
+  "Q2_cumulative_drift_protection": {
+    "drift_dot_with_anchor": 0.25,
+    "T_updates": 80000,
+    "halfspace_lock_cos": 0.2500000000000123,
+    "angular_trust_region_cos": 1.0
+  },
+  "Q3_unequal_overlap_attractors": {
+    "d": 32,
+    "corruption": 0.35,
+    "rows": [
+      {
+        "rho_pair": 0.0,
+        "isolated_acc": 1.0,
+        "twin_acc": 1.0
+      },
+      {
+        "rho_pair": 0.3,
+        "isolated_acc": 1.0,
+        "twin_acc": 1.0
+      },
+      {
+        "rho_pair": 0.6,
+        "isolated_acc": 1.0,
+        "twin_acc": 1.0
+      },
+      {
+        "rho_pair": 0.8,
+        "isolated_acc": 1.0,
+        "twin_acc": 1.0
+      },
+      {
+        "rho_pair": 0.9,
+        "isolated_acc": 1.0,
+        "twin_acc": 1.0
+      }
+    ]
+  },
+  "Q4_evicted_knowledge_recovery": {
+    "overall_res": {
+      "fixed_r12": 0.5,
+      "evict_only": 0.03727035505725704,
+      "archive_backed": 0.028580075573874018
+    },
+    "return_phase_600_800": {
+      "fixed_r12": 7.300182848079118e-32,
+      "evict_only": 0.07020403125280683,
+      "archive_backed": 0.03544291331927476
+    },
+    "archive_count_end": 8,
+    "archive_fp16_bytes": 512
+  },
+  "elapsed_seconds": 0.6612963200004742
+}
