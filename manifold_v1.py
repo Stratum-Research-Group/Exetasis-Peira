@@ -104,6 +104,7 @@ class AdaptiveManifoldOperator:
     wait_rel: float = 0.096
     power_iters: int = 6
     seed: int = 78001
+    reset_pending_on_gap: bool = True
 
     d: int = field(init=False)
     cur_U: np.ndarray = field(init=False)
@@ -123,6 +124,7 @@ class AdaptiveManifoldOperator:
     promotions_by_leverage: int = field(init=False, default=0)
     promotions_by_timeout: int = field(init=False, default=0)
     peak_dynamic_bytes: int = field(init=False, default=0)
+    peak_total_bytes: int = field(init=False, default=0)
     current_rank: int = field(init=False, default=2)
 
     def __post_init__(self) -> None:
@@ -150,10 +152,40 @@ class AdaptiveManifoldOperator:
             b += int(cu.nbytes + cv.nbytes)
         return b
 
+    def byte_breakdown(self) -> Dict[str, int]:
+        f0_b = int(self.F0.nbytes)
+        act_b = int(self.cur_U.nbytes + self.cur_V.nbytes)
+        cache_b = sum(int(cu.nbytes + cv.nbytes) for cu, cv in self.cache)
+        temp_b = 0
+        if self.F_temp is not None:
+            temp_b += int(self.F_temp.nbytes)
+        if self.P_temp is not None:
+            temp_b += int(self.P_temp.nbytes)
+        # Approximate QR workspace for rank_grid[-1] subspace iteration
+        r_max = min(self.rank_grid[-1], self.d)
+        svd_ws_b = int(2 * self.d * r_max * 4 + r_max * r_max * 4) if self.temp_active else 0
+        return {
+            "F0_bytes": f0_b,
+            "active_factors_bytes": act_b,
+            "cache_bytes": cache_b,
+            "temporaries_bytes": temp_b,
+            "svd_workspace_bytes": svd_ws_b,
+            "idle_dynamic_bytes": act_b + cache_b,
+            "dynamic_bytes": act_b + cache_b + temp_b,
+            "total_bytes": f0_b + act_b + cache_b + temp_b + svd_ws_b,
+        }
+
+    def _clear_pending(self) -> None:
+        self.pending_ci = -1
+        self.pending_cnt = 0
+        self.waiting = False
+
     def _update_peak_bytes(self) -> None:
-        cur = self.dynamic_bytes()
-        if cur > self.peak_dynamic_bytes:
-            self.peak_dynamic_bytes = cur
+        bd = self.byte_breakdown()
+        if bd["dynamic_bytes"] > self.peak_dynamic_bytes:
+            self.peak_dynamic_bytes = bd["dynamic_bytes"]
+        if bd["total_bytes"] > self.peak_total_bytes:
+            self.peak_total_bytes = bd["total_bytes"]
 
     def predict(self, x: np.ndarray) -> np.ndarray:
         base = self.F0 @ x
@@ -223,14 +255,16 @@ class AdaptiveManifoldOperator:
                 self.waiting = True
                 return y_hat, err
             else:
-                self.pending_ci = -1
-                self.pending_cnt = 0
-                self.waiting = False
+                self._clear_pending()
         else:
-            self.waiting = False
+            if self.reset_pending_on_gap:
+                self._clear_pending()
+            else:
+                self.waiting = False
 
         # 2. Launch provisional streaming RLS learner if drift persists
         if (not self.temp_active) and (not self.waiting) and self.t >= 20 and self.roll_norm_err > self.trigger_rel:
+            self._clear_pending()
             self.temp_active = True
             self.temp_steps = 0
             self.lev_ema = 1.0
@@ -264,6 +298,7 @@ class AdaptiveManifoldOperator:
                     self.cache.append((self.cur_U, self.cur_V))
                     if len(self.cache) > self.cache_size:
                         self.cache.pop(0)
+                    self._clear_pending()
                 self.cur_U = (Ud[:, :cr] * Sd[:cr]).astype(np.float32)
                 self.cur_V = Vtd[:cr, :].T.astype(np.float32)
                 self.current_rank = cr
@@ -303,21 +338,48 @@ class RollingIndexMigrator:
     ) -> "RollingIndexMigrator":
         Xt = np.asarray(X_pool, dtype=np.float64)
         Yt = np.asarray(Y_pool, dtype=np.float64)
-        self.mx = Xt.mean(axis=0, keepdims=True)
-        self.my = Yt.mean(axis=0, keepdims=True)
-        Ua, _, Vta = np.linalg.svd((Yt - self.my).T @ (Xt - self.mx), full_matrices=False)
-        self.Q = Ua @ Vta  # (d_tgt, d_src), Q^T Q = I_{min(d_src, d_tgt)}
-        inner = self.Q.T @ self.Q if self.Q.shape[0] >= self.Q.shape[1] else self.Q @ self.Q.T
-        self.orth_err = float(np.max(np.abs(inner - np.eye(inner.shape[0]))))
+        if Xt.ndim != 2 or Yt.ndim != 2:
+            raise ValueError("X_pool and Y_pool must be 2D arrays")
+        if Xt.shape[0] != Yt.shape[0]:
+            raise ValueError(f"Mismatched pool sizes: {Xt.shape[0]} vs {Yt.shape[0]}")
+        if n_probe_q <= 0 or Xt.shape[0] <= n_probe_q:
+            raise ValueError(
+                f"Pool size ({Xt.shape[0]}) must strictly exceed n_probe_q ({n_probe_q}) "
+                "so the calibration reference set is non-empty"
+            )
+        if not (np.all(np.isfinite(Xt)) and np.all(np.isfinite(Yt))):
+            raise ValueError("X_pool and Y_pool must contain only finite values")
 
-        X_mig = self.project_docs(X_pool)
-        pq = _norm_rows(np.asarray(Y_pool[:n_probe_q], dtype=np.float32))
-        ref_n = _norm_rows(np.asarray(Y_pool[n_probe_q:], dtype=np.float32))
+        mx = Xt.mean(axis=0, keepdims=True)
+        my = Yt.mean(axis=0, keepdims=True)
+        Xc = Xt - mx
+        Yc = Yt - my
+        if float(np.linalg.norm(Xc)) < 1e-12 or float(np.linalg.norm(Yc)) < 1e-12:
+            raise ValueError("X_pool and Y_pool must be non-constant (zero centered variance)")
+
+        Ua, _, Vta = np.linalg.svd(Yc.T @ Xc, full_matrices=False)
+        Q = Ua @ Vta  # (d_tgt, d_src), Q^T Q = I_{min(d_src, d_tgt)}
+        inner = Q.T @ Q if Q.shape[0] >= Q.shape[1] else Q @ Q.T
+        orth_err = float(np.max(np.abs(inner - np.eye(inner.shape[0]))))
+
+        X_mig = _norm_rows(Xc @ Q.T + my).astype(np.float32)
+        pq = _norm_rows(np.asarray(Yt[:n_probe_q], dtype=np.float32))
+        ref_n = _norm_rows(np.asarray(Yt[n_probe_q:], dtype=np.float32))
         ref_m = X_mig[n_probe_q:]
         sn = pq @ ref_n.T
         sm = pq @ ref_m.T
-        self.mu_nat, self.sd_nat = float(sn.mean()), float(sn.std() + 1e-8)
-        self.mu_mig, self.sd_mig = float(sm.mean()), float(sm.std() + 1e-8)
+        mu_nat, sd_nat = float(sn.mean()), float(sn.std())
+        mu_mig, sd_mig = float(sm.mean()), float(sm.std())
+        if not (math.isfinite(mu_nat) and math.isfinite(mu_mig) and sd_nat > 1e-12 and sd_mig > 1e-12):
+            raise ValueError("Degenerate calibration score distribution (zero std or non-finite stats)")
+
+        # Commit state atomically ONLY after all checks pass
+        self.mx = mx
+        self.my = my
+        self.Q = Q
+        self.orth_err = orth_err
+        self.mu_nat, self.sd_nat = mu_nat, sd_nat
+        self.mu_mig, self.sd_mig = mu_mig, sd_mig
         return self
 
     def project_docs(self, X_src: np.ndarray) -> np.ndarray:
@@ -358,9 +420,19 @@ class TokenBucketAuditor:
     total: int = 0
 
     def observe(self, obs: np.ndarray) -> Tuple[bool, np.ndarray, np.ndarray, float]:
-        """Score a group of observations `(K, d)` and decide whether to audit."""
-        c0, c1, psc, dsc = _two_means_scores(obs)
+        """Score a group of observations `(K, d)` and decide whether to audit.
+
+        Rejects/abstains on `< 2` observations or non-finite inputs WITHOUT
+        mutating `tokens`, `hist`, `used`, or `total`.
+        """
+        arr = np.asarray(obs, dtype=np.float64)
+        if arr.ndim != 2 or arr.shape[0] < 2 or not np.all(np.isfinite(arr)):
+            fallback = np.zeros(arr.shape[-1] if arr.ndim >= 1 else 0, dtype=np.float64)
+            return False, fallback, fallback.copy(), float("nan")
+        c0, c1, psc, dsc = _two_means_scores(arr)
         score = 0.65 * psc + 0.08 * dsc
+        if not math.isfinite(score):
+            return False, c0, c1, float("nan")
         self.total += 1
         self.tokens = min(self.tokens + self.budget, self.cap)
         thr = float(np.quantile(self.hist, 1.0 - self.budget)) if len(self.hist) >= self.min_hist else 0.0
@@ -390,6 +462,7 @@ class ManifoldV1:
 
     def telemetry(self) -> Dict[str, object]:
         tot_p = max(self.operator.promotions_by_leverage + self.operator.promotions_by_timeout, 1)
+        bd = self.operator.byte_breakdown()
         return {
             "d": self.operator.d,
             "current_rank": self.operator.current_rank,
@@ -397,6 +470,8 @@ class ManifoldV1:
             "cache_hits": self.operator.hits,
             "idle_bytes": self.operator.idle_bytes(),
             "peak_dynamic_bytes": self.operator.peak_dynamic_bytes,
+            "peak_total_bytes": self.operator.peak_total_bytes,
+            "byte_breakdown": bd,
             "promotions_by_leverage": self.operator.promotions_by_leverage,
             "promotions_by_timeout": self.operator.promotions_by_timeout,
             "non_timeout_frac": self.operator.promotions_by_leverage / tot_p,

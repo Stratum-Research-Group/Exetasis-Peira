@@ -76,8 +76,94 @@ class TestManifoldV1(unittest.TestCase):
         F0 = np.eye(16, dtype=np.float32)
         m = ManifoldV1(F0=F0)
         t = m.telemetry()
-        for k in ("idle_bytes", "peak_dynamic_bytes", "cache_hits", "non_timeout_frac", "migrator_orth_err"):
+        for k in (
+            "idle_bytes",
+            "peak_dynamic_bytes",
+            "peak_total_bytes",
+            "byte_breakdown",
+            "cache_hits",
+            "non_timeout_frac",
+            "migrator_orth_err",
+        ):
             self.assertIn(k, t)
+        bd = t["byte_breakdown"]
+        self.assertEqual(bd["F0_bytes"], 16 * 16 * 4)
+        self.assertGreaterEqual(t["peak_total_bytes"], bd["F0_bytes"] + bd["idle_dynamic_bytes"])
+
+    def test_gapped_match_resets_pending(self) -> None:
+        # Reviewer 7ae55da repro: zero base, e1 input, cached map -> 0.5 e1,
+        # target multipliers [0.5, 0, 0, 0, 0, 0, 0.5]
+        d = 4
+        e1 = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32)
+        F0 = np.zeros((d, d), dtype=np.float32)
+        cu = np.array([[0.5], [0.0], [0.0], [0.0]], dtype=np.float32)
+        cv = np.array([[1.0], [0.0], [0.0], [0.0]], dtype=np.float32)
+        mults = [0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5]
+
+        op_fixed = AdaptiveManifoldOperator(F0=F0, wait_rel=0.096, trigger_rel=99.0, reset_pending_on_gap=True)
+        op_fixed.cur_U = np.zeros((d, 1), dtype=np.float32)
+        op_fixed.cur_V = np.zeros((d, 1), dtype=np.float32)
+        op_fixed.cache = [(cu.copy(), cv.copy())]
+        for mv in mults:
+            op_fixed.step(e1, mv * e1)
+        self.assertEqual(op_fixed.hits, 0)
+
+        op_old = AdaptiveManifoldOperator(F0=F0, wait_rel=0.096, trigger_rel=99.0, reset_pending_on_gap=False)
+        op_old.cur_U = np.zeros((d, 1), dtype=np.float32)
+        op_old.cur_V = np.zeros((d, 1), dtype=np.float32)
+        op_old.cache = [(cu.copy(), cv.copy())]
+        for mv in mults:
+            op_old.step(e1, mv * e1)
+        self.assertEqual(op_old.hits, 1)
+
+    def test_migrator_small_pool_and_atomic_refit(self) -> None:
+        rng = np.random.default_rng(404)
+        X = _norm_rows(rng.normal(size=(60, 16)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(60, 16)).astype(np.float32))
+        mig = RollingIndexMigrator().fit(X, Y, n_probe_q=40)
+        Q_saved = mig.Q.copy()
+        mu_saved = mig.mu_nat
+
+        # 32 and 40 pairs with default n_probe_q=40 must raise & preserve prior fit
+        for n_bad in (32, 40):
+            with self.assertRaises(ValueError):
+                mig.fit(X[:n_bad], Y[:n_bad], n_probe_q=40)
+            np.testing.assert_array_equal(mig.Q, Q_saved)
+            self.assertEqual(mig.mu_nat, mu_saved)
+
+        # Constant vectors must raise & preserve prior fit
+        const_X = np.ones((50, 16), dtype=np.float32)
+        with self.assertRaises(ValueError):
+            mig.fit(const_X, Y[:50], n_probe_q=20)
+        np.testing.assert_array_equal(mig.Q, Q_saved)
+
+        # 41 pairs with n_probe_q=40 succeeds cleanly with finite scores
+        mig41 = RollingIndexMigrator().fit(X[:41], Y[:41], n_probe_q=40)
+        mask = np.zeros(41, dtype=bool)
+        mask[:20] = True
+        s = mig41.score_mixed(Y[:10], Y[:41], mig41.project_docs(X[:41]), mask, calibrated=True)
+        self.assertTrue(np.all(np.isfinite(s)))
+
+    def test_auditor_single_source_guard(self) -> None:
+        rng = np.random.default_rng(505)
+        aud_clean = TokenBucketAuditor(budget=0.25, cap=10.0)
+        aud_dirty = TokenBucketAuditor(budget=0.25, cap=10.0)
+        valid_obs = rng.normal(size=(12, 8))
+
+        # Feed single-source group to dirty auditor: must return NaN & mutate nothing
+        do_aud, _, _, sc = aud_dirty.observe(rng.normal(size=(1, 8)))
+        self.assertFalse(do_aud)
+        self.assertTrue(math.isnan(sc))
+        self.assertEqual(aud_dirty.total, 0)
+        self.assertEqual(aud_dirty.used, 0)
+        self.assertEqual(len(aud_dirty.hist), 0)
+        self.assertEqual(aud_dirty.tokens, 0.0)
+
+        # Next valid observation must behave identically to clean control
+        c_res = aud_clean.observe(valid_obs)
+        d_res = aud_dirty.observe(valid_obs)
+        self.assertEqual(c_res[0], d_res[0])
+        self.assertAlmostEqual(c_res[3], d_res[3], places=12)
 
 
 if __name__ == "__main__":
