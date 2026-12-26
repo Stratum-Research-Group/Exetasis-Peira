@@ -1,0 +1,68 @@
+{
+  "protocol": "research_round59_v1",
+  "commit": "a0960a6981bfae9c95e888553fdc1afdc0c73caf",
+  "script_sha256": "e42720dcb06336f0a0385ec3984a5a260c5428d4a2352f1d9935cbfe9443b15a",
+  "Q1_R9_R17_verified_correction": {
+    "blind_R17": {
+      "verified_accepted": "20/20",
+      "bad_rejected": "0/40",
+      "bad_rejection_rate": 0.0,
+      "target_err": 2.0064635825781343,
+      "collateral_err": 0.49448906296779993
+    },
+    "residual_only_R17": {
+      "verified_accepted": "20/20",
+      "bad_rejected": "20/40",
+      "bad_rejection_rate": 0.5,
+      "target_err": 1.999999803571851,
+      "collateral_err": 0.05737961405435492
+    },
+    "R9_verified_R17": {
+      "verified_accepted": "20/20",
+      "bad_rejected": "40/40",
+      "bad_rejection_rate": 1.0,
+      "target_err": 3.469446951953614e-17,
+      "collateral_err": 0.08484306740481466
+    }
+  },
+  "Q2_R14_R18_compress_and_migrate": {
+    "compression_ratio": "8x (k=4)",
+    "svd_plus_procrustes": {
+      "rare_err": 1.4659989564457367,
+      "core_err": 17.585661915904712
+    },
+    "imp_weighted_plus_procrustes": {
+      "rare_err": 1.243817685653112,
+      "core_err": 19.091471263186694
+    }
+  },
+  "Q3_R13_R15_R20_dynamic_routed_retrieval": {
+    "n_regions_discovered": 8,
+    "N_total": 32000,
+    "n_queries": 200,
+    "modes": {
+      "exhaustive": {
+        "region_recall": 1.0,
+        "mean_vecs_scanned": 32000.0,
+        "scan_reduction_vs_exhaustive": 1.0
+      },
+      "fixed_top1": {
+        "region_recall": 0.895,
+        "mean_vecs_scanned": 4000.0,
+        "scan_reduction_vs_exhaustive": 8.0
+      },
+      "integrated_r13_r15_r20": {
+        "region_recall": 0.95,
+        "mean_vecs_scanned": 5440.0,
+        "scan_reduction_vs_exhaustive": 5.882352941176471
+      }
+    }
+  },
+  "Q4_R8_R12_R16_hierarchical_temporal": {
+    "global_pred_err": 0.1077982822561776,
+    "hierarchical_pred_err": 0.10779828225617856,
+    "pred_err_reduction_ratio": 0.9999999999999911,
+    "cross_domain_interference": 1.482389971755925e-16
+  },
+  "elapsed_seconds": 0.04416764300003706
+}
