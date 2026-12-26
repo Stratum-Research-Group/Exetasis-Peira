@@ -1,0 +1,88 @@
+{
+  "protocol": "research_round87_review_39ffcd9",
+  "commit": "c573a055e449b291d589c1431d1329ab1f970c2c",
+  "script_sha256": "5258af00543c46e8f9d04d18dee23f0a8a0c631d1ea160a245da577968a1d138",
+  "Q1_noise_whitening": {
+    "isotropic_none": {
+      "genuine_restores_pct": 99.0,
+      "wrong_restores_pct": 1.0
+    },
+    "axis0_none": {
+      "genuine_restores_pct": 0.0,
+      "wrong_restores_pct": 0.0
+    },
+    "axis0_diag_matched": {
+      "genuine_restores_pct": 95.0,
+      "wrong_restores_pct": 0.0
+    },
+    "axis0_diag_mismatched": {
+      "genuine_restores_pct": 0.0,
+      "wrong_restores_pct": 0.0
+    },
+    "rotated_diag": {
+      "genuine_restores_pct": 0.0,
+      "wrong_restores_pct": 0.0
+    },
+    "rotated_full_whitened": {
+      "genuine_restores_pct": 23.0,
+      "wrong_restores_pct": 0.0
+    }
+  },
+  "Q2_hedge_vs_frozen": {
+    "served_mse": {
+      "fixed_0.10": 0.3433238027587562,
+      "frozen_0.2125": 0.3068414227494868,
+      "fixed_0.50": 0.28692910316818,
+      "hedge_targeted": 0.30466758250223236,
+      "hedge_random_indep": 0.2743951833279598
+    },
+    "targeted_minus_frozen_ci95": [
+      -0.0021738402472543197,
+      -0.010111659368085798,
+      0.005991979150974615
+    ],
+    "random_indep_minus_frozen_ci95": [
+      -0.0324462394215269,
+      -0.043386514353718944,
+      -0.022725020422893677
+    ],
+    "targeted_mean_updates": 5.325,
+    "targeted_mean_biased": 5.225,
+    "random_mean_updates": 54.075,
+    "random_mean_biased": 28.15
+  },
+  "Q3_scaling_crossover": {
+    "by_dim": [
+      {
+        "d": 128,
+        "interruptible_unique_bytes": 251360,
+        "dense_rls_bytes": 265744,
+        "compression_ratio": 1.0572246976448123
+      },
+      {
+        "d": 256,
+        "interruptible_unique_bytes": 425344,
+        "dense_rls_bytes": 857104,
+        "compression_ratio": 2.01508426120975
+      },
+      {
+        "d": 384,
+        "interruptible_unique_bytes": 606080,
+        "dense_rls_bytes": 1840656,
+        "compression_ratio": 3.036985216473073
+      }
+    ]
+  },
+  "Q4_concurrent_readers": {
+    "n_requests": 20,
+    "unique_versions_seen": 2,
+    "max_version_seen": 1,
+    "torn_reads": 0,
+    "p50_ms": 87.89251300004253,
+    "p95_ms": 110.63737375006895,
+    "p99_ms": 113.23509554946213,
+    "mean_mrr": 0.5389307338978191,
+    "mean_queue_wait_ms": 0.001614400025573559
+  },
+  "elapsed_seconds": 60.19944724299785
+}
