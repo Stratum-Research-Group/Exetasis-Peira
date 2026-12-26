@@ -1,0 +1,134 @@
+{
+  "protocol": "research_round74_v1",
+  "commit": "18f0523da631b22da682f367c3b5270b5fac98e3",
+  "script_sha256": "30e690bf6a657e3c072bcd6bffa57d7f0f991d6b0610a1e7afd70d21586e2719",
+  "Q12_adaptive_forgetting_and_lru_cache": {
+    "short_domains": {
+      "fixed_fg1": {
+        "all_err": 0.11718084374054646,
+        "seg4_err": 0.06632083054437923
+      },
+      "adaptive_fg": {
+        "all_err": 0.11583813133323566,
+        "seg4_err": 0.06615032939356753
+      },
+      "adaptive_fg_plus_lru": {
+        "all_err": 0.11590572530884917,
+        "seg4_err": 0.0664882992716351,
+        "mean_hits": 0.1
+      }
+    },
+    "long_domains": {
+      "fixed_fg1": {
+        "all_err": 0.05710205629376771,
+        "seg4_err": 0.037293797159509263
+      },
+      "adaptive_fg": {
+        "all_err": 0.05616032006609021,
+        "seg4_err": 0.03709871406453506
+      },
+      "adaptive_fg_plus_lru": {
+        "all_err": 0.05623831144675691,
+        "seg4_err": 0.03748867096786852,
+        "mean_hits": 0.25
+      }
+    },
+    "gradual_drift": {
+      "fixed_fg1": {
+        "all_err": 0.1217936285394244,
+        "seg4_err": 0.14165789705212228
+      },
+      "adaptive_fg": {
+        "all_err": 0.12025637387481983,
+        "seg4_err": 0.12484818176715635
+      },
+      "adaptive_fg_plus_lru": {
+        "all_err": 0.12025637387481983,
+        "seg4_err": 0.12484818176715635,
+        "mean_hits": 0.0
+      }
+    },
+    "historical_recall": {
+      "fixed_fg1": {
+        "all_err": 0.056951388359069835,
+        "seg4_err": 0.036540457486019785
+      },
+      "adaptive_fg": {
+        "all_err": 0.056027823037370895,
+        "seg4_err": 0.03643622892093844
+      },
+      "adaptive_fg_plus_lru": {
+        "all_err": 0.051026726956576264,
+        "seg4_err": 0.011430748516965345,
+        "mean_hits": 1.0
+      }
+    }
+  },
+  "Q3_scaling_provisional_d64_to_384": {
+    "by_dim": [
+      {
+        "d": 64,
+        "dense_bytes": 32768,
+        "diag_bytes": 16640,
+        "bytes_ratio_dense_over_diag": 1.9692307692307693,
+        "dense_err": 0.10637822390417569,
+        "diag_err": 0.19767543440684676,
+        "dense_us_per_step": 17.450625000492437,
+        "diag_us_per_step": 12.527431249509391,
+        "speedup_diag_vs_dense": 1.3929930767870589
+      },
+      {
+        "d": 128,
+        "dense_bytes": 131072,
+        "diag_bytes": 66048,
+        "bytes_ratio_dense_over_diag": 1.9844961240310077,
+        "dense_err": 0.14078109683468937,
+        "diag_err": 0.18172203325666486,
+        "dense_us_per_step": 23.848250009450567,
+        "diag_us_per_step": 16.405393751028896,
+        "speedup_diag_vs_dense": 1.453683487965955
+      },
+      {
+        "d": 256,
+        "dense_bytes": 524288,
+        "diag_bytes": 263168,
+        "bytes_ratio_dense_over_diag": 1.9922178988326849,
+        "dense_err": 0.1415359888225794,
+        "diag_err": 0.14826378570869564,
+        "dense_us_per_step": 60.86338750037612,
+        "diag_us_per_step": 37.28295624796374,
+        "speedup_diag_vs_dense": 1.6324721434529554
+      },
+      {
+        "d": 384,
+        "dense_bytes": 1179648,
+        "diag_bytes": 591360,
+        "bytes_ratio_dense_over_diag": 1.9948051948051948,
+        "dense_err": 0.124897436844185,
+        "diag_err": 0.12732247775420547,
+        "dense_us_per_step": 125.87420000045313,
+        "diag_us_per_step": 67.26420625682294,
+        "speedup_diag_vs_dense": 1.871340003921998
+      }
+    ]
+  },
+  "Q4_causal_online_audit_queue": {
+    "clean_sigma=0.25": {
+      "random_mse": 3.6496197101870895,
+      "online_token_bucket_mse": 2.4764728881833507,
+      "online_used": 49,
+      "online_bad_caught": "49/49",
+      "offline_oracle_mse": 2.438417047582502,
+      "offline_bad_caught": "50/50"
+    },
+    "clean_sigma=0.60": {
+      "random_mse": 4.065196672356177,
+      "online_token_bucket_mse": 2.9674731350998753,
+      "online_used": 47,
+      "online_bad_caught": "47/47",
+      "offline_oracle_mse": 2.8698413357985526,
+      "offline_bad_caught": "50/50"
+    }
+  },
+  "elapsed_seconds": 5.368089829999008
+}
