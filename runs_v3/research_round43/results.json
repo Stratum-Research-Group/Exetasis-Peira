@@ -1,0 +1,243 @@
+{
+  "protocol": "research_round43_v1",
+  "commit": "81f316d789118dcc452fa2d99a5b91866063356f",
+  "script_sha256": "aae5aedbf13992fd098b6c2604b457dd92a0d6e7a6ac78b6d3cb7cd63a16ce74",
+  "Q1_internal_forgetting": {
+    "summary": {
+      "orig_decay": {
+        "internal_Q0_weight_ratio_after_over_before": 0.7088021377722422,
+        "internal_Q1_weight_ratio_after_over_before": 1.0120859781901042,
+        "old_Q0_target_mse_after": 0.9109024167060852
+      },
+      "raw_adaptive": {
+        "internal_Q0_weight_ratio_after_over_before": 0.6128593266010285,
+        "internal_Q1_weight_ratio_after_over_before": 1.0907086571057638,
+        "old_Q0_target_mse_after": 0.9654592831929525
+      },
+      "unsigned_cusum": {
+        "internal_Q0_weight_ratio_after_over_before": 0.6967218061288197,
+        "internal_Q1_weight_ratio_after_over_before": 1.0213392615318297,
+        "old_Q0_target_mse_after": 0.865642535686493
+      },
+      "hybrid_cusum_pal": {
+        "internal_Q0_weight_ratio_after_over_before": 0.695264865954717,
+        "internal_Q1_weight_ratio_after_over_before": 1.024848719437917,
+        "old_Q0_target_mse_after": 0.8646865705649058
+      },
+      "hedge_per_out": {
+        "internal_Q0_weight_ratio_after_over_before": 0.6460642019907633,
+        "internal_Q1_weight_ratio_after_over_before": 0.9975987911224365,
+        "old_Q0_target_mse_after": 0.8966202686230341
+      },
+      "auto_geo_int": {
+        "internal_Q0_weight_ratio_after_over_before": 0.5477081835269928,
+        "internal_Q1_weight_ratio_after_over_before": 1.0224384228388468,
+        "old_Q0_target_mse_after": 0.9214307993650437
+      }
+    },
+    "geo_minus_hedge_internal_Q0_ratio": {
+      "mean_diff": -0.09835601846377055,
+      "ci95_lo": -0.10608019997676213,
+      "ci95_hi": -0.09059301147858302
+    },
+    "geo_minus_hedge_internal_Q1_ratio": {
+      "mean_diff": 0.024839631716410317,
+      "ci95_lo": 0.021701053033272428,
+      "ci95_hi": 0.027990740984678266
+    },
+    "note": "Lower Q0_int_ratio means stronger internal forgetting of the erased subspace; Q1_int_ratio near 1.0 means static knowledge is preserved internally. Notice auto_geo_int is a gated blend of the same 4 expert matrices M_e (it forgets through its effective operator M_eff, NOT by mutating individual expert weights M_e)."
+  },
+  "Q2_complete_process_memory": {
+    "d": 16,
+    "K": 16,
+    "rows": [
+      {
+        "H": 4096,
+        "d": 16,
+        "K": 16,
+        "mode": "full_history",
+        "tracemalloc_peak_bytes": 531416,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 844444,
+        "z0_err": 0.0,
+        "elapsed_s": 0.10783659600019746
+      },
+      {
+        "H": 4096,
+        "d": 16,
+        "K": 16,
+        "mode": "adaptive",
+        "tracemalloc_peak_bytes": 20920,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 843780,
+        "z0_err": 8.939594099942504e-15,
+        "elapsed_s": 3.090403592000257
+      },
+      {
+        "H": 4096,
+        "d": 16,
+        "K": 16,
+        "mode": "fixed",
+        "tracemalloc_peak_bytes": 19584,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 843868,
+        "z0_err": 1.011563236448009e-14,
+        "elapsed_s": 2.771952529000373
+      },
+      {
+        "H": 16384,
+        "d": 16,
+        "K": 16,
+        "mode": "full_history",
+        "tracemalloc_peak_bytes": 2104280,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 845636,
+        "z0_err": 0.0,
+        "elapsed_s": 0.444269727000119
+      },
+      {
+        "H": 16384,
+        "d": 16,
+        "K": 16,
+        "mode": "adaptive",
+        "tracemalloc_peak_bytes": 20920,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 843956,
+        "z0_err": 3.9451707693484404e-14,
+        "elapsed_s": 12.608220913999958
+      },
+      {
+        "H": 16384,
+        "d": 16,
+        "K": 16,
+        "mode": "fixed",
+        "tracemalloc_peak_bytes": 19584,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 843912,
+        "z0_err": 3.58060583712136e-14,
+        "elapsed_s": 11.158789220000017
+      },
+      {
+        "H": 65536,
+        "d": 16,
+        "K": 16,
+        "mode": "full_history",
+        "tracemalloc_peak_bytes": 8395736,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 851304,
+        "z0_err": 0.0,
+        "elapsed_s": 1.8593871799998851
+      },
+      {
+        "H": 65536,
+        "d": 16,
+        "K": 16,
+        "mode": "adaptive",
+        "tracemalloc_peak_bytes": 20920,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 843928,
+        "z0_err": 3.290194513863088e-14,
+        "elapsed_s": 49.549768788000165
+      },
+      {
+        "H": 65536,
+        "d": 16,
+        "K": 16,
+        "mode": "fixed",
+        "tracemalloc_peak_bytes": 19584,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 843772,
+        "z0_err": 8.282153406611002e-14,
+        "elapsed_s": 44.824131665000095
+      },
+      {
+        "H": 262144,
+        "d": 16,
+        "K": 16,
+        "mode": "full_history",
+        "tracemalloc_peak_bytes": 33561560,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 876204,
+        "z0_err": 0.0,
+        "elapsed_s": 6.956537485999888
+      },
+      {
+        "H": 262144,
+        "d": 16,
+        "K": 16,
+        "mode": "adaptive",
+        "tracemalloc_peak_bytes": 20920,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 843756,
+        "z0_err": 1.8610647540332917e-13,
+        "elapsed_s": 189.0083348799999
+      },
+      {
+        "H": 262144,
+        "d": 16,
+        "K": 16,
+        "mode": "fixed",
+        "tracemalloc_peak_bytes": 19584,
+        "ru_maxrss_kib": 2111224,
+        "vm_hwm_kib": 844064,
+        "z0_err": 7.051573633408599e-14,
+        "elapsed_s": 179.30490140499978
+      }
+    ]
+  },
+  "Q3_duration_vs_frequency": {
+    "summary": {
+      "fixed_0.85": {
+        "overall": 0.98824720967326,
+        "events": 0.0,
+        "steps": 0.0,
+        "dur": 0.0,
+        "rec": 7.5
+      },
+      "unified_v2": {
+        "overall": 0.9835204257318647,
+        "events": 11.033333333333333,
+        "steps": 45.516666666666666,
+        "dur": 4.202996517371518,
+        "rec": 3.5
+      },
+      "unified_v3_persist": {
+        "overall": 0.9903067530470618,
+        "events": 10.816666666666666,
+        "steps": 35.38333333333333,
+        "dur": 3.309502303252303,
+        "rec": 5.066666666666666
+      },
+      "unified_v4_hysteresis": {
+        "overall": 0.995619810591977,
+        "events": 10.816666666666666,
+        "steps": 30.383333333333333,
+        "dur": 2.828864237614238,
+        "rec": 5.866666666666666
+      }
+    }
+  },
+  "Q4_end_to_end_scifact": {
+    "n_corpus_docs": 5183,
+    "n_eval_pairs": 209,
+    "doc_recall_at_1": 0.5645933014354066,
+    "doc_recall_at_10": 0.8995215311004785,
+    "doc_recall_at_32": 0.9665071770334929,
+    "e2e_retrieved_top1_doc_top3_sents": {
+      "bin_acc_all": 0.6411483253588517,
+      "nli3_coverage": 0.3875598086124402,
+      "nli3_acc_decided": 0.8271604938271605
+    },
+    "oracle_doc_top3_sents": {
+      "bin_acc_all": 0.7320574162679426,
+      "nli3_coverage": 0.4449760765550239,
+      "nli3_acc_decided": 0.8279569892473119
+    },
+    "oracle_doc_gold_sents": {
+      "bin_acc_all": 0.7033492822966507,
+      "nli3_coverage": 0.3827751196172249,
+      "nli3_acc_decided": 0.825
+    }
+  },
+  "elapsed_seconds": 648.1858090149999
+}
