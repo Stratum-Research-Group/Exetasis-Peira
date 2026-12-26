@@ -53,6 +53,25 @@ def fit_replicate_whitener(
     return W.astype(np.float32)
 
 
+def fit_pooled_whitener(rep_diffs: np.ndarray) -> np.ndarray:
+    """Pooled-eigenvalue covariance whitener from bbf4cb6:
+    preserves dominant empirical eigenvalue lambda_1 and its unit eigenvector u,
+    pooling the remaining (d - 1) eigenvalues into their mean b:
+        W = b^(-1/2) I + (lambda_1^(-1/2) - b^(-1/2)) u u^T
+    """
+    rep = np.asarray(rep_diffs, dtype=np.float64)
+    n, d = rep.shape
+    S = (rep.T @ rep) / max(n, 1)
+    eigv, evec = np.linalg.eigh(S)
+    lam1 = max(float(eigv[-1]), 1e-10)
+    u = evec[:, -1]
+    b = max(float(np.mean(eigv[:-1])) if d > 1 else lam1, 1e-10)
+    b_is = 1.0 / math.sqrt(b)
+    l_is = 1.0 / math.sqrt(lam1)
+    W = b_is * np.eye(d, dtype=np.float64) + (l_is - b_is) * np.outer(u, u)
+    return W.astype(np.float32)
+
+
 @dataclass
 class RecallGateV2:
     """Composite recall verification gate combining S = d^2*T, all-direction
@@ -142,18 +161,18 @@ class InterruptibleRangefinderV2:
         self._Y_buf = np.empty((self.fit_window, self.d), dtype=np.float32)
 
     def step(self, x: np.ndarray, y: np.ndarray) -> Tuple[np.ndarray, float]:
-        """Strictly causal predict-then-update step."""
-        x = np.asarray(x, dtype=np.float32)
-        y = np.asarray(y, dtype=np.float32)
+        """Strictly causal predict-then-update step (copies retained x/y arrays)."""
+        x_in = np.asarray(x, dtype=np.float32)
+        y_in = np.asarray(y, dtype=np.float32)
         t = self._t
         self._t += 1
 
         if self.U0 is None or self.M is None:
             assert self._X_buf is not None and self._Y_buf is not None
             pred = np.zeros(self.d, dtype=np.float32)
-            err = float(np.linalg.norm(y))
-            self._X_buf[self._buf_n] = x
-            self._Y_buf[self._buf_n] = y
+            err = float(np.linalg.norm(y_in))
+            self._X_buf[self._buf_n] = x_in
+            self._Y_buf[self._buf_n] = y_in
             self._buf_n += 1
             if self._buf_n >= self.fit_window:
                 _, _, Vt_y = np.linalg.svd(self._Y_buf, full_matrices=False)
@@ -168,9 +187,9 @@ class InterruptibleRangefinderV2:
                 self._err_ema = err
             return pred, err
 
-        pred = self.U0 @ (self.M @ x)
-        err = float(np.linalg.norm(y - pred))
-        denom = float(np.dot(x, x)) + 1e-6
+        pred = self.U0 @ (self.M @ x_in)
+        err = float(np.linalg.norm(y_in - pred))
+        denom = float(np.dot(x_in, x_in)) + 1e-6
 
         if t >= 64 and err > self.surprise_mult * max(self._err_ema, 0.04):
             self._jump_cnt += 1
@@ -187,13 +206,15 @@ class InterruptibleRangefinderV2:
             self._jump_cnt = 0
 
         self._err_ema = 0.95 * self._err_ema + 0.05 * err
-        self.M += (1.0 / denom) * np.outer(self.U0.T @ y - self.M @ x, x)
-        self._rec_rows.append((t, x, y))
+        self.M += (1.0 / denom) * np.outer(self.U0.T @ y_in - self.M @ x_in, x_in)
+        x_own = x_in.copy()
+        y_own = y_in.copy()
+        self._rec_rows.append((t, x_own, y_own))
         if len(self._rec_rows) > self.fit_window:
             self._rec_rows.pop(0)
 
         if self._Uc is None or self._Mc is None:
-            self._c_rows.append((t, x, y))
+            self._c_rows.append((t, x_own, y_own))
             if len(self._c_rows) >= self.fit_window:
                 use = self._c_rows[-self.fit_window :]
                 assert len({rw[0] for rw in use}) == self.fit_window
@@ -212,8 +233,8 @@ class InterruptibleRangefinderV2:
                 self._chl_ev = []
         else:
             self._inc_ev.append(err)
-            self._chl_ev.append(float(np.linalg.norm(y - self._Uc @ (self._Mc @ x))))
-            self._Mc += (1.0 / denom) * np.outer(self._Uc.T @ y - self._Mc @ x, x)
+            self._chl_ev.append(float(np.linalg.norm(y_in - self._Uc @ (self._Mc @ x_in))))
+            self._Mc += (1.0 / denom) * np.outer(self._Uc.T @ y_in - self._Mc @ x_in, x_in)
             if len(self._inc_ev) >= self.eval_window:
                 if float(np.mean(self._chl_ev)) < self.replace_margin * float(np.mean(self._inc_ev)):
                     self.U0, self.M = self._Uc, self._Mc
@@ -227,13 +248,19 @@ class InterruptibleRangefinderV2:
 
 
 class VersionedProvisionalMemoryV2:
-    """Versioned provisional store with Hedge blending fed by independent checks."""
+    """Versioned provisional store with monotonic committed-version protection,
+    idempotent resolution, separate feedback-ID deduplication, owned array
+    copies, and Hedge blending fed by independent checks.
+    """
 
     def __init__(self, init_mem: np.ndarray, grid_w: Tuple[float, ...] = (0.00, 0.10, 0.25, 0.50)) -> None:
-        self.mem = np.asarray(init_mem, dtype=np.float64).copy()
+        self.mem = np.array(init_mem, dtype=np.float64, copy=True)
         self.grid_w = np.asarray(grid_w, dtype=np.float64)
         self.log_w = np.zeros(len(grid_w), dtype=np.float64)
         self.prov: Dict[int, Tuple[int, np.ndarray]] = {}
+        self.max_committed_vid: Dict[int, int] = {}
+        self.seen_feedback_ids: set[Tuple[int, int]] = set()
+        self.seen_commit_ids: set[Tuple[int, int]] = set()
         self.unresolved_versions = 0
         self.updates = 0
 
@@ -252,8 +279,15 @@ class VersionedProvisionalMemoryV2:
         w = self.current_weight()
         return (1.0 - w) * m_vec + w * p_vec, cands
 
-    def stage(self, fid: int, vid: int, prop: np.ndarray) -> None:
-        self.prov[fid] = (vid, np.asarray(prop, dtype=np.float64))
+    def stage(self, fid: int, vid: int, prop: np.ndarray) -> bool:
+        """Stage a copy of `prop` if `vid` is strictly newer than committed & staged."""
+        last_c = self.max_committed_vid.get(fid, -1)
+        cur_s = self.prov[fid][0] if fid in self.prov else -1
+        if vid <= last_c or vid <= cur_s:
+            self.unresolved_versions += 1
+            return False
+        self.prov[fid] = (vid, np.array(prop, dtype=np.float64, copy=True))
+        return True
 
     def resolve_versioned(
         self,
@@ -265,32 +299,47 @@ class VersionedProvisionalMemoryV2:
         indep_target: Optional[np.ndarray] = None,
         commit_write: bool = True,
     ) -> bool:
-        cur_v = self.prov[fid][0] if fid in self.prov else None
-        if cur_v is not None and cur_v > vid:
-            self.unresolved_versions += 1
-            return False
-        if saved_cands is not None and indep_target is not None:
-            losses = np.sum((saved_cands - indep_target[None, :]) ** 2, axis=1)
+        key = (fid, vid)
+        last_c = self.max_committed_vid.get(fid, -1)
+        cur_s = self.prov[fid][0] if fid in self.prov else -1
+        if commit_write:
+            if vid <= last_c or key in self.seen_commit_ids or (cur_s > vid):
+                self.unresolved_versions += 1
+                return False
+            self.seen_commit_ids.add(key)
+        else:
+            if key in self.seen_feedback_ids:
+                self.unresolved_versions += 1
+                return False
+
+        if saved_cands is not None and indep_target is not None and key not in self.seen_feedback_ids:
+            losses = np.sum((saved_cands - np.asarray(indep_target, dtype=np.float64)[None, :]) ** 2, axis=1)
             self.log_w = 0.92 * self.log_w - 2.0 * losses
             self.log_w -= np.max(self.log_w)
+            self.seen_feedback_ids.add(key)
             self.updates += 1
+
         if commit_write:
             if accepted:
-                self.mem[fid] = 0.7 * self.mem[fid] + 0.3 * prop
-            self.prov.pop(fid, None)
+                self.mem[fid] = 0.7 * self.mem[fid] + 0.3 * np.asarray(prop, dtype=np.float64)
+            self.max_committed_vid[fid] = max(last_c, vid)
+            if cur_s == vid:
+                self.prov.pop(fid, None)
         return True
 
 
 class ImmutableIndexStoreV2:
-    """Thread-safe atomic snapshot publisher for zero-torn-read retrieval."""
+    """Thread-safe atomic snapshot publisher for zero-torn-read retrieval.
+    Copies all owned arrays and captures calibration constants per version.
+    """
 
     def __init__(self, migrator: RollingIndexMigrator, Y_init: np.ndarray, X_mig: np.ndarray, mask_init: np.ndarray) -> None:
         self._lock = threading.Lock()
-        self._migrator = migrator
-        self._X_mig = X_mig
+        self._X_mig = np.array(X_mig, dtype=np.float32, copy=True)
+        self._cal = (float(migrator.mu_nat), float(migrator.sd_nat), float(migrator.mu_mig), float(migrator.sd_mig))
         self._version = 0
-        self._Y = Y_init.copy()
-        self._mask = mask_init.copy()
+        self._Y = np.array(Y_init, dtype=np.float32, copy=True)
+        self._mask = np.array(mask_init, dtype=bool, copy=True)
 
     def publish_batch(self, indices: np.ndarray, new_vecs: np.ndarray) -> int:
         with self._lock:
@@ -308,5 +357,14 @@ class ImmutableIndexStoreV2:
             ver = self._version
             Y_s = self._Y
             M_s = self._mask
-        sims = self._migrator.score_mixed(Y_q, Y_s, self._X_mig, M_s, calibrated=calibrated)
-        return ver, sims
+            X_s = self._X_mig
+            mu_n, sd_n, mu_m, sd_m = self._cal
+        sn = Y_q @ Y_s.T
+        sm = Y_q @ X_s.T
+        if not calibrated or (not np.any(M_s)) or np.all(M_s):
+            return ver, np.where(M_s[None, :], sm, sn)
+        is_n = ~M_s
+        out = np.empty_like(sn)
+        out[:, is_n] = (sn[:, is_n] - mu_n) / sd_n
+        out[:, M_s] = (sm[:, M_s] - mu_m) / sd_m
+        return ver, out

@@ -56,30 +56,75 @@ class TestManifoldV2(unittest.TestCase):
         init = _norm_rows(rng.normal(size=(5, 8)).astype(np.float32))
         pm = VersionedProvisionalMemoryV2(init)
         p1 = init[0] + 0.5
-        pm.stage(0, 1, p1)
+        self.assertTrue(pm.stage(0, 1, p1))
         _, cands = pm.read(0)
         self.assertIsNotNone(cands)
         # Supersede with newer version 2; resolving stale version 1 must be ignored
-        pm.stage(0, 2, init[0] + 0.8)
+        self.assertTrue(pm.stage(0, 2, init[0] + 0.8))
         ok_stale = pm.resolve_versioned(0, 1, True, p1, saved_cands=cands, indep_target=p1)
         self.assertFalse(ok_stale)
-        self.assertEqual(pm.unresolved_versions, 1)
         ok_fresh = pm.resolve_versioned(0, 2, True, init[0] + 0.8, saved_cands=cands, indep_target=init[0] + 0.8)
         self.assertTrue(ok_fresh)
         self.assertEqual(pm.updates, 1)
 
+    def test_post_commit_stale_retry_and_mutation_isolation(self) -> None:
+        # Exact bbf4cb6 repro: scalar memory 0 -> stage v2 (+1), commit -> 0.30;
+        # stale v1 (-1) and retry v1 (-1) MUST be rejected, leaving 0.30!
+        pm = VersionedProvisionalMemoryV2(np.array([[0.0]], dtype=np.float64))
+        p2 = np.array([1.0], dtype=np.float64)
+        self.assertTrue(pm.stage(0, 2, p2))
+        p2[0] = 999.0  # mutate caller buffer after stage
+        pred_after_mut, _ = pm.read(0)
+        self.assertAlmostEqual(float(pred_after_mut[0]), pm.current_weight() * 1.0, places=12)
+
+        self.assertTrue(pm.resolve_versioned(0, 2, True, np.array([1.0])))
+        self.assertAlmostEqual(float(pm.mem[0, 0]), 0.30, places=12)
+        # Stale stage and stale/duplicate resolve must all fail
+        self.assertFalse(pm.stage(0, 1, np.array([-1.0])))
+        self.assertFalse(pm.resolve_versioned(0, 1, True, np.array([-1.0])))
+        self.assertFalse(pm.resolve_versioned(0, 1, True, np.array([-1.0])))
+        self.assertFalse(pm.resolve_versioned(0, 2, True, np.array([5.0])))
+        self.assertAlmostEqual(float(pm.mem[0, 0]), 0.30, places=12)
+
+    def test_rangefinder_recycled_buffer_isolation(self) -> None:
+        rng = np.random.default_rng(55)
+        d = 32
+        X = _norm_rows(rng.normal(size=(120, d)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(120, d)).astype(np.float32))
+        rf_fresh = InterruptibleRangefinderV2(d=d, r=8)
+        rf_recyc = InterruptibleRangefinderV2(d=d, r=8)
+        bx = np.empty(d, dtype=np.float32)
+        by = np.empty(d, dtype=np.float32)
+        e_f, e_r = [], []
+        for t in range(len(X)):
+            e_f.append(rf_fresh.step(X[t], Y[t])[1])
+            bx[:] = X[t]; by[:] = Y[t]
+            e_r.append(rf_recyc.step(bx, by)[1])
+        np.testing.assert_allclose(e_f, e_r, rtol=1e-6, atol=1e-6)
+
     def test_whitener_shape_and_snapshot_store(self) -> None:
+        from manifold_v2 import fit_pooled_whitener
         rng = np.random.default_rng(44)
         rep = rng.normal(size=(128, 16))
         W = fit_replicate_whitener(rep, shrinkage=0.03)
+        Wp = fit_pooled_whitener(rep)
         self.assertEqual(W.shape, (16, 16))
+        self.assertEqual(Wp.shape, (16, 16))
+        np.testing.assert_allclose(Wp, Wp.T, atol=1e-5)
+
         X = _norm_rows(rng.normal(size=(60, 16)).astype(np.float32))
         Y = _norm_rows(rng.normal(size=(60, 16)).astype(np.float32))
         mig = RollingIndexMigrator().fit(X, Y, n_probe_q=20)
+        X_mig = mig.project_docs(X)
         mask = np.zeros(60, dtype=bool); mask[:30] = True
-        store = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), mask)
+        store = ImmutableIndexStoreV2(mig, Y, X_mig, mask)
         v0, s0 = store.snapshot_and_score(Y[:4])
-        self.assertEqual(v0, 0)
+        # External mutation of caller's migrator & X_mig must NOT affect store scores!
+        mig.mu_nat = 999.0
+        X_mig[:] = 0.0
+        v0b, s0b = store.snapshot_and_score(Y[:4])
+        self.assertEqual(v0, v0b)
+        np.testing.assert_allclose(s0, s0b, atol=1e-7)
         v1 = store.publish_batch(np.array([0, 1]), Y[:2])
         self.assertEqual(v1, 1)
         v_after, s1 = store.snapshot_and_score(Y[:4])
