@@ -1,0 +1,184 @@
+{
+  "protocol": "research_round46_v1",
+  "commit": "9adfd169ec6a85e4daa5d6834e148dafa0edfdf9",
+  "script_sha256": "18e9316caf2a62bfa9863389e87239d24683c9716854fab8e5a1599f84ce2d3d",
+  "Q1_Q2_Q3_matched_control_selective_react": {
+    "horizons": {
+      "dt=8": {
+        "exp_probe": 0.06863531532386939,
+        "ctrl_probe": 0.6011242032051086,
+        "act_q0": 0.1727753852804502,
+        "sel_q0": 0.14806833739082018,
+        "act_q1": 0.11902433087428411,
+        "sel_q1": 0.10919697744150957,
+        "exp_minus_matched_ctrl_probe": {
+          "mean_diff": -0.5324888878812393,
+          "ci95_lo": -0.6344564304066201,
+          "ci95_hi": -0.44551473442465067
+        },
+        "sel_minus_act_q0": {
+          "mean_diff": -0.02470704788963,
+          "ci95_lo": -0.03376385726034641,
+          "ci95_hi": -0.01688627914215128
+        },
+        "sel_minus_act_q1": {
+          "mean_diff": -0.009827353432774544,
+          "ci95_lo": -0.011432070229202508,
+          "ci95_hi": -0.0083188860801359
+        }
+      },
+      "dt=64": {
+        "exp_probe": 0.10716152663032213,
+        "ctrl_probe": 0.6091328571240108,
+        "act_q0": 0.6180165688196818,
+        "sel_q0": 0.40757055977980294,
+        "act_q1": 0.15066456149021784,
+        "sel_q1": 0.23341670036315917,
+        "exp_minus_matched_ctrl_probe": {
+          "mean_diff": -0.5019713304936886,
+          "ci95_lo": -0.5949771682328234,
+          "ci95_hi": -0.4230903510718296
+        },
+        "sel_minus_act_q0": {
+          "mean_diff": -0.21044600903987884,
+          "ci95_lo": -0.26153322791059813,
+          "ci95_hi": -0.16352097775787114
+        },
+        "sel_minus_act_q1": {
+          "mean_diff": 0.08275213887294133,
+          "ci95_lo": 0.06512334017083048,
+          "ci95_hi": 0.10068478493019938
+        }
+      },
+      "dt=256": {
+        "exp_probe": 0.1988339086373647,
+        "ctrl_probe": 0.6027546495199203,
+        "act_q0": 0.8721407800912857,
+        "sel_q0": 0.5903855999310811,
+        "act_q1": 0.11264071750144164,
+        "sel_q1": 0.2825772335131963,
+        "exp_minus_matched_ctrl_probe": {
+          "mean_diff": -0.40392074088255564,
+          "ci95_lo": -0.46201989183823267,
+          "ci95_hi": -0.3536783805737893
+        },
+        "sel_minus_act_q0": {
+          "mean_diff": -0.28175518016020457,
+          "ci95_lo": -0.32749032045404114,
+          "ci95_hi": -0.2385341654966275
+        },
+        "sel_minus_act_q1": {
+          "mean_diff": 0.16993651601175466,
+          "ci95_lo": 0.1481014806125313,
+          "ci95_hi": 0.19309588886486986
+        }
+      },
+      "dt=640": {
+        "exp_probe": 0.31375864148139954,
+        "ctrl_probe": 0.6169381151596706,
+        "act_q0": 0.984077779452006,
+        "sel_q0": 0.7228640725215276,
+        "act_q1": 0.10040509092311065,
+        "sel_q1": 0.29318964183330537,
+        "exp_minus_matched_ctrl_probe": {
+          "mean_diff": -0.30317947367827097,
+          "ci95_lo": -0.35472889373699823,
+          "ci95_hi": -0.26167580419530473
+        },
+        "sel_minus_act_q0": {
+          "mean_diff": -0.2612137069304784,
+          "ci95_lo": -0.3046761718640725,
+          "ci95_hi": -0.219590058028698
+        },
+        "sel_minus_act_q1": {
+          "mean_diff": 0.19278455091019472,
+          "ci95_lo": 0.1694215427804738,
+          "ci95_hi": 0.21697053764015437
+        }
+      }
+    }
+  },
+  "Q4_false_contradictions": {
+    "r45_persistent_contradicted_n": 22,
+    "negation_marker_rate_false_con": 0.3181818181818182,
+    "negation_marker_rate_others": 0.2192513368983957,
+    "three_offset_counts": {
+      "offset_500": {
+        "supported": 0,
+        "contradicted": 22,
+        "neutral": 187
+      },
+      "offset_1000": {
+        "supported": 0,
+        "contradicted": 33,
+        "neutral": 176
+      },
+      "offset_1500": {
+        "supported": 0,
+        "contradicted": 23,
+        "neutral": 186
+      }
+    },
+    "sample_false_con_claims": [
+      "All hematopoietic stem cells segregate their chromosomes randomly.",
+      "Breast cancer development is determined exclusively by genetic factors.",
+      "Cell autonomous sex determination in somatic cells does not occur in Galliformes.",
+      "Cell autonomous sex determination in somatic cells occurs in Passeriformes.",
+      "Cytochrome c is released from the mitochondrial intermembrane space to cytosol during apoptosis.",
+      "Headaches are not correlated with cognitive impairment.",
+      "LDL cholesterol has no involvement in the development of cardiovascular disease.",
+      "Macrolides have no protective effect against myocardial infarction."
+    ]
+  },
+  "Q5_ckpt_10seeds_max_seg": {
+    "H": 16384,
+    "n_seeds": 10,
+    "rows": [
+      {
+        "K": 4,
+        "fixed_med_max_seg": 4.601766853365893e-12,
+        "adaptive_med_max_seg": 6.13561907249578e-12,
+        "fixed_med_z0": 6.015448947859894e-14,
+        "adaptive_med_z0": 7.381040350130249e-14,
+        "adaptive_wins_max_seg_of_10": 2
+      },
+      {
+        "K": 8,
+        "fixed_med_max_seg": 2.5327390679569346e-12,
+        "adaptive_med_max_seg": 3.025984256046074e-12,
+        "fixed_med_z0": 4.131651014811606e-14,
+        "adaptive_med_z0": 8.093721882639558e-14,
+        "adaptive_wins_max_seg_of_10": 4
+      },
+      {
+        "K": 16,
+        "fixed_med_max_seg": 7.962447057431383e-13,
+        "adaptive_med_max_seg": 1.2609262576472258e-12,
+        "fixed_med_z0": 1.0390090635193391e-14,
+        "adaptive_med_z0": 1.6380754558477598e-14,
+        "adaptive_wins_max_seg_of_10": 5
+      }
+    ]
+  },
+  "Q6_long_nonstationary_stream": {
+    "T": 2400,
+    "n_seeds": 60,
+    "summary": {
+      "fixed_0.85": 0.9855796129381883,
+      "v3_delay3": 0.9871422709284268,
+      "v3_delay4": 0.9884594402155252,
+      "v4_hyst_fixed": 0.9883728346011423
+    },
+    "delay4_minus_fixed": {
+      "mean_diff": 0.0028798272773371083,
+      "ci95_lo": 0.00255964047237502,
+      "ci95_hi": 0.003185035673232101
+    },
+    "delay4_minus_v4": {
+      "mean_diff": 8.660561438306366e-05,
+      "ci95_lo": 3.3184054220547166e-05,
+      "ci95_hi": 0.00014758756839403976
+    }
+  },
+  "elapsed_seconds": 228.85011761900023
+}
