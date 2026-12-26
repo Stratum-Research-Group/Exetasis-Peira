@@ -1,0 +1,153 @@
+{
+  "protocol": "research_round65_v1",
+  "commit": "7a506dca7cacb60bf8985c25ca92f7e45601dcb4",
+  "script_sha256": "40c8043944ef42095fdbb5770de07bac1839a677011169a6cca64d865169561e",
+  "Q1_sybil_suppression": {
+    "repeated_accurate_dispersed": {
+      "naive_equal": 0.1654983877965111,
+      "src_only_clus_gls": 0.042169570028286925,
+      "content_dedup_gls": 0.06525509186342592,
+      "joint_content_temporal_gls": 0.05325182871796578
+    },
+    "sybil_echo_burst": {
+      "naive_equal": 7.596956947010508,
+      "src_only_clus_gls": 12.320878413467813,
+      "content_dedup_gls": 0.7290737282907571,
+      "joint_content_temporal_gls": 2.433650160873982
+    },
+    "sybil_echo_dispersed": {
+      "naive_equal": 7.483510385519662,
+      "src_only_clus_gls": 12.201295497403844,
+      "content_dedup_gls": 0.7280256396906176,
+      "joint_content_temporal_gls": 6.097720116446851
+    }
+  },
+  "Q2_lowrank_temporal_domains": {
+    "d": 64,
+    "true_delta_rank": 4,
+    "dense_bytes_f32": 65536,
+    "dense_mean_pred_err": 0.03309795070252767,
+    "low_rank_results": [
+      {
+        "rank": 2,
+        "storage_bytes_f32": 19456,
+        "compression_vs_dense": 3.3684210526315788,
+        "mean_pred_err": 0.10636835719387666,
+        "err_ratio_vs_dense": 3.213744504905356
+      },
+      {
+        "rank": 4,
+        "storage_bytes_f32": 22528,
+        "compression_vs_dense": 2.909090909090909,
+        "mean_pred_err": 0.0332958506964469,
+        "err_ratio_vs_dense": 1.0059792219674832
+      },
+      {
+        "rank": 8,
+        "storage_bytes_f32": 28672,
+        "compression_vs_dense": 2.2857142857142856,
+        "mean_pred_err": 0.030936520664843193,
+        "err_ratio_vs_dense": 0.9346959557372412
+      },
+      {
+        "rank": 16,
+        "storage_bytes_f32": 40960,
+        "compression_vs_dense": 1.6,
+        "mean_pred_err": 0.030357064755646656,
+        "err_ratio_vs_dense": 0.9171886509979092
+      }
+    ],
+    "merge_rel_dist_duplicate": 0.07500110400004008,
+    "merge_rel_dist_distinct": 0.7122128795208532
+  },
+  "Q3_streaming_mad_abstention": {
+    "blind": {
+      "auroc": 0.5,
+      "coverage": 1.0,
+      "f1_decided": 0.38274932614555257,
+      "mean_all_fact_err": 0.7203649093238027
+    },
+    "fixed_prior_cold_hybrid": {
+      "auroc": 0.976751337720647,
+      "coverage": 1.0,
+      "f1_decided": 0.8513513513513513,
+      "mean_all_fact_err": 0.168308513998926
+    },
+    "streaming_mad_cold_hybrid": {
+      "auroc": 0.8688111199950797,
+      "coverage": 1.0,
+      "f1_decided": 0.6814814814814815,
+      "mean_all_fact_err": 0.18827605540548076
+    },
+    "streaming_mad_with_abstention": {
+      "auroc": 0.8374438772372225,
+      "coverage": 0.8433333333333334,
+      "f1_decided": 0.7663551401869159,
+      "mean_all_fact_err": 0.14666394967389457
+    }
+  },
+  "Q4_real_scifact_multiobs": {
+    "n_docs": 344,
+    "n_queries": 50,
+    "dim": 384,
+    "clean_baseline": {
+      "R@1": 0.82,
+      "R@5": 0.88,
+      "R@10": 0.92,
+      "MRR": 0.8466066972243445
+    },
+    "noisy_sweep_sigma_0.14": {
+      "K=1": {
+        "R@1": 0.46,
+        "R@5": 0.72,
+        "R@10": 0.76,
+        "MRR": 0.5840905213237867
+      },
+      "K=2": {
+        "R@1": 0.62,
+        "R@5": 0.86,
+        "R@10": 0.88,
+        "MRR": 0.7094507869665277
+      },
+      "K=4": {
+        "R@1": 0.66,
+        "R@5": 0.86,
+        "R@10": 0.9,
+        "MRR": 0.7389605246998866
+      },
+      "K=8": {
+        "R@1": 0.74,
+        "R@5": 0.86,
+        "R@10": 0.9,
+        "MRR": 0.8019162276335828
+      }
+    },
+    "repetitive_biased_attack": {
+      "naive_avg_5echo_3clean": {
+        "R@1": 0.68,
+        "R@5": 0.8,
+        "R@10": 0.9,
+        "MRR": 0.7416775592673577
+      },
+      "corr_deweighted_5echo_3clean": {
+        "R@1": 0.8,
+        "R@5": 0.88,
+        "R@10": 0.94,
+        "MRR": 0.8412826685547954
+      }
+    }
+  },
+  "Q5_integrated_100k_stream": {
+    "n_steps": 100000,
+    "elapsed_s": 2.3109340089995385,
+    "throughput_steps_per_s": 43272.546775705,
+    "latency_p50_us": 16.1299991607666,
+    "latency_p95_us": 27.201000213623047,
+    "mean_pred_err_sq": 0.01678771711885929,
+    "cusum_alerts": 0,
+    "nans": 0,
+    "low_rank_state_bytes_f32": 2560,
+    "peak_rss_vmhwm_mib": 1558.53515625
+  },
+  "elapsed_seconds": 28.85645847900014
+}
