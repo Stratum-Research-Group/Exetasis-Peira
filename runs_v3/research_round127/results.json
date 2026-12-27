@@ -1,0 +1,91 @@
+{
+  "protocol": "research_round127_review_31fbbe3",
+  "commit": "833d58afe2c0668d3cbdb2ee0b2c597df166195c",
+  "script_sha256": "fdcdc2c193283ff714c5886b84f24dac569c567f2da41f4af1d51415e5b28503",
+  "item_1_concurrent_checkpoints_30_runs": {
+    "runs": 30,
+    "writes_per_run": 24,
+    "write_errors": 0,
+    "reader_errors": 0,
+    "total_reads": 800,
+    "min_distinct_generations": 15,
+    "max_reader_stall_ms": 3.0570340022677556,
+    "error_samples": [],
+    "ok": true
+  },
+  "item_2_endpoint_state_binding": {
+    "cases": {
+      "a=0.00": {
+        "clean": "reject",
+        "reused": "reject",
+        "match": true
+      },
+      "a=0.05": {
+        "clean": "reject",
+        "reused": "reject",
+        "match": true
+      },
+      "a=0.10": {
+        "clean": "reject",
+        "reused": "reject",
+        "match": true
+      },
+      "a=0.20": {
+        "clean": "reject",
+        "reused": "reject",
+        "match": true
+      },
+      "a=0.80": {
+        "clean": "accept",
+        "reused": "accept",
+        "match": true
+      }
+    },
+    "legitimate_resume": "accept",
+    "state_hash_present": true,
+    "ok": true
+  },
+  "item_6_contiguous_packed_routing": {
+    "r=0.50": {
+      "n_tiles": 32,
+      "agree": 64,
+      "n_queries": 64,
+      "tile_skip": 0.8251953125,
+      "row_skip": 0.7763404846191406,
+      "pack_ms": 15.71190101094544,
+      "packed_online_ms": 3.4303839929634705,
+      "blas_ms": 2.577373990789056
+    },
+    "r=0.70": {
+      "n_tiles": 30,
+      "agree": 64,
+      "n_queries": 64,
+      "tile_skip": 0.6776041666666667,
+      "row_skip": 0.5235061645507812,
+      "pack_ms": 11.585100000957027,
+      "packed_online_ms": 7.173514997703023,
+      "blas_ms": 2.2951749997446314
+    },
+    "r=0.74": {
+      "n_tiles": 31,
+      "agree": 64,
+      "n_queries": 64,
+      "tile_skip": 0.6370967741935484,
+      "row_skip": 0.6145477294921875,
+      "pack_ms": 12.007983008516021,
+      "packed_online_ms": 6.597984989639372,
+      "blas_ms": 2.4807730078464374
+    },
+    "r=0.80": {
+      "n_tiles": 32,
+      "agree": 64,
+      "n_queries": 64,
+      "tile_skip": 0.365234375,
+      "row_skip": 0.26799774169921875,
+      "pack_ms": 13.132412001141347,
+      "packed_online_ms": 10.001829999964684,
+      "blas_ms": 2.2906570084160194
+    }
+  },
+  "elapsed_seconds": 1.0176801070047077
+}

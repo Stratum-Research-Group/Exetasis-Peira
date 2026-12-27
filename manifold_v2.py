@@ -946,8 +946,33 @@ def verify_probe_only_interval_bound(
     if float(np.linalg.norm(x_v - Vk0.T @ x_basis)) / x_norm > max_unobserved_frac:
         return _early_defer()
 
+    def _state_binding_hash() -> str:
+        h = hashlib.sha256()
+        h.update(b"verify_probe_only_interval_bound:r127.v1\0")
+        for arr in (x_v, m_v, d_v, Xp, Yp):
+            c = np.ascontiguousarray(arr, dtype=np.float64)
+            h.update(np.asarray(c.shape, dtype=np.int64).tobytes())
+            h.update(c.tobytes())
+        b_arr = np.ascontiguousarray(bids)
+        h.update(np.asarray(b_arr.shape, dtype=np.int64).tobytes())
+        h.update(str(b_arr.dtype).encode("utf-8"))
+        h.update(b_arr.tobytes())
+        meta = {
+            "alpha": float(alpha),
+            "rho_lo": rho_lo_f,
+            "rho_hi": rho_hi_f,
+            "rcond": float(rcond),
+            "max_unobserved_frac": float(max_unobserved_frac),
+            "slack": float(slack),
+            "tight_bound": bool(tight_bound),
+            "two_sided_bound": bool(two_sided_bound),
+        }
+        h.update(json.dumps(meta, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+        return h.hexdigest()
+
+    state_hash = _state_binding_hash()
     crit = _t_crit_alpha(nu, alpha)
-    if state is None:
+    if state is None or state.get("state_hash") != state_hash:
         cache: Dict[float, Tuple[bool, float, float, float, float, np.ndarray, np.ndarray]] = {}
         pending: List[Tuple[float, float]] = [(rho_lo_f, rho_hi_f)]
         worst_rho = rho_lo_f
@@ -972,6 +997,7 @@ def verify_probe_only_interval_bound(
 
     def _pack_state() -> Dict[str, Any]:
         return {
+            "state_hash": state_hash,
             "cache": {
                 repr(float(k)): [
                     bool(v[0]), float(v[1]), float(v[2]), float(v[3]), float(v[4]),
@@ -1877,7 +1903,15 @@ class ImmutableIndexStoreV2:
                     )
                     f.flush()
                     os.fsync(f.fileno())
-                os.replace(tmp, dest)
+                for attempt in range(10):
+                    try:
+                        os.replace(tmp, dest)
+                        break
+                    except PermissionError:
+                        if attempt == 9:
+                            raise
+                        import time as _time
+                        _time.sleep(0.005 * (attempt + 1))
             except Exception:
                 try:
                     tmp.unlink(missing_ok=True)
@@ -1890,20 +1924,31 @@ class ImmutableIndexStoreV2:
 
     @classmethod
     def load_checkpoint(cls, path: Path | str) -> "ImmutableIndexStoreV2":
-        data = np.load(Path(path), allow_pickle=False)
-        mig = RollingIndexMigrator()
-        cal = data["cal"]
-        mig.mu_nat, mig.sd_nat, mig.mu_mig, mig.sd_mig = float(cal[0]), float(cal[1]), float(cal[2]), float(cal[3])
-        store = cls(mig, data["Y"], data["X_mig"], data["mask"])
-        store._version = int(data["version"][0])
-        if "committed_keys" in data:
-            raw_ck = json.loads(str(data["committed_keys"].item()))
+        dest = Path(path)
+        with _dest_lock(dest), _cross_process_file_lock(dest):
+            with np.load(dest, allow_pickle=False) as data:
+                mig = RollingIndexMigrator()
+                cal = data["cal"]
+                mig.mu_nat, mig.sd_nat, mig.mu_mig, mig.sd_mig = (
+                    float(cal[0]), float(cal[1]), float(cal[2]), float(cal[3])
+                )
+                Y_arr = np.array(data["Y"], copy=True)
+                X_arr = np.array(data["X_mig"], copy=True)
+                M_arr = np.array(data["mask"], copy=True)
+                ver = int(data["version"][0])
+                has_ck = "committed_keys" in data
+                ck_str = str(data["committed_keys"].item()) if has_ck else ""
+                has_dig = "digest" in data
+                dig_str = str(data["digest"].item()) if has_dig else ""
+        store = cls(mig, Y_arr, X_arr, M_arr)
+        store._version = ver
+        if has_ck:
+            raw_ck = json.loads(ck_str)
             store._committed_keys = {str(k): (int(v[0]), str(v[1])) for k, v in raw_ck.items()}
-        if "digest" in data:
-            store._parent_digest = str(data["digest"].item())
+        if has_dig:
+            store._parent_digest = dig_str
         else:
-            disk_ck = str(data["committed_keys"].item()) if "committed_keys" in data else ""
             store._parent_digest = cls._snapshot_digest(
-                store._version, data["Y"], data["mask"], data["X_mig"], cal, disk_ck
+                store._version, Y_arr, M_arr, X_arr, cal, ck_str
             )
         return store

@@ -1064,6 +1064,71 @@ class TestManifoldV2(unittest.TestCase):
         )
         self.assertEqual(dp, "accept")
 
+    def test_interval_bound_rejects_mismatched_cached_state(self) -> None:
+        # Exact 31fbbe3 round126_endpoint.py reproducer: reusing saved endpoint
+        # state after changing underlying evidence MUST discard stale state and
+        # match clean verification (never accept when clean rejects).
+        ids = np.repeat(np.arange(9), [128] + [1] * 8)
+        X = np.ones((len(ids), 1), dtype=np.float64)
+        y = np.full_like(X, 0.8)
+
+        def _v(Y_in, st=None, cap=1000):
+            return verify_probe_only_interval_bound(
+                np.ones(1), np.zeros(1), np.array([0.3]), X, Y_in, ids,
+                alpha=0.025, max_evals=cap, two_sided_bound=True, state=st, return_state=True,
+            )
+
+        old = _v(y, cap=1)
+        self.assertEqual(old[0], "defer")
+        self.assertIsNotNone(old[-1])
+        self.assertIn("state_hash", old[-1])
+        for a in (0.0, 0.05, 0.1, 0.2, 0.8):
+            new = y.copy()
+            new[ids == 0] = a
+            clean = _v(new)
+            reused = _v(new, old[-1])
+            self.assertEqual(reused[0], clean[0], msg=f"a={a}: reused={reused[:4]} clean={clean[:4]}")
+        # Legitimate cap-1 resume on unchanged evidence still reuses cache and accepts
+        resumed = _v(y, old[-1], cap=1000)
+        self.assertEqual(resumed[0], "accept")
+
+    def test_load_checkpoint_concurrent_with_save_zero_errors(self) -> None:
+        import tempfile
+        import threading
+        from pathlib import Path
+
+        mig = RollingIndexMigrator()
+        mig.mu_nat, mig.sd_nat, mig.mu_mig, mig.sd_mig = 0.0, 1.0, 0.0, 1.0
+        z = np.zeros((16, 4), dtype=np.float32)
+        q = np.eye(4, dtype=np.float32)
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / "idx.npz"
+            store = ImmutableIndexStoreV2(mig, z, z.copy(), np.zeros(16, dtype=bool))
+            store.save_checkpoint(ckpt)
+            stop = threading.Event()
+            errs: list[str] = []
+            reads = [0]
+
+            def _reader():
+                while not stop.is_set():
+                    try:
+                        s = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+                        ver, _ = s.snapshot_and_score(q, calibrated=False)
+                        assert 0 <= ver <= 16
+                        reads[0] += 1
+                    except Exception as ex:
+                        errs.append(f"{type(ex).__name__}: {ex}")
+
+            rt = threading.Thread(target=_reader, daemon=True)
+            rt.start()
+            for i in range(16):
+                store.publish_batch(np.array([i]), np.full((1, 4), 0.3, dtype=np.float32))
+                store.save_checkpoint(ckpt)
+            stop.set()
+            rt.join(timeout=5)
+            self.assertEqual(errs, [])
+            self.assertGreater(reads[0], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
