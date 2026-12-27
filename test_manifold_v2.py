@@ -1028,6 +1028,42 @@ class TestManifoldV2(unittest.TestCase):
             )
             self.assertEqual(dc, "reject")
 
+    def test_interval_bound_shortened_queue_reconstructs_full_coverage(self) -> None:
+        # Exact 70ec04d reproducer: shortening saved pending queue to [0, 1/64]
+        # or [0, 0] MUST still reject by reconstructing [rho_lo, rho_hi].
+        ids = np.repeat(np.arange(9), [128] + [1] * 8)
+        X = np.ones((len(ids), 1), dtype=np.float64)
+        Y = np.zeros((len(ids), 4), dtype=np.float64)
+        Y[ids == 0, 0] = 0.8
+        d1, _, _, _, st = verify_probe_only_interval_bound(
+            np.array([1.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+            X, Y, ids, alpha=0.025, max_evals=1, two_sided_bound=True, return_state=True,
+        )
+        self.assertEqual(d1, "defer")
+        self.assertIsNotNone(st)
+        for bad_pending in ([[0.0, 0.015625]], [[0.0, 0.0]]):
+            tampered = dict(st)
+            tampered["pending"] = bad_pending
+            dec, _, _, _, _ = verify_probe_only_interval_bound(
+                np.array([1.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+                X, Y, ids, alpha=0.025, max_evals=1000, two_sided_bound=True,
+                state=tampered, return_state=True,
+            )
+            self.assertEqual(dec, "reject")
+        # Positive control (all 0.8) MUST still accept
+        Yp = np.zeros_like(Y)
+        Yp[:, 0] = 0.8
+        _, _, _, _, stp = verify_probe_only_interval_bound(
+            np.array([1.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+            X, Yp, ids, alpha=0.025, max_evals=1, two_sided_bound=True, return_state=True,
+        )
+        dp, _, _, _, _ = verify_probe_only_interval_bound(
+            np.array([1.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+            X, Yp, ids, alpha=0.025, max_evals=1000, two_sided_bound=True,
+            state=stp, return_state=True,
+        )
+        self.assertEqual(dp, "accept")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -963,6 +963,9 @@ def verify_probe_only_interval_bound(
         pending = [(float(a), float(b)) for a, b in state["pending"]]
         if not pending:
             return _early_defer()
+        # Reconstruct full coverage from original root interval [rho_lo_f, rho_hi_f]
+        # while reusing valid cached endpoint evaluations (70ec04d).
+        pending = [(rho_lo_f, rho_hi_f)]
         worst_rho = float(state.get("worst_rho", rho_lo_f))
         wb_raw = state.get("worst_bound")
         worst_bound = math.inf if wb_raw is None else float(wb_raw)

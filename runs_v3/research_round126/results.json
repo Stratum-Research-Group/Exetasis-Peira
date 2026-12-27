@@ -1,0 +1,89 @@
+{
+  "protocol": "research_round126_review_70ec04d",
+  "commit": "ee4d1f001346907d52a3ae85b52fa2b8f1a2c8ab",
+  "script_sha256": "2b358ac76df0820b165226f8a3799f88231ad93ebd000ac2f616c9576518784d",
+  "items_1_2_queue_integrity": {
+    "intact": {
+      "decision": "reject",
+      "version": 0,
+      "value": 0.0,
+      "ok": true
+    },
+    "empty": {
+      "decision": "defer",
+      "version": 0,
+      "value": 0.0,
+      "ok": true
+    },
+    "partial": {
+      "decision": "reject",
+      "version": 0,
+      "value": 0.0,
+      "ok": true
+    },
+    "wrong": {
+      "decision": "reject",
+      "version": 0,
+      "value": 0.0,
+      "ok": true
+    },
+    "positive": {
+      "decision": "accept",
+      "version": 1,
+      "value": 0.30000001192092896,
+      "ok": true
+    },
+    "sample_345": {
+      "cap_32": {
+        "decision": "accept",
+        "chunks": 11,
+        "unique_evals": 325,
+        "ok": true
+      },
+      "cap_64": {
+        "decision": "accept",
+        "chunks": 6,
+        "unique_evals": 325,
+        "ok": true
+      }
+    }
+  },
+  "item_3_fault_matrix_reverify": {
+    "before_memory": {
+      "ok": true
+    },
+    "after_memory": {
+      "ok": true
+    },
+    "foreign": {
+      "ok": true
+    },
+    "cache_gap": {
+      "ok": true
+    },
+    "missing_direction": {
+      "ok": true
+    },
+    "covered_control": {
+      "ok": true
+    }
+  },
+  "item_4_10k_null_sessions": {
+    "n_sessions": 10000,
+    "steps": 10,
+    "false_sessions": 209,
+    "fwer": 0.0209,
+    "one_sided_95_upper": 0.023385792188405176,
+    "defers": 5,
+    "within_budget": true
+  },
+  "item_5_adaptive_16_to_32": {
+    "total_queries": 750,
+    "top16_agree": 750,
+    "top32_agree": 750,
+    "adapt_16_32_agree": 750,
+    "expanded_to_32": 608,
+    "mean_candidates": 28.970666666666666
+  },
+  "elapsed_seconds": 13.593490920000477
+}
