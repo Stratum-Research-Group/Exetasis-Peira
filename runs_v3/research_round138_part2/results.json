@@ -1,0 +1,79 @@
+{
+  "protocol": "research_round138_part2_review_45621dd",
+  "commit": "b8b66501d5ede5d8525203d8618b335052043aff",
+  "script_sha256": "a075c3effd420a99049d8d59dfd0f41bdef7c2b5bc853c4460c3771b78cab5e5",
+  "worker_sha256": "acc2c0d775eba722ac438c5a9ace495953530db91e40de2cc81ef72b3830de5b",
+  "item_3_10k_real_process_exits": {
+    "sessions": 10000,
+    "exits_injected": 2500,
+    "exits_code_73": 2500,
+    "cut_counts": {
+      "after_stage_saved": 625,
+      "after_mem_replace": 625,
+      "after_idx_save": 625,
+      "after_journal": 625
+    },
+    "total_records": 12567,
+    "strict_improvements": 10000,
+    "breakeven": 66,
+    "strict_harm": 1,
+    "defers": 1379,
+    "non_imp_sessions": 67,
+    "non_imp_u95": 0.00818171802987453,
+    "state_mismatches": 0,
+    "sql_mismatches": 0,
+    "recon_mismatches": 0,
+    "ok": true
+  },
+  "item_6_factorial_2x2_btrfs": {
+    "sigma": 0.04,
+    "k_learn": 1000,
+    "n_queries": 250,
+    "n_reps": 10,
+    "summary": {
+      "rand_normal": {
+        "calls": 3995,
+        "pages": 4956,
+        "read_bytes_mean": 19083264.0,
+        "read_bytes_std": 0.0,
+        "p95_ms_mean": 5.498467590659855,
+        "p95_ms_std": 5.963787876378894
+      },
+      "rand_random": {
+        "calls": 3995,
+        "pages": 4956,
+        "read_bytes_mean": 18739200.0,
+        "read_bytes_std": 0.0,
+        "p95_ms_mean": 4.433182286011285,
+        "p95_ms_std": 1.6832735017215459
+      },
+      "learn_normal": {
+        "calls": 2213,
+        "pages": 4286,
+        "read_bytes_mean": 54345728.0,
+        "read_bytes_std": 0.0,
+        "p95_ms_mean": 2.033394999525625,
+        "p95_ms_std": 1.020344959119183
+      },
+      "learn_random": {
+        "calls": 2213,
+        "pages": 4286,
+        "read_bytes_mean": 16408576.0,
+        "read_bytes_std": 0.0,
+        "p95_ms_mean": 2.2890979306976065,
+        "p95_ms_std": 0.9398215478375127
+      }
+    },
+    "effects_MB": {
+      "layout_main_MB_mean": 16.465920000000004,
+      "layout_main_MB_std": 0.0,
+      "readahead_main_MB_mean": -19.140607999999993,
+      "readahead_main_MB_std": 3.744889033148481e-15,
+      "interaction_MB_mean": -37.59308799999999,
+      "interaction_MB_std": 7.489778066296963e-15
+    },
+    "agree": "250/250",
+    "ok": true
+  },
+  "elapsed_seconds": 251.39176529399992
+}
