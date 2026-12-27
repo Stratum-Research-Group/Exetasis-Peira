@@ -1,0 +1,79 @@
+{
+  "protocol": "research_round135_review_68a1e8f",
+  "commit": "2eb4dc5dc0e4c357e106037cc468ccc687833dfd",
+  "script_sha256": "a60d3c52a655767d8caf8966ec5101bb44e78eebfb8a909b6101a8bf0fc4adcd",
+  "worker_sha256": "dd6146d6921c846ce415f367b29803bc629b2d05c2e0c70f4d645950131fe963",
+  "item_1_validate_before_mutation": {
+    "cases": {
+      "neg_fact_id": {
+        "raised": true,
+        "spent_before": 0.0,
+        "valid_spent": 0.025,
+        "ok": true
+      },
+      "oob_fact_id": {
+        "raised": true,
+        "spent_before": 0.0,
+        "valid_spent": 0.025,
+        "ok": true
+      },
+      "empty_prop_id": {
+        "raised": true,
+        "spent_before": 0.0,
+        "valid_spent": 0.025,
+        "ok": true
+      },
+      "zero_weight": {
+        "raised": true,
+        "spent_before": 0.0,
+        "valid_spent": 0.025,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_2_quarantine_stranded_intents": {
+    "cases": {
+      "stranded_neg_fid": {
+        "bad_status": "invalid_quarantined",
+        "valid_dec": "accept",
+        "ok": true
+      },
+      "stranded_empty_pid": {
+        "bad_status": "invalid_quarantined",
+        "valid_dec": "accept",
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_3_replay_revalidates_evidence": {
+    "append_allowed": true,
+    "edit_rejected": true,
+    "ok": true
+  },
+  "item_5_shortlist_batch_latency": {
+    "batch_1": {
+      "int4_unpack_batch_ms": 58.760963001986966,
+      "int4_amort_ms": 58.760963001986966,
+      "predecoded_batch_ms": 7.366714999079704,
+      "predecoded_amort_ms": 7.366714999079704,
+      "speedup": 7.976548978659789
+    },
+    "batch_10": {
+      "int4_unpack_batch_ms": 76.53607400425244,
+      "int4_amort_ms": 7.653607400425244,
+      "predecoded_batch_ms": 22.7571014984278,
+      "predecoded_amort_ms": 2.27571014984278,
+      "speedup": 3.3631732059348605
+    },
+    "batch_50": {
+      "int4_unpack_batch_ms": 126.05038799665635,
+      "int4_amort_ms": 2.521007759933127,
+      "predecoded_batch_ms": 69.87361600477016,
+      "predecoded_amort_ms": 1.3974723200954031,
+      "speedup": 1.8039768828916927
+    }
+  },
+  "elapsed_seconds": 4.681855620001443
+}
