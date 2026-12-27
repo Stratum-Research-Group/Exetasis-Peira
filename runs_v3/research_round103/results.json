@@ -1,0 +1,153 @@
+{
+  "protocol": "research_round103_review_288e3f1",
+  "commit": "791e6bd4b1cb73d420664c0b66e1630173d0248f",
+  "script_sha256": "bc81ed078ffed820f869a89ef175f94cf546ed6e48b7dbd394fe4e04eaca9339",
+  "Q1_coverage_check": {
+    "d=16": {
+      "missing_abstained": 100,
+      "estimable_allowed": 100,
+      "trials": 100
+    },
+    "d=32": {
+      "missing_abstained": 100,
+      "estimable_allowed": 100,
+      "trials": 100
+    },
+    "d=64": {
+      "missing_abstained": 100,
+      "estimable_allowed": 100,
+      "trials": 100
+    },
+    "d=128": {
+      "missing_abstained": 100,
+      "estimable_allowed": 100,
+      "trials": 100
+    }
+  },
+  "Q2_directional_uncertainty": {
+    "isotropic": {
+      "unconditional": {
+        "harmful": 1050,
+        "useful": 5350,
+        "damage_sum": 0.1687596774331807,
+        "skipped_useful": 0
+      },
+      "scalar_1645": {
+        "harmful": 29,
+        "useful": 4285,
+        "damage_sum": 0.005330719275300624,
+        "skipped_useful": 508
+      },
+      "scalar_1746": {
+        "harmful": 19,
+        "useful": 4270,
+        "damage_sum": 0.0035772843818922743,
+        "skipped_useful": 517
+      },
+      "directional_1746": {
+        "harmful": 30,
+        "useful": 4268,
+        "damage_sum": 0.005826634201136525,
+        "skipped_useful": 527
+      }
+    },
+    "aniso_axis_80pct": {
+      "unconditional": {
+        "harmful": 1049,
+        "useful": 5351,
+        "damage_sum": 0.32979539156074233,
+        "skipped_useful": 0
+      },
+      "scalar_1645": {
+        "harmful": 254,
+        "useful": 4418,
+        "damage_sum": 0.06957120524221432,
+        "skipped_useful": 627
+      },
+      "scalar_1746": {
+        "harmful": 245,
+        "useful": 4385,
+        "damage_sum": 0.06557412770961298,
+        "skipped_useful": 652
+      },
+      "directional_1746": {
+        "harmful": 60,
+        "useful": 4105,
+        "damage_sum": 0.012846068694989225,
+        "skipped_useful": 713
+      }
+    },
+    "aniso_rotated_80pct": {
+      "unconditional": {
+        "harmful": 1057,
+        "useful": 5343,
+        "damage_sum": 0.33427673924521445,
+        "skipped_useful": 0
+      },
+      "scalar_1645": {
+        "harmful": 254,
+        "useful": 4415,
+        "damage_sum": 0.07040336001228463,
+        "skipped_useful": 625
+      },
+      "scalar_1746": {
+        "harmful": 245,
+        "useful": 4383,
+        "damage_sum": 0.06612285937202031,
+        "skipped_useful": 647
+      },
+      "directional_1746": {
+        "harmful": 60,
+        "useful": 4093,
+        "damage_sum": 0.013844431768157202,
+        "skipped_useful": 720
+      }
+    }
+  },
+  "Q3_fresh_equal_cost_index": {
+    "cur40_uncond": {
+      "mean_mse": 0.15260450711134277,
+      "mean_rank": 1.2654166666666666,
+      "useful": 1996,
+      "harmful": 404,
+      "max_restart_diff": 0.0
+    },
+    "cur20_uncond": {
+      "mean_mse": 0.1544798063858434,
+      "mean_rank": 1.2654166666666666,
+      "useful": 2004,
+      "harmful": 396,
+      "max_restart_diff": 0.0
+    },
+    "cur20_ver20_dir": {
+      "mean_mse": 0.15228520101566875,
+      "mean_rank": 1.2583333333333333,
+      "useful": 1664,
+      "harmful": 14,
+      "max_restart_diff": 0.0
+    }
+  },
+  "Q4_reliability_reversal_delay": {
+    "global": {
+      "hot_mse": 0.2652269941076345,
+      "rare_mse": 0.26568386612737444
+    },
+    "pooled_50": {
+      "hot_mse": 0.2815659883351952,
+      "rare_mse": 0.2881719222398608
+    },
+    "count_weighted": {
+      "hot_mse": 0.27831795215153876,
+      "rare_mse": 0.2678888047641393
+    },
+    "local": {
+      "hot_mse": 0.3155666871123655,
+      "rare_mse": 0.3322739604039283
+    },
+    "adaptive_pred_time": {
+      "hot_mse": 0.28498516482803204,
+      "rare_mse": 0.28889140374627686
+    }
+  },
+  "elapsed_seconds": 72.6377583939975
+}

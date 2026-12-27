@@ -166,6 +166,70 @@ def estimate_update_gain(
     return g_hat, se_g, bool(g_hat > z_margin * se_g)
 
 
+def verify_write_with_coverage(
+    x: np.ndarray,
+    m: np.ndarray,
+    delta: np.ndarray,
+    X_v: np.ndarray,
+    Y_v: np.ndarray,
+    t_margin: float = 1.745884,
+    mode: str = "directional",
+    max_unobserved_frac: float = 1e-3,
+    rcond: float = 1e-10,
+) -> Tuple[bool, str, float, float]:
+    """Coverage-checked, directionally uncertain write-benefit gate (288e3f1).
+
+    1. Checks finiteness, nonzero input ||x||, and identifiability
+       `||x^T - h X_v|| / ||x|| <= max_unobserved_frac` where `h = x^T X_v^+`.
+       Abstains on unidentifiable targets even inside rank-deficient designs,
+       while allowing estimable directions in the same design.
+    2. Checks residual degrees of freedom `nu = n - rank(X_v) > 0`.
+    3. Computes exact gain estimate `G_hat = 2*delta^T(h Y_v - m) - ||delta||^2`
+       and uncertainty:
+         - mode='directional': SE = 2 * ||h|| * ||E delta|| / sqrt(nu)
+         - mode='scalar':      SE = 2 * ||h|| * ||E||_F * ||delta|| / sqrt(nu * d_out)
+    Returns `(accept, reason, g_hat, se_g)`.
+    """
+    x_v = np.asarray(x, dtype=np.float64)
+    m_v = np.asarray(m, dtype=np.float64)
+    d_v = np.asarray(delta, dtype=np.float64)
+    Xv = np.asarray(X_v, dtype=np.float64)
+    Yv = np.asarray(Y_v, dtype=np.float64)
+    if not (
+        np.all(np.isfinite(x_v))
+        and np.all(np.isfinite(m_v))
+        and np.all(np.isfinite(d_v))
+        and np.all(np.isfinite(Xv))
+        and np.all(np.isfinite(Yv))
+    ):
+        return False, "nonfinite_input", 0.0, 0.0
+    x_norm = float(np.linalg.norm(x_v))
+    if x_norm < 1e-12:
+        return False, "zero_input", 0.0, 0.0
+    X_pinv = np.linalg.pinv(Xv, rcond=rcond)
+    h = x_v @ X_pinv
+    unobs = float(np.linalg.norm(x_v - h @ Xv)) / x_norm
+    if unobs > max_unobserved_frac:
+        return False, "insufficient_coverage", 0.0, 0.0
+    rank = int(np.linalg.matrix_rank(Xv, tol=rcond))
+    nu = Xv.shape[0] - rank
+    if nu <= 0:
+        return False, "insufficient_dof", 0.0, 0.0
+    y_hat = h @ Yv
+    E = Yv - Xv @ (X_pinv @ Yv)
+    d_norm_sq = float(np.dot(d_v, d_v))
+    g_hat = 2.0 * float(np.dot(d_v, y_hat - m_v)) - d_norm_sq
+    h_norm = float(np.linalg.norm(h))
+    if mode == "directional":
+        se_g = 2.0 * h_norm * float(np.linalg.norm(E @ d_v)) / math.sqrt(nu)
+    elif mode == "scalar":
+        se_g = 2.0 * h_norm * float(np.linalg.norm(E)) * math.sqrt(d_norm_sq) / math.sqrt(nu * Yv.shape[1])
+    else:
+        raise ValueError(f"Unknown mode: {mode}")
+    ok = bool(g_hat > t_margin * se_g)
+    return ok, ("ok" if ok else "insufficient_gain"), g_hat, se_g
+
+
 @dataclass
 class RecallGateV2:
     """Composite recall verification gate combining S = d^2*T, all-direction

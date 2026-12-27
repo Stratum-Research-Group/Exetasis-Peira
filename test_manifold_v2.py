@@ -18,6 +18,7 @@ from manifold_v2 import (
     grouped_T,
     input_dependent_T,
     pooled_T,
+    verify_write_with_coverage,
 )
 
 
@@ -484,6 +485,24 @@ class TestManifoldV2(unittest.TestCase):
         self.assertTrue(ok)
         _, _, ok_high_se = estimate_update_gain(m, delta, y, se_y=10.0, z_margin=1.645)
         self.assertFalse(ok_high_se)
+
+    def test_verify_write_with_coverage_missing_direction(self) -> None:
+        # Exact 288e3f1 repro: X = I[:15], Y = X, x = m = e_16, delta = -0.3*m
+        # Must ABSTAIN with "insufficient_coverage" instead of accepting G_hat=+0.51!
+        I16 = np.eye(16, dtype=np.float64)
+        Xv = np.vstack([I16[:15], I16[:15]])  # nu = 30 - 15 = 15 > 0
+        Yv = Xv.copy()
+        x_miss = I16[15]
+        ok_m, reason_m, _, _ = verify_write_with_coverage(x_miss, x_miss, -0.3 * x_miss, Xv, Yv)
+        self.assertFalse(ok_m)
+        self.assertEqual(reason_m, "insufficient_coverage")
+        # Estimable direction e_1 inside the same rank-deficient design MUST be allowed
+        x_ok = I16[0]
+        m_bad = np.zeros(16, dtype=np.float64)
+        ok_e, reason_e, g_e, _ = verify_write_with_coverage(x_ok, m_bad, 0.3 * x_ok, Xv, Yv)
+        self.assertTrue(ok_e)
+        self.assertEqual(reason_e, "ok")
+        self.assertAlmostEqual(g_e, 0.51, places=12)
 
 
 if __name__ == "__main__":
