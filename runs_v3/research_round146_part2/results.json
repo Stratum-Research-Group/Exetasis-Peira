@@ -1,0 +1,160 @@
+{
+  "protocol": "research_round146_part2_review_c437c03",
+  "commit": "dc2dd78aabbcb7e6a1e79c18e030cec2a5912b93",
+  "script_sha256": "8b3a13d3c24bf343bc6a48eae118afab735770fae56b1fe535d1b710f245d1ab",
+  "item_4_actual_masked_c_edges": {
+    "all_ineligible": [],
+    "k_gt_eligible": [
+      7,
+      3
+    ],
+    "exact_dup": [
+      4,
+      9,
+      12
+    ],
+    "zero_query": [
+      3,
+      7
+    ],
+    "ok": true
+  },
+  "item_5_fine_crossover_sweep": {
+    "caps": [
+      "160M",
+      "176M",
+      "192M",
+      "208M",
+      "224M",
+      "256M"
+    ],
+    "N": 100000,
+    "d": 384,
+    "n_queries": 10,
+    "rows": [
+      {
+        "mode": "direct_fp32_mmap",
+        "memory_max": "160M",
+        "vm_hwm_MB": 173.37,
+        "read_bytes_MB": 265.14,
+        "p50_ms": 21.014540994656272,
+        "p95_ms": 39.94741710121159,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "memory_max": "160M",
+        "vm_hwm_MB": 57.84,
+        "read_bytes_MB": 1.64,
+        "p50_ms": 15.296897501684725,
+        "p95_ms": 24.922431102459083,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "direct_fp32_mmap",
+        "memory_max": "176M",
+        "vm_hwm_MB": 174.91,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 6.459174495830666,
+        "p95_ms": 28.386284250154816,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "memory_max": "176M",
+        "vm_hwm_MB": 57.74,
+        "read_bytes_MB": 1.64,
+        "p50_ms": 15.4249275001348,
+        "p95_ms": 24.63855914684245,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "direct_fp32_mmap",
+        "memory_max": "192M",
+        "vm_hwm_MB": 174.76,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 8.38847099657869,
+        "p95_ms": 28.65499600520703,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "memory_max": "192M",
+        "vm_hwm_MB": 57.88,
+        "read_bytes_MB": 1.64,
+        "p50_ms": 19.575618993258104,
+        "p95_ms": 28.02164975219057,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "direct_fp32_mmap",
+        "memory_max": "208M",
+        "vm_hwm_MB": 174.83,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 6.1314295016927645,
+        "p95_ms": 27.207017048203813,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "memory_max": "208M",
+        "vm_hwm_MB": 57.85,
+        "read_bytes_MB": 1.64,
+        "p50_ms": 14.992907003033906,
+        "p95_ms": 25.383935046556868,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "direct_fp32_mmap",
+        "memory_max": "224M",
+        "vm_hwm_MB": 174.85,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 5.829678993904963,
+        "p95_ms": 28.084923650749218,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "memory_max": "224M",
+        "vm_hwm_MB": 58.03,
+        "read_bytes_MB": 1.64,
+        "p50_ms": 14.969848998589441,
+        "p95_ms": 24.676309695496453,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "direct_fp32_mmap",
+        "memory_max": "256M",
+        "vm_hwm_MB": 174.92,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 5.972927508992143,
+        "p95_ms": 27.557070097100183,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "memory_max": "256M",
+        "vm_hwm_MB": 57.89,
+        "read_bytes_MB": 1.64,
+        "p50_ms": 16.20324150280794,
+        "p95_ms": 25.098363952565705,
+        "agree": "10/10",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 4.532033923009294
+}
