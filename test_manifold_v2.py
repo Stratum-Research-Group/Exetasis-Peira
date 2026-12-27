@@ -15,11 +15,13 @@ from manifold_v2 import (
     VersionedProvisionalMemoryV2,
     _student_t_upper_tail,
     _t_crit_alpha,
+    estimate_group_corr,
     estimate_update_gain,
     fit_replicate_whitener,
     grouped_T,
     input_dependent_T,
     pooled_T,
+    verify_probe_only,
     verify_write_with_coverage,
 )
 
@@ -552,6 +554,26 @@ class TestManifoldV2(unittest.TestCase):
             t_val = _t_crit_alpha(16, alpha)
             self.assertAlmostEqual(t_val, expected, places=5)
             self.assertLess(abs(_student_t_upper_tail(t_val, 16) - alpha), 1e-8)
+
+    def test_large_nu_t_tail_and_probe_only_abstention(self) -> None:
+        # At nu=16384, upper tail at normal z_95 matches ~0.05 to < 1e-4
+        t_large = _t_crit_alpha(16384, 0.05)
+        self.assertLess(abs(_student_t_upper_tail(t_large, 16384) - 0.05), 1e-9)
+        self.assertAlmostEqual(t_large, 1.6449, places=3)
+        # Single noisy probe MUST abstain
+        x = np.eye(4)[0]
+        ok1, r1, _, _ = verify_probe_only(x, np.zeros(4), 0.3 * x, x.reshape(1, 4), x.reshape(1, 4))
+        self.assertFalse(ok1)
+        self.assertEqual(r1, "insufficient_probe_dof")
+
+    def test_estimate_group_corr_bounds(self) -> None:
+        rng = np.random.default_rng(107)
+        gids = np.repeat(np.arange(50), 4)
+        base = rng.normal(size=(50, 8))
+        Y_perf = np.repeat(base, 4, axis=0)
+        self.assertGreater(estimate_group_corr(Y_perf, gids), 0.999)
+        Y_ind = rng.normal(size=(200, 8))
+        self.assertLess(estimate_group_corr(Y_ind, gids), 0.15)
 
 
 if __name__ == "__main__":

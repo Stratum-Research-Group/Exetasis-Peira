@@ -178,25 +178,111 @@ _T95_TABLE = {
 
 def _student_t_upper_tail(t: float, nu: int) -> float:
     """Exact upper-tail probability P(T_nu > t) via Simpson integration over
-    t = sqrt(nu) * tan(theta), zero SciPy dependency (aec3498).
+    t = sqrt(nu) * tan(theta), truncating the integrand where cos(theta)^(nu-1) < 1e-30
+    for accuracy across small and very large `nu` (aec3498, fc4bb85).
     """
     if t <= 0.0:
         return 0.5
     a = math.atan(t / math.sqrt(nu))
     b = math.pi / 2.0
+    # For large nu, mass concentrates tightly above a; truncate where cos(th)^(nu-1) < e^-70
+    if nu > 4:
+        ca = math.cos(a)
+        if ca <= 0.0:
+            return 0.0
+        target_cos = ca * math.exp(-70.0 / (nu - 1))
+        if target_cos > 0.0 and target_cos < 1.0:
+            b = min(b, math.acos(target_cos))
+    if b <= a:
+        return 0.0
     n = 1024
     h = (b - a) / n
-    p = (nu - 1) / 2.0
     log_c = math.lgamma((nu + 1) / 2.0) - math.lgamma(nu / 2.0) - math.log(math.sqrt(math.pi))
     c = math.exp(log_c)
     s = (math.cos(a) ** (nu - 1)) if nu > 1 else 1.0
-    # At b = pi/2, cos(b)^(nu-1) == 0 for nu > 1, else 1
-    s += 0.0 if nu > 1 else 1.0
+    s += (math.cos(b) ** (nu - 1)) if nu > 1 else 1.0
     for i in range(1, n):
         th = a + i * h
         val = (math.cos(th) ** (nu - 1)) if nu > 1 else 1.0
         s += (4.0 if (i & 1) else 2.0) * val
     return float(c * s * h / 3.0)
+
+
+def estimate_group_corr(Y_groups: np.ndarray, group_ids: np.ndarray) -> float:
+    """One-way ICC intraclass correlation estimator from independent historical
+    groups, clipped to [0, 1] (fc4bb85). Uses mean across output coordinates.
+    """
+    Y = np.asarray(Y_groups, dtype=np.float64)
+    gids = np.asarray(group_ids)
+    uniq, inv = np.unique(gids, return_inverse=True)
+    G = len(uniq)
+    N = Y.shape[0]
+    cnts = np.bincount(inv, minlength=G).astype(np.float64)
+    if G < 2 or N <= G:
+        return 0.0
+    grand = np.mean(Y, axis=0)
+    sums = np.zeros((G, Y.shape[1]), dtype=np.float64)
+    np.add.at(sums, inv, Y)
+    means = sums / cnts[:, None]
+    ssb = float(np.sum(cnts[:, None] * (means - grand[None, :]) ** 2))
+    ssw = float(np.sum((Y - means[inv]) ** 2))
+    msb = ssb / (G - 1)
+    msw = ssw / (N - G)
+    n0 = (N - float(np.sum(cnts ** 2)) / N) / (G - 1)
+    denom = msb + (n0 - 1.0) * msw
+    if denom <= 1e-24:
+        return 0.0
+    return float(max(0.0, min(1.0, (msb - msw) / denom)))
+
+
+def verify_probe_only(
+    x: np.ndarray,
+    m: np.ndarray,
+    delta: np.ndarray,
+    X_probe: np.ndarray,
+    Y_probe: np.ndarray,
+    alpha: float = 0.05,
+    rcond: float = 1e-10,
+) -> Tuple[bool, str, float, float]:
+    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85).
+
+    Avoids pooling noisy probe residuals with exact historical rows (which shrinks
+    SE fourfold at n_probe=2 and causes 36.69% null acceptance). Uses only the
+    within-probe residual DOF `nu_p = n_probe - rank(X_probe)` and exact
+    `_t_crit_alpha(nu_p, alpha)`. Abstains when `nu_p < 1`.
+    """
+    x_v = np.asarray(x, dtype=np.float64)
+    m_v = np.asarray(m, dtype=np.float64)
+    d_v = np.asarray(delta, dtype=np.float64)
+    Xp = np.asarray(X_probe, dtype=np.float64)
+    Yp = np.asarray(Y_probe, dtype=np.float64)
+    if Xp.shape[0] < 2:
+        return False, "insufficient_probe_dof", 0.0, 0.0
+    U, sv, Vt = np.linalg.svd(Xp, full_matrices=False)
+    cutoff = rcond * float(sv[0]) if (sv.size > 0 and sv[0] > 0.0) else 0.0
+    keep = sv > cutoff if sv.size > 0 else np.zeros(0, dtype=bool)
+    rank = int(np.sum(keep))
+    nu_p = Xp.shape[0] - rank
+    if rank == 0:
+        return False, "insufficient_coverage", 0.0, 0.0
+    if nu_p < 1:
+        return False, "insufficient_probe_dof", 0.0, 0.0
+    Uk, sk, Vk = U[:, keep], sv[keep], Vt[keep]
+    X_pinv = (Vk.T / sk[None, :]) @ Uk.T
+    h = x_v @ X_pinv
+    x_norm = float(np.linalg.norm(x_v))
+    if x_norm < 1e-12:
+        return False, "zero_input", 0.0, 0.0
+    if float(np.linalg.norm(x_v - h @ Xp)) / x_norm > 1e-3:
+        return False, "insufficient_coverage", 0.0, 0.0
+    y_hat = h @ Yp
+    E = Yp - Uk @ (Uk.T @ Yp)
+    d_norm_sq = float(np.dot(d_v, d_v))
+    g_hat = 2.0 * float(np.dot(d_v, y_hat - m_v)) - d_norm_sq
+    se_g = 2.0 * float(np.linalg.norm(h)) * float(np.linalg.norm(E @ d_v)) / math.sqrt(nu_p)
+    crit = _t_crit_alpha(nu_p, alpha)
+    ok = bool(g_hat > crit * se_g)
+    return ok, ("ok" if ok else "insufficient_gain"), g_hat, se_g
 
 
 def _t_crit_alpha(nu: int, alpha: float) -> float:
