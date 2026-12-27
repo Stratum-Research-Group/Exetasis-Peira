@@ -1,0 +1,30 @@
+{
+  "protocol": "research_round144_part2_review_912515a",
+  "commit": "01774f7c2f8d919071e94384e5c85310519e6797",
+  "script_sha256": "ec2d70b30b0a4474a1d63f84f1aa4b1c630c19714fe136a7e30e1b60549a4965",
+  "worker_sha256": "893268f2f6a3fd8d15993bf23bf435bc4cbd504d51e458a334103822e4a2fe56",
+  "item_4_transactional_provenance": {
+    "exit_code": 73,
+    "orphans": 0,
+    "links": [
+      [
+        "r_harm",
+        "succ",
+        "reject",
+        "reject"
+      ],
+      [
+        "r_help",
+        "succ",
+        "accept",
+        "committed"
+      ]
+    ],
+    "final_mem0": 0.425,
+    "ckpt_version": 4,
+    "journal_count": 4,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.14641299399954733
+}
