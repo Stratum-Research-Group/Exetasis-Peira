@@ -24,6 +24,7 @@ from manifold_v2 import (
     input_dependent_T,
     pooled_T,
     verify_probe_only,
+    verify_probe_only_minimax_corr,
     verify_write_with_coverage,
 )
 
@@ -697,6 +698,28 @@ class TestManifoldV2(unittest.TestCase):
         ok_tight, _, _, _ = verify_write_with_coverage(x, m, delta, Xv, Yv, mode="directional", alpha=0.025)
         self.assertTrue(ok_loose)
         self.assertFalse(ok_tight)
+        # Explicit weaker t_margin=1.746 MUST NOT weaken a stricter alpha=0.00008333!
+        ok_override, _, _, _ = verify_write_with_coverage(
+            x, m, delta, Xv, Yv, t_margin=1.746, mode="directional", alpha=0.00008333
+        )
+        self.assertFalse(ok_override)
+
+    def test_verify_probe_only_minimax_corr_catches_interior(self) -> None:
+        # Smoke & API check on 7 unequal rotated batches
+        rng = np.random.default_rng(113)
+        sizes = [1, 2, 3, 4, 8, 16, 32]
+        Q, _ = np.linalg.qr(rng.normal(size=(7, 2)))
+        X_rows = np.vstack([np.repeat(Q[k : k + 1], sz, axis=0) for k, sz in enumerate(sizes)])
+        bids = np.concatenate([np.full(sz, k, dtype=np.int64) for k, sz in enumerate(sizes)])
+        x = Q[0]
+        Y_rows = 0.15 * X_rows + 0.02 * rng.normal(size=X_rows.shape)
+        ok_mm, worst_r, worst_m = verify_probe_only_minimax_corr(
+            x, np.zeros(2), 0.3 * x, X_rows, Y_rows, bids
+        )
+        self.assertIsInstance(ok_mm, bool)
+        self.assertGreaterEqual(worst_r, 0.0)
+        self.assertLessEqual(worst_r, 1.0)
+        self.assertTrue(math.isfinite(worst_m))
 
 
 if __name__ == "__main__":

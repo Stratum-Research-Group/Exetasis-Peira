@@ -480,6 +480,69 @@ def verify_probe_only(
     return ok, reason, g_hat, se_g
 
 
+def verify_probe_only_minimax_corr(
+    x: np.ndarray,
+    m: np.ndarray,
+    delta: np.ndarray,
+    X_probe: np.ndarray,
+    Y_probe: np.ndarray,
+    batch_ids: np.ndarray,
+    alpha: float = 0.05,
+    rho_lo: float = 0.0,
+    rho_hi: float = 1.0,
+    grid_n: int = 101,
+    rcond: float = 1e-10,
+    max_unobserved_frac: float = 1e-10,
+) -> Tuple[bool, float, float]:
+    """Continuous correlation minimax over [rho_lo, rho_hi] (5dcd89b).
+
+    Minimizes the lower gain bound `(g_hat - t_crit * se_g)` across a `grid_n`
+    grid followed by golden-section refinement around the minimum, catching
+    non-convex interior rejections missed by endpoint-only checks.
+    Returns `(accept_all, worst_rho, worst_margin)`.
+    """
+    def _margin(rho: float) -> Tuple[bool, float]:
+        ok, _, g_hat, se_g = verify_probe_only(
+            x, m, delta, X_probe, Y_probe,
+            alpha=alpha, rcond=rcond, max_unobserved_frac=max_unobserved_frac,
+            batch_ids=batch_ids, batch_corr=rho,
+        )
+        nu_est = max(len(np.unique(batch_ids)) - X_probe.shape[1], 1)
+        crit = _t_crit_alpha(nu_est, alpha)
+        return ok, g_hat - crit * se_g
+
+    grid = np.linspace(rho_lo, rho_hi, grid_n)
+    vals = [_margin(float(r)) for r in grid]
+    margins = [v[1] for v in vals]
+    best_idx = int(np.argmin(margins))
+    worst_rho = float(grid[best_idx])
+    worst_margin = float(margins[best_idx])
+    all_ok = all(v[0] for v in vals)
+
+    # Golden-section refinement around the minimum bracket
+    a = float(grid[max(0, best_idx - 1)])
+    b = float(grid[min(grid_n - 1, best_idx + 1)])
+    phi = (math.sqrt(5.0) - 1.0) / 2.0
+    c = b - phi * (b - a)
+    d = a + phi * (b - a)
+    for _ in range(18):
+        ok_c, mc = _margin(c)
+        ok_d, md = _margin(d)
+        if not ok_c or not ok_d:
+            all_ok = False
+        if mc < worst_margin:
+            worst_margin = mc; worst_rho = c
+        if md < worst_margin:
+            worst_margin = md; worst_rho = d
+        if mc < md:
+            b, d = d, c
+            c = b - phi * (b - a)
+        else:
+            a, c = c, d
+            d = a + phi * (b - a)
+    return bool(all_ok and worst_margin > 0.0), worst_rho, worst_margin
+
+
 @functools.lru_cache(maxsize=256)
 def _t_crit_alpha(nu: int, alpha: float) -> float:
     """Invert P(T_nu > t) = alpha to <1e-9 tail error (aec3498)."""
@@ -614,10 +677,12 @@ def verify_write_with_coverage(
     h_norm = float(np.linalg.norm(h))
     if mode == "directional":
         se_g = 2.0 * h_norm * float(np.linalg.norm(E @ d_v)) / math.sqrt(nu)
-        crit = _t_crit_alpha(nu, alpha) if t_margin is None else float(t_margin)
+        alpha_crit = _t_crit_alpha(nu, alpha)
+        crit = alpha_crit if t_margin is None else max(float(t_margin), alpha_crit)
     elif mode == "scalar":
         se_g = 2.0 * h_norm * float(np.linalg.norm(E)) * d_norm / math.sqrt(nu * Yv.shape[1])
-        crit = _t_crit_alpha(nu * Yv.shape[1], alpha) if t_margin is None else float(t_margin)
+        alpha_crit = _t_crit_alpha(nu * Yv.shape[1], alpha)
+        crit = alpha_crit if t_margin is None else max(float(t_margin), alpha_crit)
     else:
         raise ValueError(f"Unknown mode: {mode}")
     bias_pen = 2.0 * float(operator_norm_bound) * d_norm * r_norm if operator_norm_bound is not None else 0.0
