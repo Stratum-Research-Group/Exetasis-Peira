@@ -1599,16 +1599,31 @@ def _dest_lock(path: Path) -> threading.Lock:
 
 
 @contextlib.contextmanager
-def _cross_process_file_lock(dest: Path):
-    """Cross-process advisory file lock complementing the in-process thread lock."""
+def _cross_process_file_lock(dest: Path, timeout_s: float = 30.0):
+    """Cross-process advisory file lock with bounded exponential-jitter backoff
+    (avoids Windows `msvcrt.LK_LOCK` Errno 36 deadlock after 10s contention).
+    """
+    import random
+    import time as _time
+
     lock_path = dest.with_name(dest.name + ".lock")
     lock_path.parent.mkdir(parents=True, exist_ok=True)
+    deadline = _time.monotonic() + float(timeout_s)
+    delay = 0.002
     with open(lock_path, "a+b") as lf:
         if os.name == "nt":
             import msvcrt
 
-            lf.seek(0)
-            msvcrt.locking(lf.fileno(), msvcrt.LK_LOCK, 1)
+            while True:
+                lf.seek(0)
+                try:
+                    msvcrt.locking(lf.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    if _time.monotonic() >= deadline:
+                        raise TimeoutError(f"Timed out acquiring lock {lock_path}")
+                    _time.sleep(delay * (0.5 + random.random()))
+                    delay = min(0.05, delay * 1.5)
             try:
                 yield
             finally:
@@ -1617,7 +1632,15 @@ def _cross_process_file_lock(dest: Path):
         else:
             import fcntl
 
-            fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+            while True:
+                try:
+                    fcntl.flock(lf.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if _time.monotonic() >= deadline:
+                        raise TimeoutError(f"Timed out acquiring lock {lock_path}")
+                    _time.sleep(delay * (0.5 + random.random()))
+                    delay = min(0.05, delay * 1.5)
             try:
                 yield
             finally:

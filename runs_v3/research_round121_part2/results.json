@@ -1,0 +1,110 @@
+{
+  "protocol": "research_round121_part2_review_c3633da",
+  "commit": "642b74a4b93648a9fc69262c420a96f8d4754d18",
+  "script_sha256": "149e8c2da2dc80559bec0410a0e0897d4ec4eafc4b7191ab49e6b7773955b042",
+  "item_3_backoff_contention": {
+    "n_rounds": 3,
+    "n_workers": 32,
+    "rounds": [
+      {
+        "round": 0,
+        "errors": 0,
+        "version": 32,
+        "journal_records": 32,
+        "wall_ms": 1275.296812003944,
+        "p95_ms": 799.4401604497398,
+        "p99_ms": 888.1108339597996,
+        "ok": true
+      },
+      {
+        "round": 1,
+        "errors": 0,
+        "version": 32,
+        "journal_records": 32,
+        "wall_ms": 1200.3908990009222,
+        "p95_ms": 645.645626555779,
+        "p99_ms": 656.7436338010884,
+        "ok": true
+      },
+      {
+        "round": 2,
+        "errors": 0,
+        "version": 32,
+        "journal_records": 32,
+        "wall_ms": 1182.8905940055847,
+        "p95_ms": 753.7811583017174,
+        "p99_ms": 764.4435428876022,
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "item_5_cumulative_null_risk": {
+    "n_sessions": 10000,
+    "steps_per_session": 20,
+    "df": 5,
+    "target_fwer": 0.05,
+    "sessions_with_false_write": 446,
+    "empirical_fwer": 0.0446,
+    "one_sided_95_upper": 0.04812032331806566,
+    "within_budget": true
+  },
+  "item_7_100k_retrieval": {
+    "N": 100000,
+    "d": 384,
+    "n_queries": 20,
+    "fp32_bytes": 153600000,
+    "int4_bytes": 19400000,
+    "dir_side_bytes_fp32": 800000,
+    "fp32_blas_ms": 16.876595007488504,
+    "dir_batch_ms": 157.73449500557035,
+    "mean_checks": 3308.55,
+    "agree": 20
+  },
+  "item_8_external_transfer": {
+    "status": "unavailable_offline",
+    "reason": "datasets package and SciFact/NFCorpus not cached offline"
+  },
+  "item_9_sparse_forecasting": {
+    "hot_fast": {
+      "neutral": 0.25,
+      "decay": 0.3690036489600508,
+      "periodic": 0.3369169119595242,
+      "half_blend": 0.3083564680095424,
+      "hedge": 0.28336217338378406
+    },
+    "hot_slow": {
+      "neutral": 0.25,
+      "decay": 0.15309060958209997,
+      "periodic": 0.36648824539483404,
+      "half_blend": 0.21369588277485163,
+      "hedge": 0.18354670337442636
+    },
+    "rare_fast": {
+      "neutral": 0.25,
+      "decay": 0.3683699559608894,
+      "periodic": 0.30485141798162907,
+      "half_blend": 0.32050749336551876,
+      "hedge": 0.2845876467333016
+    },
+    "rare_slow": {
+      "neutral": 0.25,
+      "decay": 0.2020304113849623,
+      "periodic": 0.30706926885524427,
+      "half_blend": 0.23345244007799443,
+      "hedge": 0.21481978197315135
+    }
+  },
+  "item_10_lifecycle_shadow": {
+    "f0_index": 0.5099999904632568,
+    "f1_index": 0.30000001192092896,
+    "journal_records": 3,
+    "stale_decision": "stale_rejected",
+    "defer_transition": [
+      "defer",
+      "accept"
+    ],
+    "ok": true
+  },
+  "elapsed_seconds": 5.744025071006035
+}
