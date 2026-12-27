@@ -1,0 +1,61 @@
+{
+  "protocol": "research_round144_part3_review_912515a",
+  "commit": "1feec1df7766d9570688e2700df2576df2c6c975",
+  "script_sha256": "7af4d25466f7a028f0998b6fb6562e00cbfb65bca502924d60a44b86b5a00360",
+  "item_6_cgroup_96m_benchmark": {
+    "memory_max": "96M",
+    "memory_swap_max": "0",
+    "N": 100000,
+    "d": 384,
+    "n_queries": 10,
+    "rows": [
+      {
+        "mode": "direct_fp32_mmap",
+        "fadvise": "NORMAL",
+        "memory_max": "96M",
+        "vm_hwm_MB": 108.18,
+        "read_bytes_MB": 1546.65,
+        "p50_ms": 48.13419949641684,
+        "p95_ms": 55.49197314976482,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "direct_fp32_mmap",
+        "fadvise": "RANDOM",
+        "memory_max": "96M",
+        "vm_hwm_MB": 106.81,
+        "read_bytes_MB": 1570.71,
+        "p50_ms": 53.848643008677755,
+        "p95_ms": 85.90021674899614,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "fadvise": "NORMAL",
+        "memory_max": "96M",
+        "vm_hwm_MB": 57.71,
+        "read_bytes_MB": 2.11,
+        "p50_ms": 16.08215550368186,
+        "p95_ms": 27.080633650621166,
+        "agree": "10/10",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "fadvise": "RANDOM",
+        "memory_max": "96M",
+        "vm_hwm_MB": 57.74,
+        "read_bytes_MB": 1.64,
+        "p50_ms": 16.67864499904681,
+        "p95_ms": 25.913671249145406,
+        "agree": "10/10",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 3.280447783996351
+}
