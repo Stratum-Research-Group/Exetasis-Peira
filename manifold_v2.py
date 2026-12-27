@@ -176,19 +176,52 @@ _T95_TABLE = {
 }
 
 
+def _student_t_upper_tail(t: float, nu: int) -> float:
+    """Exact upper-tail probability P(T_nu > t) via Simpson integration over
+    t = sqrt(nu) * tan(theta), zero SciPy dependency (aec3498).
+    """
+    if t <= 0.0:
+        return 0.5
+    a = math.atan(t / math.sqrt(nu))
+    b = math.pi / 2.0
+    n = 1024
+    h = (b - a) / n
+    p = (nu - 1) / 2.0
+    log_c = math.lgamma((nu + 1) / 2.0) - math.lgamma(nu / 2.0) - math.log(math.sqrt(math.pi))
+    c = math.exp(log_c)
+    s = (math.cos(a) ** (nu - 1)) if nu > 1 else 1.0
+    # At b = pi/2, cos(b)^(nu-1) == 0 for nu > 1, else 1
+    s += 0.0 if nu > 1 else 1.0
+    for i in range(1, n):
+        th = a + i * h
+        val = (math.cos(th) ** (nu - 1)) if nu > 1 else 1.0
+        s += (4.0 if (i & 1) else 2.0) * val
+    return float(c * s * h / 3.0)
+
+
+def _t_crit_alpha(nu: int, alpha: float) -> float:
+    """Invert P(T_nu > t) = alpha to <1e-9 tail error (aec3498)."""
+    if nu < 1:
+        raise ValueError(f"nu must be >= 1, got {nu}")
+    if not (0.0 < alpha < 0.5):
+        raise ValueError(f"alpha must be in (0, 0.5), got {alpha}")
+    lo, hi = 0.0, 1.0
+    while _student_t_upper_tail(hi, nu) > alpha:
+        hi *= 2.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if _student_t_upper_tail(mid, nu) > alpha:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
 def _t_crit_95(nu: int) -> float:
     """One-sided 95% Student-t critical value t_{0.95, nu} without SciPy."""
     if nu in _T95_TABLE:
         return _T95_TABLE[nu]
-    # Cornish-Fisher expansion accurate to <1e-3 for nu >= 10
-    z = 1.6448536269514722
-    if nu < 1:
-        raise ValueError(f"nu must be >= 1, got {nu}")
-    return float(
-        z + (z ** 3 + z) / (4.0 * nu)
-        + (5.0 * z ** 5 + 16.0 * z ** 3 + 3.0 * z) / (96.0 * nu * nu)
-        + (3.0 * z ** 7 + 19.0 * z ** 5 + 17.0 * z ** 3 - 15.0 * z) / (384.0 * nu ** 3)
-    )
+    return _t_crit_alpha(nu, 0.05)
 
 
 def verify_write_with_coverage(
@@ -204,12 +237,15 @@ def verify_write_with_coverage(
     operator_norm_bound: Optional[float] = None,
     group_ids: Optional[np.ndarray] = None,
     group_input_tol: float = 1e-5,
+    group_corr: Optional[float] = None,
 ) -> Tuple[bool, str, float, float]:
-    """Scale-invariant, coverage-checked, DOF-calibrated write-benefit gate (288e3f1, a581ed4, cb7c570).
+    """Scale-invariant, coverage-checked, DOF-calibrated write-benefit gate (288e3f1, a581ed4, cb7c570, aec3498).
 
     1. If `group_ids` is provided, collapses correlated repeat rows into
        permutation-invariant group centroids `(X_g, Y_g)` after checking
-       per-coordinate input diameter <= `group_input_tol`.
+       per-coordinate input diameter <= `group_input_tol`. When `group_corr`
+       in [0, 1] is given, applies GLS variance weighting
+       `[rho + (1 - rho) / n_g]^(-1/2)` to calibrate unequal group sizes.
     2. Computes ONE retained SVD spectrum of X_v for inverse, projector, rank, and
        residual DOF `nu = n - rank`, guaranteeing invariance under uniform rescaling.
     3. Checks finiteness, nonzero ||x||, and identifiability via `r = x - h X_v`.
@@ -229,6 +265,10 @@ def verify_write_with_coverage(
         L = float(operator_norm_bound)
         if not math.isfinite(L) or L < 0.0:
             raise ValueError(f"operator_norm_bound must be finite and >= 0, got {operator_norm_bound}")
+    if group_corr is not None:
+        rho_g = float(group_corr)
+        if not math.isfinite(rho_g) or rho_g < 0.0 or rho_g > 1.0:
+            raise ValueError(f"group_corr must be in [0, 1], got {group_corr}")
     if not (
         np.all(np.isfinite(x_v))
         and np.all(np.isfinite(m_v))
@@ -258,6 +298,10 @@ def verify_write_with_coverage(
         np.add.at(Yg, inv, Yv)
         Xv = Xg / cnts[:, None]
         Yv = Yg / cnts[:, None]
+        if group_corr is not None:
+            w_g = 1.0 / np.sqrt(float(group_corr) + (1.0 - float(group_corr)) / cnts)
+            Xv = Xv * w_g[:, None]
+            Yv = Yv * w_g[:, None]
     x_norm = float(np.linalg.norm(x_v))
     if x_norm < 1e-12:
         return False, "zero_input", 0.0, 0.0

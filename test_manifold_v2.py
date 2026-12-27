@@ -13,6 +13,8 @@ from manifold_v2 import (
     InterruptibleRangefinderV2,
     RecallGateV2,
     VersionedProvisionalMemoryV2,
+    _student_t_upper_tail,
+    _t_crit_alpha,
     estimate_update_gain,
     fit_replicate_whitener,
     grouped_T,
@@ -542,6 +544,14 @@ class TestManifoldV2(unittest.TestCase):
             verify_write_with_coverage(x, m, delta, X0, Y1, operator_norm_bound=-1.0)
         with self.assertRaises(ValueError):
             verify_write_with_coverage(x, m, delta, X0, Y1, operator_norm_bound=float("inf"))
+
+    def test_exact_t_crit_alpha_tail_accuracy(self) -> None:
+        # Exact aec3498 checks: P(T_16 > t) matches 0.05/K to < 1e-8
+        for K, expected in ((1, 1.745884), (5, 2.583487), (20, 3.251993), (100, 4.014996)):
+            alpha = 0.05 / K
+            t_val = _t_crit_alpha(16, alpha)
+            self.assertAlmostEqual(t_val, expected, places=5)
+            self.assertLess(abs(_student_t_upper_tail(t_val, 16) - alpha), 1e-8)
 
 
 if __name__ == "__main__":
