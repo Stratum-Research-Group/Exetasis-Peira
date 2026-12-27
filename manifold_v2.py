@@ -18,6 +18,7 @@ Round 83–87 upgrades on top of manifold_v1.py:
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import os
 import tempfile
@@ -288,7 +289,9 @@ class VersionedProvisionalMemoryV2:
         self.max_resolved_vid: Dict[int, int] = {}
         self.max_feedback_lateness = max_feedback_lateness
         self._fb_watermark: Dict[int, int] = {}
+        self._fb_contiguous_wm: Dict[int, int] = {}
         self._fb_ooo: Dict[int, set[int]] = {}
+        self.duplicate_feedback = 0
         self.expired_late_feedback = 0
         self.seen_commit_ids: set[Tuple[int, int]] = set()
         self.unresolved_versions = 0
@@ -307,6 +310,7 @@ class VersionedProvisionalMemoryV2:
 
     def _record_feedback_id(self, fid: int, vid: int) -> None:
         wm = self._fb_watermark.get(fid, -1)
+        cwm = self._fb_contiguous_wm.get(fid, -1)
         if vid <= wm:
             return
         ooo = self._fb_ooo.setdefault(fid, set())
@@ -314,6 +318,8 @@ class VersionedProvisionalMemoryV2:
         while (wm + 1) in ooo:
             wm += 1
             ooo.remove(wm)
+            if cwm + 1 == wm:
+                cwm = wm
         if self.max_feedback_lateness is not None and (vid - wm) > self.max_feedback_lateness:
             new_wm = vid - self.max_feedback_lateness
             drop = [v for v in ooo if v <= new_wm]
@@ -324,6 +330,7 @@ class VersionedProvisionalMemoryV2:
                 wm += 1
                 ooo.remove(wm)
         self._fb_watermark[fid] = wm
+        self._fb_contiguous_wm[fid] = cwm
         if not ooo:
             self._fb_ooo.pop(fid, None)
 
@@ -396,7 +403,10 @@ class VersionedProvisionalMemoryV2:
                 return False
         else:
             if self._is_feedback_seen(fid, vid):
-                if vid <= self._fb_watermark.get(fid, -1):
+                cwm = self._fb_contiguous_wm.get(fid, -1)
+                if vid <= cwm or vid in self._fb_ooo.get(fid, ()):
+                    self.duplicate_feedback += 1
+                else:
                     self.expired_late_feedback += 1
                 self.unresolved_versions += 1
                 return False
@@ -438,7 +448,9 @@ class VersionedProvisionalMemoryV2:
             "seen_commit_ids": [list(x) for x in sorted(self.seen_commit_ids)],
             "max_feedback_lateness": self.max_feedback_lateness,
             "fb_watermark": {str(k): int(v) for k, v in self._fb_watermark.items()},
+            "fb_contiguous_wm": {str(k): int(v) for k, v in self._fb_contiguous_wm.items()},
             "fb_ooo": {str(k): sorted(int(x) for x in v) for k, v in self._fb_ooo.items()},
+            "duplicate_feedback": int(self.duplicate_feedback),
             "expired_late_feedback": int(self.expired_late_feedback),
             "seen_feedback_ids": [list(x) for x in sorted(self.seen_feedback_ids)],
             "updates": int(self.updates),
@@ -459,7 +471,12 @@ class VersionedProvisionalMemoryV2:
         obj.seen_commit_ids = {(int(a), int(b)) for a, b in state["seen_commit_ids"]}
         if "fb_watermark" in state:
             obj._fb_watermark = {int(k): int(v) for k, v in state["fb_watermark"].items()}
+            obj._fb_contiguous_wm = {
+                int(k): int(v)
+                for k, v in state.get("fb_contiguous_wm", state["fb_watermark"]).items()
+            }
             obj._fb_ooo = {int(k): {int(x) for x in v} for k, v in state.get("fb_ooo", {}).items() if v}
+            obj.duplicate_feedback = int(state.get("duplicate_feedback", 0))
             obj.expired_late_feedback = int(state.get("expired_late_feedback", 0))
         else:
             for a, b in state.get("seen_feedback_ids", []):
@@ -532,10 +549,23 @@ class ImmutableIndexStoreV2:
         out[:, M_s] = (sm[:, M_s] - mu_m) / sd_m
         return ver, out
 
+    @staticmethod
+    def _snapshot_digest(ver: int, Y_s: np.ndarray, M_s: np.ndarray, X_s: np.ndarray, cal: np.ndarray) -> str:
+        h = hashlib.sha256()
+        h.update(np.asarray([ver], dtype=np.int64).tobytes())
+        h.update(np.ascontiguousarray(Y_s, dtype=np.float32).tobytes())
+        h.update(np.ascontiguousarray(M_s, dtype=bool).tobytes())
+        h.update(np.ascontiguousarray(X_s, dtype=np.float32).tobytes())
+        h.update(np.ascontiguousarray(cal, dtype=np.float64).tobytes())
+        return h.hexdigest()
+
     def save_checkpoint(self, path: Path | str) -> int:
-        """Atomically persist current snapshot version with per-destination lock
-        and monotonic on-disk version guard to prevent rollback and concurrent
-        replacement races (0a35e99).
+        """Atomically persist current snapshot version with per-destination lock,
+        monotonic on-disk version guard, and equal-version content-digest
+        conflict detection (0a3e95c).
+        - If disk_ver > ver: refuse rollback and return disk_ver.
+        - If disk_ver == ver and digest matches: idempotent retry, return ver.
+        - If disk_ver == ver and digest differs: raise ValueError (conflict).
         """
         dest = Path(path)
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -546,20 +576,38 @@ class ImmutableIndexStoreV2:
                 M_s = self._mask.copy()
                 X_s = self._X_mig.copy()
                 cal = np.asarray(self._cal, dtype=np.float64)
-            # Never roll back a newer durable checkpoint already on disk
+            cur_digest = self._snapshot_digest(ver, Y_s, M_s, X_s, cal)
             if dest.exists():
-                try:
-                    with np.load(dest, allow_pickle=False) as existing:
-                        disk_ver = int(existing["version"][0])
+                with np.load(dest, allow_pickle=False) as existing:
+                    disk_ver = int(existing["version"][0])
                     if disk_ver > ver:
                         return disk_ver
-                except Exception:
-                    pass
+                    if disk_ver == ver:
+                        if "digest" in existing:
+                            disk_digest = str(existing["digest"].item())
+                        else:
+                            disk_digest = self._snapshot_digest(
+                                disk_ver, existing["Y"], existing["mask"], existing["X_mig"], existing["cal"]
+                            )
+                        if disk_digest == cur_digest:
+                            return ver
+                        raise ValueError(
+                            f"Divergent checkpoint conflict at version {ver}: "
+                            f"disk={disk_digest[:12]} != current={cur_digest[:12]}"
+                        )
             fd, tmp_name = tempfile.mkstemp(dir=str(dest.parent), prefix=dest.name + ".", suffix=".tmp.npz")
             tmp = Path(tmp_name)
             try:
                 with os.fdopen(fd, "wb") as f:
-                    np.savez(f, version=np.asarray([ver], dtype=np.int64), Y=Y_s, mask=M_s, X_mig=X_s, cal=cal)
+                    np.savez(
+                        f,
+                        version=np.asarray([ver], dtype=np.int64),
+                        Y=Y_s,
+                        mask=M_s,
+                        X_mig=X_s,
+                        cal=cal,
+                        digest=np.asarray(cur_digest),
+                    )
                     f.flush()
                     os.fsync(f.fileno())
                 os.replace(tmp, dest)

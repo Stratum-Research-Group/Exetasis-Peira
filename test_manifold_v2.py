@@ -320,6 +320,50 @@ class TestManifoldV2(unittest.TestCase):
         reloaded = VersionedProvisionalMemoryV2.load_state(json.loads(raw))
         self.assertFalse(reloaded.resolve_versioned(0, 10, False, prop, saved_cands=cands, indep_target=tgt))
 
+    def test_equal_version_checkpoint_conflict_rejected(self) -> None:
+        import tempfile
+        from pathlib import Path
+        rng = np.random.default_rng(98)
+        X = _norm_rows(rng.normal(size=(24, 8)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(24, 8)).astype(np.float32))
+        Q = _norm_rows(rng.normal(size=(6, 8)).astype(np.float32))
+        mig = RollingIndexMigrator().fit(X, Y, n_probe_q=8)
+        v_a = _norm_rows(rng.normal(size=(1, 8)).astype(np.float32))
+        v_b = _norm_rows(rng.normal(size=(1, 8)).astype(np.float32))
+        for first_idx, second_idx in ((0, 1), (1, 0)):
+            sa = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), np.ones(24, dtype=bool))
+            sb = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), np.ones(24, dtype=bool))
+            sa.publish_batch(np.array([first_idx]), v_a)
+            sb.publish_batch(np.array([second_idx]), v_b)
+            with tempfile.TemporaryDirectory() as td:
+                ckpt = Path(td) / "ckpt.npz"
+                self.assertEqual(sa.save_checkpoint(ckpt), 1)
+                # Identical retry succeeds
+                self.assertEqual(sa.save_checkpoint(ckpt), 1)
+                # Divergent sibling at same version 1 raises ValueError
+                with self.assertRaises(ValueError):
+                    sb.save_checkpoint(ckpt)
+                loaded = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+                _, s_a = sa.snapshot_and_score(Q)
+                _, s_disk = loaded.snapshot_and_score(Q)
+                self.assertEqual(float(np.max(np.abs(s_a - s_disk))), 0.0)
+
+    def test_feedback_duplicate_vs_expired_late_counters(self) -> None:
+        pm = VersionedProvisionalMemoryV2(np.zeros((1, 2), dtype=np.float64), max_feedback_lateness=4)
+        prop = np.array([1.0, 0.0], dtype=np.float64)
+        cands = np.vstack([w * prop for w in pm.grid_w])
+        tgt = np.array([0.5, 0.0], dtype=np.float64)
+        self.assertTrue(pm.resolve_versioned(0, 0, False, prop, saved_cands=cands, indep_target=tgt, commit_write=False))
+        # Immediate duplicate of contiguous vid=0 increments duplicate_feedback ONLY
+        self.assertFalse(pm.resolve_versioned(0, 0, False, prop, saved_cands=cands, indep_target=tgt, commit_write=False))
+        self.assertEqual(pm.duplicate_feedback, 1)
+        self.assertEqual(pm.expired_late_feedback, 0)
+        # Jump far ahead to force watermark past unseen vid=2
+        self.assertTrue(pm.resolve_versioned(0, 20, False, prop, saved_cands=cands, indep_target=tgt, commit_write=False))
+        self.assertFalse(pm.resolve_versioned(0, 2, False, prop, saved_cands=cands, indep_target=tgt, commit_write=False))
+        self.assertEqual(pm.expired_late_feedback, 1)
+        self.assertEqual(pm.duplicate_feedback, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
