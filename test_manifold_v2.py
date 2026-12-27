@@ -997,6 +997,37 @@ class TestManifoldV2(unittest.TestCase):
         self.assertEqual(d2, "accept")
         self.assertEqual(e2, 2)
 
+    def test_interval_bound_rank_change_and_empty_queue_never_accept(self) -> None:
+        # Exact 72c648f reproducer: (16, 2e-10) changes rank at rho=0.0;
+        # MUST return state=None and NEVER accept on retry or empty queue.
+        ids = np.repeat(np.arange(3), [16, 1, 1])
+        X = np.array([[1.0, 0.0], [0.0, 2e-10], [0.0, 0.0]], dtype=np.float64)[ids]
+        Y = np.zeros((len(ids), 4), dtype=np.float64)
+        dec, _, _, _, st = verify_probe_only_interval_bound(
+            np.array([1.0, 0.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+            X, Y, ids, alpha=0.025, two_sided_bound=True, return_state=True,
+        )
+        self.assertEqual(dec, "defer")
+        self.assertIsNone(st)
+        # Caller supplying a corrupted/empty pending queue MUST defer, never accept!
+        bad_state = {"cache": {}, "pending": [], "worst_rho": 0.0, "worst_bound": None}
+        dec_bad, _, _, _, st_bad = verify_probe_only_interval_bound(
+            np.array([1.0, 0.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+            X, Y, ids, alpha=0.025, two_sided_bound=True, state=bad_state, return_state=True,
+        )
+        self.assertEqual(dec_bad, "defer")
+        self.assertIsNone(st_bad)
+        # Both controls MUST reject
+        for count, eps in ((1, 2e-10), (16, 1e-8)):
+            ic = np.repeat(np.arange(3), [count, 1, 1])
+            Xc = np.array([[1.0, 0.0], [0.0, eps], [0.0, 0.0]], dtype=np.float64)[ic]
+            Yc = np.zeros((len(ic), 4), dtype=np.float64)
+            dc, _, _, _ = verify_probe_only_interval_bound(
+                np.array([1.0, 0.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+                Xc, Yc, ic, alpha=0.025, two_sided_bound=True,
+            )
+            self.assertEqual(dc, "reject")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -961,6 +961,8 @@ def verify_probe_only_interval_bound(
             for k, v in state["cache"].items()
         }
         pending = [(float(a), float(b)) for a, b in state["pending"]]
+        if not pending:
+            return _early_defer()
         worst_rho = float(state.get("worst_rho", rho_lo_f))
         wb_raw = state.get("worst_bound")
         worst_bound = math.inf if wb_raw is None else float(wb_raw)
@@ -1023,7 +1025,7 @@ def verify_probe_only_interval_bound(
             return _ret("defer", worst_rho, len(cache), worst_bound)
         ok_a, ta, ra, ha, ma, ea, wa = _eval_r(a)
         if not ok_a:
-            return _ret("defer", a, len(cache), -math.inf)
+            return ("defer", a, len(cache), -math.inf, None) if return_state else ("defer", a, len(cache), -math.inf)
         if ma <= 0.0:
             return _ret("reject", a, len(cache), ma)
         if b not in cache and new_evals >= max_evals:
@@ -1031,7 +1033,7 @@ def verify_probe_only_interval_bound(
             return _ret("defer", worst_rho, len(cache), worst_bound)
         ok_b, tb, rb, hb, mb, eb, wb = _eval_r(b)
         if not ok_b:
-            return _ret("defer", b, len(cache), -math.inf)
+            return ("defer", b, len(cache), -math.inf, None) if return_state else ("defer", b, len(cache), -math.inf)
         if mb <= 0.0:
             return _ret("reject", b, len(cache), mb)
         if ma < worst_bound:
@@ -1059,7 +1061,7 @@ def verify_probe_only_interval_bound(
             continue
         mid = 0.5 * (a + b)
         if mid == a or mid == b:
-            return _ret("defer", mid, len(cache), bound)
+            return ("defer", mid, len(cache), bound, None) if return_state else ("defer", mid, len(cache), bound)
         pending.append((mid, b))
         pending.append((a, mid))
 

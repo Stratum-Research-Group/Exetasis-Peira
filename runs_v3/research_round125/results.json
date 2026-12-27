@@ -1,0 +1,93 @@
+{
+  "protocol": "research_round125_review_72c648f",
+  "commit": "5730328937f4b4fdc17eea27038b1ec62993ad0c",
+  "script_sha256": "3aa719659aa8ab095c847980ac53bbb271e13f18f5afc2be0abf18e7c36078fc",
+  "item_1_rank_change_worker": {
+    "c16_eps2e-10": {
+      "decisions": [
+        "defer",
+        "defer"
+      ],
+      "version": 0,
+      "value": 0.0,
+      "iv_cleared": true,
+      "ok": true
+    },
+    "c1_eps2e-10": {
+      "decisions": [
+        "reject",
+        "reject"
+      ],
+      "version": 0,
+      "value": 0.0,
+      "iv_cleared": true,
+      "ok": true
+    },
+    "c16_eps1e-08": {
+      "decisions": [
+        "reject",
+        "reject"
+      ],
+      "version": 0,
+      "value": 0.0,
+      "iv_cleared": true,
+      "ok": true
+    }
+  },
+  "item_2_empty_queue_guard": {
+    "decision": "defer",
+    "state_is_none": true,
+    "ok": true
+  },
+  "item_3_fault_matrix_reverify": {
+    "before_memory": {
+      "ok": true
+    },
+    "after_memory": {
+      "ok": true
+    },
+    "foreign": {
+      "ok": true
+    },
+    "cache_gap": {
+      "ok": true
+    },
+    "missing_direction": {
+      "ok": true
+    },
+    "covered_control": {
+      "ok": true
+    }
+  },
+  "item_4_near_cutoff_sweep": {
+    "false_accepts": 0,
+    "cases": {
+      "eps=5e-11": {
+        "decision": "reject",
+        "evals": 1,
+        "has_state": true
+      },
+      "eps=1e-10": {
+        "decision": "reject",
+        "evals": 1,
+        "has_state": true
+      },
+      "eps=2e-10": {
+        "decision": "defer",
+        "evals": 1,
+        "has_state": false
+      },
+      "eps=5e-10": {
+        "decision": "reject",
+        "evals": 1,
+        "has_state": true
+      },
+      "eps=1e-08": {
+        "decision": "reject",
+        "evals": 1,
+        "has_state": true
+      }
+    }
+  },
+  "elapsed_seconds": 1.4705527520127362
+}

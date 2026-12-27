@@ -146,7 +146,7 @@ def _put_decision_and_iv_tx(
                     json.dumps(iv_state, separators=(",", ":")),
                 ),
             )
-        elif dec != "defer":
+        else:
             conn.execute(
                 "DELETE FROM iv_states WHERE session_id=? AND update_id=?",
                 (dstore.session_id, update_id),
