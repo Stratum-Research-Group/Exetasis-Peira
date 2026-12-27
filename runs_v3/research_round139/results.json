@@ -1,0 +1,118 @@
+{
+  "protocol": "research_round139_review_90e45f1",
+  "commit": "df656c97b327c7ae01a24d14eb7c313659f70c23",
+  "script_sha256": "a46a0adcc2662a94abe5b469113096a1985828042a7749418cebbf7ef9040cff",
+  "worker_sha256": "3ef4355c29b8f66e4eae65a2b776c1c3de406f143c6ad16cdfbd22f3d3844326",
+  "item_1_gain_reversal_protection": {
+    "cases": {
+      "offset_0.3": {
+        "mem0_after_upgrade": 0.0,
+        "idx0_after_upgrade": 0.0,
+        "corr_status": "needs_revalidation",
+        "retry_decision": "needs_revalidation",
+        "ckpt_version": 3,
+        "journal_count": 3,
+        "ok": true
+      },
+      "offset_0.5": {
+        "mem0_after_upgrade": 0.0,
+        "idx0_after_upgrade": 0.0,
+        "corr_status": "needs_revalidation",
+        "retry_decision": "needs_revalidation",
+        "ckpt_version": 3,
+        "journal_count": 3,
+        "ok": true
+      },
+      "offset_0.8": {
+        "mem0_after_upgrade": 0.0,
+        "idx0_after_upgrade": 0.0,
+        "corr_status": "needs_revalidation",
+        "retry_decision": "needs_revalidation",
+        "ckpt_version": 3,
+        "journal_count": 3,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_2_trusted_origin_reconstruction": {
+    "cases": {
+      "origin_0.125": {
+        "mem0": 0.125,
+        "idx0": 0.125,
+        "ok": true
+      },
+      "origin_-0.125": {
+        "mem0": -0.125,
+        "idx0": -0.125,
+        "ok": true
+      },
+      "missing_row": {
+        "blocked": true,
+        "status": "unresolved_corrupt",
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_3_repair_accounting_and_collision": {
+    "cases": {
+      "reserved_prefix_rejected": {
+        "ok": true
+      },
+      "key_collision": {
+        "mem0": 0.0,
+        "idx0": 0.0,
+        "ckpt_version": 4,
+        "journal_count": 4,
+        "ok": true
+      },
+      "crash_after_repair_idx_save": {
+        "ckpt_version": 3,
+        "journal_count": 3,
+        "ok": true
+      },
+      "crash_after_repair_journal": {
+        "ckpt_version": 3,
+        "journal_count": 3,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_5_unified_norm_scaled_pruning": {
+    "n_queries": 300,
+    "rows": [
+      {
+        "case": "zero",
+        "scale": 0.0,
+        "excluded_winners": 0,
+        "tie_mismatches": 0,
+        "ok": true
+      },
+      {
+        "case": "scale_1e-3",
+        "scale": 0.001,
+        "excluded_winners": 0,
+        "tie_mismatches": 0,
+        "ok": true
+      },
+      {
+        "case": "unit",
+        "scale": 1.0,
+        "excluded_winners": 0,
+        "tie_mismatches": 0,
+        "ok": true
+      },
+      {
+        "case": "scale_1e3",
+        "scale": 1000.0,
+        "excluded_winners": 0,
+        "tie_mismatches": 0,
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "elapsed_seconds": 0.696106041999883
+}
