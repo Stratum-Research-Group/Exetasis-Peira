@@ -1,0 +1,52 @@
+{
+  "protocol": "research_round127_part3_review_31fbbe3",
+  "commit": "5319e72d035ddefd9420c9427c120c130282623a",
+  "script_sha256": "df501b3e7d3fe845a91faccd4df0f452c2f91456939386d143aa12b1a3525683",
+  "item_6_learned_cost_selector": {
+    "weights": [
+      -15.53180540550114,
+      22.13639887992232,
+      -3.4704041239029007
+    ],
+    "held_out_count": 18,
+    "selector_accuracy": 0.8333333333333334,
+    "exact_id_agreement": "100%",
+    "p95_ms": {
+      "always_packed": 19.385107950802155,
+      "always_blas": 5.8775655466888495,
+      "routed": 5.8775655466888495,
+      "oracle": 5.8775655466888495
+    },
+    "beats_or_ties_faster_fixed": true
+  },
+  "item_5_cold_fp32_memmap": {
+    "n_queries": 250,
+    "fixed16": {
+      "agree": 250,
+      "p50_ms": 0.017482496332377195,
+      "p95_ms": 0.05673170526279133
+    },
+    "fixed32": {
+      "agree": 250,
+      "p50_ms": 0.018454498786013573,
+      "p95_ms": 0.05826905471622011
+    },
+    "adapt16_32": {
+      "agree": 250,
+      "expanded": 204,
+      "p50_ms": 0.004959001671522856,
+      "p95_ms": 0.007455057493643833
+    }
+  },
+  "item_4_drifting_corr_null_2000": {
+    "sessions": 2000,
+    "steps_per_session": 5,
+    "false_sessions": 9,
+    "rate": 0.0045,
+    "one_sided_95_upper": 0.0077188985149072974,
+    "defers": 0,
+    "rank_transition_durable_defer_ok": true,
+    "ok": true
+  },
+  "elapsed_seconds": 5.805757647991413
+}
