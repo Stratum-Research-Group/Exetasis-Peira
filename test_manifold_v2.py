@@ -971,6 +971,32 @@ class TestManifoldV2(unittest.TestCase):
             self.assertEqual(len(ds.list_pending()), 0)
             self.assertEqual(ds.get("u1")["version"], 1)
 
+    def test_interval_bound_missing_direction_and_resumable_state(self) -> None:
+        # Exact 22d6629 W_+/- = 0.8*I +/- e_4 e_1^T counterexample:
+        # unobserved x = e_1 + e_4 MUST defer, covered control x = e_1 accepts.
+        X = np.eye(4, dtype=np.float64)[np.repeat(np.arange(8) % 4, 2)]
+        X[:, 3] = 0.0
+        ids = np.repeat(np.arange(8), 2)
+        dec_amb, _, _, _, st_amb = verify_probe_only_interval_bound(
+            np.array([1.0, 0.0, 0.0, 1.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+            X, 0.8 * X, ids, alpha=0.025, two_sided_bound=True, return_state=True,
+        )
+        self.assertEqual(dec_amb, "defer")
+        self.assertIsNone(st_amb)
+        # Covered control with max_evals=1 resumes cleanly in exactly 2 calls
+        d1, _, e1, _, st1 = verify_probe_only_interval_bound(
+            np.array([1.0, 0.0, 0.0, 0.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+            X, 0.8 * X, ids, alpha=0.025, max_evals=1, two_sided_bound=True, return_state=True,
+        )
+        self.assertEqual(d1, "defer")
+        self.assertEqual(e1, 1)
+        d2, _, e2, _, _ = verify_probe_only_interval_bound(
+            np.array([1.0, 0.0, 0.0, 0.0]), np.zeros(4), np.array([0.3, 0.0, 0.0, 0.0]),
+            X, 0.8 * X, ids, alpha=0.025, max_evals=1, two_sided_bound=True, state=st1, return_state=True,
+        )
+        self.assertEqual(d2, "accept")
+        self.assertEqual(e2, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

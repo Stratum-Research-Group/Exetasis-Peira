@@ -863,7 +863,9 @@ def verify_probe_only_interval_bound(
     slack: float = 1e-10,
     tight_bound: bool = True,
     two_sided_bound: bool = False,
-) -> Tuple[str, float, int, float]:
+    state: Optional[Dict[str, Any]] = None,
+    return_state: bool = False,
+):
     """Interval branch-and-bound lower bound over [rho_lo, rho_hi] (8484e76, 5937ee4).
 
     Projects batch-averaged outputs onto u = delta / ||delta|| and uses the
@@ -887,6 +889,9 @@ def verify_probe_only_interval_bound(
     if max_evals < 1:
         raise ValueError(f"max_evals must be >= 1, got {max_evals}")
 
+    def _early_defer():
+        return ("defer", rho_lo_f, 0, -math.inf, None) if return_state else ("defer", rho_lo_f, 0, -math.inf)
+
     x_v = np.asarray(x, dtype=np.float64)
     m_v = np.asarray(m, dtype=np.float64)
     d_v = np.asarray(delta, dtype=np.float64)
@@ -899,7 +904,7 @@ def verify_probe_only_interval_bound(
         and np.all(np.isfinite(Xp))
         and np.all(np.isfinite(Yp))
     ):
-        return "defer", rho_lo_f, 0, -math.inf
+        return _early_defer()
 
     bids = np.asarray(batch_ids)
     if bids.ndim != 1 or bids.shape[0] != Xp.shape[0] or Xp.shape[0] != Yp.shape[0]:
@@ -907,7 +912,7 @@ def verify_probe_only_interval_bound(
     uniq, inv = np.unique(bids, return_inverse=True)
     B = len(uniq)
     if B < 2:
-        return "defer", rho_lo_f, 0, -math.inf
+        return _early_defer()
     cnts = np.bincount(inv, minlength=B).astype(np.float64)
     Xb = np.zeros((B, Xp.shape[1]), dtype=np.float64)
     Yb = np.zeros((B, Yp.shape[1]), dtype=np.float64)
@@ -919,7 +924,7 @@ def verify_probe_only_interval_bound(
     x_norm = float(np.linalg.norm(x_v))
     d_norm = float(np.linalg.norm(d_v))
     if x_norm < 1e-12 or d_norm < 1e-12:
-        return "defer", rho_lo_f, 0, -math.inf
+        return _early_defer()
 
     u = d_v / d_norm
     y_proj = Yb @ u
@@ -932,19 +937,57 @@ def verify_probe_only_interval_bound(
     rank0 = int(np.sum(keep0))
     nu = B - rank0
     if rank0 == 0 or nu < 1:
-        return "defer", rho_lo_f, 0, -math.inf
+        return _early_defer()
 
     # Basis coordinates X_b = Xb @ Vk^T, x_b = Vk @ x_v; preserves norms and removes zero-padded columns.
     Vk0 = Vt0[keep0]
     X_basis = Xb @ Vk0.T
     x_basis = Vk0 @ x_v
     if float(np.linalg.norm(x_v - Vk0.T @ x_basis)) / x_norm > max_unobserved_frac:
-        return "defer", rho_lo_f, 0, -math.inf
+        return _early_defer()
 
     crit = _t_crit_alpha(nu, alpha)
-    cache: Dict[float, Tuple[bool, float, float, float, float, np.ndarray, np.ndarray]] = {}
+    if state is None:
+        cache: Dict[float, Tuple[bool, float, float, float, float, np.ndarray, np.ndarray]] = {}
+        pending: List[Tuple[float, float]] = [(rho_lo_f, rho_hi_f)]
+        worst_rho = rho_lo_f
+        worst_bound = math.inf
+    else:
+        cache = {
+            float(k): (
+                bool(v[0]), float(v[1]), float(v[2]), float(v[3]), float(v[4]),
+                np.asarray(v[5], dtype=np.float64), np.asarray(v[6], dtype=np.float64),
+            )
+            for k, v in state["cache"].items()
+        }
+        pending = [(float(a), float(b)) for a, b in state["pending"]]
+        worst_rho = float(state.get("worst_rho", rho_lo_f))
+        wb_raw = state.get("worst_bound")
+        worst_bound = math.inf if wb_raw is None else float(wb_raw)
+
+    def _pack_state() -> Dict[str, Any]:
+        return {
+            "cache": {
+                repr(float(k)): [
+                    bool(v[0]), float(v[1]), float(v[2]), float(v[3]), float(v[4]),
+                    v[5].tolist(), v[6].tolist(),
+                ]
+                for k, v in cache.items()
+            },
+            "pending": [[float(a), float(b)] for a, b in pending],
+            "worst_rho": float(worst_rho),
+            "worst_bound": float(worst_bound) if math.isfinite(worst_bound) else None,
+        }
+
+    def _ret(dec: str, wr: float, ev: int, bnd: float):
+        if return_state:
+            return dec, wr, ev, bnd, _pack_state()
+        return dec, wr, ev, bnd
+
+    new_evals = 0
 
     def _eval_r(r: float) -> Tuple[bool, float, float, float, float, np.ndarray, np.ndarray]:
+        nonlocal new_evals
         if r in cache:
             return cache[r]
         w = 1.0 / np.sqrt(r + (1.0 - r) / cnts)
@@ -956,6 +999,7 @@ def verify_probe_only_interval_bound(
         if int(np.sum(keep)) != rank0:
             res = (False, 0.0, 0.0, 0.0, -math.inf, np.empty(0), np.empty(0))
             cache[r] = res
+            new_evals += 1
             return res
         Uk, sk, Vk = U[:, keep], sv[keep], Vt[keep]
         pinv = (Vk.T / sk[None, :]) @ Uk.T
@@ -969,28 +1013,27 @@ def verify_probe_only_interval_bound(
         margin = pred_shift - crit * h_norm * math.sqrt(rss / nu)
         res = (True, pred_shift, rss, h_norm, margin, e_unw, w)
         cache[r] = res
+        new_evals += 1
         return res
-
-    pending: List[Tuple[float, float]] = [(rho_lo_f, rho_hi_f)]
-    worst_rho = rho_lo_f
-    worst_bound = math.inf
 
     while pending:
         a, b = pending.pop()
-        if a not in cache and len(cache) >= max_evals:
-            return "defer", worst_rho, len(cache), worst_bound
+        if a not in cache and new_evals >= max_evals:
+            pending.append((a, b))
+            return _ret("defer", worst_rho, len(cache), worst_bound)
         ok_a, ta, ra, ha, ma, ea, wa = _eval_r(a)
         if not ok_a:
-            return "defer", a, len(cache), -math.inf
+            return _ret("defer", a, len(cache), -math.inf)
         if ma <= 0.0:
-            return "reject", a, len(cache), ma
-        if b not in cache and len(cache) >= max_evals:
-            return "defer", worst_rho, len(cache), worst_bound
+            return _ret("reject", a, len(cache), ma)
+        if b not in cache and new_evals >= max_evals:
+            pending.append((a, b))
+            return _ret("defer", worst_rho, len(cache), worst_bound)
         ok_b, tb, rb, hb, mb, eb, wb = _eval_r(b)
         if not ok_b:
-            return "defer", b, len(cache), -math.inf
+            return _ret("defer", b, len(cache), -math.inf)
         if mb <= 0.0:
-            return "reject", b, len(cache), mb
+            return _ret("reject", b, len(cache), mb)
         if ma < worst_bound:
             worst_bound = ma
             worst_rho = a
@@ -1016,11 +1059,11 @@ def verify_probe_only_interval_bound(
             continue
         mid = 0.5 * (a + b)
         if mid == a or mid == b:
-            return "defer", mid, len(cache), bound
+            return _ret("defer", mid, len(cache), bound)
         pending.append((mid, b))
         pending.append((a, mid))
 
-    return "accept", worst_rho, len(cache), worst_bound
+    return _ret("accept", worst_rho, len(cache), worst_bound)
 
 
 @functools.lru_cache(maxsize=256)

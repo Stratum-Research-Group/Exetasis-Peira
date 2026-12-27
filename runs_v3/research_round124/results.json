@@ -1,0 +1,88 @@
+{
+  "protocol": "research_round124_review_22d6629",
+  "commit": "6ced645505355877c9ee051289bcfa37cb260a05",
+  "script_sha256": "91fa78d00c020cae97627dee87ce28f02633f7bed6a0b8634081fb9839807485",
+  "items_1_2_3_fault_matrix": {
+    "before_memory": {
+      "ok": true
+    },
+    "after_memory": {
+      "ok": true
+    },
+    "foreign": {
+      "ok": true
+    },
+    "cache_gap": {
+      "ok": true
+    },
+    "missing_direction": {
+      "ok": true
+    },
+    "covered_control": {
+      "ok": true
+    }
+  },
+  "items_5_6_cached_routing_sweep": {
+    "r=0.700": {
+      "skip_mean": 0.9786865234375,
+      "online_ms_med": 1.047694000590127,
+      "blas_ms_med": 2.139536001777742,
+      "online_wins": true
+    },
+    "r=0.710": {
+      "skip_mean": 0.9720703125,
+      "online_ms_med": 0.9381584968650714,
+      "blas_ms_med": 1.8666795003809966,
+      "online_wins": true
+    },
+    "r=0.720": {
+      "skip_mean": 0.9595947265625,
+      "online_ms_med": 1.194173499243334,
+      "blas_ms_med": 2.063037500192877,
+      "online_wins": true
+    },
+    "r=0.730": {
+      "skip_mean": 0.9380126953125,
+      "online_ms_med": 1.4489265086012892,
+      "blas_ms_med": 1.9950049972976558,
+      "online_wins": true
+    },
+    "r=0.740": {
+      "skip_mean": 0.90693359375,
+      "online_ms_med": 1.8618704998516478,
+      "blas_ms_med": 1.931385493662674,
+      "online_wins": true
+    },
+    "r=0.750": {
+      "skip_mean": 0.861474609375,
+      "online_ms_med": 2.60985749628162,
+      "blas_ms_med": 1.942115995916538,
+      "online_wins": false
+    },
+    "r=0.760": {
+      "skip_mean": 0.8001708984375,
+      "online_ms_med": 4.598946004989557,
+      "blas_ms_med": 1.9500650014379062,
+      "online_wins": false
+    },
+    "r=0.770": {
+      "skip_mean": 0.7250244140625,
+      "online_ms_med": 4.985175495676231,
+      "blas_ms_med": 1.9444699937594123,
+      "online_wins": false
+    },
+    "r=0.780": {
+      "skip_mean": 0.641357421875,
+      "online_ms_med": 5.973873499897309,
+      "blas_ms_med": 1.9377025018911809,
+      "online_wins": false
+    },
+    "r=0.790": {
+      "skip_mean": 0.5498046875,
+      "online_ms_med": 7.33513599698199,
+      "blas_ms_med": 1.9668770037242211,
+      "online_wins": false
+    }
+  },
+  "elapsed_seconds": 3.8366596690029837
+}
