@@ -1,0 +1,91 @@
+{
+  "protocol": "research_round124_part2_review_22d6629",
+  "commit": "6e70d6868c28295879c3ea945d9bfbe159cb15a5",
+  "script_sha256": "b40924dde473b7623951b264a5cece243ace63f590a7de4343502a9a43ac2e21",
+  "item_4_resumable_null_risk": {
+    "stationary": {
+      "false_sessions": 68,
+      "n_sessions": 2000,
+      "fwer": 0.034,
+      "upper95": 0.04132033458580985,
+      "defers": 0,
+      "within_budget": true
+    },
+    "repeated_caps": {
+      "false_sessions": 44,
+      "n_sessions": 2000,
+      "fwer": 0.022,
+      "upper95": 0.028075660203507824,
+      "defers": 44,
+      "within_budget": true
+    },
+    "missing_direction": {
+      "n_trials": 1000,
+      "accepts": 0,
+      "defers": 1000,
+      "ok": true
+    }
+  },
+  "item_7_100k_streamed_rerank": {
+    "N": 100000,
+    "d": 384,
+    "n_queries": 50,
+    "chunk": 4096,
+    "packed_int4_bytes": 19400000,
+    "traced_extra_peak_bytes": 23060968,
+    "scan_ms": 153.33719499176368,
+    "rerank": {
+      "top8": {
+        "agree": 50,
+        "agree_frac": 1.0,
+        "rerank_ms": 0.27993500407319516
+      },
+      "top16": {
+        "agree": 50,
+        "agree_frac": 1.0,
+        "rerank_ms": 0.2796439948724583
+      },
+      "top32": {
+        "agree": 50,
+        "agree_frac": 1.0,
+        "rerank_ms": 0.42729100096039474
+      }
+    }
+  },
+  "item_8_full_lifecycle": {
+    "read_only": {
+      "ver": 0,
+      "f0": 0.0,
+      "f1": 0.0,
+      "jnl_n": 0
+    },
+    "uninterrupted": {
+      "ver": 103,
+      "f0": 0.5099999904632568,
+      "f1": 0.30000001192092896,
+      "mem0": 0.51,
+      "mem1": 0.3,
+      "jnl_n": 103,
+      "stale": "stale_rejected",
+      "amb": "defer",
+      "d1": "defer",
+      "d2": "accept",
+      "replay_v1_ver": 1
+    },
+    "interrupted": {
+      "ver": 103,
+      "f0": 0.5099999904632568,
+      "f1": 0.30000001192092896,
+      "mem0": 0.51,
+      "mem1": 0.3,
+      "jnl_n": 103,
+      "stale": "stale_rejected",
+      "amb": "defer",
+      "d1": "defer",
+      "d2": "accept",
+      "replay_v1_ver": 1
+    },
+    "exact_parity": true
+  },
+  "elapsed_seconds": 6.633624188005342
+}
