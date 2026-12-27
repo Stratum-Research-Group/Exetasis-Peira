@@ -555,6 +555,166 @@ def verify_probe_only_minimax_corr(
     return bool(all_ok and worst_margin > 0.0), worst_rho, worst_margin
 
 
+def verify_probe_only_interval_bound(
+    x: np.ndarray,
+    m: np.ndarray,
+    delta: np.ndarray,
+    X_probe: np.ndarray,
+    Y_probe: np.ndarray,
+    batch_ids: np.ndarray,
+    alpha: float = 0.05,
+    rho_lo: float = 0.0,
+    rho_hi: float = 1.0,
+    rcond: float = 1e-10,
+    max_unobserved_frac: float = 1e-10,
+    max_evals: int = 300,
+    slack: float = 1e-10,
+) -> Tuple[str, float, int, float]:
+    """Interval branch-and-bound lower bound over [rho_lo, rho_hi] (8484e76).
+
+    Projects batch-averaged outputs onto u = delta / ||delta|| and uses the
+    Cauchy-Schwarz lower bound on the directional decision margin (in units of
+    gain / (2 ||delta||)) for a <= r <= b:
+
+        x^T theta_b - u^T m - ||delta|| / 2
+            - h_b * (sqrt(R_a - R_b) + t_{nu, 1 - alpha} * sqrt(R_a / nu))
+
+    Returns `(decision, worst_rho, evals, bound)` where `decision` is
+    `"accept"`, `"reject"`, or `"defer"`.
+    """
+    rho_lo_f = float(rho_lo)
+    rho_hi_f = float(rho_hi)
+    if not (math.isfinite(rho_lo_f) and math.isfinite(rho_hi_f) and 0.0 <= rho_lo_f <= rho_hi_f <= 1.0):
+        raise ValueError(f"Invalid correlation interval [{rho_lo}, {rho_hi}]")
+    if max_evals < 1:
+        raise ValueError(f"max_evals must be >= 1, got {max_evals}")
+
+    x_v = np.asarray(x, dtype=np.float64)
+    m_v = np.asarray(m, dtype=np.float64)
+    d_v = np.asarray(delta, dtype=np.float64)
+    Xp = np.asarray(X_probe, dtype=np.float64)
+    Yp = np.asarray(Y_probe, dtype=np.float64)
+    if not (
+        np.all(np.isfinite(x_v))
+        and np.all(np.isfinite(m_v))
+        and np.all(np.isfinite(d_v))
+        and np.all(np.isfinite(Xp))
+        and np.all(np.isfinite(Yp))
+    ):
+        return "defer", rho_lo_f, 0, -math.inf
+
+    bids = np.asarray(batch_ids)
+    if bids.ndim != 1 or bids.shape[0] != Xp.shape[0] or Xp.shape[0] != Yp.shape[0]:
+        raise ValueError("batch_ids shape mismatch with X_probe/Y_probe")
+    uniq, inv = np.unique(bids, return_inverse=True)
+    B = len(uniq)
+    if B < 2:
+        return "defer", rho_lo_f, 0, -math.inf
+    cnts = np.bincount(inv, minlength=B).astype(np.float64)
+    Xb = np.zeros((B, Xp.shape[1]), dtype=np.float64)
+    Yb = np.zeros((B, Yp.shape[1]), dtype=np.float64)
+    np.add.at(Xb, inv, Xp)
+    np.add.at(Yb, inv, Yp)
+    Xb /= cnts[:, None]
+    Yb /= cnts[:, None]
+
+    x_norm = float(np.linalg.norm(x_v))
+    d_norm = float(np.linalg.norm(d_v))
+    if x_norm < 1e-12 or d_norm < 1e-12:
+        return "defer", rho_lo_f, 0, -math.inf
+
+    u = d_v / d_norm
+    y_proj = Yb @ u
+    offset = float(np.dot(u, m_v)) + 0.5 * d_norm
+
+    # Compute fixed identifiable basis from unweighted Xb SVD (invariant to zero padding).
+    U0, sv0, Vt0 = np.linalg.svd(Xb, full_matrices=False)
+    cutoff0 = rcond * float(sv0[0]) if (sv0.size > 0 and sv0[0] > 0.0) else 0.0
+    keep0 = sv0 > cutoff0 if sv0.size > 0 else np.zeros(0, dtype=bool)
+    rank0 = int(np.sum(keep0))
+    nu = B - rank0
+    if rank0 == 0 or nu < 1:
+        return "defer", rho_lo_f, 0, -math.inf
+
+    # Basis coordinates X_b = Xb @ Vk^T, x_b = Vk @ x_v; preserves norms and removes zero-padded columns.
+    Vk0 = Vt0[keep0]
+    X_basis = Xb @ Vk0.T
+    x_basis = Vk0 @ x_v
+    if float(np.linalg.norm(x_v - Vk0.T @ x_basis)) / x_norm > max_unobserved_frac:
+        return "defer", rho_lo_f, 0, -math.inf
+
+    crit = _t_crit_alpha(nu, alpha)
+    cache: Dict[float, Tuple[bool, float, float, float, float]] = {}
+
+    def _eval_r(r: float) -> Tuple[bool, float, float, float, float]:
+        if r in cache:
+            return cache[r]
+        w = 1.0 / np.sqrt(r + (1.0 - r) / cnts)
+        A = X_basis * w[:, None]
+        b = y_proj * w
+        U, sv, Vt = np.linalg.svd(A, full_matrices=False)
+        cutoff = rcond * float(sv[0]) if (sv.size > 0 and sv[0] > 0.0) else 0.0
+        keep = sv > cutoff if sv.size > 0 else np.zeros(0, dtype=bool)
+        if int(np.sum(keep)) != rank0:
+            res = (False, 0.0, 0.0, 0.0, -math.inf)
+            cache[r] = res
+            return res
+        Uk, sk, Vk = U[:, keep], sv[keep], Vt[keep]
+        pinv = (Vk.T / sk[None, :]) @ Uk.T
+        h = x_basis @ pinv
+        theta = pinv @ b
+        resid = b - A @ theta
+        rss = float(np.dot(resid, resid))
+        h_norm = float(np.linalg.norm(h))
+        pred_shift = float(np.dot(x_basis, theta)) - offset
+        margin = pred_shift - crit * h_norm * math.sqrt(rss / nu)
+        res = (True, pred_shift, rss, h_norm, margin)
+        cache[r] = res
+        return res
+
+    pending: List[Tuple[float, float]] = [(rho_lo_f, rho_hi_f)]
+    worst_rho = rho_lo_f
+    worst_bound = math.inf
+
+    while pending:
+        a, b = pending.pop()
+        if a not in cache and len(cache) >= max_evals:
+            return "defer", worst_rho, len(cache), worst_bound
+        ok_a, ta, ra, ha, ma = _eval_r(a)
+        if not ok_a:
+            return "defer", a, len(cache), -math.inf
+        if ma <= 0.0:
+            return "reject", a, len(cache), ma
+        if b not in cache and len(cache) >= max_evals:
+            return "defer", worst_rho, len(cache), worst_bound
+        ok_b, tb, rb, hb, mb = _eval_r(b)
+        if not ok_b:
+            return "defer", b, len(cache), -math.inf
+        if mb <= 0.0:
+            return "reject", b, len(cache), mb
+        if ma < worst_bound:
+            worst_bound = ma
+            worst_rho = a
+        if mb < worst_bound:
+            worst_bound = mb
+            worst_rho = b
+        if a == b:
+            continue
+        bound = tb - hb * (math.sqrt(max(0.0, ra - rb)) + crit * math.sqrt(ra / nu))
+        if bound > slack:
+            if bound < worst_bound:
+                worst_bound = bound
+                worst_rho = 0.5 * (a + b)
+            continue
+        mid = 0.5 * (a + b)
+        if mid == a or mid == b:
+            return "defer", mid, len(cache), bound
+        pending.append((mid, b))
+        pending.append((a, mid))
+
+    return "accept", worst_rho, len(cache), worst_bound
+
+
 @functools.lru_cache(maxsize=256)
 def _t_crit_alpha(nu: int, alpha: float) -> float:
     """Invert P(T_nu > t) = alpha to <1e-9 tail error (aec3498)."""

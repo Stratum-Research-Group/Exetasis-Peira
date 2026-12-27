@@ -24,6 +24,7 @@ from manifold_v2 import (
     input_dependent_T,
     pooled_T,
     verify_probe_only,
+    verify_probe_only_interval_bound,
     verify_probe_only_minimax_corr,
     verify_write_with_coverage,
 )
@@ -743,6 +744,86 @@ class TestManifoldV2(unittest.TestCase):
         self.assertEqual(ok1, ok6)
         self.assertAlmostEqual(r1, r6, places=10)
         self.assertAlmostEqual(mg1, mg6, places=12)
+
+    def test_verify_probe_only_interval_bound_catches_narrow_dip(self) -> None:
+        # Exact 8484e76 counterexample: default 101-pt grid accepts at rho=1.0,
+        # while direct evaluation at rho=0.002 rejects.
+        sizes = np.array([1, 2, 4, 8, 32, 256, 2048])
+        ids = np.arange(7).repeat(sizes)
+        X = np.array([
+            [-0.2843378943407018, -0.4636814543779446],
+            [0.5675192466981325, 0.19116927557255728],
+            [0.15978522780023102, -0.19832052689309898],
+            [-0.2209270895342556, 0.8270056719843382],
+            [0.5030724341259835, -0.07262800890495873],
+            [-0.46933447281081064, 0.0412963497339447],
+            [0.22220946696706714, 0.13492289606566943],
+        ], dtype=np.float64)
+        y = np.array([
+            -0.07056431641598762,
+            0.09818757390339868,
+            0.053310279992583115,
+            -0.00725525669423762,
+            0.13254141069931752,
+            -0.0758916620894828,
+            0.04305490029399702,
+        ], dtype=np.float64)[:, None]
+        x = np.array([1.0, 0.0], dtype=np.float64)
+        m = np.zeros(1, dtype=np.float64)
+        delta = np.array([0.3], dtype=np.float64)
+
+        ok_mm, _, _ = verify_probe_only_minimax_corr(x, m, delta, X[ids], y[ids], ids)
+        self.assertTrue(ok_mm)
+        decision, worst_r, evals, bound = verify_probe_only_interval_bound(
+            x, m, delta, X[ids], y[ids], ids
+        )
+        self.assertEqual(decision, "reject")
+        self.assertLessEqual(bound, 0.0)
+        self.assertGreaterEqual(worst_r, 0.0)
+        self.assertLessEqual(worst_r, 1.0)
+        self.assertLessEqual(evals, 20)
+
+    def test_verify_probe_only_interval_bound_zero_padding_invariant(self) -> None:
+        rng = np.random.default_rng(115)
+        X1 = np.ones((7, 1), dtype=np.float64)
+        bids = np.arange(7, dtype=np.int64)
+        Y1 = 0.30 * np.ones((7, 1), dtype=np.float64) + 0.02 * rng.normal(size=(7, 1))
+        x1 = np.array([1.0], dtype=np.float64)
+        m1 = np.array([0.0], dtype=np.float64)
+        d1 = np.array([0.3], dtype=np.float64)
+
+        X6 = np.hstack([X1, np.zeros((7, 5), dtype=np.float64)])
+        Y6 = np.hstack([Y1, np.zeros((7, 5), dtype=np.float64)])
+        x6 = np.concatenate([x1, np.zeros(5)])
+        m6 = np.zeros(6)
+        d6 = np.concatenate([d1, np.zeros(5)])
+
+        dec1, r1, e1, b1 = verify_probe_only_interval_bound(x1, m1, d1, X1, Y1, bids)
+        dec6, r6, e6, b6 = verify_probe_only_interval_bound(x6, m6, d6, X6, Y6, bids)
+        self.assertEqual(dec1, dec6)
+        self.assertEqual(e1, e6)
+        self.assertAlmostEqual(r1, r6, places=12)
+        self.assertAlmostEqual(b1, b6, places=12)
+
+    def test_verify_probe_only_interval_bound_defers_on_coverage_and_budget(self) -> None:
+        X = np.array([[1.0, 0.0]] * 7, dtype=np.float64)
+        Y = np.full((7, 1), 0.3, dtype=np.float64)
+        bids = np.arange(7, dtype=np.int64)
+        dec_cov, _, _, _ = verify_probe_only_interval_bound(
+            np.array([1.0, 0.1]), np.zeros(1), np.array([0.3]), X, Y, bids
+        )
+        self.assertEqual(dec_cov, "defer")
+        # Budget of 1 eval cannot certify an interval with two endpoints
+        sizes = np.array([1, 2, 4, 8, 32, 256, 2048])
+        ids = np.arange(7).repeat(sizes)
+        rng = np.random.default_rng(1152)
+        Xr, _ = np.linalg.qr(rng.normal(size=(7, 2)))
+        Yr = (0.25 * Xr[:, 0])[:, None]
+        dec_bud, _, ev, _ = verify_probe_only_interval_bound(
+            np.array([1.0, 0.0]), np.zeros(1), np.array([0.3]), Xr[ids], Yr[ids], ids, max_evals=1
+        )
+        self.assertEqual(dec_bud, "defer")
+        self.assertEqual(ev, 1)
 
 
 if __name__ == "__main__":
