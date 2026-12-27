@@ -1,0 +1,100 @@
+{
+  "protocol": "research_round132_part3_review_a3b5540",
+  "commit": "d910c5a4298102dda61cce8166e60f9b807cca1b",
+  "script_sha256": "1f936f23fd311796d68090b2d63009085022134e4a9fc78c200b227b35d23351",
+  "item_6a_four_cut_crash_matrix": {
+    "cuts": {
+      "pre_journal": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "post_journal": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "pre_completion": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "post_completion": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      }
+    },
+    "total_actual_crashes": 120,
+    "ok": true
+  },
+  "item_6b_memmap_fadvise_study": {
+    "file_bytes": 153600000,
+    "n_queries": 250,
+    "modes": {
+      "evicted_fadvise": {
+        "f16": {
+          "agree": 250,
+          "p50_ms": 0.03203000233042985,
+          "p95_ms": 0.06137554300948976,
+          "p99_ms": 0.08010011355509049,
+          "minor_faults": 1927,
+          "major_faults": 0,
+          "read_bytes_delta": 0
+        },
+        "f32": {
+          "agree": 250,
+          "p50_ms": 0.03304150595795363,
+          "p95_ms": 0.10379759551142341,
+          "p99_ms": 0.13145260876626694,
+          "minor_faults": 2275,
+          "major_faults": 0,
+          "read_bytes_delta": 0
+        },
+        "adapt": {
+          "agree": 250,
+          "p50_ms": 0.03030199877684936,
+          "p95_ms": 0.08903319831006226,
+          "p99_ms": 0.11458334978669879,
+          "minor_faults": 2242,
+          "major_faults": 0,
+          "read_bytes_delta": 0
+        }
+      },
+      "warm": {
+        "f16": {
+          "agree": 250,
+          "p50_ms": 0.04399249883135781,
+          "p95_ms": 0.07004456128925085,
+          "p99_ms": 0.07530220274929889,
+          "minor_faults": 1927,
+          "major_faults": 0,
+          "read_bytes_delta": 0
+        },
+        "f32": {
+          "agree": 250,
+          "p50_ms": 0.04707350308308378,
+          "p95_ms": 0.10433209608891046,
+          "p99_ms": 0.12546063924673928,
+          "minor_faults": 2273,
+          "major_faults": 0,
+          "read_bytes_delta": 0
+        },
+        "adapt": {
+          "agree": 250,
+          "p50_ms": 0.03288700827397406,
+          "p95_ms": 0.12856460089096797,
+          "p99_ms": 0.14816451584920287,
+          "minor_faults": 2242,
+          "major_faults": 0,
+          "read_bytes_delta": 0
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 32.027745838000556
+}
