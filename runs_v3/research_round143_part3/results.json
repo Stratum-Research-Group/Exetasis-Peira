@@ -1,0 +1,55 @@
+{
+  "protocol": "research_round143_part3_review_7692680",
+  "commit": "44a7751132684b69204879767c4c6eb0556e6317",
+  "script_sha256": "b35bcd271033ee1112459860bfcf66d22470f61c46ceac81fcd6bf5b1994312d",
+  "item_6_true_rss_benchmark": {
+    "N": 100000,
+    "d": 384,
+    "n_queries": 25,
+    "rows": [
+      {
+        "mode": "direct_fp32_mmap",
+        "fadvise": "NORMAL",
+        "vm_hwm_MB": 174.84,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 5.314825000823475,
+        "p95_ms": 5.800121193169615,
+        "agree": "25/25",
+        "ok": true
+      },
+      {
+        "mode": "direct_fp32_mmap",
+        "fadvise": "RANDOM",
+        "vm_hwm_MB": 174.83,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 5.259560988633893,
+        "p95_ms": 6.406031598453408,
+        "agree": "25/25",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "fadvise": "NORMAL",
+        "vm_hwm_MB": 57.8,
+        "read_bytes_MB": 18.41,
+        "p50_ms": 16.36913100082893,
+        "p95_ms": 25.163642794359472,
+        "agree": "25/25",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "fadvise": "RANDOM",
+        "vm_hwm_MB": 57.89,
+        "read_bytes_MB": 4.1,
+        "p50_ms": 14.848477992927656,
+        "p95_ms": 22.930296993581578,
+        "agree": "25/25",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 3.5731775119929807
+}
