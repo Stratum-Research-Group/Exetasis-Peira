@@ -1,0 +1,157 @@
+{
+  "protocol": "research_round140_review_cdd6bd9",
+  "commit": "65f3b63edb461d97e1c619bb441987572d0770ce",
+  "script_sha256": "18d8bdb6fdf60e28b967a56be2e4a899a347a9892c3647cf31606fd38b4b420d",
+  "worker_sha256": "1487314884da10b749c8fdc48b90daaf8963ab79ae422844ffe989575380f099",
+  "item_1_3_crossed_16x30_matrix": {
+    "total": 480,
+    "passed": 480,
+    "exits_code_73": 480,
+    "cells": {
+      "empty|reversal|after_repair_mem_replace": {
+        "passed": 30,
+        "total": 30
+      },
+      "empty|reversal|after_repair_idx_save": {
+        "passed": 30,
+        "total": 30
+      },
+      "empty|reversal|after_repair_journal": {
+        "passed": 30,
+        "total": 30
+      },
+      "empty|reversal|after_repair_status": {
+        "passed": 30,
+        "total": 30
+      },
+      "empty|forward|after_repair_mem_replace": {
+        "passed": 30,
+        "total": 30
+      },
+      "empty|forward|after_repair_idx_save": {
+        "passed": 30,
+        "total": 30
+      },
+      "empty|forward|after_repair_journal": {
+        "passed": 30,
+        "total": 30
+      },
+      "empty|forward|after_repair_status": {
+        "passed": 30,
+        "total": 30
+      },
+      "negative|reversal|after_repair_mem_replace": {
+        "passed": 30,
+        "total": 30
+      },
+      "negative|reversal|after_repair_idx_save": {
+        "passed": 30,
+        "total": 30
+      },
+      "negative|reversal|after_repair_journal": {
+        "passed": 30,
+        "total": 30
+      },
+      "negative|reversal|after_repair_status": {
+        "passed": 30,
+        "total": 30
+      },
+      "negative|forward|after_repair_mem_replace": {
+        "passed": 30,
+        "total": 30
+      },
+      "negative|forward|after_repair_idx_save": {
+        "passed": 30,
+        "total": 30
+      },
+      "negative|forward|after_repair_journal": {
+        "passed": 30,
+        "total": 30
+      },
+      "negative|forward|after_repair_status": {
+        "passed": 30,
+        "total": 30
+      }
+    },
+    "failures": [],
+    "ok": true
+  },
+  "item_2_nonzero_origins_with_predecessors": {
+    "cases": {
+      "orig_0.0|pred_0": {
+        "got_mem": 0.0,
+        "got_idx": 0.0,
+        "expected": 0.0,
+        "ok": true
+      },
+      "orig_0.0|pred_1": {
+        "got_mem": 0.3,
+        "got_idx": 0.30000001192092896,
+        "expected": 0.3,
+        "ok": true
+      },
+      "orig_0.0|pred_3": {
+        "got_mem": 0.8999999999999999,
+        "got_idx": 0.8999999761581421,
+        "expected": 0.8999999999999999,
+        "ok": true
+      },
+      "orig_0.125|pred_0": {
+        "got_mem": 0.125,
+        "got_idx": 0.125,
+        "expected": 0.125,
+        "ok": true
+      },
+      "orig_0.125|pred_1": {
+        "got_mem": 0.425,
+        "got_idx": 0.42500001192092896,
+        "expected": 0.425,
+        "ok": true
+      },
+      "orig_0.125|pred_3": {
+        "got_mem": 1.025,
+        "got_idx": 1.024999976158142,
+        "expected": 1.025,
+        "ok": true
+      },
+      "orig_-0.125|pred_0": {
+        "got_mem": -0.125,
+        "got_idx": -0.125,
+        "expected": -0.125,
+        "ok": true
+      },
+      "orig_-0.125|pred_1": {
+        "got_mem": 0.175,
+        "got_idx": 0.17499999701976776,
+        "expected": 0.175,
+        "ok": true
+      },
+      "orig_-0.125|pred_3": {
+        "got_mem": 0.7749999999999999,
+        "got_idx": 0.7749999761581421,
+        "expected": 0.7749999999999999,
+        "ok": true
+      },
+      "orig_0.1|pred_0": {
+        "got_mem": 0.10000000149011612,
+        "got_idx": 0.10000000149011612,
+        "expected": 0.10000000149011612,
+        "ok": true
+      },
+      "orig_0.1|pred_1": {
+        "got_mem": 0.4,
+        "got_idx": 0.4000000059604645,
+        "expected": 0.4,
+        "ok": true
+      },
+      "orig_0.1|pred_3": {
+        "got_mem": 1.0,
+        "got_idx": 1.0,
+        "expected": 0.9999999999999999,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "elapsed_seconds": 13.39572336099809
+}
