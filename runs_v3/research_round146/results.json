@@ -1,0 +1,25 @@
+{
+  "protocol": "research_round146_review_c437c03",
+  "commit": "f9e77d0aa50928967c91fc3c61f03afb75074e3d",
+  "script_sha256": "dfb795078ac2b01fb4606ef302968a2af619caf8d9c741614bd46dc840af0f53",
+  "worker_sha256": "5d4532634d23e2cd654069aa0cc33d91c93c857ec581c0d4a1ac8c946fcb81ea",
+  "item_1_exclusive_intent_and_healthy_guard": {
+    "exit_code": 73,
+    "competing_proof_rejected": true,
+    "mid_mem0": 0.125,
+    "mid_eligible": false,
+    "final_eligible": true,
+    "healthy_fact_rejected": true,
+    "fact1_mem": 0.3,
+    "ckpt_version": 3,
+    "journal_count": 3,
+    "ok": true
+  },
+  "item_2_stale_checkpoint_rejected": {
+    "stale_checkpoint_rejected": true,
+    "expected_min_version": 3,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.09413045999826863
+}
