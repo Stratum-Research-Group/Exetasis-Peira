@@ -18,6 +18,7 @@ Round 83–87 upgrades on top of manifold_v1.py:
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import math
 import os
@@ -252,72 +253,137 @@ def estimate_directional_group_corr(
 
 
 class RiskBudgetLedger:
-    """Crash-safe persistent anytime alpha-spending ledger (e9ce389).
+    """Transactional multi-process anytime alpha-spending ledger backed by SQLite (2a9087d).
 
-    Atomically reserves `(decision_id -> (j, alpha_j))` on disk via unique temp
-    file + fsync + os.replace BEFORE issuing the allocation. Guarantees:
-      - No reused allocation index `j` for distinct decision IDs across restarts.
-      - No double charge on identical decision_id retries.
-      - Anytime validity: sum_{j>=1} total_budget / (j*(j+1)) <= total_budget.
+    Uses `BEGIN IMMEDIATE` transactions with `UNIQUE(session_id, decision_id)` and
+    `UNIQUE(session_id, alloc_j)`. Holds NO mutable in-memory reservation cache, so
+    failed commits leave zero phantom state and independent processes never receive
+    duplicate allocation indices. Records both `family_alpha` and `per_test_alpha`;
+    `total_spent` sums `family_alpha` (bounded by `total_budget`).
     """
 
     def __init__(self, path: Path | str, session_id: str = "default", total_budget: float = 0.05) -> None:
-        import json as _json
-        self._json = _json
-        self._lock = threading.Lock()
+        import sqlite3 as _sqlite3
+        self._sqlite3 = _sqlite3
         self.path = Path(path)
-        self.session_id = session_id
-        self.total_budget = float(total_budget)
-        self.next_j = 1
-        self.reservations: Dict[str, Tuple[int, float]] = {}
-        if self.path.exists():
-            data = _json.loads(self.path.read_text(encoding="utf-8"))
-            self.session_id = str(data["session_id"])
-            self.total_budget = float(data["total_budget"])
-            self.next_j = int(data["next_j"])
-            self.reservations = {k: (int(v[0]), float(v[1])) for k, v in data["reservations"].items()}
-
-    def _persist_locked(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        payload = self._json.dumps({
-            "session_id": self.session_id,
-            "total_budget": self.total_budget,
-            "next_j": self.next_j,
-            "reservations": {k: [v[0], v[1]] for k, v in self.reservations.items()},
-        }, indent=2) + "\n"
-        fd, tmp_name = tempfile.mkstemp(dir=str(self.path.parent), prefix=self.path.name + ".", suffix=".tmp.json")
-        tmp = Path(tmp_name)
+        self.session_id = str(session_id)
+        self.total_budget = float(total_budget)
+        if not math.isfinite(self.total_budget) or self.total_budget <= 0.0:
+            raise ValueError(f"total_budget must be finite and > 0, got {total_budget}")
+        conn = self._connect()
         try:
-            with os.fdopen(fd, "w", encoding="utf-8") as f:
-                f.write(payload)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp, self.path)
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS meta ("
+                "session_id TEXT PRIMARY KEY, total_budget REAL NOT NULL, next_j INTEGER NOT NULL)"
+            )
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS reservations ("
+                "session_id TEXT NOT NULL, decision_id TEXT NOT NULL, alloc_j INTEGER NOT NULL, "
+                "split_k INTEGER NOT NULL, family_alpha REAL NOT NULL, per_test_alpha REAL NOT NULL, "
+                "PRIMARY KEY (session_id, decision_id), UNIQUE (session_id, alloc_j))"
+            )
+            row = conn.execute("SELECT session_id, total_budget FROM meta LIMIT 1").fetchone()
+            if row is None:
+                conn.execute(
+                    "INSERT INTO meta (session_id, total_budget, next_j) VALUES (?, ?, 1)",
+                    (self.session_id, self.total_budget),
+                )
+            else:
+                if str(row[0]) != self.session_id:
+                    raise ValueError(f"Ledger session mismatch: disk={row[0]} != arg={self.session_id}")
+                if not math.isclose(float(row[1]), self.total_budget, rel_tol=0.0, abs_tol=1e-15):
+                    raise ValueError(f"Ledger budget mismatch: disk={row[1]} != arg={self.total_budget}")
+            conn.execute("COMMIT")
         except Exception:
             try:
-                tmp.unlink(missing_ok=True)
-            except OSError:
+                conn.execute("ROLLBACK")
+            except Exception:
                 pass
             raise
+        finally:
+            conn.close()
+
+    def _connect(self):
+        conn = self._sqlite3.connect(str(self.path), timeout=30.0, isolation_level=None)
+        conn.execute("PRAGMA busy_timeout = 30000")
+        conn.execute("PRAGMA synchronous = FULL")
+        return conn
+
+    def _commit_tx(self, conn) -> None:
+        conn.execute("COMMIT")
 
     def reserve(self, decision_id: str, split_k: int = 1) -> Tuple[int, float]:
-        """Reserve alpha allocation for `decision_id`; idempotent on retry."""
+        """Atomically reserve alpha allocation for `decision_id`. Idempotent on
+        identical retry; raises ValueError on conflicting split_k.
+        """
         if split_k < 1:
             raise ValueError(f"split_k must be >= 1, got {split_k}")
-        with self._lock:
-            if decision_id in self.reservations:
-                return self.reservations[decision_id]
-            j = self.next_j
-            alpha_j = (self.total_budget / (j * (j + 1))) / split_k
-            self.next_j = j + 1
-            self.reservations[decision_id] = (j, alpha_j)
-            self._persist_locked()
-            return j, alpha_j
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            existing = conn.execute(
+                "SELECT alloc_j, split_k, per_test_alpha FROM reservations "
+                "WHERE session_id = ? AND decision_id = ?",
+                (self.session_id, decision_id),
+            ).fetchone()
+            if existing is not None:
+                if int(existing[1]) != int(split_k):
+                    raise ValueError(
+                        f"Conflicting retry for {decision_id}: split_k {existing[1]} != {split_k}"
+                    )
+                conn.execute("ROLLBACK")
+                return int(existing[0]), float(existing[2])
+            row = conn.execute(
+                "SELECT next_j FROM meta WHERE session_id = ?", (self.session_id,)
+            ).fetchone()
+            j = int(row[0])
+            family_alpha = self.total_budget / (j * (j + 1))
+            per_test_alpha = family_alpha / int(split_k)
+            conn.execute(
+                "UPDATE meta SET next_j = ? WHERE session_id = ?", (j + 1, self.session_id)
+            )
+            conn.execute(
+                "INSERT INTO reservations "
+                "(session_id, decision_id, alloc_j, split_k, family_alpha, per_test_alpha) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (self.session_id, decision_id, j, int(split_k), family_alpha, per_test_alpha),
+            )
+            self._commit_tx(conn)
+            return j, per_test_alpha
+        except Exception:
+            try:
+                conn.execute("ROLLBACK")
+            except Exception:
+                pass
+            raise
+        finally:
+            conn.close()
+
+    @property
+    def reservations(self) -> Dict[str, Tuple[int, float]]:
+        conn = self._connect()
+        try:
+            rows = conn.execute(
+                "SELECT decision_id, alloc_j, per_test_alpha FROM reservations WHERE session_id = ?",
+                (self.session_id,),
+            ).fetchall()
+            return {str(r[0]): (int(r[1]), float(r[2])) for r in rows}
+        finally:
+            conn.close()
 
     @property
     def total_spent(self) -> float:
-        with self._lock:
-            return float(sum(v[1] for v in self.reservations.values()))
+        conn = self._connect()
+        try:
+            row = conn.execute(
+                "SELECT COALESCE(SUM(family_alpha), 0.0) FROM reservations WHERE session_id = ?",
+                (self.session_id,),
+            ).fetchone()
+            return float(row[0])
+        finally:
+            conn.close()
 
 
 def verify_probe_only(
@@ -330,9 +396,12 @@ def verify_probe_only(
     rcond: float = 1e-10,
     max_unobserved_frac: float = 1e-10,
     operator_norm_bound: Optional[float] = None,
+    batch_ids: Optional[np.ndarray] = None,
 ) -> Tuple[bool, str, float, float]:
-    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85, e9ce389).
+    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85, e9ce389, 2a9087d).
 
+    If `batch_ids` is provided, collapses equicorrelated probe batches into
+    independent batch means `(X_b, Y_b)` before computing DOF and SE.
     Avoids pooling noisy probe residuals with exact historical rows (which shrinks
     SE fourfold at n_probe=2 and causes 36.69% null acceptance). Uses only the
     within-probe residual DOF `nu_p = n_probe - rank(X_probe)` and exact
@@ -345,6 +414,19 @@ def verify_probe_only(
     d_v = np.asarray(delta, dtype=np.float64)
     Xp = np.asarray(X_probe, dtype=np.float64)
     Yp = np.asarray(Y_probe, dtype=np.float64)
+    if batch_ids is not None:
+        bids = np.asarray(batch_ids)
+        if bids.ndim != 1 or bids.shape[0] != Xp.shape[0] or Xp.shape[0] != Yp.shape[0]:
+            raise ValueError("batch_ids shape mismatch with X_probe/Y_probe")
+        uniq, inv = np.unique(bids, return_inverse=True)
+        B = len(uniq)
+        cnts = np.bincount(inv, minlength=B).astype(np.float64)
+        Xb = np.zeros((B, Xp.shape[1]), dtype=np.float64)
+        Yb = np.zeros((B, Yp.shape[1]), dtype=np.float64)
+        np.add.at(Xb, inv, Xp)
+        np.add.at(Yb, inv, Yp)
+        Xp = Xb / cnts[:, None]
+        Yp = Yb / cnts[:, None]
     if operator_norm_bound is not None:
         L = float(operator_norm_bound)
         if not math.isfinite(L) or L < 0.0:
@@ -382,6 +464,7 @@ def verify_probe_only(
     return ok, reason, g_hat, se_g
 
 
+@functools.lru_cache(maxsize=256)
 def _t_crit_alpha(nu: int, alpha: float) -> float:
     """Invert P(T_nu > t) = alpha to <1e-9 tail error (aec3498)."""
     if nu < 1:

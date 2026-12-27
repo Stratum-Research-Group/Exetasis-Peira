@@ -609,16 +609,51 @@ class TestManifoldV2(unittest.TestCase):
         self.assertGreater(rho_dir, 0.75)
         # Crash/restart idempotency & monotonicity
         with tempfile.TemporaryDirectory() as td:
-            p = Path(td) / "ledger.json"
+            p = Path(td) / "ledger.db"
             l1 = RiskBudgetLedger(p, session_id="s1", total_budget=0.05)
-            j1, a1 = l1.reserve("d1")
-            j1_dup, a1_dup = l1.reserve("d1")
-            self.assertEqual((j1, a1), (j1_dup, a1_dup))
+            j1, a1 = l1.reserve("d1", split_k=20)
+            self.assertEqual((j1, a1), (1, 0.025 / 20))
+            # Family allocation accounted in full (0.025), NOT 0.00125
+            self.assertAlmostEqual(l1.total_spent, 0.025, places=15)
+            # Identical retry returns same (j, alpha); conflicting split_k raises
+            self.assertEqual(l1.reserve("d1", split_k=20), (j1, a1))
+            with self.assertRaises(ValueError):
+                l1.reserve("d1", split_k=1)
+            # Separate instance opened BEFORE l1 commits gets distinct index 2
             l2 = RiskBudgetLedger(p, session_id="s1", total_budget=0.05)
             j2, _ = l2.reserve("d2")
             self.assertEqual(j2, 2)
-            self.assertEqual(l2.reserve("d1"), (j1, a1))
+            # Simulated failed commit MUST leave zero phantom reservation
+            orig_commit = l2._commit_tx
+            def _boom(_conn):
+                raise IOError("disk full")
+            l2._commit_tx = _boom
+            with self.assertRaises(IOError):
+                l2.reserve("d_fail")
+            l2._commit_tx = orig_commit
+            self.assertNotIn("d_fail", l2.reservations)
+            # Next valid reserve still gets 3 (no skipped/phantom allocation)
+            self.assertEqual(l2.reserve("d3")[0], 3)
+            # Session/budget mismatch rejected
+            with self.assertRaises(ValueError):
+                RiskBudgetLedger(p, session_id="other", total_budget=0.05)
             self.assertLessEqual(l2.total_spent, 0.05)
+
+    def test_verify_probe_only_batch_ids(self) -> None:
+        rng = np.random.default_rng(109)
+        x = np.eye(4)[0]
+        m = np.zeros(4)
+        delta = 0.3 * x
+        Xp = np.repeat(x.reshape(1, 4), 8, axis=0)
+        bids = np.repeat(np.arange(4), 2)
+        Yp = 0.15 * Xp + 0.02 * rng.normal(size=(8, 4))
+        ok_b, _, g_b, se_b = verify_probe_only(x, m, delta, Xp, Yp, batch_ids=bids)
+        self.assertIsInstance(ok_b, bool)
+        self.assertGreater(se_b, 0.0)
+        # Single batch collapses to 1 row -> MUST abstain
+        ok_1, r_1, _, _ = verify_probe_only(x, m, delta, Xp, Yp, batch_ids=np.zeros(8, dtype=int))
+        self.assertFalse(ok_1)
+        self.assertEqual(r_1, "insufficient_probe_dof")
 
 
 if __name__ == "__main__":
