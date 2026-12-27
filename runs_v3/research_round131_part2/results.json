@@ -1,0 +1,46 @@
+{
+  "protocol": "research_round131_part2_review_6efeac6",
+  "commit": "590b3ae785ff5370829e262ede5794df1704a9f5",
+  "script_sha256": "7e2441999bb7bd2c627c1e45067338c2a60651e53c5ebca83ae90763be556e3e",
+  "item_2_stage_recovery_and_publication": {
+    "reference": {
+      "decision": "accept",
+      "stages": 2,
+      "spent": 0.025
+    },
+    "cases": {
+      "after_stage_1": {
+        "crash_rc": 73,
+        "stages": 2,
+        "spent": 0.025,
+        "version": 1,
+        "journal_len": 1,
+        "mem_val": 0.3,
+        "idx_val": 0.30000001192092896,
+        "ok": true
+      },
+      "before_publish": {
+        "crash_rc": 73,
+        "stages": 2,
+        "spent": 0.025,
+        "version": 1,
+        "journal_len": 1,
+        "mem_val": 0.3,
+        "idx_val": 0.30000001192092896,
+        "ok": true
+      },
+      "after_mem_replace": {
+        "crash_rc": 73,
+        "stages": 2,
+        "spent": 0.025,
+        "version": 1,
+        "journal_len": 1,
+        "mem_val": 0.3,
+        "idx_val": 0.30000001192092896,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "elapsed_seconds": 0.4343636389967287
+}
