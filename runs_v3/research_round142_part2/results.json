@@ -1,0 +1,49 @@
+{
+  "protocol": "research_round142_part2_review_230d49c",
+  "commit": "2fa98fb2de4c75135a42cbeadf77f649521775f4",
+  "script_sha256": "53a1cb699190fe6c349f14f4f5a9ea431858be65600f5087c355b7143cda9bca",
+  "worker_sha256": "3f6aa040724194b7cfd973be70346366e43ffca9673b1fb81723abdaf4ae05de",
+  "item_3_4_recon_and_provenance": {
+    "elig_before": {
+      "eligible": false,
+      "status": "unresolved_corrupt",
+      "reason": "unknown_or_corrupt_origin"
+    },
+    "elig_after": {
+      "eligible": true,
+      "status": "reconstructed",
+      "reason": "00c043a82e1ba22acb0aee65fb778ddb1c7123c0704a0538eb6b637d6bdc7b2a"
+    },
+    "reconstructed_mem0": 0.125,
+    "top1_after_recon": {
+      "fact_id": 0,
+      "score": 0.125
+    },
+    "r_harm": {
+      "decision": "reject",
+      "evidence_hash": "f17a2c110ec3d218df1cdb10096628795ecaaaf3ad6be1619cbf022756166187"
+    },
+    "r_help": {
+      "decision": "accept",
+      "evidence_hash": "917660471948ddff23998f8cd0b1ef1532206de8571cec4cffb1ad6e682517d0"
+    },
+    "replacement_links": [
+      [
+        "r_harm",
+        "succ",
+        "reject"
+      ],
+      [
+        "r_help",
+        "succ",
+        "accept"
+      ]
+    ],
+    "final_mem0": 0.425,
+    "ckpt_version": 4,
+    "journal_count": 4,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.14963222100050189
+}
