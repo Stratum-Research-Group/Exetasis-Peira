@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import functools
 import hashlib
+import json
 import math
 import os
 import tempfile
@@ -569,15 +570,20 @@ def verify_probe_only_interval_bound(
     max_unobserved_frac: float = 1e-10,
     max_evals: int = 300,
     slack: float = 1e-10,
+    tight_bound: bool = True,
 ) -> Tuple[str, float, int, float]:
-    """Interval branch-and-bound lower bound over [rho_lo, rho_hi] (8484e76).
+    """Interval branch-and-bound lower bound over [rho_lo, rho_hi] (8484e76, 5937ee4).
 
     Projects batch-averaged outputs onto u = delta / ||delta|| and uses the
     Cauchy-Schwarz lower bound on the directional decision margin (in units of
     gain / (2 ||delta||)) for a <= r <= b:
 
         x^T theta_b - u^T m - ||delta|| / 2
-            - h_b * (sqrt(R_a - R_b) + t_{nu, 1 - alpha} * sqrt(R_a / nu))
+            - h_b * (drift + t_{nu, 1 - alpha} * sqrt(R_a / nu))
+
+    where `drift = sqrt(max(0, R_a - R_b))` when `tight_bound=False`, or
+    `min(sqrt(max(0, R_a - R_b)), ||(w_a^2 - w_b^2) * e_b / w_a||_2)` when
+    `tight_bound=True` (5937ee4 endpoint-residual tightening).
 
     Returns `(decision, worst_rho, evals, bound)` where `decision` is
     `"accept"`, `"reject"`, or `"defer"`.
@@ -644,9 +650,9 @@ def verify_probe_only_interval_bound(
         return "defer", rho_lo_f, 0, -math.inf
 
     crit = _t_crit_alpha(nu, alpha)
-    cache: Dict[float, Tuple[bool, float, float, float, float]] = {}
+    cache: Dict[float, Tuple[bool, float, float, float, float, np.ndarray, np.ndarray]] = {}
 
-    def _eval_r(r: float) -> Tuple[bool, float, float, float, float]:
+    def _eval_r(r: float) -> Tuple[bool, float, float, float, float, np.ndarray, np.ndarray]:
         if r in cache:
             return cache[r]
         w = 1.0 / np.sqrt(r + (1.0 - r) / cnts)
@@ -656,19 +662,20 @@ def verify_probe_only_interval_bound(
         cutoff = rcond * float(sv[0]) if (sv.size > 0 and sv[0] > 0.0) else 0.0
         keep = sv > cutoff if sv.size > 0 else np.zeros(0, dtype=bool)
         if int(np.sum(keep)) != rank0:
-            res = (False, 0.0, 0.0, 0.0, -math.inf)
+            res = (False, 0.0, 0.0, 0.0, -math.inf, np.empty(0), np.empty(0))
             cache[r] = res
             return res
         Uk, sk, Vk = U[:, keep], sv[keep], Vt[keep]
         pinv = (Vk.T / sk[None, :]) @ Uk.T
         h = x_basis @ pinv
         theta = pinv @ b
-        resid = b - A @ theta
+        e_unw = y_proj - X_basis @ theta
+        resid = w * e_unw
         rss = float(np.dot(resid, resid))
         h_norm = float(np.linalg.norm(h))
         pred_shift = float(np.dot(x_basis, theta)) - offset
         margin = pred_shift - crit * h_norm * math.sqrt(rss / nu)
-        res = (True, pred_shift, rss, h_norm, margin)
+        res = (True, pred_shift, rss, h_norm, margin, e_unw, w)
         cache[r] = res
         return res
 
@@ -680,14 +687,14 @@ def verify_probe_only_interval_bound(
         a, b = pending.pop()
         if a not in cache and len(cache) >= max_evals:
             return "defer", worst_rho, len(cache), worst_bound
-        ok_a, ta, ra, ha, ma = _eval_r(a)
+        ok_a, ta, ra, ha, ma, _, wa = _eval_r(a)
         if not ok_a:
             return "defer", a, len(cache), -math.inf
         if ma <= 0.0:
             return "reject", a, len(cache), ma
         if b not in cache and len(cache) >= max_evals:
             return "defer", worst_rho, len(cache), worst_bound
-        ok_b, tb, rb, hb, mb = _eval_r(b)
+        ok_b, tb, rb, hb, mb, eb, wb = _eval_r(b)
         if not ok_b:
             return "defer", b, len(cache), -math.inf
         if mb <= 0.0:
@@ -700,7 +707,11 @@ def verify_probe_only_interval_bound(
             worst_rho = b
         if a == b:
             continue
-        bound = tb - hb * (math.sqrt(max(0.0, ra - rb)) + crit * math.sqrt(ra / nu))
+        drift = math.sqrt(max(0.0, ra - rb))
+        if tight_bound:
+            drift_tight = float(np.linalg.norm((wa * wa - wb * wb) * eb / wa))
+            drift = min(drift, drift_tight)
+        bound = tb - hb * (drift + crit * math.sqrt(ra / nu))
         if bound > slack:
             if bound < worst_bound:
                 worst_bound = bound
@@ -1301,8 +1312,55 @@ class ImmutableIndexStoreV2:
         self._cal = (float(migrator.mu_nat), float(migrator.sd_nat), float(migrator.mu_mig), float(migrator.sd_mig))
         self._version = 0
         self._parent_digest: Optional[str] = None
+        self._committed_keys: Dict[str, Tuple[int, str]] = {}
         self._Y = np.array(Y_init, dtype=np.float32, copy=True)
         self._mask = np.array(mask_init, dtype=bool, copy=True)
+
+    def publish_batch_idempotent(
+        self,
+        indices: np.ndarray,
+        new_vecs: np.ndarray,
+        idempotency_key: str,
+        payload_hash: str = "",
+    ) -> Tuple[int, bool]:
+        """Atomically publish a batch at most once per `idempotency_key` (5937ee4).
+
+        Returns `(version, was_duplicate)`:
+        - If `idempotency_key` is already committed with the same `payload_hash`,
+          returns `(committed_version, True)` without advancing `_version`.
+        - If `idempotency_key` is already committed with a different `payload_hash`,
+          raises `ValueError`.
+        """
+        key = str(idempotency_key)
+        if not key:
+            raise ValueError("idempotency_key must be non-empty")
+        p_hash = str(payload_hash)
+        idx = np.asarray(indices, dtype=np.int64)
+        vecs = np.asarray(new_vecs, dtype=np.float32)
+        if idx.ndim != 1 or vecs.ndim != 2 or vecs.shape[0] != idx.shape[0] or vecs.shape[1] != self._Y.shape[1]:
+            raise ValueError(f"Invalid batch shapes: indices={idx.shape}, new_vecs={vecs.shape}")
+        if idx.size > 0 and (int(idx.min()) < 0 or int(idx.max()) >= self._Y.shape[0]):
+            raise IndexError("Batch index out of bounds")
+        if not np.all(np.isfinite(vecs)):
+            raise ValueError("new_vecs contains non-finite values")
+        with self._lock:
+            existing = self._committed_keys.get(key)
+            if existing is not None:
+                prev_ver, prev_hash = existing
+                if prev_hash != p_hash:
+                    raise ValueError(
+                        f"Conflicting idempotency_key {key!r}: {prev_hash[:12]} != {p_hash[:12]}"
+                    )
+                return prev_ver, True
+            nY = self._Y.copy()
+            nM = self._mask.copy()
+            nY[idx] = vecs
+            nM[idx] = False
+            self._Y = nY
+            self._mask = nM
+            self._version += 1
+            self._committed_keys[key] = (self._version, p_hash)
+            return self._version, False
 
     def publish_batch(self, indices: np.ndarray, new_vecs: np.ndarray) -> int:
         idx = np.asarray(indices, dtype=np.int64)
@@ -1368,6 +1426,10 @@ class ImmutableIndexStoreV2:
                 X_s = self._X_mig.copy()
                 cal = np.asarray(self._cal, dtype=np.float64)
                 parent_dig = self._parent_digest
+                ckeys_json = json.dumps(
+                    {k: [int(v[0]), str(v[1])] for k, v in sorted(self._committed_keys.items())},
+                    separators=(",", ":"),
+                )
             cur_digest = self._snapshot_digest(ver, Y_s, M_s, X_s, cal)
             if dest.exists():
                 with np.load(dest, allow_pickle=False) as existing:
@@ -1407,6 +1469,7 @@ class ImmutableIndexStoreV2:
                         X_mig=X_s,
                         cal=cal,
                         digest=np.asarray(cur_digest),
+                        committed_keys=np.asarray(ckeys_json),
                     )
                     f.flush()
                     os.fsync(f.fileno())
@@ -1429,6 +1492,9 @@ class ImmutableIndexStoreV2:
         mig.mu_nat, mig.sd_nat, mig.mu_mig, mig.sd_mig = float(cal[0]), float(cal[1]), float(cal[2]), float(cal[3])
         store = cls(mig, data["Y"], data["X_mig"], data["mask"])
         store._version = int(data["version"][0])
+        if "committed_keys" in data:
+            raw_ck = json.loads(str(data["committed_keys"].item()))
+            store._committed_keys = {str(k): (int(v[0]), str(v[1])) for k, v in raw_ck.items()}
         if "digest" in data:
             store._parent_digest = str(data["digest"].item())
         else:

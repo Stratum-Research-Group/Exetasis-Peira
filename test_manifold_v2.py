@@ -825,6 +825,75 @@ class TestManifoldV2(unittest.TestCase):
         self.assertEqual(dec_bud, "defer")
         self.assertEqual(ev, 1)
 
+    def test_verify_probe_only_interval_bound_tight_mode(self) -> None:
+        sizes = np.array([1, 2, 4, 8, 32, 256, 2048])
+        ids = np.arange(7).repeat(sizes)
+        X = np.array([
+            [-0.2843378943407018, -0.4636814543779446],
+            [0.5675192466981325, 0.19116927557255728],
+            [0.15978522780023102, -0.19832052689309898],
+            [-0.2209270895342556, 0.8270056719843382],
+            [0.5030724341259835, -0.07262800890495873],
+            [-0.46933447281081064, 0.0412963497339447],
+            [0.22220946696706714, 0.13492289606566943],
+        ], dtype=np.float64)
+        y = np.array([
+            -0.07056431641598762,
+            0.09818757390339868,
+            0.053310279992583115,
+            -0.00725525669423762,
+            0.13254141069931752,
+            -0.0758916620894828,
+            0.04305490029399702,
+        ], dtype=np.float64)[:, None]
+        x = np.array([1.0, 0.0], dtype=np.float64)
+        d_orig, _, ev_orig, _ = verify_probe_only_interval_bound(
+            x, np.zeros(1), np.array([0.3]), X[ids], y[ids], ids, tight_bound=False
+        )
+        d_tight, _, ev_tight, _ = verify_probe_only_interval_bound(
+            x, np.zeros(1), np.array([0.3]), X[ids], y[ids], ids, tight_bound=True
+        )
+        self.assertEqual(d_orig, "reject")
+        self.assertEqual(d_tight, "reject")
+        self.assertLessEqual(ev_tight, ev_orig)
+
+    def test_publish_batch_idempotent_persists_across_reload(self) -> None:
+        import tempfile
+        from pathlib import Path
+
+        mig = RollingIndexMigrator()
+        mig.mu_nat, mig.sd_nat, mig.mu_mig, mig.sd_mig = 0.0, 1.0, 0.0, 1.0
+        z = np.zeros((4, 3), dtype=np.float32)
+        store = ImmutableIndexStoreV2(mig, z, z.copy(), np.zeros(4, dtype=bool))
+        v1, dup1 = store.publish_batch_idempotent(
+            np.array([0], dtype=np.int64),
+            np.array([[0.3, 0.0, 0.0]], dtype=np.float32),
+            idempotency_key="s1:doc_0",
+            payload_hash="abc123",
+        )
+        self.assertEqual(v1, 1)
+        self.assertFalse(dup1)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "idx.npz"
+            store.save_checkpoint(p)
+            reloaded = ImmutableIndexStoreV2.load_checkpoint(p)
+            v2, dup2 = reloaded.publish_batch_idempotent(
+                np.array([0], dtype=np.int64),
+                np.array([[0.3, 0.0, 0.0]], dtype=np.float32),
+                idempotency_key="s1:doc_0",
+                payload_hash="abc123",
+            )
+            self.assertEqual(v2, 1)
+            self.assertTrue(dup2)
+            self.assertEqual(reloaded._version, 1)
+            with self.assertRaises(ValueError):
+                reloaded.publish_batch_idempotent(
+                    np.array([0], dtype=np.int64),
+                    np.array([[0.9, 0.0, 0.0]], dtype=np.float32),
+                    idempotency_key="s1:doc_0",
+                    payload_hash="DIFFERENT",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
