@@ -1,0 +1,20 @@
+{
+  "protocol": "research_round131_part3_review_6efeac6",
+  "commit": "c57da5d3c75d4ad807c379a439655ddff3e09b35",
+  "script_sha256": "0f58590fe4030712cad93bdf67feb2c22c54a6209fb0c47d1e9e37f4f547f629",
+  "item_3_unselected_integrated_worker_trial": {
+    "sessions": 10000,
+    "strict_improvements": 9282,
+    "breakeven_accepts": 85,
+    "strict_harm_accepts": 2,
+    "strict_harm_after_useful": 2,
+    "max_damage_dE": 0.09,
+    "defers": 28,
+    "non_imp_sessions": 87,
+    "non_imp_rate": 0.0087,
+    "non_imp_u95": 0.010365979853435226,
+    "reconcile_mismatches": 0,
+    "ok": true
+  },
+  "elapsed_seconds": 50.16641930199694
+}
