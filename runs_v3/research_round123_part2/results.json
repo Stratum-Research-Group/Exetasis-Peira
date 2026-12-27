@@ -1,0 +1,89 @@
+{
+  "protocol": "research_round123_part2_review_770482b",
+  "commit": "6ec2e27a378fb0eb8ae448b718143ccf3ea93d2e",
+  "script_sha256": "1874b9d4605cfc6414e4b29fff9ff3b7f3e8f8995a5e10c0aff3dd2b8985c7fe",
+  "item_3_null_risk_conditions": {
+    "stationary": {
+      "false_sessions": 55,
+      "n_sessions": 2000,
+      "fwer": 0.0275,
+      "upper95": 0.034182886303416204,
+      "defers": 0,
+      "within_budget": true
+    },
+    "corr_drift": {
+      "false_sessions": 52,
+      "n_sessions": 2000,
+      "fwer": 0.026,
+      "upper95": 0.03252433906643949,
+      "defers": 1,
+      "within_budget": true
+    },
+    "repeat_defer": {
+      "false_sessions": 59,
+      "n_sessions": 2000,
+      "fwer": 0.0295,
+      "upper95": 0.03638711561208971,
+      "defers": 61,
+      "within_budget": true
+    }
+  },
+  "item_4_100write_replay": {
+    "init_version": 1,
+    "replay_version": 1,
+    "store_version": 101,
+    "journal_records": 101,
+    "ok": true
+  },
+  "item_5_1000q_int4_rerank": {
+    "N": 10000,
+    "d": 384,
+    "n_queries": 1000,
+    "fp32_ms": 32.407631995738484,
+    "int4_scan_ms": 29.81746700243093,
+    "int4_only_agree": 740,
+    "rerank": {
+      "top4": {
+        "fp32_agree": 978,
+        "agree_frac": 0.978,
+        "rerank_ms": 4.5408409932861105
+      },
+      "top8": {
+        "fp32_agree": 998,
+        "agree_frac": 0.998,
+        "rerank_ms": 4.2895090009551495
+      },
+      "top16": {
+        "fp32_agree": 999,
+        "agree_frac": 0.999,
+        "rerank_ms": 4.9614089948590845
+      },
+      "top32": {
+        "fp32_agree": 1000,
+        "agree_frac": 1.0,
+        "rerank_ms": 6.408492001355626
+      }
+    }
+  },
+  "item_8_lifecycle_controls": {
+    "read_only": {
+      "ver": 0,
+      "f0": 0.0,
+      "jnl": 0
+    },
+    "uninterrupted": {
+      "ver": 1,
+      "f0": 0.30000001192092896,
+      "jnl": 1,
+      "r1_dec": "accept"
+    },
+    "interrupted": {
+      "ver": 1,
+      "f0": 0.30000001192092896,
+      "jnl": 1,
+      "r1_dec": "accept"
+    },
+    "un_eq_it": true
+  },
+  "elapsed_seconds": 8.149408123994363
+}

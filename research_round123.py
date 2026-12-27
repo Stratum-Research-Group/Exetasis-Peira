@@ -210,6 +210,25 @@ def _worker_v123(
             if existing["canonical_hash"] != ch:
                 raise ValueError(f"Conflicting canonical_hash for {update_id!r}")
             if existing["decision"] != "defer":
+                if existing["decision"] == "accept" and existing["status"] != "committed":
+                    tgt = np.asarray(existing["target"], dtype=np.float64)
+                    store = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+                    ver, _ = store.publish_batch_idempotent(
+                        np.array([fid], dtype=np.int64), tgt.astype(np.float32)[None, :], f"{session_id}:{update_id}", ch
+                    )
+                    store.save_checkpoint(ckpt)
+                    PublicationJournal(pub_db, session_id=session_id).record_once(
+                        f"{session_id}:{update_id}", update_id, fid, vid, ver, ch,
+                        {"update_id": update_id, "fid": fid, "vid": vid, "ver": ver},
+                    )
+                    dstore.mark_committed(update_id, ver)
+                    return {
+                        "update_id": update_id,
+                        "decision": "accept",
+                        "version": int(ver),
+                        "target": existing["target"],
+                        "replayed": True,
+                    }
                 return {
                     "update_id": update_id,
                     "decision": existing["decision"],
