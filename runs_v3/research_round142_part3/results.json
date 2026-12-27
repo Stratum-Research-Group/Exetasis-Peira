@@ -1,0 +1,55 @@
+{
+  "protocol": "research_round142_part3_review_230d49c",
+  "commit": "198aa8ff11b9fb2469ce44e33f6a3c5286f06334",
+  "script_sha256": "c3a4aafb80e773c5249a2fff35666d8235698cde899f98bf9a43b84abf991b6c",
+  "item_6_isolated_process_benchmark": {
+    "N": 100000,
+    "d": 384,
+    "n_queries": 25,
+    "rows": [
+      {
+        "mode": "direct_fp32_mmap",
+        "fadvise": "NORMAL",
+        "peak_rss_MB": 1397.84,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 5.510069997399114,
+        "p95_ms": 9.544767602346838,
+        "agree": "25/25",
+        "ok": true
+      },
+      {
+        "mode": "direct_fp32_mmap",
+        "fadvise": "RANDOM",
+        "peak_rss_MB": 1397.84,
+        "read_bytes_MB": 153.6,
+        "p50_ms": 6.132467999123037,
+        "p95_ms": 6.982745201094076,
+        "agree": "25/25",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "fadvise": "NORMAL",
+        "peak_rss_MB": 1397.84,
+        "read_bytes_MB": 19.18,
+        "p50_ms": 15.009901006123982,
+        "p95_ms": 24.225043406477198,
+        "agree": "25/25",
+        "ok": true
+      },
+      {
+        "mode": "fused_c_int4_pread",
+        "fadvise": "RANDOM",
+        "peak_rss_MB": 1397.84,
+        "read_bytes_MB": 4.1,
+        "p50_ms": 15.892957992036827,
+        "p95_ms": 25.378686396288686,
+        "agree": "25/25",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 3.133731819005334
+}
