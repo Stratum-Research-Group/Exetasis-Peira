@@ -1,0 +1,102 @@
+{
+  "protocol": "research_round127_part2_review_31fbbe3",
+  "commit": "dddc3bf16782fa67b7934eae820434ca56239c81",
+  "script_sha256": "a2b8d69a00efae5ceab45d0d7a32691060a3121de8579433655b069c0bab6b51",
+  "item_3_tx_boundary_competing_writer": {
+    "cases": {
+      "post_mem_replace": {
+        "crash_rc": 73,
+        "index_equal": true,
+        "memory_equal": true,
+        "journal_equal": true,
+        "version": 2,
+        "ledger_spent_equal": true,
+        "pending_after": 0,
+        "ok": true
+      },
+      "post_idx_replace": {
+        "crash_rc": 73,
+        "index_equal": true,
+        "memory_equal": true,
+        "journal_equal": true,
+        "version": 2,
+        "ledger_spent_equal": true,
+        "pending_after": 0,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_4_durable_worker_risk_and_power": {
+    "null": {
+      "sessions": 400,
+      "steps_per_session": 5,
+      "sessions_with_accept": 0,
+      "rate": 0.0,
+      "one_sided_95_upper": 0.006718416217689387,
+      "defers": 0
+    },
+    "useful_alternative": {
+      "sessions": 400,
+      "steps_per_session": 5,
+      "sessions_with_accept": 399,
+      "rate": 0.9975,
+      "one_sided_95_upper": 0.9994420717170075,
+      "defers": 4
+    },
+    "ok": true
+  },
+  "item_5_regression_345_and_fresh_seeds": {
+    "regression_q345": {
+      "seed": 126701,
+      "query_idx": 345,
+      "gap_top1_top16": 0.031274065375328064,
+      "expanded": true,
+      "fixed16_hit": false,
+      "fixed32_hit": true,
+      "adapt_hit": true
+    },
+    "fresh_held_out": {
+      "seeds": [
+        127700,
+        127701,
+        127702
+      ],
+      "total_queries": 750,
+      "top16_agree": 750,
+      "top32_agree": 750,
+      "adapt_16_32_agree": 750,
+      "expanded_to_32": 609,
+      "mean_candidates": 28.992,
+      "rerank_p95_ms": {
+        "fixed16": 0.0113719972432591,
+        "fixed32": 0.012710494775092228,
+        "adapt16_32": 0.007910499698482454
+      }
+    },
+    "ok": true
+  },
+  "item_7_continuous_readers_and_restart_parity": {
+    "index_equal": true,
+    "memory_equal": true,
+    "journal_equal": true,
+    "version_equal": true,
+    "ledger_spent_equal": true,
+    "ledger_spent": 0.04951456310679612,
+    "pending_after": 0,
+    "reader_counts": [
+      1595,
+      1755
+    ],
+    "distinct_generations": [
+      103,
+      103
+    ],
+    "reader_errors": [
+      0,
+      0
+    ],
+    "ok": true
+  },
+  "elapsed_seconds": 12.252777295012493
+}
