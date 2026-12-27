@@ -1,0 +1,93 @@
+{
+  "protocol": "research_round141_review_72eda55",
+  "commit": "5b25de4a24ae85a987538ca71e11e7665cba8fe8",
+  "script_sha256": "ee520d034ee948b5f4575d69f2338d9cc50ddf329c5b4e6595a08254e229637e",
+  "worker_sha256": "091541b87c59b53dcbe39ed8a8b306227d06ee5de500c5140c4aaeed16fca20c",
+  "item_1_unified_codec": {
+    "ref_zero_offset": 7.0,
+    "max_diff_all_256_bytes": 0.0,
+    "max_diff_extreme_scales": {
+      "0.0": 0.0,
+      "1e-06": 0.0,
+      "1.0": 0.0,
+      "1000.0": 0.0
+    },
+    "max_diff_random_1000x384": 0.0,
+    "ok": true
+  },
+  "item_2_safe_exclusion_and_btrfs": {
+    "rescaled_dup_excluded_winners": 0,
+    "btrfs_rows": [
+      {
+        "fadvise": "NORMAL",
+        "packed_disk_MB": 59.29,
+        "packed_disk_p95_ms": 135.55289894939048,
+        "mean_cands": 100.0,
+        "agree": "50/50"
+      },
+      {
+        "fadvise": "RANDOM",
+        "packed_disk_MB": 7.78,
+        "packed_disk_p95_ms": 146.79179940139875,
+        "mean_cands": 100.0,
+        "agree": "50/50"
+      }
+    ],
+    "ok": true
+  },
+  "item_3_preserve_unknown_legacy_origins": {
+    "cases": {
+      "orig_0.0|pred_0": {
+        "status": "unresolved_corrupt",
+        "blocked": true,
+        "mem0": 0.6,
+        "ok": true
+      },
+      "orig_0.0|pred_1": {
+        "status": "invalid_quarantined_repaired",
+        "mem0": 0.3,
+        "expected": 0.3,
+        "ok": true
+      },
+      "orig_0.125|pred_0": {
+        "status": "unresolved_corrupt",
+        "blocked": true,
+        "mem0": 0.725,
+        "ok": true
+      },
+      "orig_0.125|pred_1": {
+        "status": "invalid_quarantined_repaired",
+        "mem0": 0.425,
+        "expected": 0.425,
+        "ok": true
+      },
+      "orig_-0.125|pred_0": {
+        "status": "unresolved_corrupt",
+        "blocked": true,
+        "mem0": 0.475,
+        "ok": true
+      },
+      "orig_-0.125|pred_1": {
+        "status": "invalid_quarantined_repaired",
+        "mem0": 0.175,
+        "expected": 0.175,
+        "ok": true
+      },
+      "orig_0.1|pred_0": {
+        "status": "unresolved_corrupt",
+        "blocked": true,
+        "mem0": 0.7,
+        "ok": true
+      },
+      "orig_0.1|pred_1": {
+        "status": "invalid_quarantined_repaired",
+        "mem0": 0.4,
+        "expected": 0.4,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 15.943672037989018
+}
