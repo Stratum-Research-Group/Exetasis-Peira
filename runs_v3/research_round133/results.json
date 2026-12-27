@@ -1,0 +1,88 @@
+{
+  "protocol": "research_round133_review_004baee",
+  "commit": "486acb3d560a21fbedd4356b3963d61ef6f6dde1",
+  "script_sha256": "19589e61ef9a57b6df21ce0012e77ddad7d885e68aa8e699be0b64a7c3068e60",
+  "worker_sha256": "1661c6e1e4a545aa4bf2c510e6ea814015dbfa0f06b9d934a9244a655a200bff",
+  "item_1_four_boundary_recovery": {
+    "cases": {
+      "after_stage_saved": {
+        "rc": 73,
+        "mem": 0.3,
+        "idx": 0.30000001192092896,
+        "jnl": 1,
+        "spent": 0.025,
+        "ok": true
+      },
+      "after_mem_replace": {
+        "rc": 73,
+        "mem": 0.3,
+        "idx": 0.30000001192092896,
+        "jnl": 1,
+        "spent": 0.025,
+        "ok": true
+      },
+      "after_idx_save": {
+        "rc": 73,
+        "mem": 0.3,
+        "idx": 0.30000001192092896,
+        "jnl": 1,
+        "spent": 0.025,
+        "ok": true
+      },
+      "after_journal": {
+        "rc": 73,
+        "mem": 0.3,
+        "idx": 0.30000001192092896,
+        "jnl": 1,
+        "spent": 0.025,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_2_concurrent_unified_writers": {
+    "two_fact_both_survive": true,
+    "stale_same_fact_rejected": true,
+    "ok": true
+  },
+  "item_3_sql_json_journal_parity": {
+    "records": 5,
+    "mismatches": 0,
+    "ok": true
+  },
+  "item_4_immutable_policy_guards": {
+    "checks": {
+      "negative": true,
+      "non_unit": true,
+      "empty": true,
+      "non_advancing_rev": true,
+      "mixed_policy_rejected": true,
+      "changed_committed_rejected": true
+    },
+    "ok": true
+  },
+  "item_5_ooo_batch_arrival": {
+    "ord1": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "ord2": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "ok": true
+  },
+  "elapsed_seconds": 0.6508320529974299
+}
