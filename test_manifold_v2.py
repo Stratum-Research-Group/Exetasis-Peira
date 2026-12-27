@@ -14,6 +14,7 @@ from manifold_v2 import (
     RecallGateV2,
     VersionedProvisionalMemoryV2,
     fit_replicate_whitener,
+    grouped_T,
     input_dependent_T,
     pooled_T,
 )
@@ -419,6 +420,39 @@ class TestManifoldV2(unittest.TestCase):
         self.assertGreater(pooled_T(R, X), 1.0)
         self.assertAlmostEqual(pooled_T(1e-10 * R, X), pooled_T(R, X), places=6)
         self.assertEqual(pooled_T(0.0 * R, X), 0.0)
+
+    def test_grouped_T_singletons_and_zero_guard(self) -> None:
+        rng = np.random.default_rng(101)
+        X = _norm_rows(rng.normal(size=(64, 16)))
+        R = rng.normal(size=(64, 16))
+        gids = np.arange(64)
+        self.assertAlmostEqual(grouped_T(R, X, gids), pooled_T(R, X), places=12)
+        self.assertEqual(grouped_T(0.0 * R, X, gids), 0.0)
+
+    def test_uninitialized_store_cannot_overwrite_existing_checkpoint(self) -> None:
+        # Exact 87ad1f2 repro: two fresh stores (parent_digest=None);
+        # A edits row 0 & saves v1; B edits rows 1 & 2 (v2) -> MUST raise ValueError!
+        import tempfile
+        from pathlib import Path
+        rng = np.random.default_rng(102)
+        X = _norm_rows(rng.normal(size=(16, 8)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(16, 8)).astype(np.float32))
+        mig = RollingIndexMigrator().fit(X, Y, n_probe_q=6)
+        v_a = _norm_rows(rng.normal(size=(1, 8)).astype(np.float32))
+        v_b = _norm_rows(rng.normal(size=(1, 8)).astype(np.float32))
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / "fresh.npz"
+            sa = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), np.ones(16, dtype=bool))
+            sb = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), np.ones(16, dtype=bool))
+            sa.publish_batch(np.array([0]), v_a)
+            self.assertEqual(sa.save_checkpoint(ckpt), 1)
+            sb.publish_batch(np.array([1]), v_b)
+            sb.publish_batch(np.array([2]), v_b)
+            with self.assertRaises(ValueError):
+                sb.save_checkpoint(ckpt)
+            reloaded = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+            self.assertEqual(reloaded._version, 1)
+            np.testing.assert_array_equal(reloaded._Y[0], v_a[0])
 
 
 if __name__ == "__main__":

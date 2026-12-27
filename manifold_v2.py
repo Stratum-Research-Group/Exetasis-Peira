@@ -102,6 +102,25 @@ def pooled_T(R_m: np.ndarray, X_m: np.ndarray) -> float:
     return float(np.sum(XR * XR) / rr - 1.0)
 
 
+def grouped_T(R_m: np.ndarray, X_m: np.ndarray, group_ids: np.ndarray) -> float:
+    """Grouped pooled Frobenius normalized cross-moment statistic (87ad1f2):
+        T_group = ||sum_g x_g s_g^T||_F^2 / sum_g ||s_g||^2 - 1
+    where s_g = sum_{i in g} r_i and x_g is the shared input for group g.
+    Removes within-group cross terms so one threshold stays calibrated across
+    unknown repeat noise correlations. Returns 0.0 on zero/negligible energy.
+    """
+    R = np.asarray(R_m, dtype=np.float64)
+    X = np.asarray(X_m, dtype=np.float64)
+    _, first_idx, inv = np.unique(np.asarray(group_ids), return_index=True, return_inverse=True)
+    S = np.zeros((len(first_idx), R.shape[1]), dtype=np.float64)
+    np.add.at(S, inv, R)
+    ss = float(np.sum(S * S))
+    if ss < 1e-24:
+        return 0.0
+    XS = X[first_idx].T @ S
+    return float(np.sum(XS * XS) / ss - 1.0)
+
+
 @dataclass
 class RecallGateV2:
     """Composite recall verification gate combining S = d^2*T, all-direction
@@ -629,11 +648,11 @@ class ImmutableIndexStoreV2:
                             f"Divergent checkpoint conflict at version {ver}: "
                             f"disk={disk_digest[:12]} != current={cur_digest[:12]}"
                         )
-                    # Reject stale branches even when local version counter is higher (671733e)
-                    if parent_dig is not None and parent_dig != disk_digest:
+                    # Reject stale or unparented branches even when local version is higher (671733e, 87ad1f2)
+                    if parent_dig != disk_digest:
                         raise ValueError(
-                            f"Stale branch conflict saving v{ver}: "
-                            f"disk={disk_digest[:12]} (v{disk_ver}) != parent={parent_dig[:12]}"
+                            f"Stale/unparented branch conflict saving v{ver}: "
+                            f"disk={disk_digest[:12]} (v{disk_ver}) != parent={str(parent_dig)[:12]}"
                         )
             fd, tmp_name = tempfile.mkstemp(dir=str(dest.parent), prefix=dest.name + ".", suffix=".tmp.npz")
             tmp = Path(tmp_name)
