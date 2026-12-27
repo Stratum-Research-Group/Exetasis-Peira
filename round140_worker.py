@@ -439,6 +439,10 @@ def _audit_fact_chain_v140(
         # Without a pre-bound trusted_origins row, fall back to clean zero origin
         # so the contaminated successor is flagged `needs_revalidation`.
         trusted_head = np.zeros(dim, dtype=np.float64)
+    elif not history and fact_recs and known_ids:
+        # All prior user publications are already suspended (`needs_revalidation`)
+        # and verified present in `proposals`.
+        return "clean", np.zeros(dim, dtype=np.float64)
     else:
         return "unresolved_corrupt", None
 

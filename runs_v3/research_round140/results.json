@@ -1,8 +1,8 @@
 {
   "protocol": "research_round140_review_cdd6bd9",
-  "commit": "65f3b63edb461d97e1c619bb441987572d0770ce",
+  "commit": "7567beb20f2bf7c2a1c1327c3c69a619f8064ac7",
   "script_sha256": "18d8bdb6fdf60e28b967a56be2e4a899a347a9892c3647cf31606fd38b4b420d",
-  "worker_sha256": "1487314884da10b749c8fdc48b90daaf8963ab79ae422844ffe989575380f099",
+  "worker_sha256": "25cfe863c32e8159bd5f2916e2377eec11b3a3cc80149da6919d83783853dc02",
   "item_1_3_crossed_16x30_matrix": {
     "total": 480,
     "passed": 480,
@@ -153,5 +153,5 @@
     },
     "ok": true
   },
-  "elapsed_seconds": 13.39572336099809
+  "elapsed_seconds": 15.283028246005415
 }

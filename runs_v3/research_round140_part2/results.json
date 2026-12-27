@@ -1,0 +1,82 @@
+{
+  "protocol": "research_round140_part2_review_cdd6bd9",
+  "commit": "7567beb20f2bf7c2a1c1327c3c69a619f8064ac7",
+  "script_sha256": "b596f99491deb73bb0024e2f2d4e62c06884dc769804091d400bc24a068326e2",
+  "worker_sha256": "25cfe863c32e8159bd5f2916e2377eec11b3a3cc80149da6919d83783853dc02",
+  "item_4_evidence_revalidation": {
+    "cases": {
+      "harmful_correction_rejected": {
+        "old_replay": "needs_revalidation",
+        "new_reval": "reject",
+        "pub_delta": 0,
+        "final_mem0": 0.0,
+        "ok": true
+      },
+      "helpful_forward_accepted": {
+        "old_replay": "needs_revalidation",
+        "new_reval": "accept",
+        "pub_delta": 1,
+        "final_mem0": 0.3,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_5_disk_mapped_equal_ram": {
+    "n_queries": 50,
+    "rows": [
+      {
+        "fadvise": "NORMAL",
+        "mmap_fp32_MB": 153.6,
+        "mmap_fp32_p95_ms": 22.27483985188881,
+        "mmap_fp32_agree": "50/50",
+        "packed_disk_MB": 56.64,
+        "packed_disk_p95_ms": 231.0924933044589,
+        "packed_disk_mean_cands": 80.94,
+        "packed_disk_agree": "50/50"
+      },
+      {
+        "fadvise": "RANDOM",
+        "mmap_fp32_MB": 153.6,
+        "mmap_fp32_p95_ms": 8.674159998190586,
+        "mmap_fp32_agree": "50/50",
+        "packed_disk_MB": 7.77,
+        "packed_disk_p95_ms": 253.71175470136208,
+        "packed_disk_mean_cands": 80.94,
+        "packed_disk_agree": "50/50"
+      }
+    ],
+    "ok": true
+  },
+  "item_6_lut_tile_sweep": {
+    "max_unpack_diff": 0.036834716796875,
+    "tiles": {
+      "tile_1024": {
+        "scratch_MB": 1.57,
+        "baseline_p95_ms": 57.79160915117245,
+        "lut_p95_ms": 180.77151366087492,
+        "speedup": 0.32
+      },
+      "tile_4096": {
+        "scratch_MB": 6.29,
+        "baseline_p95_ms": 60.0949273968581,
+        "lut_p95_ms": 172.47284675031548,
+        "speedup": 0.35
+      },
+      "tile_16384": {
+        "scratch_MB": 25.17,
+        "baseline_p95_ms": 128.7330980936531,
+        "lut_p95_ms": 350.99156285286875,
+        "speedup": 0.37
+      },
+      "tile_32768": {
+        "scratch_MB": 50.33,
+        "baseline_p95_ms": 137.6277466006286,
+        "lut_p95_ms": 286.97624715350673,
+        "speedup": 0.48
+      }
+    },
+    "ok": false
+  },
+  "elapsed_seconds": 56.03168482299952
+}
