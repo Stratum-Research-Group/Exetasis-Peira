@@ -1,0 +1,104 @@
+{
+  "protocol": "research_round133_part3_review_004baee",
+  "commit": "9fcb318355e8553f6812dd1cefe6f0f5d0c92757",
+  "script_sha256": "037b3ce48c14da712b4bc079363d46ef479cf5e7481a1944872f8ff0b098c652",
+  "item_6_real_storage_study": {
+    "backing_fs": "btrfs (/home)",
+    "file_bytes": 153600000,
+    "n_queries": 250,
+    "cand_construction_total_ms": 387.61561100545805,
+    "cand_construction_per_q_ms": 1.5504624440218322,
+    "real_backing_store_io_observed": true,
+    "policies": {
+      "evicted_memmap_f16": {
+        "evicted": true,
+        "agree": 250,
+        "rerank_p50_ms": 0.03340799594298005,
+        "rerank_p95_ms": 0.671700257953487,
+        "rerank_p99_ms": 11.866716585936944,
+        "e2e_p95_ms": 2.222162701975319,
+        "minor_faults": 1883,
+        "major_faults": 54,
+        "read_bytes": 153456640
+      },
+      "evicted_memmap_adapt": {
+        "evicted": true,
+        "agree": 250,
+        "rerank_p50_ms": 0.031053496059030294,
+        "rerank_p95_ms": 0.491979553044075,
+        "rerank_p99_ms": 4.822327408619454,
+        "e2e_p95_ms": 2.0424419970659073,
+        "minor_faults": 2168,
+        "major_faults": 54,
+        "read_bytes": 153600000
+      },
+      "evicted_memmap_f32": {
+        "evicted": true,
+        "agree": 250,
+        "rerank_p50_ms": 0.03105300129391253,
+        "rerank_p95_ms": 0.30646425875601957,
+        "rerank_p99_ms": 9.428153404005467,
+        "e2e_p95_ms": 1.8569267027778518,
+        "minor_faults": 2221,
+        "major_faults": 55,
+        "read_bytes": 153600000
+      },
+      "evicted_coalesced_f16": {
+        "evicted": true,
+        "agree": 250,
+        "rerank_p50_ms": 1.398192995111458,
+        "rerank_p95_ms": 1.7207316486747004,
+        "rerank_p99_ms": 1.911077407276023,
+        "e2e_p95_ms": 3.2711940926965326,
+        "minor_faults": 1,
+        "major_faults": 0,
+        "read_bytes": 22978560
+      },
+      "evicted_coalesced_f32": {
+        "evicted": true,
+        "agree": 250,
+        "rerank_p50_ms": 2.6653250024537556,
+        "rerank_p95_ms": 3.3518944452225687,
+        "rerank_p99_ms": 4.854559781233545,
+        "e2e_p95_ms": 4.902356889244401,
+        "minor_faults": 3,
+        "major_faults": 0,
+        "read_bytes": 40349696
+      },
+      "evicted_direct_f16": {
+        "evicted": true,
+        "agree": 250,
+        "rerank_p50_ms": 1.4972634962759912,
+        "rerank_p95_ms": 2.1014525424106973,
+        "rerank_p99_ms": 2.989687321096424,
+        "e2e_p95_ms": 3.6519149864325295,
+        "minor_faults": 0,
+        "major_faults": 0,
+        "read_bytes": 22978560
+      },
+      "warm_memmap_f16": {
+        "evicted": false,
+        "agree": 250,
+        "rerank_p50_ms": 0.024116001441143453,
+        "rerank_p95_ms": 0.04153149711783043,
+        "rerank_p99_ms": 0.04864957430982027,
+        "e2e_p95_ms": 1.5919939411396626,
+        "minor_faults": 1923,
+        "major_faults": 0,
+        "read_bytes": 0
+      },
+      "warm_memmap_f32": {
+        "evicted": false,
+        "agree": 250,
+        "rerank_p50_ms": 0.032721494790166616,
+        "rerank_p95_ms": 0.9673053951701143,
+        "rerank_p99_ms": 5.845918359555055,
+        "e2e_p95_ms": 2.5177678391919462,
+        "minor_faults": 2289,
+        "major_faults": 53,
+        "read_bytes": 130621440
+      }
+    }
+  },
+  "elapsed_seconds": 3.5921807559934678
+}
