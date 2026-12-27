@@ -1,0 +1,70 @@
+{
+  "protocol": "research_round148_review_fe24859",
+  "commit": "7bd51b2cdbbd678396768da9a65b90b5d9597b57",
+  "script_sha256": "0c65bf3ce482a493c56e47a95af01c7d3951810ea73354a53c50bb062a9d4079",
+  "worker_sha256": "27a9463f54a9a68eee762e47dc50cda3348eae43a7e252048d9b2acb6a9b631c",
+  "item_1_atomic_digest_recovery": {
+    "exit_code": 73,
+    "mid_read_blocked": true,
+    "sha_match": true,
+    "ok": true
+  },
+  "item_2_precommit_provenance": {
+    "passed": 2,
+    "total": 2,
+    "ok": true
+  },
+  "item_3_two_genuine_incidents": {
+    "inc1_status": "unresolved_corrupt",
+    "inc2_status": "unresolved_corrupt",
+    "ckpt_version": 6,
+    "journal_count": 6,
+    "ok": true
+  },
+  "item_4_general_topk": {
+    "r3": [
+      9,
+      5,
+      2
+    ],
+    "r0": [],
+    "ok": true
+  },
+  "item_5_geometry_sweep": {
+    "rows": [
+      {
+        "geometry": "clustered_0.005",
+        "mean_residual_r": 0.12891833110917109,
+        "mean_gap_5_vs_100": 0.7872473888099194,
+        "mean_certified_cands": 100.0
+      },
+      {
+        "geometry": "clustered_0.01",
+        "mean_residual_r": 0.12911457600574291,
+        "mean_gap_5_vs_100": 0.7543603229522705,
+        "mean_certified_cands": 100.0
+      },
+      {
+        "geometry": "clustered_0.05",
+        "mean_residual_r": 0.12944602987379963,
+        "mean_gap_5_vs_100": 0.33774284183979036,
+        "mean_certified_cands": 98.64
+      },
+      {
+        "geometry": "clustered_0.2",
+        "mean_residual_r": 0.1293387131661148,
+        "mean_gap_5_vs_100": 0.05499659806489945,
+        "mean_certified_cands": 1976.12
+      },
+      {
+        "geometry": "isotropic",
+        "mean_residual_r": 0.1292879980179187,
+        "mean_gap_5_vs_100": 0.05370120003819465,
+        "mean_certified_cands": 2129.02
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.9830075830104761
+}
