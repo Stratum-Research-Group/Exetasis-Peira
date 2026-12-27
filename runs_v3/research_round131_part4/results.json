@@ -1,0 +1,29 @@
+{
+  "protocol": "research_round131_part4_review_6efeac6",
+  "commit": "0b0a8c156fd8e34bea4271be167b6d2bc9ae4269",
+  "script_sha256": "48f3d6228cf49061dc4d135cc3f55a12e3c7a65a4a53a2cb5918c66824b851cb",
+  "item_5_journal_and_completion_cuts": {
+    "cuts": {
+      "journal_append": {
+        "total": 30,
+        "passed": 30,
+        "outcomes": {
+          "v1_first_crashed_recovered": 8,
+          "v2_first_v1_superseded": 22
+        },
+        "ok": true
+      },
+      "completion_mark": {
+        "total": 30,
+        "passed": 30,
+        "outcomes": {
+          "v1_first_crashed_recovered": 8,
+          "v2_first_v1_superseded": 22
+        },
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "elapsed_seconds": 10.825072068008012
+}
