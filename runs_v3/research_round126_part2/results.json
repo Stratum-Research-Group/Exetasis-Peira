@@ -1,0 +1,58 @@
+{
+  "protocol": "research_round126_part2_review_70ec04d",
+  "commit": "b6dbbaee12327719aac709f683e972f6cf419dc1",
+  "script_sha256": "9487450f75c532dc8c2ac7fc643d602d460d0b4efc4686d6d11cd8d148bc839f",
+  "item_6_learned_imbalanced_routing": {
+    "r=0.50": {
+      "n_tiles": 32,
+      "agree": 64,
+      "n_queries": 64,
+      "skip_frac": 0.8251953125,
+      "online_ms": 14.835497000603937,
+      "blas_ms": 2.822431008098647
+    },
+    "r=0.70": {
+      "n_tiles": 30,
+      "agree": 64,
+      "n_queries": 64,
+      "skip_frac": 0.6776041666666667,
+      "online_ms": 23.70751299895346,
+      "blas_ms": 2.187870006309822
+    },
+    "r=0.74": {
+      "n_tiles": 31,
+      "agree": 64,
+      "n_queries": 64,
+      "skip_frac": 0.6370967741935484,
+      "online_ms": 25.451528999838047,
+      "blas_ms": 4.291311008273624
+    },
+    "r=0.80": {
+      "n_tiles": 32,
+      "agree": 64,
+      "n_queries": 64,
+      "skip_frac": 0.365234375,
+      "online_ms": 33.54383900295943,
+      "blas_ms": 2.338582999072969
+    }
+  },
+  "item_7_complete_lifecycle_parity": {
+    "index_equal": true,
+    "memory_equal": true,
+    "journal_equal": true,
+    "version_equal": true,
+    "ledger_spent_equal": true,
+    "ledger_spent": 0.04951456310679612,
+    "pending_after": 0,
+    "reader_counts": [
+      105,
+      79
+    ],
+    "reader_errors": [
+      0,
+      0
+    ],
+    "ok": true
+  },
+  "elapsed_seconds": 2.6775071820011362
+}
