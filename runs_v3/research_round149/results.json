@@ -1,0 +1,103 @@
+{
+  "protocol": "research_round149_review_ab7b72f",
+  "commit": "9ae19c8e544c3ae0eb12a2d1e61836946503600a",
+  "script_sha256": "318286a295dbfc83175b09f831d759929bb1beeaed771e7b0805c6a78ddaa7de",
+  "worker_sha256": "8401630c094ecbcb731a009b2780dff4c7739c04b66a73a259dd34c9129b616e",
+  "item_1_2_readable_and_atomic_prov": {
+    "passed": 3,
+    "total": 3,
+    "ok": true
+  },
+  "item_4_sparse_mask_unified": {
+    "cases": {
+      "elig_0": {
+        "count": 0,
+        "ok": true
+      },
+      "elig_1": {
+        "count": 1,
+        "ok": true
+      },
+      "elig_3": {
+        "count": 3,
+        "ok": true
+      },
+      "elig_100": {
+        "count": 5,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_5_autonomous_precision_selector": {
+    "rows": [
+      {
+        "geometry": "s_0.01",
+        "probe_int4_cands": 100.0,
+        "chosen": "INT4",
+        "mean_cands": 100.0,
+        "exact_top5": "50/50",
+        "ok": true
+      },
+      {
+        "geometry": "s_0.05",
+        "probe_int4_cands": 98.1,
+        "chosen": "INT4",
+        "mean_cands": 98.48,
+        "exact_top5": "50/50",
+        "ok": true
+      },
+      {
+        "geometry": "s_0.06",
+        "probe_int4_cands": 94.9,
+        "chosen": "INT4",
+        "mean_cands": 95.68,
+        "exact_top5": "50/50",
+        "ok": true
+      },
+      {
+        "geometry": "s_0.07",
+        "probe_int4_cands": 90.8,
+        "chosen": "INT4",
+        "mean_cands": 91.74,
+        "exact_top5": "50/50",
+        "ok": true
+      },
+      {
+        "geometry": "s_0.08",
+        "probe_int4_cands": 88.6,
+        "chosen": "INT4",
+        "mean_cands": 89.54,
+        "exact_top5": "50/50",
+        "ok": true
+      },
+      {
+        "geometry": "s_0.10",
+        "probe_int4_cands": 109.7,
+        "chosen": "INT4",
+        "mean_cands": 133.54,
+        "exact_top5": "50/50",
+        "ok": true
+      },
+      {
+        "geometry": "s_0.20",
+        "probe_int4_cands": 1808.6,
+        "chosen": "INT8",
+        "mean_cands": 7.58,
+        "exact_top5": "50/50",
+        "ok": true
+      },
+      {
+        "geometry": "isotropic",
+        "probe_int4_cands": 2138.5,
+        "chosen": "INT8",
+        "mean_cands": 7.98,
+        "exact_top5": "50/50",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 2.277652852993924
+}
