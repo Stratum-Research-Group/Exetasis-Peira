@@ -14,6 +14,7 @@ from manifold_v2 import (
     RecallGateV2,
     VersionedProvisionalMemoryV2,
     fit_replicate_whitener,
+    input_dependent_T,
 )
 
 
@@ -262,6 +263,17 @@ class TestManifoldV2(unittest.TestCase):
             self.assertEqual(errs, [])
             loaded = ImmutableIndexStoreV2.load_checkpoint(ckpt)
             self.assertEqual(loaded._version, store._version)
+
+    def test_input_dependent_T_scale_guard_floor(self) -> None:
+        rng = np.random.default_rng(95)
+        X = _norm_rows(rng.normal(size=(128, 64)))
+        u = np.eye(64)[0]
+        R = np.outer(X[:, 0], u)
+        t_ref = input_dependent_T(R, X, u)
+        self.assertGreater(t_ref, 1.0)
+        self.assertAlmostEqual(input_dependent_T(1e-7 * R, X, u), t_ref, places=6)
+        self.assertAlmostEqual(input_dependent_T(1e-10 * R, X, u), t_ref, places=6)
+        self.assertEqual(input_dependent_T(0.0 * R, X, u), 0.0)
 
 
 if __name__ == "__main__":

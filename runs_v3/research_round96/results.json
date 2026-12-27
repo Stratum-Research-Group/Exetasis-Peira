@@ -1,0 +1,162 @@
+{
+  "protocol": "research_round96_overnight_e7_e10",
+  "commit": "629f1d2d18d478d0d4a931aa3b46b0916ce224e4",
+  "script_sha256": "8fd298345ed2881610ba338ae25160c6d442871b4a3fb2af0f7a32da12be9289",
+  "E7_audit_selection_bias": {
+    "biased_only_big": {
+      "mean_served_mse": 0.04028715592697944,
+      "median_served_mse": 0.040112921217507314,
+      "mean_lambda_abs_err": 0.07237862131379265,
+      "mean_audits": 99.845
+    },
+    "uniform": {
+      "mean_served_mse": 0.039653657937351816,
+      "median_served_mse": 0.039423635474060706,
+      "mean_lambda_abs_err": 0.04998514099720138,
+      "mean_audits": 99.955
+    },
+    "ipw_stratified": {
+      "mean_served_mse": 0.039059743320482856,
+      "median_served_mse": 0.039448914135061366,
+      "mean_lambda_abs_err": 0.03559043491570825,
+      "mean_audits": 99.865
+    }
+  },
+  "E8_interruption_liveness": {
+    "p_int=0.00": {
+      "naive_reset": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 4.0,
+        "mean_resets": 0.0
+      },
+      "cooldown_cap": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 4.0,
+        "mean_resets": 0.0
+      },
+      "pause_resume": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 4.0,
+        "mean_resets": 0.0
+      }
+    },
+    "p_int=0.05": {
+      "naive_reset": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 2.45,
+        "mean_resets": 10.5
+      },
+      "cooldown_cap": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 4.6,
+        "mean_resets": 4.1
+      },
+      "pause_resume": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 3.35,
+        "mean_resets": 10.5
+      }
+    },
+    "p_int=0.15": {
+      "naive_reset": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 1.1,
+        "mean_resets": 29.65
+      },
+      "cooldown_cap": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 5.75,
+        "mean_resets": 5.45
+      },
+      "pause_resume": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 2.6,
+        "mean_resets": 29.65
+      }
+    },
+    "p_int=0.30": {
+      "naive_reset": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 1.0,
+        "mean_resets": 58.85
+      },
+      "cooldown_cap": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 6.0,
+        "mean_resets": 6.0
+      },
+      "pause_resume": {
+        "mean_late_err": 0.036653581924110765,
+        "mean_fits": 2.3,
+        "mean_resets": 58.85
+      }
+    }
+  },
+  "E9_reversal_retraction": {
+    "n_seeds": 200,
+    "stale_blocked": 600,
+    "stale_total": 600,
+    "stale_block_rate": 1.0,
+    "mean_dist_to_B_after_commit": 0.9726739135190744,
+    "mean_dist_to_A_after_retract": 0.10008814570111282,
+    "mean_dist_to_A_after_stale_replay": 0.10008814570111282,
+    "replay_exact_invariant": true
+  },
+  "E10_cal_recall_split": {
+    "c=0.150": {
+      "n_cal": 77,
+      "n_rec": 435,
+      "mean_thr": 0.239686986952875,
+      "std_thr": 0.1096974645102737,
+      "genuine_accept": 0.8825,
+      "wrong_accept_0.15": 0.0175,
+      "youden_J": 0.865
+    },
+    "c=0.250": {
+      "n_cal": 128,
+      "n_rec": 384,
+      "mean_thr": 0.29036830766336197,
+      "std_thr": 0.08877338356353436,
+      "genuine_accept": 0.92,
+      "wrong_accept_0.15": 0.0475,
+      "youden_J": 0.8725
+    },
+    "c=0.375": {
+      "n_cal": 192,
+      "n_rec": 320,
+      "mean_thr": 0.3152784277310667,
+      "std_thr": 0.08338017620851672,
+      "genuine_accept": 0.95,
+      "wrong_accept_0.15": 0.1725,
+      "youden_J": 0.7775
+    },
+    "c=0.500": {
+      "n_cal": 256,
+      "n_rec": 256,
+      "mean_thr": 0.3245461275234935,
+      "std_thr": 0.07800038300390019,
+      "genuine_accept": 0.9575,
+      "wrong_accept_0.15": 0.295,
+      "youden_J": 0.6625000000000001
+    },
+    "c=0.625": {
+      "n_cal": 320,
+      "n_rec": 192,
+      "mean_thr": 0.33359520185856945,
+      "std_thr": 0.0782885215027852,
+      "genuine_accept": 0.945,
+      "wrong_accept_0.15": 0.475,
+      "youden_J": 0.47
+    },
+    "c=0.750": {
+      "n_cal": 384,
+      "n_rec": 128,
+      "mean_thr": 0.34063673824069185,
+      "std_thr": 0.06858358819538059,
+      "genuine_accept": 0.96,
+      "wrong_accept_0.15": 0.6575,
+      "youden_J": 0.3025
+    }
+  },
+  "elapsed_seconds": 35.61269066800014
+}

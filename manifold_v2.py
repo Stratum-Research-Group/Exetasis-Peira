@@ -82,7 +82,7 @@ def input_dependent_T(R_m: np.ndarray, X_m: np.ndarray, u_hat: np.ndarray) -> fl
     """
     e = np.asarray(R_m, dtype=np.float64) @ np.asarray(u_hat, dtype=np.float64)
     ee = float(np.dot(e, e))
-    if ee < 1e-12:
+    if ee < 1e-24:
         return 0.0
     xe = np.asarray(X_m, dtype=np.float64).T @ e
     return float(np.dot(xe, xe) / ee - 1.0)
