@@ -13,6 +13,7 @@ from manifold_v2 import (
     InterruptibleRangefinderV2,
     RecallGateV2,
     VersionedProvisionalMemoryV2,
+    estimate_update_gain,
     fit_replicate_whitener,
     grouped_T,
     input_dependent_T,
@@ -460,6 +461,29 @@ class TestManifoldV2(unittest.TestCase):
             reloaded = ImmutableIndexStoreV2.load_checkpoint(ckpt)
             self.assertEqual(reloaded._version, 1)
             np.testing.assert_array_equal(reloaded._Y[0], v_a[0])
+
+    def test_grouped_T_permutation_invariant_diameter(self) -> None:
+        # Exact 2a682aa repro: unit vectors at 0, 8, 16 microradians with tol=1e-5
+        import itertools
+        angs = (0.0, 8e-6, 16e-6)
+        vecs = np.array([[math.cos(a), math.sin(a), 0.0] for a in angs], dtype=np.float64)
+        R = np.array([[0.1, 0.0, 0.0], [0.2, 0.0, 0.0], [0.3, 0.0, 0.0]], dtype=np.float64)
+        gids = np.zeros(3, dtype=np.int64)
+        for perm in itertools.permutations((0, 1, 2)):
+            with self.assertRaises(ValueError):
+                grouped_T(R[list(perm)], vecs[list(perm)], gids, input_tol=1e-5)
+
+    def test_estimate_update_gain_identity(self) -> None:
+        m = np.array([1.0, 0.0, 0.0])
+        y = np.array([0.0, 1.0, 0.0])
+        delta = 0.3 * (y - m)
+        exact = float(np.sum((m - y) ** 2) - np.sum((m + delta - y) ** 2))
+        g_hat, se_g, ok = estimate_update_gain(m, delta, y, se_y=0.0, z_margin=1.645)
+        self.assertAlmostEqual(g_hat, exact, places=12)
+        self.assertEqual(se_g, 0.0)
+        self.assertTrue(ok)
+        _, _, ok_high_se = estimate_update_gain(m, delta, y, se_y=10.0, z_margin=1.645)
+        self.assertFalse(ok_high_se)
 
 
 if __name__ == "__main__":

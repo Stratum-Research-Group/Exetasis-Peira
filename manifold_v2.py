@@ -110,25 +110,60 @@ def grouped_T(
 ) -> float:
     """Grouped pooled Frobenius normalized cross-moment statistic (87ad1f2):
         T_group = ||sum_g x_g s_g^T||_F^2 / sum_g ||s_g||^2 - 1
-    where s_g = sum_{i in g} r_i and x_g is the shared input for group g.
-    Removes within-group cross terms so one threshold stays calibrated across
-    unknown repeat noise correlations. Validates that rows sharing a group ID
-    have consistent inputs within `input_tol` (cf57cdf). Returns 0.0 on zero energy.
+    where s_g = sum_{i in g} r_i and x_g is the permutation-invariant group
+    centroid. Validates per-coordinate group diameter <= `input_tol` so
+    decisions are strictly row-order invariant (2a682aa). Returns 0.0 on zero energy.
     """
     R = np.asarray(R_m, dtype=np.float64)
     X = np.asarray(X_m, dtype=np.float64)
-    _, first_idx, inv = np.unique(np.asarray(group_ids), return_index=True, return_inverse=True)
-    if input_tol >= 0.0 and X.shape[0] > len(first_idx):
-        max_diff = float(np.max(np.abs(X - X[first_idx[inv]])))
-        if max_diff > input_tol:
-            raise ValueError(f"Inconsistent inputs within group_ids: max_diff={max_diff:.3e} > tol={input_tol:.3e}")
-    S = np.zeros((len(first_idx), R.shape[1]), dtype=np.float64)
+    if not (np.all(np.isfinite(R)) and np.all(np.isfinite(X))):
+        raise ValueError("grouped_T inputs must be finite")
+    gids = np.asarray(group_ids)
+    if gids.ndim != 1 or gids.shape[0] != X.shape[0] or X.shape[0] != R.shape[0]:
+        raise ValueError("grouped_T shape mismatch between R_m, X_m, and group_ids")
+    uniq, inv = np.unique(gids, return_inverse=True)
+    G = len(uniq)
+    if input_tol >= 0.0 and X.shape[0] > G:
+        g_min = np.full((G, X.shape[1]), np.inf, dtype=np.float64)
+        g_max = np.full((G, X.shape[1]), -np.inf, dtype=np.float64)
+        np.minimum.at(g_min, inv, X)
+        np.maximum.at(g_max, inv, X)
+        max_diam = float(np.max(g_max - g_min))
+        if max_diam > input_tol:
+            raise ValueError(f"Inconsistent inputs within group_ids: max_diam={max_diam:.3e} > tol={input_tol:.3e}")
+    # Permutation-invariant centroid input x_g and residual sum s_g
+    counts = np.bincount(inv, minlength=G).astype(np.float64)
+    Xg = np.zeros((G, X.shape[1]), dtype=np.float64)
+    np.add.at(Xg, inv, X)
+    Xg /= counts[:, None]
+    S = np.zeros((G, R.shape[1]), dtype=np.float64)
     np.add.at(S, inv, R)
     ss = float(np.sum(S * S))
     if ss < 1e-24:
         return 0.0
-    XS = X[first_idx].T @ S
+    XS = Xg.T @ S
     return float(np.sum(XS * XS) / ss - 1.0)
+
+
+def estimate_update_gain(
+    m: np.ndarray,
+    delta: np.ndarray,
+    y_hat: np.ndarray,
+    se_y: float = 0.0,
+    z_margin: float = 1.645,
+) -> Tuple[float, float, bool]:
+    """Estimated squared-error reduction for proposed memory update `delta` (2a682aa):
+        G_hat = 2 * delta^T (y_hat - m) - ||delta||^2
+        SE(G_hat) = 2 * se_y * ||delta||
+    Returns `(g_hat, se_g, accept)` where `accept = g_hat > z_margin * se_g`.
+    """
+    m_v = np.asarray(m, dtype=np.float64)
+    d_v = np.asarray(delta, dtype=np.float64)
+    y_v = np.asarray(y_hat, dtype=np.float64)
+    d_norm_sq = float(np.dot(d_v, d_v))
+    g_hat = 2.0 * float(np.dot(d_v, y_v - m_v)) - d_norm_sq
+    se_g = 2.0 * max(float(se_y), 0.0) * math.sqrt(d_norm_sq)
+    return g_hat, se_g, bool(g_hat > z_margin * se_g)
 
 
 @dataclass
