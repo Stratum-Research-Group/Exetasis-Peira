@@ -1,0 +1,66 @@
+{
+  "protocol": "research_round129_part2_review_af71386",
+  "commit": "db56299f171ad51eb4aa2df84781d62918007570",
+  "script_sha256": "62edd56e2358e5ada96e731627cb9aea8750281cef924f1026d8c3e0583db588",
+  "item_3_three_writers_and_late_id": {
+    "rcs": [
+      73,
+      0,
+      0
+    ],
+    "final_version": 3,
+    "journal_len": 3,
+    "ledger_spent": 0.0375,
+    "fact0_mem": 0.51,
+    "fact0_index": 0.5099999904632568,
+    "fact1_index": 0.30000001192092896,
+    "pending_after": 0,
+    "ok": true
+  },
+  "item_5_frozen_selector_ood": {
+    "frozen_weights": [
+      -42.372393960562846,
+      56.94639521688689,
+      -5.086384864465057
+    ],
+    "ood_cases": 6,
+    "exact_agree": 416,
+    "total_queries": 416,
+    "p95_ms": {
+      "blas": 2.400329125521239,
+      "routed_frozen": 2.448491006362019,
+      "packed": 6.286700247073895
+    },
+    "regret_vs_faster_fixed_ms": 0.048161880840780213
+  },
+  "item_6_memmap_with_fault_counters": {
+    "cache_note": "newly written replicas in OS page cache",
+    "policies": {
+      "f16": {
+        "agree": 250,
+        "p50_ms": 0.03565700171748176,
+        "p95_ms": 0.0817686959635466,
+        "p99_ms": 0.09132271763519384,
+        "minor_faults": 1928,
+        "major_faults": 0
+      },
+      "f32": {
+        "agree": 250,
+        "p50_ms": 0.035496006603352726,
+        "p95_ms": 0.1355267551844007,
+        "p99_ms": 0.1627437362913042,
+        "minor_faults": 2272,
+        "major_faults": 0
+      },
+      "adapt": {
+        "agree": 250,
+        "p50_ms": 0.035732002288568765,
+        "p95_ms": 0.12502409881562923,
+        "p99_ms": 0.15957581723341718,
+        "minor_faults": 2247,
+        "major_faults": 0
+      }
+    }
+  },
+  "elapsed_seconds": 2.1834082909917925
+}
