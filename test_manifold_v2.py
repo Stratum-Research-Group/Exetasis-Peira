@@ -12,9 +12,11 @@ from manifold_v2 import (
     ImmutableIndexStoreV2,
     InterruptibleRangefinderV2,
     RecallGateV2,
+    RiskBudgetLedger,
     VersionedProvisionalMemoryV2,
     _student_t_upper_tail,
     _t_crit_alpha,
+    estimate_directional_group_corr,
     estimate_group_corr,
     estimate_update_gain,
     fit_replicate_whitener,
@@ -574,6 +576,49 @@ class TestManifoldV2(unittest.TestCase):
         self.assertGreater(estimate_group_corr(Y_perf, gids), 0.999)
         Y_ind = rng.normal(size=(200, 8))
         self.assertLess(estimate_group_corr(Y_ind, gids), 0.15)
+
+    def test_verify_probe_only_partial_coverage_pair(self) -> None:
+        # Exact e9ce389 repro: x=(1, 0.0009), m=0, delta=(0.3, 0), measure (1,0) x4
+        x = np.array([1.0, 0.0009], dtype=np.float64)
+        m = np.zeros(2, dtype=np.float64)
+        delta = np.array([0.3, 0.0], dtype=np.float64)
+        Xp = np.repeat(np.array([[1.0, 0.0]], dtype=np.float64), 4, axis=0)
+        Yp = np.repeat(np.array([[0.1504, 0.0]], dtype=np.float64), 4, axis=0)
+        ok_d, r_d, _, _ = verify_probe_only(x, m, delta, Xp, Yp)
+        self.assertFalse(ok_d)
+        self.assertEqual(r_d, "insufficient_coverage")
+        # Adding one exact row on the second axis resolves D_- (reject) vs D_+ (accept)
+        Xp2 = np.vstack([Xp, [[0.0, 1.0]]])
+        Yp_minus = np.vstack([Yp, [[-1.0, 0.0]]])
+        Yp_plus = np.vstack([Yp, [[+1.0, 0.0]]])
+        self.assertFalse(verify_probe_only(x, m, delta, Xp2, Yp_minus)[0])
+        self.assertTrue(verify_probe_only(x, m, delta, Xp2, Yp_plus)[0])
+
+    def test_directional_icc_and_risk_budget_ledger(self) -> None:
+        import tempfile
+        from pathlib import Path
+        rng = np.random.default_rng(108)
+        gids = np.repeat(np.arange(50), 4)
+        # Only coord 0 correlated (rho=0.9); coords 1..15 pure independent noise
+        sh = math.sqrt(0.9) * rng.normal(size=(50, 1))
+        y0 = np.repeat(sh, 4, axis=0) + math.sqrt(0.1) * rng.normal(size=(200, 1))
+        Y = np.hstack([y0, rng.normal(size=(200, 15))])
+        rho_pool = estimate_group_corr(Y, gids)
+        rho_dir = estimate_directional_group_corr(Y, gids, np.eye(16)[0])
+        self.assertLess(rho_pool, 0.15)
+        self.assertGreater(rho_dir, 0.75)
+        # Crash/restart idempotency & monotonicity
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "ledger.json"
+            l1 = RiskBudgetLedger(p, session_id="s1", total_budget=0.05)
+            j1, a1 = l1.reserve("d1")
+            j1_dup, a1_dup = l1.reserve("d1")
+            self.assertEqual((j1, a1), (j1_dup, a1_dup))
+            l2 = RiskBudgetLedger(p, session_id="s1", total_budget=0.05)
+            j2, _ = l2.reserve("d2")
+            self.assertEqual(j2, 2)
+            self.assertEqual(l2.reserve("d1"), (j1, a1))
+            self.assertLessEqual(l2.total_spent, 0.05)
 
 
 if __name__ == "__main__":

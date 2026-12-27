@@ -235,6 +235,91 @@ def estimate_group_corr(Y_groups: np.ndarray, group_ids: np.ndarray) -> float:
     return float(max(0.0, min(1.0, (msb - msw) / denom)))
 
 
+def estimate_directional_group_corr(
+    Y_groups: np.ndarray,
+    group_ids: np.ndarray,
+    direction: np.ndarray,
+) -> float:
+    """One-way ICC intraclass correlation estimated along unit `direction`
+    (delta / ||delta||), avoiding dilution from uncorrelated coordinates (e9ce389).
+    """
+    d_v = np.asarray(direction, dtype=np.float64)
+    d_norm = float(np.linalg.norm(d_v))
+    if d_norm < 1e-12:
+        return 0.0
+    proj = (np.asarray(Y_groups, dtype=np.float64) @ (d_v / d_norm)).reshape(-1, 1)
+    return estimate_group_corr(proj, group_ids)
+
+
+class RiskBudgetLedger:
+    """Crash-safe persistent anytime alpha-spending ledger (e9ce389).
+
+    Atomically reserves `(decision_id -> (j, alpha_j))` on disk via unique temp
+    file + fsync + os.replace BEFORE issuing the allocation. Guarantees:
+      - No reused allocation index `j` for distinct decision IDs across restarts.
+      - No double charge on identical decision_id retries.
+      - Anytime validity: sum_{j>=1} total_budget / (j*(j+1)) <= total_budget.
+    """
+
+    def __init__(self, path: Path | str, session_id: str = "default", total_budget: float = 0.05) -> None:
+        import json as _json
+        self._json = _json
+        self._lock = threading.Lock()
+        self.path = Path(path)
+        self.session_id = session_id
+        self.total_budget = float(total_budget)
+        self.next_j = 1
+        self.reservations: Dict[str, Tuple[int, float]] = {}
+        if self.path.exists():
+            data = _json.loads(self.path.read_text(encoding="utf-8"))
+            self.session_id = str(data["session_id"])
+            self.total_budget = float(data["total_budget"])
+            self.next_j = int(data["next_j"])
+            self.reservations = {k: (int(v[0]), float(v[1])) for k, v in data["reservations"].items()}
+
+    def _persist_locked(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        payload = self._json.dumps({
+            "session_id": self.session_id,
+            "total_budget": self.total_budget,
+            "next_j": self.next_j,
+            "reservations": {k: [v[0], v[1]] for k, v in self.reservations.items()},
+        }, indent=2) + "\n"
+        fd, tmp_name = tempfile.mkstemp(dir=str(self.path.parent), prefix=self.path.name + ".", suffix=".tmp.json")
+        tmp = Path(tmp_name)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(payload)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.path)
+        except Exception:
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
+            raise
+
+    def reserve(self, decision_id: str, split_k: int = 1) -> Tuple[int, float]:
+        """Reserve alpha allocation for `decision_id`; idempotent on retry."""
+        if split_k < 1:
+            raise ValueError(f"split_k must be >= 1, got {split_k}")
+        with self._lock:
+            if decision_id in self.reservations:
+                return self.reservations[decision_id]
+            j = self.next_j
+            alpha_j = (self.total_budget / (j * (j + 1))) / split_k
+            self.next_j = j + 1
+            self.reservations[decision_id] = (j, alpha_j)
+            self._persist_locked()
+            return j, alpha_j
+
+    @property
+    def total_spent(self) -> float:
+        with self._lock:
+            return float(sum(v[1] for v in self.reservations.values()))
+
+
 def verify_probe_only(
     x: np.ndarray,
     m: np.ndarray,
@@ -243,19 +328,27 @@ def verify_probe_only(
     Y_probe: np.ndarray,
     alpha: float = 0.05,
     rcond: float = 1e-10,
+    max_unobserved_frac: float = 1e-10,
+    operator_norm_bound: Optional[float] = None,
 ) -> Tuple[bool, str, float, float]:
-    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85).
+    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85, e9ce389).
 
     Avoids pooling noisy probe residuals with exact historical rows (which shrinks
     SE fourfold at n_probe=2 and causes 36.69% null acceptance). Uses only the
     within-probe residual DOF `nu_p = n_probe - rank(X_probe)` and exact
-    `_t_crit_alpha(nu_p, alpha)`. Abstains when `nu_p < 1`.
+    `_t_crit_alpha(nu_p, alpha)`. Without `operator_norm_bound`, requires strict
+    coverage `||x - h X_p|| / ||x|| <= max_unobserved_frac` (default 1e-10).
+    Abstains when `nu_p < 1`.
     """
     x_v = np.asarray(x, dtype=np.float64)
     m_v = np.asarray(m, dtype=np.float64)
     d_v = np.asarray(delta, dtype=np.float64)
     Xp = np.asarray(X_probe, dtype=np.float64)
     Yp = np.asarray(Y_probe, dtype=np.float64)
+    if operator_norm_bound is not None:
+        L = float(operator_norm_bound)
+        if not math.isfinite(L) or L < 0.0:
+            raise ValueError(f"operator_norm_bound must be finite and >= 0, got {operator_norm_bound}")
     if Xp.shape[0] < 2:
         return False, "insufficient_probe_dof", 0.0, 0.0
     U, sv, Vt = np.linalg.svd(Xp, full_matrices=False)
@@ -273,16 +366,20 @@ def verify_probe_only(
     x_norm = float(np.linalg.norm(x_v))
     if x_norm < 1e-12:
         return False, "zero_input", 0.0, 0.0
-    if float(np.linalg.norm(x_v - h @ Xp)) / x_norm > 1e-3:
+    r_norm = float(np.linalg.norm(x_v - h @ Xp))
+    if operator_norm_bound is None and (r_norm / x_norm) > max_unobserved_frac:
         return False, "insufficient_coverage", 0.0, 0.0
     y_hat = h @ Yp
     E = Yp - Uk @ (Uk.T @ Yp)
     d_norm_sq = float(np.dot(d_v, d_v))
+    d_norm = math.sqrt(d_norm_sq)
     g_hat = 2.0 * float(np.dot(d_v, y_hat - m_v)) - d_norm_sq
     se_g = 2.0 * float(np.linalg.norm(h)) * float(np.linalg.norm(E @ d_v)) / math.sqrt(nu_p)
     crit = _t_crit_alpha(nu_p, alpha)
-    ok = bool(g_hat > crit * se_g)
-    return ok, ("ok" if ok else "insufficient_gain"), g_hat, se_g
+    bias_pen = 2.0 * float(operator_norm_bound) * d_norm * r_norm if operator_norm_bound is not None else 0.0
+    ok = bool((g_hat - crit * se_g - bias_pen) > 0.0)
+    reason = "ok" if ok else ("coverage_bias" if (g_hat - crit * se_g) > 0.0 else "insufficient_gain")
+    return ok, reason, g_hat, se_g
 
 
 def _t_crit_alpha(nu: int, alpha: float) -> float:

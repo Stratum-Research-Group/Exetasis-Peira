@@ -1,0 +1,112 @@
+{
+  "protocol": "research_round108_review_e9ce389",
+  "commit": "703759e1a3d1005a126c8a135f2573f15365e5a3",
+  "script_sha256": "cacacd8860ba4e3082ef6fa20a4e382d3c32a2f6884d92d2414ef3a4e29d54a5",
+  "Q1_probe_coverage": {
+    "eps=1e-06": {
+      "unbounded_missing": {
+        "accept": false,
+        "reason": "insufficient_coverage"
+      },
+      "after_probe_minus": {
+        "accept": true,
+        "reason": "ok"
+      },
+      "after_probe_plus": {
+        "accept": true,
+        "reason": "ok"
+      }
+    },
+    "eps=1e-04": {
+      "unbounded_missing": {
+        "accept": false,
+        "reason": "insufficient_coverage"
+      },
+      "after_probe_minus": {
+        "accept": true,
+        "reason": "ok"
+      },
+      "after_probe_plus": {
+        "accept": true,
+        "reason": "ok"
+      }
+    },
+    "eps=9e-04": {
+      "unbounded_missing": {
+        "accept": false,
+        "reason": "insufficient_coverage"
+      },
+      "after_probe_minus": {
+        "accept": false,
+        "reason": "insufficient_gain"
+      },
+      "after_probe_plus": {
+        "accept": true,
+        "reason": "ok"
+      }
+    },
+    "eps=1e-02": {
+      "unbounded_missing": {
+        "accept": false,
+        "reason": "insufficient_coverage"
+      },
+      "after_probe_minus": {
+        "accept": false,
+        "reason": "insufficient_gain"
+      },
+      "after_probe_plus": {
+        "accept": true,
+        "reason": "ok"
+      }
+    }
+  },
+  "Q2_directional_icc": {
+    "rho=0.50": {
+      "mean_pooled_icc": 0.029408105705545633,
+      "mean_dir_icc": 0.4898996374044652,
+      "pooled_false_accept": 0.1911,
+      "dir_false_accept": 0.0536,
+      "oracle_false_accept": 0.0519
+    },
+    "rho=0.90": {
+      "mean_pooled_icc": 0.05649445157101245,
+      "mean_dir_icc": 0.8998379758333824,
+      "pooled_false_accept": 0.2257,
+      "dir_false_accept": 0.0491,
+      "oracle_false_accept": 0.0493
+    }
+  },
+  "Q3_persistent_ledger": {
+    "unique_allocations": 100,
+    "dup_retry_ok": true,
+    "total_spent": 0.04950495049504951,
+    "within_budget": true
+  },
+  "Q4_phase_transitions": {
+    "250->stable": {
+      "decay": 0.15769455321963335,
+      "cum_blend": 0.24766612480162847,
+      "disc_blend": 0.16752387664864232,
+      "disc_neutral": 0.16788072149453176
+    },
+    "stable->250": {
+      "decay": 0.3071478571272601,
+      "cum_blend": 0.34823354294236614,
+      "disc_blend": 0.32766428868251707,
+      "disc_neutral": 0.27434040277940247
+    },
+    "750->250": {
+      "decay": 0.34545189909251445,
+      "cum_blend": 0.34161505055699387,
+      "disc_blend": 0.3149758258278636,
+      "disc_neutral": 0.27634364401698885
+    },
+    "250->750": {
+      "decay": 0.2088446805635371,
+      "cum_blend": 0.2829904022091257,
+      "disc_blend": 0.22576372693627753,
+      "disc_neutral": 0.2294966152218101
+    }
+  },
+  "elapsed_seconds": 40.7931068800026
+}
