@@ -1,0 +1,45 @@
+{
+  "protocol": "research_round154_part1_review_35029f3",
+  "commit": "bbb10e3ec284ae705c613b05ca2d7f3278f3f074",
+  "script_sha256": "ee1fc004ec8f4cc387ce128cc3e896f31951e77a128958f4389f54c46dbd180b",
+  "worker_sha256": "ce2383892cadd0398e1f5576c516001cae24114ed8f400e65908287de3a8f8c1",
+  "item_1_preserve_generation": {
+    "orders": {
+      "repair_first": {
+        "versions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "top1_score": 0.125,
+        "ok": true
+      },
+      "writer_first": {
+        "versions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "top1_score": 0.125,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_2_pending_op_id_validation": {
+    "checks": {
+      "unknown_id": true,
+      "different_valid_prop": true
+    },
+    "ok": true
+  },
+  "item_3_30_recovery_schedules": {
+    "passed": 30,
+    "total": 30,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 1.393227303007734
+}
