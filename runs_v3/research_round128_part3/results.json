@@ -1,0 +1,59 @@
+{
+  "protocol": "research_round128_part3_review_c1cd9e1",
+  "commit": "3b73c5cff214ce6bd056b1df0f6f38495faeb4fb",
+  "script_sha256": "b43ed353fb75ff1faaf8cd83f850766d2ddfbe674bee6c0c1bfccc1638cad703",
+  "item_1_moving_base_breakeven": {
+    "sessions": 2000,
+    "steps_per_session": 5,
+    "non_improving_sessions": 67,
+    "rate": 0.0335,
+    "one_sided_95_upper": 0.04077383687779505,
+    "total_commits": 68,
+    "defers": 0,
+    "ok": true
+  },
+  "item_6_adaptive_acquisition": {
+    "stage_batches": [
+      8,
+      16,
+      32
+    ],
+    "stage_alphas": [
+      0.025,
+      0.008333333333333333,
+      0.004166666666666667
+    ],
+    "results": {
+      "beta=0.15": {
+        "trials": 1000,
+        "fixed_B8_rate": 0.023,
+        "adaptive_8_16_32_rate": 0.029,
+        "adaptive_one_sided_95_upper": 0.03907967205662075,
+        "mean_batches_used": 31.384
+      },
+      "beta=0.40": {
+        "trials": 1000,
+        "fixed_B8_rate": 0.269,
+        "adaptive_8_16_32_rate": 0.796,
+        "adaptive_one_sided_95_upper": 0.8161486210201605,
+        "mean_batches_used": 21.912
+      },
+      "beta=0.50": {
+        "trials": 1000,
+        "fixed_B8_rate": 0.471,
+        "adaptive_8_16_32_rate": 0.98,
+        "adaptive_one_sided_95_upper": 0.9860915203408457,
+        "mean_batches_used": 15.48
+      },
+      "beta=0.60": {
+        "trials": 1000,
+        "fixed_B8_rate": 0.685,
+        "adaptive_8_16_32_rate": 1.0,
+        "adaptive_one_sided_95_upper": 0.9999999999999998,
+        "mean_batches_used": 11.352
+      }
+    },
+    "ok": true
+  },
+  "elapsed_seconds": 5.647290925000561
+}
