@@ -202,16 +202,21 @@ def verify_write_with_coverage(
     max_unobserved_frac: float = 1e-3,
     rcond: float = 1e-10,
     operator_norm_bound: Optional[float] = None,
+    group_ids: Optional[np.ndarray] = None,
+    group_input_tol: float = 1e-5,
 ) -> Tuple[bool, str, float, float]:
-    """Scale-invariant, coverage-checked, DOF-calibrated write-benefit gate (288e3f1, a581ed4).
+    """Scale-invariant, coverage-checked, DOF-calibrated write-benefit gate (288e3f1, a581ed4, cb7c570).
 
-    1. Computes ONE retained SVD spectrum of X_v for inverse, projector, rank, and
+    1. If `group_ids` is provided, collapses correlated repeat rows into
+       permutation-invariant group centroids `(X_g, Y_g)` after checking
+       per-coordinate input diameter <= `group_input_tol`.
+    2. Computes ONE retained SVD spectrum of X_v for inverse, projector, rank, and
        residual DOF `nu = n - rank`, guaranteeing invariance under uniform rescaling.
-    2. Checks finiteness, nonzero ||x||, and identifiability via `r = x - h X_v`.
+    3. Checks finiteness, nonzero ||x||, and identifiability via `r = x - h X_v`.
        - If `operator_norm_bound = L` is given, subtracts the exact Cauchy-Schwarz
          worst-case bias `2 * L * ||delta|| * ||r||` from the lower bound.
        - Otherwise abstains with `"insufficient_coverage"` when `||r||/||x|| > max_unobserved_frac`.
-    3. When `t_margin is None`, selects one-sided `t_{0.95, nu}` automatically
+    4. When `t_margin is None`, selects one-sided `t_{0.95, nu}` automatically
        (using `nu` for directional and `nu * d_out` for isotropic scalar mode).
     Returns `(accept, reason, g_hat, se_g)`.
     """
@@ -220,6 +225,10 @@ def verify_write_with_coverage(
     d_v = np.asarray(delta, dtype=np.float64)
     Xv = np.asarray(X_v, dtype=np.float64)
     Yv = np.asarray(Y_v, dtype=np.float64)
+    if operator_norm_bound is not None:
+        L = float(operator_norm_bound)
+        if not math.isfinite(L) or L < 0.0:
+            raise ValueError(f"operator_norm_bound must be finite and >= 0, got {operator_norm_bound}")
     if not (
         np.all(np.isfinite(x_v))
         and np.all(np.isfinite(m_v))
@@ -228,6 +237,27 @@ def verify_write_with_coverage(
         and np.all(np.isfinite(Yv))
     ):
         return False, "nonfinite_input", 0.0, 0.0
+    if group_ids is not None:
+        gids = np.asarray(group_ids)
+        if gids.ndim != 1 or gids.shape[0] != Xv.shape[0] or Xv.shape[0] != Yv.shape[0]:
+            raise ValueError("group_ids shape mismatch with X_v/Y_v")
+        uniq, inv = np.unique(gids, return_inverse=True)
+        G = len(uniq)
+        if group_input_tol >= 0.0 and Xv.shape[0] > G:
+            g_min = np.full((G, Xv.shape[1]), np.inf, dtype=np.float64)
+            g_max = np.full((G, Xv.shape[1]), -np.inf, dtype=np.float64)
+            np.minimum.at(g_min, inv, Xv)
+            np.maximum.at(g_max, inv, Xv)
+            max_diam = float(np.max(g_max - g_min))
+            if max_diam > group_input_tol:
+                raise ValueError(f"Inconsistent inputs within group_ids: max_diam={max_diam:.3e} > tol={group_input_tol:.3e}")
+        cnts = np.bincount(inv, minlength=G).astype(np.float64)
+        Xg = np.zeros((G, Xv.shape[1]), dtype=np.float64)
+        Yg = np.zeros((G, Yv.shape[1]), dtype=np.float64)
+        np.add.at(Xg, inv, Xv)
+        np.add.at(Yg, inv, Yv)
+        Xv = Xg / cnts[:, None]
+        Yv = Yg / cnts[:, None]
     x_norm = float(np.linalg.norm(x_v))
     if x_norm < 1e-12:
         return False, "zero_input", 0.0, 0.0

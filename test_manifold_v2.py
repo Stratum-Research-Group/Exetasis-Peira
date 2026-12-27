@@ -521,6 +521,28 @@ class TestManifoldV2(unittest.TestCase):
         self.assertFalse(ok_b)
         self.assertEqual(r_b, "coverage_bias")
 
+    def test_verify_write_group_ids_and_bound_validation(self) -> None:
+        rng = np.random.default_rng(105)
+        X0 = _norm_rows(rng.normal(size=(20, 16)))
+        Y1 = X0 + 0.05 * rng.normal(size=(20, 16))
+        X_dup = np.vstack([X0, X0])
+        Y_dup = np.vstack([Y1, Y1])
+        gids = np.concatenate([np.arange(20), np.arange(20)])
+        x = X0[0]
+        m = np.zeros(16)
+        delta = 0.3 * x
+        # Grouped duplicates must agree with un-duplicated 20-row call
+        r_single = verify_write_with_coverage(x, m, delta, X0, Y1, mode="directional")
+        r_group = verify_write_with_coverage(x, m, delta, X_dup, Y_dup, mode="directional", group_ids=gids)
+        self.assertEqual(r_single[0], r_group[0])
+        self.assertAlmostEqual(r_single[2], r_group[2], places=12)
+        self.assertAlmostEqual(r_single[3], r_group[3], places=12)
+        # Negative or non-finite operator_norm_bound must raise ValueError
+        with self.assertRaises(ValueError):
+            verify_write_with_coverage(x, m, delta, X0, Y1, operator_norm_bound=-1.0)
+        with self.assertRaises(ValueError):
+            verify_write_with_coverage(x, m, delta, X0, Y1, operator_norm_bound=float("inf"))
+
 
 if __name__ == "__main__":
     unittest.main()
