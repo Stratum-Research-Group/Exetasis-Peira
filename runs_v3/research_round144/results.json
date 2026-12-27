@@ -1,0 +1,43 @@
+{
+  "protocol": "research_round144_review_912515a",
+  "commit": "3e4c6cd80c6d803ac62878809b4d611b5c55470c",
+  "script_sha256": "731e8e7b62b80e15f75ee9ce60fffaabce2cec44dc78e7c7e9421d746f6c47f3",
+  "worker_sha256": "893268f2f6a3fd8d15993bf23bf435bc4cbd504d51e458a334103822e4a2fe56",
+  "item_1_conflicting_pending_reconstruction": {
+    "exit_code": 73,
+    "conflict_rejected": true,
+    "mid_mem0": 0.125,
+    "mid_idx0": 0.125,
+    "mid_eligible": false,
+    "final_mem0": 0.125,
+    "final_eligible": true,
+    "ckpt_version": 3,
+    "journal_count": 3,
+    "ok": true
+  },
+  "item_2_concurrent_reader_during_repair": {
+    "reps": 20,
+    "stale_seen": 0,
+    "ok": true
+  },
+  "item_3_missing_db_and_wrong_session": {
+    "missing_db_raised": true,
+    "wrong_session_raised": true,
+    "ok": true
+  },
+  "item_5_heavily_quarantined_small_index": {
+    "returned": [
+      {
+        "fact_id": 1,
+        "score": 2.0
+      },
+      {
+        "fact_id": 0,
+        "score": 1.0
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.6064633259957191
+}
