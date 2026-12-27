@@ -1,0 +1,60 @@
+{
+  "protocol": "research_round143_review_7692680",
+  "commit": "f90f14c3b97b8b00e0fcdeaaa1632424ca3bd6e5",
+  "script_sha256": "5e381e0ec2c44ee1413b91fdef397eabc2be6625bbe5d9b6b9f9d5a2c3591027",
+  "worker_sha256": "9bf2736ee414f16eabaad2bea6cdfa9fe2d4d250c1e14ab618f0cb83c438e558",
+  "item_1_atomic_reinstatement_exits": {
+    "total": 30,
+    "passed": 30,
+    "exits_code_73": 30,
+    "per_cut": {
+      "after_recon_mem": {
+        "passed": 10,
+        "total": 10
+      },
+      "after_recon_idx": {
+        "passed": 10,
+        "total": 10
+      },
+      "after_recon_journal": {
+        "passed": 10,
+        "total": 10
+      }
+    },
+    "ok": true
+  },
+  "item_2_missing_eligibility_fail_closed": {
+    "cases": {
+      "delete_row": {
+        "returned": [
+          {
+            "fact_id": 1,
+            "score": 0.30000001192092896
+          }
+        ],
+        "ok": true
+      },
+      "drop_table": {
+        "returned": [
+          {
+            "fact_id": 2,
+            "score": 0.0
+          }
+        ],
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_3_idempotent_reconstruction_no_rollback": {
+    "first_replayed": false,
+    "second_replayed": true,
+    "mem0": 0.425,
+    "idx0": 0.42500001192092896,
+    "ckpt_version": 4,
+    "journal_count": 4,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.8363083699950948
+}
