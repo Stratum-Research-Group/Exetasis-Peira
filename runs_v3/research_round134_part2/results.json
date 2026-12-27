@@ -1,0 +1,92 @@
+{
+  "protocol": "research_round134_part2_review_37031e8",
+  "commit": "a906bd1c3d0bf8d5615cf1fa702a1ce11ee1ee76",
+  "script_sha256": "d773f2412020bef2dbe6cb5c4c58f83a4fc7c0799c0901542ef4ab63eeca07e2",
+  "worker_sha256": "06fe86c9a206b3a252f59bf590acd40834d888a3586442f910e4aa5717bfcae5",
+  "item_6_isolated_storage_20_runs": {
+    "runs_per_policy": 20,
+    "n_queries": 250,
+    "agree": "250/250 all cells",
+    "summary": {
+      "evicted_mmap": {
+        "med_p95_ms": 0.8186902472516506,
+        "med_read_bytes": 153456640.0,
+        "med_major_faults": 54.0,
+        "med_calls": 0.0
+      },
+      "evicted_orig": {
+        "med_p95_ms": 3.6130921289441167,
+        "med_read_bytes": 22978560.0,
+        "med_major_faults": 0.0,
+        "med_calls": 4000.0
+      },
+      "evicted_sorted": {
+        "med_p95_ms": 3.454694150059365,
+        "med_read_bytes": 22990848.0,
+        "med_major_faults": 0.0,
+        "med_calls": 4000.0
+      },
+      "evicted_merged": {
+        "med_p95_ms": 3.7000498228735497,
+        "med_read_bytes": 22978560.0,
+        "med_major_faults": 0.0,
+        "med_calls": 3995.0
+      },
+      "warm_mmap": {
+        "med_p95_ms": 0.033174800410051816,
+        "med_read_bytes": 0.0,
+        "med_major_faults": 0.0,
+        "med_calls": 0.0
+      },
+      "warm_orig": {
+        "med_p95_ms": 0.044602871275856146,
+        "med_read_bytes": 0.0,
+        "med_major_faults": 0.0,
+        "med_calls": 4000.0
+      },
+      "warm_sorted": {
+        "med_p95_ms": 0.05143780399521347,
+        "med_read_bytes": 0.0,
+        "med_major_faults": 0.0,
+        "med_calls": 4000.0
+      },
+      "warm_merged": {
+        "med_p95_ms": 0.07295887335203585,
+        "med_read_bytes": 0.0,
+        "med_major_faults": 0.0,
+        "med_calls": 3995.0
+      }
+    }
+  },
+  "item_1_2_v134_120_crashes": {
+    "cuts": {
+      "after_stage_saved": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_mem_replace": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_idx_save": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_journal": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      }
+    },
+    "total_actual_crashes": 120,
+    "ok": true
+  },
+  "elapsed_seconds": 62.509802418993786
+}
