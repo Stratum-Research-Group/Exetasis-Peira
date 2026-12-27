@@ -1,0 +1,68 @@
+{
+  "protocol": "research_round110_review_62e0346",
+  "commit": "98a2ddbde32c6cf86e3bf7c3605df684d9993928",
+  "script_sha256": "8c80845902c4e882cf30b5b3d7a3e8422b53f273f2eed6451ea66ab35ecffc9a",
+  "Q1_unequal_probe_batches": {
+    "rho=0.00": {
+      "equal_accept": 0.24975,
+      "gls_accept": 0.052
+    },
+    "rho=0.25": {
+      "equal_accept": 0.15075,
+      "gls_accept": 0.0525
+    },
+    "rho=0.50": {
+      "equal_accept": 0.09875,
+      "gls_accept": 0.0515
+    },
+    "rho=0.90": {
+      "equal_accept": 0.064,
+      "gls_accept": 0.05675
+    }
+  },
+  "Q2_shift_transient": {
+    "trailing_50": {
+      "1-10": 0.179,
+      "11-25": 0.12573333333333334,
+      "26-50": 0.0734,
+      "51-100": 0.04982
+    },
+    "trailing_10": {
+      "1-10": 0.1253,
+      "11-25": 0.0532,
+      "26-50": 0.05368,
+      "51-100": 0.0509
+    },
+    "conserv_1.0": {
+      "1-10": 0.0422,
+      "11-25": 0.043,
+      "26-50": 0.04408,
+      "51-100": 0.04258
+    }
+  },
+  "Q3_ledger_binding": {
+    "bad_split_rejected": 5,
+    "bad_split_total": 5,
+    "retry_ok": true,
+    "conflict_rejected": true
+  },
+  "Q4_phase_continuity": {
+    "250->stable": {
+      "reset": 0.15198936430070611,
+      "continuous": 0.12506493836778337
+    },
+    "stable->250": {
+      "reset": 0.24919026830728183,
+      "continuous": 0.24919026830728183
+    },
+    "750->250": {
+      "reset": 0.26296118572737215,
+      "continuous": 0.2481163498604481
+    },
+    "250->750": {
+      "reset": 0.22272870183214546,
+      "continuous": 0.20476582990094233
+    }
+  },
+  "elapsed_seconds": 27.728898050998396
+}

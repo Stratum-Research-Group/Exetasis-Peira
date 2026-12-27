@@ -282,8 +282,12 @@ class RiskBudgetLedger:
                 "CREATE TABLE IF NOT EXISTS reservations ("
                 "session_id TEXT NOT NULL, decision_id TEXT NOT NULL, alloc_j INTEGER NOT NULL, "
                 "split_k INTEGER NOT NULL, family_alpha REAL NOT NULL, per_test_alpha REAL NOT NULL, "
+                "payload_hash TEXT NOT NULL DEFAULT '', "
                 "PRIMARY KEY (session_id, decision_id), UNIQUE (session_id, alloc_j))"
             )
+            cols = {r[1] for r in conn.execute("PRAGMA table_info(reservations)").fetchall()}
+            if "payload_hash" not in cols:
+                conn.execute("ALTER TABLE reservations ADD COLUMN payload_hash TEXT NOT NULL DEFAULT ''")
             row = conn.execute("SELECT session_id, total_budget FROM meta LIMIT 1").fetchone()
             if row is None:
                 conn.execute(
@@ -314,24 +318,31 @@ class RiskBudgetLedger:
     def _commit_tx(self, conn) -> None:
         conn.execute("COMMIT")
 
-    def reserve(self, decision_id: str, split_k: int = 1) -> Tuple[int, float]:
-        """Atomically reserve alpha allocation for `decision_id`. Idempotent on
-        identical retry; raises ValueError on conflicting split_k.
+    def reserve(self, decision_id: str, split_k: int = 1, payload_hash: str = "") -> Tuple[int, float]:
+        """Atomically reserve alpha allocation for `decision_id`.
+        Rejects non-integer/bool `split_k` (62e0346). Binds reservation to
+        `payload_hash`; identical retry succeeds, conflicting split_k or
+        payload_hash raises ValueError.
         """
-        if split_k < 1:
-            raise ValueError(f"split_k must be >= 1, got {split_k}")
+        if isinstance(split_k, bool) or not isinstance(split_k, int) or split_k < 1:
+            raise ValueError(f"split_k must be a positive int, got {split_k!r}")
+        p_hash = str(payload_hash)
         conn = self._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
             existing = conn.execute(
-                "SELECT alloc_j, split_k, per_test_alpha FROM reservations "
+                "SELECT alloc_j, split_k, per_test_alpha, payload_hash FROM reservations "
                 "WHERE session_id = ? AND decision_id = ?",
                 (self.session_id, decision_id),
             ).fetchone()
             if existing is not None:
-                if int(existing[1]) != int(split_k):
+                if int(existing[1]) != split_k:
                     raise ValueError(
                         f"Conflicting retry for {decision_id}: split_k {existing[1]} != {split_k}"
+                    )
+                if str(existing[3]) != p_hash:
+                    raise ValueError(
+                        f"Conflicting payload_hash for {decision_id}: {existing[3][:12]} != {p_hash[:12]}"
                     )
                 conn.execute("ROLLBACK")
                 return int(existing[0]), float(existing[2])
@@ -340,15 +351,15 @@ class RiskBudgetLedger:
             ).fetchone()
             j = int(row[0])
             family_alpha = self.total_budget / (j * (j + 1))
-            per_test_alpha = family_alpha / int(split_k)
+            per_test_alpha = family_alpha / split_k
             conn.execute(
                 "UPDATE meta SET next_j = ? WHERE session_id = ?", (j + 1, self.session_id)
             )
             conn.execute(
                 "INSERT INTO reservations "
-                "(session_id, decision_id, alloc_j, split_k, family_alpha, per_test_alpha) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (self.session_id, decision_id, j, int(split_k), family_alpha, per_test_alpha),
+                "(session_id, decision_id, alloc_j, split_k, family_alpha, per_test_alpha, payload_hash) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (self.session_id, decision_id, j, split_k, family_alpha, per_test_alpha, p_hash),
             )
             self._commit_tx(conn)
             return j, per_test_alpha
@@ -397,23 +408,24 @@ def verify_probe_only(
     max_unobserved_frac: float = 1e-10,
     operator_norm_bound: Optional[float] = None,
     batch_ids: Optional[np.ndarray] = None,
+    batch_corr: Optional[float] = None,
 ) -> Tuple[bool, str, float, float]:
-    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85, e9ce389, 2a9087d).
+    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85, e9ce389, 2a9087d, 62e0346).
 
     If `batch_ids` is provided, collapses equicorrelated probe batches into
-    independent batch means `(X_b, Y_b)` before computing DOF and SE.
-    Avoids pooling noisy probe residuals with exact historical rows (which shrinks
-    SE fourfold at n_probe=2 and causes 36.69% null acceptance). Uses only the
-    within-probe residual DOF `nu_p = n_probe - rank(X_probe)` and exact
-    `_t_crit_alpha(nu_p, alpha)`. Without `operator_norm_bound`, requires strict
-    coverage `||x - h X_p|| / ||x|| <= max_unobserved_frac` (default 1e-10).
-    Abstains when `nu_p < 1`.
+    independent batch means `(X_b, Y_b)`. When `batch_corr` in [0, 1] is also
+    given, applies GLS variance scaling `[rho + (1 - rho) / n_b]^(-1/2)` to
+    calibrate unequal batch sizes (62e0346).
     """
     x_v = np.asarray(x, dtype=np.float64)
     m_v = np.asarray(m, dtype=np.float64)
     d_v = np.asarray(delta, dtype=np.float64)
     Xp = np.asarray(X_probe, dtype=np.float64)
     Yp = np.asarray(Y_probe, dtype=np.float64)
+    if batch_corr is not None:
+        rho_b = float(batch_corr)
+        if not math.isfinite(rho_b) or rho_b < 0.0 or rho_b > 1.0:
+            raise ValueError(f"batch_corr must be in [0, 1], got {batch_corr}")
     if batch_ids is not None:
         bids = np.asarray(batch_ids)
         if bids.ndim != 1 or bids.shape[0] != Xp.shape[0] or Xp.shape[0] != Yp.shape[0]:
@@ -427,6 +439,10 @@ def verify_probe_only(
         np.add.at(Yb, inv, Yp)
         Xp = Xb / cnts[:, None]
         Yp = Yb / cnts[:, None]
+        if batch_corr is not None:
+            w_b = 1.0 / np.sqrt(float(batch_corr) + (1.0 - float(batch_corr)) / cnts)
+            Xp = Xp * w_b[:, None]
+            Yp = Yp * w_b[:, None]
     if operator_norm_bound is not None:
         L = float(operator_norm_bound)
         if not math.isfinite(L) or L < 0.0:

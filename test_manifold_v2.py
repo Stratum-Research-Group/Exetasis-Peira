@@ -655,6 +655,19 @@ class TestManifoldV2(unittest.TestCase):
         self.assertFalse(ok_1)
         self.assertEqual(r_1, "insufficient_probe_dof")
 
+    def test_ledger_strict_split_int_and_payload_hash(self) -> None:
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            led = RiskBudgetLedger(Path(td) / "strict.db", session_id="s", total_budget=0.05)
+            for bad in (1.5, True, False, 0, -2):
+                with self.assertRaises(ValueError):
+                    led.reserve("bad", split_k=bad)  # type: ignore[arg-type]
+            j1, a1 = led.reserve("d1", split_k=2, payload_hash="abc123")
+            self.assertEqual(led.reserve("d1", split_k=2, payload_hash="abc123"), (j1, a1))
+            with self.assertRaises(ValueError):
+                led.reserve("d1", split_k=2, payload_hash="different_payload")
+
 
 if __name__ == "__main__":
     unittest.main()
