@@ -1,0 +1,32 @@
+{
+  "protocol": "research_round143_part2_review_7692680",
+  "commit": "056699b726d348822c76b13dd0caaec103369a4e",
+  "script_sha256": "2481d49e52f1620ee73e29669897b577c505d9b6ee2816c9400ebe8d60100f5b",
+  "worker_sha256": "9bf2736ee414f16eabaad2bea6cdfa9fe2d4d250c1e14ab618f0cb83c438e558",
+  "item_4_eligibility_aware_packed_topk": {
+    "n_queries": 100,
+    "ineligible_returned": 0,
+    "agree_top1": "100/100",
+    "agree_top5": "100/100",
+    "ok": true
+  },
+  "item_5_atomic_replacement_provenance": {
+    "links": [
+      [
+        "r_harm",
+        "succ",
+        "reject"
+      ],
+      [
+        "r_help",
+        "succ",
+        "accept"
+      ]
+    ],
+    "ckpt_version": 4,
+    "journal_count": 4,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.6013031470065471
+}
