@@ -1,0 +1,78 @@
+{
+  "protocol": "research_round137_review_0a246b3",
+  "commit": "c7c521d70bfb246c370450c914f295b4396238db",
+  "script_sha256": "8d54900bc5d8ca7f0c084945637eab7435eb568223b5caeba78ebc480529a3b0",
+  "worker_sha256": "e1115e56ca09668788c46a8d8ec03916dd3cac166212966d05abbefc94b2e0da",
+  "item_1_migrate_prior_quarantine": {
+    "cases": {
+      "r135_quarantined_neg": {
+        "status": "invalid_quarantined_repaired",
+        "mem": 0.3,
+        "idx": 0.30000001192092896,
+        "ok": true
+      },
+      "r135_quarantined_empty": {
+        "status": "invalid_quarantined_repaired",
+        "mem": 0.3,
+        "idx": 0.30000001192092896,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_2_exact_fp64_restore": {
+    "restored_f64": 0.3000005,
+    "expected_f64": 0.3000005,
+    "ok": true
+  },
+  "item_3_large_boundary_replay": {
+    "cases": {
+      "sign_+1": {
+        "r1": "accept",
+        "r2_replayed": true,
+        "fresh_overflow_raised": true,
+        "ok": true
+      },
+      "sign_-1": {
+        "r1": "accept",
+        "r2_replayed": true,
+        "fresh_overflow_raised": true,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_5_exact_error_bound_adaptive_shortlist": {
+    "rows": [
+      {
+        "workload": "original",
+        "n_queries": 1000,
+        "fixed16_misses": 0,
+        "fixed64_misses": 0,
+        "bound_adaptive_misses": 0,
+        "bound_mean_candidates": 70569.559,
+        "ok": true
+      },
+      {
+        "workload": "similar_0.010",
+        "n_queries": 1000,
+        "fixed16_misses": 81,
+        "fixed64_misses": 0,
+        "bound_adaptive_misses": 0,
+        "bound_mean_candidates": 100.0,
+        "ok": true
+      },
+      {
+        "workload": "near_dup_0.003",
+        "n_queries": 1000,
+        "fixed16_misses": 436,
+        "fixed64_misses": 39,
+        "bound_adaptive_misses": 0,
+        "bound_mean_candidates": 100.0,
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "elapsed_seconds": 18.605696397004067
+}
