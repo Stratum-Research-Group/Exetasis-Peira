@@ -1,0 +1,114 @@
+{
+  "protocol": "research_round111_all5_directions",
+  "commit": "1be0c70ccfc7cca045fde77dd847188921d4b8ed",
+  "script_sha256": "f8a2fea0c2d87ff289361f1034f98b88fae882820ecdc60ab00cf54eb519cb2d",
+  "Q1_real_embeddings": {
+    "source": "synthetic_fallback (ModuleNotFoundError: No module named 'datasets')",
+    "n_docs": 512,
+    "dim": 384,
+    "effective_rank": 219.28826948055553,
+    "measured_adapter_op_norm": 1.2382250819031626,
+    "grouped_T_real_resid": 1.0450033027777046,
+    "grouped_T_shuffled_null": 0.006327357593874039,
+    "real_doc_gate_accepted": 64,
+    "real_doc_useful": 64,
+    "real_doc_harmful": 0
+  },
+  "Q2_robustness_and_nonlinearity": {
+    "heavy_tail_outlier": {
+      "gaussian": {
+        "mean_probe_accept": 0.0485,
+        "median_probe_accept": 0.066
+      },
+      "student_t3": {
+        "mean_probe_accept": 0.05,
+        "median_probe_accept": 0.062
+      },
+      "outlier_1of8_5sig": {
+        "mean_probe_accept": 0.0505,
+        "median_probe_accept": 0.084
+      }
+    },
+    "nonlinear_bias": {
+      "alpha=0.00": {
+        "harmful_accept": 0.0,
+        "accepted": 0
+      },
+      "alpha=0.05": {
+        "harmful_accept": 0.0,
+        "accepted": 0
+      },
+      "alpha=0.15": {
+        "harmful_accept": 0.0,
+        "accepted": 0
+      },
+      "alpha=0.30": {
+        "harmful_accept": 0.0,
+        "accepted": 0
+      }
+    }
+  },
+  "Q3_adaptive_rho_and_power": {
+    "trailing_50": {
+      "fa_first_10": 0.17575,
+      "fa_post_80": 0.08615625,
+      "power_pos": 0.848203125
+    },
+    "trailing_10": {
+      "fa_first_10": 0.1205,
+      "fa_post_80": 0.06053125,
+      "power_pos": 0.812828125
+    },
+    "fast_slow_trig": {
+      "fa_first_10": 0.09825,
+      "fa_post_80": 0.053890625,
+      "power_pos": 0.79696875
+    },
+    "conserv_1.0": {
+      "fa_first_10": 0.038125,
+      "fa_post_80": 0.0424375,
+      "power_pos": 0.77459375
+    }
+  },
+  "Q4_e2e_and_latency": {
+    "e2e_restarted": true,
+    "e2e_admitted": 0,
+    "e2e_rejected": 60,
+    "e2e_ledger_count": 60,
+    "e2e_ledger_spent": 0.04918032786885246,
+    "e2e_store_version": 0,
+    "latency_ms_per_call": {
+      "d=64": 80.800570500287,
+      "d=128": 358.88744219992077,
+      "d=384": 1436.8874858999334,
+      "d=768": 6033.562975199311
+    }
+  },
+  "Q5_multi_tau_irregular": {
+    "const_0.5": {
+      "hot_mse": 0.25,
+      "rare_mse": 0.25
+    },
+    "decay_250": {
+      "hot_mse": 0.219936670054072,
+      "rare_mse": 0.24584639595612617
+    },
+    "disc_75": {
+      "hot_mse": 0.23912699954402514,
+      "rare_mse": 0.24817079289943306
+    },
+    "disc_250": {
+      "hot_mse": 0.23115283420666777,
+      "rare_mse": 0.24669361595694478
+    },
+    "disc_500": {
+      "hot_mse": 0.2283459755593194,
+      "rare_mse": 0.24610688955716706
+    },
+    "multi_tau_hedge": {
+      "hot_mse": 0.2311349181057106,
+      "rare_mse": 0.24662268263226844
+    }
+  },
+  "elapsed_seconds": 67.65425342699746
+}
