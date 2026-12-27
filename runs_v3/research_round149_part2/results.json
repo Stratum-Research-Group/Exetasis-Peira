@@ -1,0 +1,20 @@
+{
+  "protocol": "research_round149_part2_review_ab7b72f",
+  "commit": "bc55ab95edb88d4fa2bb89ea58af71e3be321b2d",
+  "script_sha256": "1466b5729ba9082f2afde20d75532982b2a67f6087c66deb727a14aabafe9732",
+  "worker_sha256": "8401630c094ecbcb731a009b2780dff4c7739c04b66a73a259dd34c9129b616e",
+  "item_3_same_fact_two_genuine_incidents": {
+    "inc1_status": "unresolved_corrupt",
+    "healthy_blocked": true,
+    "inc2_status": "unresolved_corrupt",
+    "inc2_eligible": false,
+    "top1_after_inc2": {
+      "fact_id": 1,
+      "score": 0.30000001192092896
+    },
+    "fact0_write_blocked": true,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.08805555499566253
+}
