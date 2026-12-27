@@ -1,0 +1,30 @@
+{
+  "protocol": "research_round145_review_8cd126e",
+  "commit": "e96fbb9c5c897bf89ee01682dc1a76ed67a1b024",
+  "script_sha256": "b9866383b1cd3f51af22daf5cabafb432d3b571450afb30d8651113c00c80e1a",
+  "worker_sha256": "3df98e3f8040367d15a88aabcb81054867fdf965fc00e21306f273cf4069f94d",
+  "item_1_new_proof_rollback_blocked": {
+    "same_proof_replayed": true,
+    "different_proof_blocked": true,
+    "mem0": 0.425,
+    "idx0": 0.42500001192092896,
+    "ok": true
+  },
+  "item_2_swapped_and_empty_db_rejected": {
+    "empty_db_rejected": true,
+    "swapped_db_rejected": true,
+    "missing_sidecar_rejected": true,
+    "ok": true
+  },
+  "item_3_immutable_provenance": {
+    "conflict_rejected": true,
+    "kept_row": [
+      "succ",
+      "1e8cdffff5cfa2192ec11eec2e05e556cd5fc92233fa0c6c547d62628d688896",
+      "accept"
+    ],
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.10594307500286959
+}
