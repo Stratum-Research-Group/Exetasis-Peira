@@ -504,6 +504,23 @@ class TestManifoldV2(unittest.TestCase):
         self.assertEqual(reason_e, "ok")
         self.assertAlmostEqual(g_e, 0.51, places=12)
 
+    def test_verify_write_rescaling_and_partial_bias(self) -> None:
+        # Exact a581ed4 repro 1: square identity scaled by 1e-12 must still return insufficient_dof
+        I16 = np.eye(16, dtype=np.float64)
+        ok_s, r_s, _, _ = verify_write_with_coverage(I16[0], np.zeros(16), 0.3 * I16[0], 1e-12 * I16, 1e-12 * I16)
+        self.assertFalse(ok_s)
+        self.assertEqual(r_s, "insufficient_dof")
+        # Exact a581ed4 repro 2: epsilon=0.0009 partial unobserved component rejected with L=1.0
+        eps = 0.0009
+        Xv = np.vstack([I16[:15], I16[:15]])
+        Yv = Xv.copy()
+        x = math.sqrt(1.0 - eps * eps) * I16[0] + eps * I16[15]
+        ok_b, r_b, _, _ = verify_write_with_coverage(
+            x, x, -0.3 * eps * I16[15], Xv, Yv, operator_norm_bound=1.0
+        )
+        self.assertFalse(ok_b)
+        self.assertEqual(r_b, "coverage_bias")
+
 
 if __name__ == "__main__":
     unittest.main()

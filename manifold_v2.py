@@ -166,28 +166,53 @@ def estimate_update_gain(
     return g_hat, se_g, bool(g_hat > z_margin * se_g)
 
 
+_T95_TABLE = {
+    1: 6.313752, 2: 2.919986, 3: 2.353363, 4: 2.131847, 5: 2.015048,
+    6: 1.943180, 7: 1.894579, 8: 1.859548, 9: 1.833113, 10: 1.812461,
+    11: 1.795885, 12: 1.782288, 13: 1.770933, 14: 1.761310, 15: 1.753050,
+    16: 1.745884, 17: 1.739607, 18: 1.734064, 19: 1.729133, 20: 1.724718,
+    24: 1.710882, 30: 1.697261, 32: 1.693889, 40: 1.683851, 48: 1.677224,
+    60: 1.670649, 64: 1.669013, 120: 1.657651,
+}
+
+
+def _t_crit_95(nu: int) -> float:
+    """One-sided 95% Student-t critical value t_{0.95, nu} without SciPy."""
+    if nu in _T95_TABLE:
+        return _T95_TABLE[nu]
+    # Cornish-Fisher expansion accurate to <1e-3 for nu >= 10
+    z = 1.6448536269514722
+    if nu < 1:
+        raise ValueError(f"nu must be >= 1, got {nu}")
+    return float(
+        z + (z ** 3 + z) / (4.0 * nu)
+        + (5.0 * z ** 5 + 16.0 * z ** 3 + 3.0 * z) / (96.0 * nu * nu)
+        + (3.0 * z ** 7 + 19.0 * z ** 5 + 17.0 * z ** 3 - 15.0 * z) / (384.0 * nu ** 3)
+    )
+
+
 def verify_write_with_coverage(
     x: np.ndarray,
     m: np.ndarray,
     delta: np.ndarray,
     X_v: np.ndarray,
     Y_v: np.ndarray,
-    t_margin: float = 1.745884,
+    t_margin: Optional[float] = None,
     mode: str = "directional",
     max_unobserved_frac: float = 1e-3,
     rcond: float = 1e-10,
+    operator_norm_bound: Optional[float] = None,
 ) -> Tuple[bool, str, float, float]:
-    """Coverage-checked, directionally uncertain write-benefit gate (288e3f1).
+    """Scale-invariant, coverage-checked, DOF-calibrated write-benefit gate (288e3f1, a581ed4).
 
-    1. Checks finiteness, nonzero input ||x||, and identifiability
-       `||x^T - h X_v|| / ||x|| <= max_unobserved_frac` where `h = x^T X_v^+`.
-       Abstains on unidentifiable targets even inside rank-deficient designs,
-       while allowing estimable directions in the same design.
-    2. Checks residual degrees of freedom `nu = n - rank(X_v) > 0`.
-    3. Computes exact gain estimate `G_hat = 2*delta^T(h Y_v - m) - ||delta||^2`
-       and uncertainty:
-         - mode='directional': SE = 2 * ||h|| * ||E delta|| / sqrt(nu)
-         - mode='scalar':      SE = 2 * ||h|| * ||E||_F * ||delta|| / sqrt(nu * d_out)
+    1. Computes ONE retained SVD spectrum of X_v for inverse, projector, rank, and
+       residual DOF `nu = n - rank`, guaranteeing invariance under uniform rescaling.
+    2. Checks finiteness, nonzero ||x||, and identifiability via `r = x - h X_v`.
+       - If `operator_norm_bound = L` is given, subtracts the exact Cauchy-Schwarz
+         worst-case bias `2 * L * ||delta|| * ||r||` from the lower bound.
+       - Otherwise abstains with `"insufficient_coverage"` when `||r||/||x|| > max_unobserved_frac`.
+    3. When `t_margin is None`, selects one-sided `t_{0.95, nu}` automatically
+       (using `nu` for directional and `nu * d_out` for isotropic scalar mode).
     Returns `(accept, reason, g_hat, se_g)`.
     """
     x_v = np.asarray(x, dtype=np.float64)
@@ -206,28 +231,41 @@ def verify_write_with_coverage(
     x_norm = float(np.linalg.norm(x_v))
     if x_norm < 1e-12:
         return False, "zero_input", 0.0, 0.0
-    X_pinv = np.linalg.pinv(Xv, rcond=rcond)
-    h = x_v @ X_pinv
-    unobs = float(np.linalg.norm(x_v - h @ Xv)) / x_norm
-    if unobs > max_unobserved_frac:
-        return False, "insufficient_coverage", 0.0, 0.0
-    rank = int(np.linalg.matrix_rank(Xv, tol=rcond))
+    # Single retained SVD spectrum for inverse, rank, projector, and DOF (fixes a581ed4 rescaling bug)
+    U, sv, Vt = np.linalg.svd(Xv, full_matrices=False)
+    cutoff = rcond * float(sv[0]) if (sv.size > 0 and sv[0] > 0.0) else 0.0
+    keep = sv > cutoff if sv.size > 0 else np.zeros(0, dtype=bool)
+    rank = int(np.sum(keep))
     nu = Xv.shape[0] - rank
+    if rank == 0:
+        return False, "insufficient_coverage", 0.0, 0.0
+    Uk, sk, Vk = U[:, keep], sv[keep], Vt[keep]
+    X_pinv = (Vk.T / sk[None, :]) @ Uk.T
+    h = x_v @ X_pinv
+    r_vec = x_v - h @ Xv
+    r_norm = float(np.linalg.norm(r_vec))
+    unobs = r_norm / x_norm
+    if operator_norm_bound is None and unobs > max_unobserved_frac:
+        return False, "insufficient_coverage", 0.0, 0.0
     if nu <= 0:
         return False, "insufficient_dof", 0.0, 0.0
     y_hat = h @ Yv
-    E = Yv - Xv @ (X_pinv @ Yv)
+    E = Yv - Uk @ (Uk.T @ Yv)
     d_norm_sq = float(np.dot(d_v, d_v))
+    d_norm = math.sqrt(d_norm_sq)
     g_hat = 2.0 * float(np.dot(d_v, y_hat - m_v)) - d_norm_sq
     h_norm = float(np.linalg.norm(h))
     if mode == "directional":
         se_g = 2.0 * h_norm * float(np.linalg.norm(E @ d_v)) / math.sqrt(nu)
+        crit = _t_crit_95(nu) if t_margin is None else float(t_margin)
     elif mode == "scalar":
-        se_g = 2.0 * h_norm * float(np.linalg.norm(E)) * math.sqrt(d_norm_sq) / math.sqrt(nu * Yv.shape[1])
+        se_g = 2.0 * h_norm * float(np.linalg.norm(E)) * d_norm / math.sqrt(nu * Yv.shape[1])
+        crit = _t_crit_95(nu * Yv.shape[1]) if t_margin is None else float(t_margin)
     else:
         raise ValueError(f"Unknown mode: {mode}")
-    ok = bool(g_hat > t_margin * se_g)
-    return ok, ("ok" if ok else "insufficient_gain"), g_hat, se_g
+    bias_pen = 2.0 * float(operator_norm_bound) * d_norm * r_norm if operator_norm_bound is not None else 0.0
+    ok = bool((g_hat - crit * se_g - bias_pen) > 0.0)
+    return ok, ("ok" if ok else ("coverage_bias" if (not ok and g_hat - crit * se_g > 0.0) else "insufficient_gain")), g_hat, se_g
 
 
 @dataclass
