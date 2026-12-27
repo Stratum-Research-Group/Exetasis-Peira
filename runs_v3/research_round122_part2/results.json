@@ -1,0 +1,203 @@
+{
+  "protocol": "research_round122_part2_review_309b15f",
+  "commit": "fcddedbdc9d5684e16b7d8ec702a6eb234b0bd02",
+  "script_sha256": "158b03e55b2d60cf4140dac1f5fb1a653abec351e60d5e8948dc33db14a97218",
+  "item_5_mixed_contention": {
+    "n_rounds": 10,
+    "ok_rounds": 10,
+    "total_errors": 0,
+    "rounds": [
+      {
+        "round": 0,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          3,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 475.15413801011164,
+        "ok": true
+      },
+      {
+        "round": 1,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          3,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 468.22340600192547,
+        "ok": true
+      },
+      {
+        "round": 2,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 538.5554509994108,
+        "ok": true
+      },
+      {
+        "round": 3,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          2,
+          5,
+          7,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 600.2056650031591,
+        "ok": true
+      },
+      {
+        "round": 4,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          3,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 485.8010589960031,
+        "ok": true
+      },
+      {
+        "round": 5,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          5,
+          7,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 522.1247649897123,
+        "ok": true
+      },
+      {
+        "round": 6,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          5,
+          6,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 517.5259819952771,
+        "ok": true
+      },
+      {
+        "round": 7,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          3,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 529.0983869927004,
+        "ok": true
+      },
+      {
+        "round": 8,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          3,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 439.01843299681786,
+        "ok": true
+      },
+      {
+        "round": 9,
+        "errors": 0,
+        "disjoint_ok": true,
+        "hot_vids": [
+          2,
+          8
+        ],
+        "hot_mono": true,
+        "wall_ms": 493.83546800527256,
+        "ok": true
+      }
+    ]
+  },
+  "item_6_actual_probe_null_risk": {
+    "n_sessions": 1000,
+    "steps": 10,
+    "false_sessions": 26,
+    "empirical_fwer": 0.026,
+    "one_sided_95_upper": 0.03564353955889036,
+    "defer_calls": 1,
+    "within_budget": true
+  },
+  "item_8_streamed_int4_memory": {
+    "N": 100000,
+    "d": 384,
+    "chunk_rows": 4096,
+    "packed_int4_bytes": 19400000,
+    "streamed_peak_traced_bytes": 20762984,
+    "streamed_batch_ms": 70.17334800912067,
+    "full_fp32_bytes_equiv": 153600000
+  },
+  "item_9_shadow_stream_parity": {
+    "uninterrupted": {
+      "ver": 3,
+      "f0": 0.5099999904632568,
+      "f1": 0.30000001192092896,
+      "mem0": 0.51,
+      "log": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ]
+    },
+    "interrupted": {
+      "ver": 3,
+      "f0": 0.5099999904632568,
+      "f1": 0.30000001192092896,
+      "mem0": 0.51,
+      "log": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          3,
+          1,
+          1
+        ]
+      ]
+    },
+    "exact_parity": true
+  },
+  "elapsed_seconds": 6.95216051999887
+}
