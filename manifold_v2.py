@@ -398,6 +398,107 @@ class RiskBudgetLedger:
             conn.close()
 
 
+class PublicationJournal:
+    """Authoritative SQLite publication journal ensuring exactly-once logical
+    publication records under concurrent multi-process recovery (6d785b9).
+    """
+
+    def __init__(self, db_path: Path | str, session_id: str = "default") -> None:
+        import sqlite3
+
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.session_id = str(session_id)
+        self._sqlite3 = sqlite3
+        conn = self._connect()
+        try:
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS publications (
+                    session_id TEXT NOT NULL,
+                    idempotency_key TEXT NOT NULL,
+                    doc_id TEXT NOT NULL,
+                    fid INTEGER NOT NULL,
+                    vid INTEGER NOT NULL,
+                    version INTEGER NOT NULL,
+                    payload_hash TEXT NOT NULL,
+                    record_json TEXT NOT NULL,
+                    PRIMARY KEY (session_id, idempotency_key)
+                )
+                """
+            )
+        finally:
+            conn.close()
+
+    def _connect(self):
+        conn = self._sqlite3.connect(str(self.db_path), timeout=30.0, isolation_level=None)
+        conn.execute("PRAGMA synchronous = FULL")
+        return conn
+
+    def record_once(
+        self,
+        idempotency_key: str,
+        doc_id: str,
+        fid: int,
+        vid: int,
+        version: int,
+        payload_hash: str,
+        record: Dict[str, Any],
+    ) -> Tuple[bool, Dict[str, Any]]:
+        """Atomically insert a publication record if absent.
+
+        Returns `(inserted, stored_record)`:
+        - If absent: inserts and returns `(True, record)`.
+        - If present with matching `payload_hash`: returns `(False, stored_record)`.
+        - If present with conflicting `payload_hash`: raises `ValueError`.
+        """
+        key = str(idempotency_key)
+        p_hash = str(payload_hash)
+        rec_json = json.dumps(record, separators=(",", ":"), sort_keys=True)
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT payload_hash, record_json FROM publications "
+                "WHERE session_id = ? AND idempotency_key = ?",
+                (self.session_id, key),
+            ).fetchone()
+            if row is not None:
+                if str(row[0]) != p_hash:
+                    raise ValueError(
+                        f"Conflicting publication payload for {key!r}: {str(row[0])[:12]} != {p_hash[:12]}"
+                    )
+                conn.execute("ROLLBACK")
+                return False, json.loads(str(row[1]))
+            conn.execute(
+                "INSERT INTO publications "
+                "(session_id, idempotency_key, doc_id, fid, vid, version, payload_hash, record_json) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (self.session_id, key, str(doc_id), int(fid), int(vid), int(version), p_hash, rec_json),
+            )
+            conn.execute("COMMIT")
+            return True, record
+        except Exception:
+            try:
+                conn.execute("ROLLBACK")
+            except Exception:
+                pass
+            raise
+        finally:
+            conn.close()
+
+    def list_records(self) -> List[Dict[str, Any]]:
+        conn = self._connect()
+        try:
+            rows = conn.execute(
+                "SELECT record_json FROM publications WHERE session_id = ? ORDER BY version ASC, idempotency_key ASC",
+                (self.session_id,),
+            ).fetchall()
+            return [json.loads(str(r[0])) for r in rows]
+        finally:
+            conn.close()
+
+
 def _eval_probe_only(
     x: np.ndarray,
     m: np.ndarray,
@@ -1399,13 +1500,22 @@ class ImmutableIndexStoreV2:
         return ver, out
 
     @staticmethod
-    def _snapshot_digest(ver: int, Y_s: np.ndarray, M_s: np.ndarray, X_s: np.ndarray, cal: np.ndarray) -> str:
+    def _snapshot_digest(
+        ver: int,
+        Y_s: np.ndarray,
+        M_s: np.ndarray,
+        X_s: np.ndarray,
+        cal: np.ndarray,
+        committed_keys_json: str = "",
+    ) -> str:
         h = hashlib.sha256()
         h.update(np.asarray([ver], dtype=np.int64).tobytes())
         h.update(np.ascontiguousarray(Y_s, dtype=np.float32).tobytes())
         h.update(np.ascontiguousarray(M_s, dtype=bool).tobytes())
         h.update(np.ascontiguousarray(X_s, dtype=np.float32).tobytes())
         h.update(np.ascontiguousarray(cal, dtype=np.float64).tobytes())
+        if committed_keys_json:
+            h.update(committed_keys_json.encode("utf-8"))
         return h.hexdigest()
 
     def save_checkpoint(self, path: Path | str) -> int:
@@ -1430,15 +1540,16 @@ class ImmutableIndexStoreV2:
                     {k: [int(v[0]), str(v[1])] for k, v in sorted(self._committed_keys.items())},
                     separators=(",", ":"),
                 )
-            cur_digest = self._snapshot_digest(ver, Y_s, M_s, X_s, cal)
+            cur_digest = self._snapshot_digest(ver, Y_s, M_s, X_s, cal, ckeys_json if self._committed_keys else "")
             if dest.exists():
                 with np.load(dest, allow_pickle=False) as existing:
                     disk_ver = int(existing["version"][0])
                     if "digest" in existing:
                         disk_digest = str(existing["digest"].item())
                     else:
+                        disk_ck = str(existing["committed_keys"].item()) if "committed_keys" in existing else ""
                         disk_digest = self._snapshot_digest(
-                            disk_ver, existing["Y"], existing["mask"], existing["X_mig"], existing["cal"]
+                            disk_ver, existing["Y"], existing["mask"], existing["X_mig"], existing["cal"], disk_ck
                         )
                     if disk_ver > ver:
                         return disk_ver
@@ -1498,7 +1609,8 @@ class ImmutableIndexStoreV2:
         if "digest" in data:
             store._parent_digest = str(data["digest"].item())
         else:
+            disk_ck = str(data["committed_keys"].item()) if "committed_keys" in data else ""
             store._parent_digest = cls._snapshot_digest(
-                store._version, data["Y"], data["mask"], data["X_mig"], cal
+                store._version, data["Y"], data["mask"], data["X_mig"], cal, disk_ck
             )
         return store

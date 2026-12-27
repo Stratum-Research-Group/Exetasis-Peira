@@ -11,6 +11,7 @@ from manifold_v1 import RollingIndexMigrator
 from manifold_v2 import (
     ImmutableIndexStoreV2,
     InterruptibleRangefinderV2,
+    PublicationJournal,
     RecallGateV2,
     RiskBudgetLedger,
     VersionedProvisionalMemoryV2,
@@ -893,6 +894,44 @@ class TestManifoldV2(unittest.TestCase):
                     idempotency_key="s1:doc_0",
                     payload_hash="DIFFERENT",
                 )
+
+    def test_equal_array_different_key_checkpoint_conflict(self) -> None:
+        # Exact 6d785b9 reproducer: identical arrays under distinct keys A vs B
+        # from the same parent MUST conflict instead of silently dropping key B.
+        import tempfile
+        from pathlib import Path
+
+        mig = RollingIndexMigrator()
+        mig.mu_nat, mig.sd_nat, mig.mu_mig, mig.sd_mig = 0.0, 1.0, 0.0, 1.0
+        z = np.zeros((4, 3), dtype=np.float32)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "branches.npz"
+            ImmutableIndexStoreV2(mig, z, z.copy(), np.zeros(4, dtype=bool)).save_checkpoint(p)
+            a = ImmutableIndexStoreV2.load_checkpoint(p)
+            b = ImmutableIndexStoreV2.load_checkpoint(p)
+            a.publish_batch_idempotent(np.array([0]), np.ones((1, 3), dtype=np.float32), "A", "hA")
+            b.publish_batch_idempotent(np.array([0]), np.ones((1, 3), dtype=np.float32), "B", "hB")
+            self.assertEqual(a.save_checkpoint(p), 1)
+            with self.assertRaises(ValueError):
+                b.save_checkpoint(p)
+            reloaded = ImmutableIndexStoreV2.load_checkpoint(p)
+            self.assertEqual(sorted(reloaded._committed_keys), ["A"])
+
+    def test_publication_journal_dedup_and_conflict(self) -> None:
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as td:
+            j = PublicationJournal(Path(td) / "pub.db", session_id="s1")
+            rec = {"idempotency_key": "s1:doc_0", "ver": 1}
+            ins1, r1 = j.record_once("s1:doc_0", "doc_0", 0, 1, 1, "h1", rec)
+            ins2, r2 = j.record_once("s1:doc_0", "doc_0", 0, 1, 1, "h1", rec)
+            self.assertTrue(ins1)
+            self.assertFalse(ins2)
+            self.assertEqual(r1, r2)
+            self.assertEqual(len(j.list_records()), 1)
+            with self.assertRaises(ValueError):
+                j.record_once("s1:doc_0", "doc_0", 0, 1, 1, "CONFLICT", rec)
 
 
 if __name__ == "__main__":
