@@ -1,0 +1,138 @@
+{
+  "protocol": "research_round101_review_cf57cdf",
+  "commit": "376e70bfce05bbe024406151124ee8704e052893",
+  "script_sha256": "2b2031c16f0409b9e1052a156cd1cffe3a680a8f72aad44d95b1582348160747",
+  "Q1_fitted_recalibration": {
+    "thr_orig_noise_only": 0.13897800827215528,
+    "by_n_fit": {
+      "n_fit=32": {
+        "thr_recal": 1.2307307452407794,
+        "orig_accept_current": 0.0,
+        "recal_accept_current": 0.925,
+        "recal_accept_rotated": {
+          "2deg": 0.79,
+          "5deg": 0.056,
+          "10deg": 0.0,
+          "20deg": 0.0
+        }
+      },
+      "n_fit=64": {
+        "thr_recal": 0.7039648752316177,
+        "orig_accept_current": 0.006,
+        "recal_accept_current": 0.958,
+        "recal_accept_rotated": {
+          "2deg": 0.677,
+          "5deg": 0.002,
+          "10deg": 0.0,
+          "20deg": 0.0
+        }
+      },
+      "n_fit=128": {
+        "thr_recal": 0.41934732453019513,
+        "orig_accept_current": 0.221,
+        "recal_accept_current": 0.949,
+        "recal_accept_rotated": {
+          "2deg": 0.506,
+          "5deg": 0.0,
+          "10deg": 0.0,
+          "20deg": 0.0
+        }
+      },
+      "n_fit=256": {
+        "thr_recal": 0.2728729116623076,
+        "orig_accept_current": 0.609,
+        "recal_accept_current": 0.95,
+        "recal_accept_rotated": {
+          "2deg": 0.348,
+          "5deg": 0.0,
+          "10deg": 0.0,
+          "20deg": 0.0
+        }
+      }
+    }
+  },
+  "Q2_pre_feedback_retrieval": {
+    "thr_recal_n64": 0.6947322747739776,
+    "feedback_only": {
+      "mean_served_mse": 0.7780665216393919,
+      "mean_noisy_q_rank": 4.457968750000001,
+      "useful": 0,
+      "harmful": 0,
+      "neutral": 0
+    },
+    "forced_reject": {
+      "mean_served_mse": 0.7480744039589571,
+      "mean_noisy_q_rank": 4.457968750000001,
+      "useful": 0,
+      "harmful": 0,
+      "neutral": 0
+    },
+    "gate_disabled": {
+      "mean_served_mse": 0.9731714015353216,
+      "mean_noisy_q_rank": 5.06421875,
+      "useful": 1200,
+      "harmful": 5200,
+      "neutral": 0
+    },
+    "gate_enabled": {
+      "mean_served_mse": 0.17907078038259613,
+      "mean_noisy_q_rank": 1.1928125,
+      "useful": 1170,
+      "harmful": 0,
+      "neutral": 0
+    },
+    "random_exact_count": {
+      "mean_served_mse": 0.48140714264790657,
+      "mean_noisy_q_rank": 2.2614062500000003,
+      "useful": 223,
+      "harmful": 947,
+      "neutral": 0
+    }
+  },
+  "Q3_imperfect_grouping": {
+    "thr_97.5": 0.05902232035751129,
+    "by_rho": {
+      "rho=0.00": {
+        "split=0": 0.972,
+        "split=6": 0.972,
+        "split=13": 0.97,
+        "split=32": 0.972
+      },
+      "rho=0.25": {
+        "split=0": 0.973,
+        "split=6": 0.961,
+        "split=13": 0.942,
+        "split=32": 0.821
+      },
+      "rho=0.50": {
+        "split=0": 0.964,
+        "split=6": 0.937,
+        "split=13": 0.875,
+        "split=32": 0.555
+      }
+    }
+  },
+  "Q4_balanced_reliability_freq": {
+    "global": {
+      "balanced_hot_mse": 0.2646514357362686,
+      "balanced_rare_mse": 0.2628726023126086
+    },
+    "pooled_50": {
+      "balanced_hot_mse": 0.22643550346760985,
+      "balanced_rare_mse": 0.27028033636896515
+    },
+    "count_weighted": {
+      "balanced_hot_mse": 0.22691514162537008,
+      "balanced_rare_mse": 0.2591736314609313
+    },
+    "local": {
+      "balanced_hot_mse": 0.21117994159575498,
+      "balanced_rare_mse": 0.3002911208337808
+    },
+    "adaptive_loss_blend": {
+      "balanced_hot_mse": 0.21681862976150526,
+      "balanced_rare_mse": 0.267495831283136
+    }
+  },
+  "elapsed_seconds": 24.646260364002956
+}

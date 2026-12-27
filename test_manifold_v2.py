@@ -428,6 +428,13 @@ class TestManifoldV2(unittest.TestCase):
         gids = np.arange(64)
         self.assertAlmostEqual(grouped_T(R, X, gids), pooled_T(R, X), places=12)
         self.assertEqual(grouped_T(0.0 * R, X, gids), 0.0)
+        # Inconsistent merged inputs must raise ValueError
+        X_bad = X.copy()
+        X_bad[1] = -X_bad[0]
+        g_bad = gids.copy()
+        g_bad[1] = g_bad[0]
+        with self.assertRaises(ValueError):
+            grouped_T(R, X_bad, g_bad)
 
     def test_uninitialized_store_cannot_overwrite_existing_checkpoint(self) -> None:
         # Exact 87ad1f2 repro: two fresh stores (parent_digest=None);

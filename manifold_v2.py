@@ -102,16 +102,26 @@ def pooled_T(R_m: np.ndarray, X_m: np.ndarray) -> float:
     return float(np.sum(XR * XR) / rr - 1.0)
 
 
-def grouped_T(R_m: np.ndarray, X_m: np.ndarray, group_ids: np.ndarray) -> float:
+def grouped_T(
+    R_m: np.ndarray,
+    X_m: np.ndarray,
+    group_ids: np.ndarray,
+    input_tol: float = 1e-5,
+) -> float:
     """Grouped pooled Frobenius normalized cross-moment statistic (87ad1f2):
         T_group = ||sum_g x_g s_g^T||_F^2 / sum_g ||s_g||^2 - 1
     where s_g = sum_{i in g} r_i and x_g is the shared input for group g.
     Removes within-group cross terms so one threshold stays calibrated across
-    unknown repeat noise correlations. Returns 0.0 on zero/negligible energy.
+    unknown repeat noise correlations. Validates that rows sharing a group ID
+    have consistent inputs within `input_tol` (cf57cdf). Returns 0.0 on zero energy.
     """
     R = np.asarray(R_m, dtype=np.float64)
     X = np.asarray(X_m, dtype=np.float64)
     _, first_idx, inv = np.unique(np.asarray(group_ids), return_index=True, return_inverse=True)
+    if input_tol >= 0.0 and X.shape[0] > len(first_idx):
+        max_diff = float(np.max(np.abs(X - X[first_idx[inv]])))
+        if max_diff > input_tol:
+            raise ValueError(f"Inconsistent inputs within group_ids: max_diff={max_diff:.3e} > tol={input_tol:.3e}")
     S = np.zeros((len(first_idx), R.shape[1]), dtype=np.float64)
     np.add.at(S, inv, R)
     ss = float(np.sum(S * S))
