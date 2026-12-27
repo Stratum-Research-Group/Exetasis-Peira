@@ -9,6 +9,7 @@ import numpy as np
 
 from manifold_v1 import RollingIndexMigrator
 from manifold_v2 import (
+    DecisionStore,
     ImmutableIndexStoreV2,
     InterruptibleRangefinderV2,
     PublicationJournal,
@@ -17,6 +18,7 @@ from manifold_v2 import (
     VersionedProvisionalMemoryV2,
     _student_t_upper_tail,
     _t_crit_alpha,
+    canonical_request_hash,
     estimate_directional_group_corr,
     estimate_group_corr,
     estimate_update_gain,
@@ -937,6 +939,37 @@ class TestManifoldV2(unittest.TestCase):
             self.assertEqual(len(j.list_records()), 1)
             with self.assertRaises(ValueError):
                 j.record_once("s1:doc_0", "doc_0", 0, 1, 1, "CONFLICT", rec)
+
+    def test_decision_store_and_canonical_request_hash(self) -> None:
+        import tempfile
+        from pathlib import Path
+
+        X = np.eye(2, dtype=np.float64)
+        Y = 0.5 * X
+        bids = np.array([0, 1], dtype=np.int64)
+        p = np.array([1.0, 0.0], dtype=np.float64)
+        t = np.array([0.3, 0.0], dtype=np.float64)
+        h0 = canonical_request_hash("s1", "u1", 0, 1, p, X, Y, bids, p, "pol_v1")
+        # Changing any field changes the canonical hash
+        self.assertNotEqual(h0, canonical_request_hash("s1", "u1", 1, 1, p, X, Y, bids, p, "pol_v1"))
+        self.assertNotEqual(h0, canonical_request_hash("s1", "u1", 0, 2, p, X, Y, bids, p, "pol_v1"))
+        self.assertNotEqual(h0, canonical_request_hash("s1", "u1", 0, 1, p, X, Y, bids, p, "pol_v2"))
+        self.assertNotEqual(h0, canonical_request_hash("s1", "u1", 0, 1, 2.0 * p, X, Y, bids, p, "pol_v1"))
+
+        with tempfile.TemporaryDirectory() as td:
+            ds = DecisionStore(Path(td) / "dec.db", session_id="s1")
+            rec1 = ds.put_decision("u1", h0, 0, 1, "accept", 0.025, 2, p, t)
+            self.assertEqual(rec1["status"], "pending_apply")
+            self.assertEqual(len(ds.list_pending()), 1)
+            # Identical retry returns saved decision without conflict
+            rec2 = ds.put_decision("u1", h0, 0, 1, "accept", 0.025, 2, p, t)
+            self.assertEqual(rec1, rec2)
+            # Conflicting hash raises ValueError
+            with self.assertRaises(ValueError):
+                ds.put_decision("u1", "DIFFERENT_HASH", 0, 1, "accept", 0.025, 2, p, t)
+            ds.mark_committed("u1", 1)
+            self.assertEqual(len(ds.list_pending()), 0)
+            self.assertEqual(ds.get("u1")["version"], 1)
 
 
 if __name__ == "__main__":

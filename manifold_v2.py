@@ -500,6 +500,195 @@ class PublicationJournal:
             conn.close()
 
 
+def canonical_request_hash(
+    session_id: str,
+    update_id: str,
+    fid: int,
+    vid: int,
+    prop_vec: np.ndarray,
+    X_probe: np.ndarray,
+    Y_probe: np.ndarray,
+    batch_ids: np.ndarray,
+    x_query: np.ndarray,
+    policy: str = "interval_two_sided_v1",
+) -> str:
+    """Derive canonical SHA-256 request identity from typed inputs (2b5c73e #4)."""
+    payload = {
+        "session_id": str(session_id),
+        "update_id": str(update_id),
+        "fid": int(fid),
+        "vid": int(vid),
+        "prop_vec": np.asarray(prop_vec, dtype=np.float64).tolist(),
+        "X_probe": np.asarray(X_probe, dtype=np.float64).tolist(),
+        "Y_probe": np.asarray(Y_probe, dtype=np.float64).tolist(),
+        "batch_ids": np.asarray(batch_ids, dtype=np.int64).tolist(),
+        "x_query": np.asarray(x_query, dtype=np.float64).tolist(),
+        "policy": str(policy),
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+class DecisionStore:
+    """Durable SQLite decision intent log for crash-safe idempotent replay
+    and autonomous recovery before serving reads (2b5c73e #1-#4).
+    """
+
+    def __init__(self, db_path: Path | str, session_id: str = "default") -> None:
+        import sqlite3
+
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.session_id = str(session_id)
+        self._sqlite3 = sqlite3
+        conn = self._connect()
+        try:
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS decisions (
+                    session_id TEXT NOT NULL,
+                    update_id TEXT NOT NULL,
+                    canonical_hash TEXT NOT NULL,
+                    fid INTEGER NOT NULL,
+                    vid INTEGER NOT NULL,
+                    decision TEXT NOT NULL,
+                    alpha REAL NOT NULL,
+                    evals INTEGER NOT NULL,
+                    prop_json TEXT NOT NULL,
+                    target_json TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    version INTEGER,
+                    PRIMARY KEY (session_id, update_id)
+                )
+                """
+            )
+        finally:
+            conn.close()
+
+    def _connect(self):
+        conn = self._sqlite3.connect(str(self.db_path), timeout=30.0, isolation_level=None)
+        conn.execute("PRAGMA synchronous = FULL")
+        return conn
+
+    def get(self, update_id: str) -> Optional[Dict[str, Any]]:
+        conn = self._connect()
+        try:
+            row = conn.execute(
+                "SELECT update_id, canonical_hash, fid, vid, decision, alpha, evals, "
+                "prop_json, target_json, status, version FROM decisions "
+                "WHERE session_id = ? AND update_id = ?",
+                (self.session_id, str(update_id)),
+            ).fetchone()
+            if row is None:
+                return None
+            return {
+                "update_id": str(row[0]),
+                "canonical_hash": str(row[1]),
+                "fid": int(row[2]),
+                "vid": int(row[3]),
+                "decision": str(row[4]),
+                "alpha": float(row[5]),
+                "evals": int(row[6]),
+                "prop": json.loads(str(row[7])),
+                "target": json.loads(str(row[8])),
+                "status": str(row[9]),
+                "version": int(row[10]) if row[10] is not None else None,
+            }
+        finally:
+            conn.close()
+
+    def put_decision(
+        self,
+        update_id: str,
+        canonical_hash: str,
+        fid: int,
+        vid: int,
+        decision: str,
+        alpha: float,
+        evals: int,
+        prop: np.ndarray,
+        target: np.ndarray,
+    ) -> Dict[str, Any]:
+        """Persist a verified decision BEFORE mutating memory or index."""
+        uid = str(update_id)
+        ch = str(canonical_hash)
+        status = "pending_apply" if decision == "accept" else "terminal"
+        prop_j = json.dumps(np.asarray(prop, dtype=np.float64).tolist(), separators=(",", ":"))
+        tgt_j = json.dumps(np.asarray(target, dtype=np.float64).tolist(), separators=(",", ":"))
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            existing = conn.execute(
+                "SELECT canonical_hash FROM decisions WHERE session_id = ? AND update_id = ?",
+                (self.session_id, uid),
+            ).fetchone()
+            if existing is not None:
+                conn.execute("ROLLBACK")
+                if str(existing[0]) != ch:
+                    raise ValueError(
+                        f"Conflicting canonical_hash for {uid!r}: {str(existing[0])[:12]} != {ch[:12]}"
+                    )
+                rec = self.get(uid)
+                assert rec is not None
+                return rec
+            conn.execute(
+                "INSERT INTO decisions "
+                "(session_id, update_id, canonical_hash, fid, vid, decision, alpha, evals, "
+                "prop_json, target_json, status, version) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)",
+                (self.session_id, uid, ch, int(fid), int(vid), str(decision), float(alpha), int(evals), prop_j, tgt_j, status),
+            )
+            conn.execute("COMMIT")
+            rec = self.get(uid)
+            assert rec is not None
+            return rec
+        except Exception:
+            try:
+                conn.execute("ROLLBACK")
+            except Exception:
+                pass
+            raise
+        finally:
+            conn.close()
+
+    def mark_committed(self, update_id: str, version: int) -> None:
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute(
+                "UPDATE decisions SET status = 'committed', version = ? "
+                "WHERE session_id = ? AND update_id = ?",
+                (int(version), self.session_id, str(update_id)),
+            )
+            conn.execute("COMMIT")
+        except Exception:
+            try:
+                conn.execute("ROLLBACK")
+            except Exception:
+                pass
+            raise
+        finally:
+            conn.close()
+
+    def list_pending(self) -> List[Dict[str, Any]]:
+        conn = self._connect()
+        try:
+            rows = conn.execute(
+                "SELECT update_id FROM decisions "
+                "WHERE session_id = ? AND decision = 'accept' AND status != 'committed' "
+                "ORDER BY fid ASC, vid ASC, update_id ASC",
+                (self.session_id,),
+            ).fetchall()
+            out: List[Dict[str, Any]] = []
+            for r in rows:
+                rec = self.get(str(r[0]))
+                if rec is not None:
+                    out.append(rec)
+            return out
+        finally:
+            conn.close()
+
+
 def _eval_probe_only(
     x: np.ndarray,
     m: np.ndarray,
