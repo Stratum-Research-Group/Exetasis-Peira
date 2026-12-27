@@ -1,0 +1,39 @@
+{
+  "protocol": "research_round141_part3_review_72eda55",
+  "commit": "549abb3155a5f8580fa32878809fccd55c674305",
+  "script_sha256": "550a9a644d09a91bf521529b2059587f1f111bf22530e8c826d92addcbc9bbef",
+  "item_6_fused_c_kernel_benchmark": {
+    "N": 100000,
+    "d": 384,
+    "n_queries": 50,
+    "tile": 4096,
+    "ref_zero_offset": 7.0,
+    "max_score_diff_c_vs_ref": 2.086162567138672e-07,
+    "array_bytes": {
+      "direct_fp32": 153600000,
+      "fused_c_int4_resident": 20000000,
+      "fused_c_scratch": 0,
+      "tile_4096_unpack_scratch": 6291456
+    },
+    "direct_fp32": {
+      "p50_ms": 6.187501006934326,
+      "p95_ms": 6.9760791506269015
+    },
+    "ref_unpack_int4": {
+      "p50_ms": 48.19049049547175,
+      "p95_ms": 56.49287104606628
+    },
+    "lut_unpack_int4": {
+      "p50_ms": 90.59574999992037,
+      "p95_ms": 120.25296935171353
+    },
+    "fused_c_int4": {
+      "p50_ms": 12.159472993516829,
+      "p95_ms": 13.657248500385322
+    },
+    "speedup_fused_vs_ref_unpack": 4.14,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 9.739537122004549
+}
