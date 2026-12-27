@@ -1,0 +1,89 @@
+{
+  "protocol": "research_round130_review_60fe2a0",
+  "commit": "89b22d89f33b55d303c53e3d4deb59d7b612289e",
+  "script_sha256": "97404bdfba94903f420e7f07b1e41b2ab2a50a60d9787fe1fb288ef54306723c",
+  "item_1_durable_stage_transitions": {
+    "early_accept_dec": "accept",
+    "early_accept_max_batches_requested": 8,
+    "crash_rc": 73,
+    "resumed_decision": "reject",
+    "double_resume_equal": true,
+    "changed_prefix_rejected": true,
+    "spent_after_resume": 0.025,
+    "ok": true
+  },
+  "item_2_fresh_10k_strict_vs_breakeven": {
+    "sessions": 10000,
+    "strict_improvements": 9249,
+    "breakeven_accepts": 73,
+    "strict_harm_accepts": 2,
+    "strict_harm_after_useful": 1,
+    "max_damage_dE": 0.09,
+    "defers": 11,
+    "non_imp_sessions": 75,
+    "non_imp_rate": 0.0075,
+    "non_imp_u95": 0.00905839252615027,
+    "ok": true
+  },
+  "item_3_counterbalanced_orders": {
+    "n_trials": 600,
+    "orders_count": 6,
+    "by_position": {
+      "pos1_beta0.40": {
+        "alpha_j": 0.025,
+        "fixed8_power": 0.275,
+        "staged_power": 0.75,
+        "mean_batches": 23.68
+      },
+      "pos1_beta0.50": {
+        "alpha_j": 0.025,
+        "fixed8_power": 0.485,
+        "staged_power": 0.9766666666666667,
+        "mean_batches": 17.613333333333333
+      },
+      "pos1_beta0.80": {
+        "alpha_j": 0.025,
+        "fixed8_power": 0.9583333333333334,
+        "staged_power": 1.0,
+        "mean_batches": 8.906666666666666
+      },
+      "pos2_beta0.40": {
+        "alpha_j": 0.008333333333333333,
+        "fixed8_power": 0.10166666666666667,
+        "staged_power": 0.5816666666666667,
+        "mean_batches": 27.426666666666666
+      },
+      "pos2_beta0.50": {
+        "alpha_j": 0.008333333333333333,
+        "fixed8_power": 0.24833333333333332,
+        "staged_power": 0.9283333333333333,
+        "mean_batches": 22.24
+      },
+      "pos2_beta0.80": {
+        "alpha_j": 0.008333333333333333,
+        "fixed8_power": 0.6933333333333334,
+        "staged_power": 1.0,
+        "mean_batches": 11.466666666666667
+      },
+      "pos3_beta0.40": {
+        "alpha_j": 0.004166666666666667,
+        "fixed8_power": 0.051666666666666666,
+        "staged_power": 0.4683333333333333,
+        "mean_batches": 28.88
+      },
+      "pos3_beta0.50": {
+        "alpha_j": 0.004166666666666667,
+        "fixed8_power": 0.125,
+        "staged_power": 0.9016666666666666,
+        "mean_batches": 24.413333333333334
+      },
+      "pos3_beta0.80": {
+        "alpha_j": 0.004166666666666667,
+        "fixed8_power": 0.515,
+        "staged_power": 1.0,
+        "mean_batches": 12.986666666666666
+      }
+    }
+  },
+  "elapsed_seconds": 13.580139305006014
+}
