@@ -1,0 +1,86 @@
+{
+  "protocol": "research_round114_review_fb36530",
+  "commit": "fd3643ad2b1b3e4dd55fa5677df8f624fba7568f",
+  "script_sha256": "3c0a604d454fb7efea82d93f3578e335796d54abbf4300cfc80e261f0c9a63f1",
+  "Q1_zero_padding_invariance": {
+    "cols_1": {
+      "accept": true,
+      "worst_rho": 0.0,
+      "worst_margin": 0.060928728642987394
+    },
+    "cols_6_zero_padded": {
+      "accept": true,
+      "worst_rho": 0.0,
+      "worst_margin": 0.060928728642987394
+    },
+    "margin_abs_diff": 0.0,
+    "exact_match": true
+  },
+  "Q2_linear_calibration": {
+    "beta=0.13": {
+      "endpoints_accept": 0.00675,
+      "minimax_accept": 0.00675,
+      "known_rho_accept": 0.0125,
+      "missed_interior": 0
+    },
+    "beta=0.15": {
+      "endpoints_accept": 0.02625,
+      "minimax_accept": 0.02575,
+      "known_rho_accept": 0.049,
+      "missed_interior": 2
+    },
+    "beta=0.19": {
+      "endpoints_accept": 0.2025,
+      "minimax_accept": 0.2,
+      "known_rho_accept": 0.31525,
+      "missed_interior": 10
+    },
+    "beta=0.25": {
+      "endpoints_accept": 0.73975,
+      "minimax_accept": 0.73825,
+      "known_rho_accept": 0.878,
+      "missed_interior": 6
+    }
+  },
+  "Q3_int8_vs_fp32_compression": {
+    "n_eval": 160,
+    "configs": {
+      "32D_FP32": {
+        "bytes_per_vec": 128,
+        "top1": 127,
+        "mean_rank": 1.78125,
+        "mrr": 0.860969585969586
+      },
+      "128D_INT8": {
+        "bytes_per_vec": 128,
+        "top1": 139,
+        "mean_rank": 1.5625,
+        "mrr": 0.9078966693029192
+      },
+      "64D_FP32": {
+        "bytes_per_vec": 256,
+        "top1": 135,
+        "mean_rank": 1.65,
+        "mrr": 0.889563335969586
+      },
+      "384D_INT8": {
+        "bytes_per_vec": 384,
+        "top1": 144,
+        "mean_rank": 1.5125,
+        "mrr": 0.9261258359695859
+      },
+      "384D_FP32": {
+        "bytes_per_vec": 1536,
+        "top1": 143,
+        "mean_rank": 1.51875,
+        "mrr": 0.9230008359695858
+      }
+    }
+  },
+  "Q4_minimax_latency": {
+    "median_ms": 7.513186996220611,
+    "p95_ms": 8.439662703312933,
+    "n_calls": 50
+  },
+  "elapsed_seconds": 43.19923912000377
+}

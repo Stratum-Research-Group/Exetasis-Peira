@@ -397,7 +397,7 @@ class RiskBudgetLedger:
             conn.close()
 
 
-def verify_probe_only(
+def _eval_probe_only(
     x: np.ndarray,
     m: np.ndarray,
     delta: np.ndarray,
@@ -409,14 +409,8 @@ def verify_probe_only(
     operator_norm_bound: Optional[float] = None,
     batch_ids: Optional[np.ndarray] = None,
     batch_corr: Optional[float] = None,
-) -> Tuple[bool, str, float, float]:
-    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85, e9ce389, 2a9087d, 62e0346).
-
-    If `batch_ids` is provided, collapses equicorrelated probe batches into
-    independent batch means `(X_b, Y_b)`. When `batch_corr` in [0, 1] is also
-    given, applies GLS variance scaling `[rho + (1 - rho) / n_b]^(-1/2)` to
-    calibrate unequal batch sizes (62e0346).
-    """
+) -> Tuple[bool, str, float, float, float]:
+    """Single source of truth for rank, DOF, coverage, cutoff, and signed margin (fb36530)."""
     x_v = np.asarray(x, dtype=np.float64)
     m_v = np.asarray(m, dtype=np.float64)
     d_v = np.asarray(delta, dtype=np.float64)
@@ -442,31 +436,31 @@ def verify_probe_only(
         if batch_corr is not None:
             w_b = 1.0 / np.sqrt(float(batch_corr) + (1.0 - float(batch_corr)) / cnts)
             Xp = Xp * w_b[:, None]
-            Yp = Yp * w_b[:, None]
+            Yp = Yb / cnts[:, None] * w_b[:, None]
     if operator_norm_bound is not None:
         L = float(operator_norm_bound)
         if not math.isfinite(L) or L < 0.0:
             raise ValueError(f"operator_norm_bound must be finite and >= 0, got {operator_norm_bound}")
     if Xp.shape[0] < 2:
-        return False, "insufficient_probe_dof", 0.0, 0.0
+        return False, "insufficient_probe_dof", 0.0, 0.0, -math.inf
     U, sv, Vt = np.linalg.svd(Xp, full_matrices=False)
     cutoff = rcond * float(sv[0]) if (sv.size > 0 and sv[0] > 0.0) else 0.0
     keep = sv > cutoff if sv.size > 0 else np.zeros(0, dtype=bool)
     rank = int(np.sum(keep))
     nu_p = Xp.shape[0] - rank
     if rank == 0:
-        return False, "insufficient_coverage", 0.0, 0.0
+        return False, "insufficient_coverage", 0.0, 0.0, -math.inf
     if nu_p < 1:
-        return False, "insufficient_probe_dof", 0.0, 0.0
+        return False, "insufficient_probe_dof", 0.0, 0.0, -math.inf
     Uk, sk, Vk = U[:, keep], sv[keep], Vt[keep]
     X_pinv = (Vk.T / sk[None, :]) @ Uk.T
     h = x_v @ X_pinv
     x_norm = float(np.linalg.norm(x_v))
     if x_norm < 1e-12:
-        return False, "zero_input", 0.0, 0.0
+        return False, "zero_input", 0.0, 0.0, -math.inf
     r_norm = float(np.linalg.norm(x_v - h @ Xp))
     if operator_norm_bound is None and (r_norm / x_norm) > max_unobserved_frac:
-        return False, "insufficient_coverage", 0.0, 0.0
+        return False, "insufficient_coverage", 0.0, 0.0, -math.inf
     y_hat = h @ Yp
     E = Yp - Uk @ (Uk.T @ Yp)
     d_norm_sq = float(np.dot(d_v, d_v))
@@ -475,8 +469,31 @@ def verify_probe_only(
     se_g = 2.0 * float(np.linalg.norm(h)) * float(np.linalg.norm(E @ d_v)) / math.sqrt(nu_p)
     crit = _t_crit_alpha(nu_p, alpha)
     bias_pen = 2.0 * float(operator_norm_bound) * d_norm * r_norm if operator_norm_bound is not None else 0.0
-    ok = bool((g_hat - crit * se_g - bias_pen) > 0.0)
+    margin = g_hat - crit * se_g - bias_pen
+    ok = bool(margin > 0.0)
     reason = "ok" if ok else ("coverage_bias" if (g_hat - crit * se_g) > 0.0 else "insufficient_gain")
+    return ok, reason, g_hat, se_g, float(margin)
+
+
+def verify_probe_only(
+    x: np.ndarray,
+    m: np.ndarray,
+    delta: np.ndarray,
+    X_probe: np.ndarray,
+    Y_probe: np.ndarray,
+    alpha: float = 0.05,
+    rcond: float = 1e-10,
+    max_unobserved_frac: float = 1e-10,
+    operator_norm_bound: Optional[float] = None,
+    batch_ids: Optional[np.ndarray] = None,
+    batch_corr: Optional[float] = None,
+) -> Tuple[bool, str, float, float]:
+    """Probe-only uncertainty estimator for newly acquired noisy measurements (fc4bb85, e9ce389, 2a9087d, 62e0346, fb36530)."""
+    ok, reason, g_hat, se_g, _ = _eval_probe_only(
+        x, m, delta, X_probe, Y_probe,
+        alpha=alpha, rcond=rcond, max_unobserved_frac=max_unobserved_frac,
+        operator_norm_bound=operator_norm_bound, batch_ids=batch_ids, batch_corr=batch_corr,
+    )
     return ok, reason, g_hat, se_g
 
 
@@ -494,22 +511,18 @@ def verify_probe_only_minimax_corr(
     rcond: float = 1e-10,
     max_unobserved_frac: float = 1e-10,
 ) -> Tuple[bool, float, float]:
-    """Continuous correlation minimax over [rho_lo, rho_hi] (5dcd89b).
+    """Rank-correct continuous correlation minimax over [rho_lo, rho_hi] (5dcd89b, fb36530).
 
-    Minimizes the lower gain bound `(g_hat - t_crit * se_g)` across a `grid_n`
-    grid followed by golden-section refinement around the minimum, catching
-    non-convex interior rejections missed by endpoint-only checks.
-    Returns `(accept_all, worst_rho, worst_margin)`.
+    Uses `_eval_probe_only` directly so rank, DOF, coverage, cutoff, and signed
+    margin share one retained SVD spectrum (invariant to zero-padded columns).
     """
     def _margin(rho: float) -> Tuple[bool, float]:
-        ok, _, g_hat, se_g = verify_probe_only(
+        ok, _, _, _, margin = _eval_probe_only(
             x, m, delta, X_probe, Y_probe,
             alpha=alpha, rcond=rcond, max_unobserved_frac=max_unobserved_frac,
             batch_ids=batch_ids, batch_corr=rho,
         )
-        nu_est = max(len(np.unique(batch_ids)) - X_probe.shape[1], 1)
-        crit = _t_crit_alpha(nu_est, alpha)
-        return ok, g_hat - crit * se_g
+        return ok, margin
 
     grid = np.linspace(rho_lo, rho_hi, grid_n)
     vals = [_margin(float(r)) for r in grid]
@@ -519,7 +532,6 @@ def verify_probe_only_minimax_corr(
     worst_margin = float(margins[best_idx])
     all_ok = all(v[0] for v in vals)
 
-    # Golden-section refinement around the minimum bracket
     a = float(grid[max(0, best_idx - 1)])
     b = float(grid[min(grid_n - 1, best_idx + 1)])
     phi = (math.sqrt(5.0) - 1.0) / 2.0

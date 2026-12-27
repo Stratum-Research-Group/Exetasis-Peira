@@ -721,6 +721,29 @@ class TestManifoldV2(unittest.TestCase):
         self.assertLessEqual(worst_r, 1.0)
         self.assertTrue(math.isfinite(worst_m))
 
+    def test_verify_probe_only_minimax_zero_padding_invariant(self) -> None:
+        # Exact fb36530 repro: adding 5 unused zero columns MUST yield identical
+        # decision AND identical margin (uses retained rank, NOT input width!).
+        rng = np.random.default_rng(114)
+        X1 = np.ones((7, 1), dtype=np.float64)
+        bids = np.arange(7, dtype=np.int64)
+        Y1 = 0.30 * np.ones((7, 1), dtype=np.float64) + 0.05 * rng.normal(size=(7, 1))
+        x1 = np.array([1.0], dtype=np.float64)
+        m1 = np.array([0.0], dtype=np.float64)
+        d1 = np.array([0.3], dtype=np.float64)
+
+        X6 = np.hstack([X1, np.zeros((7, 5), dtype=np.float64)])
+        Y6 = np.hstack([Y1, np.zeros((7, 5), dtype=np.float64)])
+        x6 = np.concatenate([x1, np.zeros(5)])
+        m6 = np.zeros(6)
+        d6 = np.concatenate([d1, np.zeros(5)])
+
+        ok1, r1, mg1 = verify_probe_only_minimax_corr(x1, m1, d1, X1, Y1, bids)
+        ok6, r6, mg6 = verify_probe_only_minimax_corr(x6, m6, d6, X6, Y6, bids)
+        self.assertEqual(ok1, ok6)
+        self.assertAlmostEqual(r1, r6, places=10)
+        self.assertAlmostEqual(mg1, mg6, places=12)
+
 
 if __name__ == "__main__":
     unittest.main()
