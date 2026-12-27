@@ -1,0 +1,49 @@
+{
+  "protocol": "research_round133_part2_review_004baee",
+  "commit": "e85bbe99a60cfdbf3dc60c929de6085d65fcaf7d",
+  "script_sha256": "7c216edfe534ffee14a98bc133ff49712029fbc5494dc9e0144c0121445cf53c",
+  "worker_sha256": "1661c6e1e4a545aa4bf2c510e6ea814015dbfa0f06b9d934a9244a655a200bff",
+  "item_1_2_unified_120_crashes": {
+    "cuts": {
+      "after_stage_saved": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_mem_replace": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_idx_save": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_journal": {
+        "total": 30,
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      }
+    },
+    "total_actual_crashes": 120,
+    "ok": true
+  },
+  "item_3_seed_132400_sql_json_parity": {
+    "sessions": 10000,
+    "total_sql_records": 10075,
+    "sql_json_mismatches": 0,
+    "strict_improvements": 10000,
+    "breakeven_accepts": 75,
+    "strict_harm_accepts": 0,
+    "defers": 6,
+    "non_imp_sessions": 75,
+    "non_imp_u95": 0.00905839252615027,
+    "ok": true
+  },
+  "elapsed_seconds": 125.53099729400128
+}
