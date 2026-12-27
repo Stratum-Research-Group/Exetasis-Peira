@@ -1,0 +1,25 @@
+{
+  "protocol": "research_round151_part1_review_6fe34ff",
+  "commit": "9b17ded9ec1e2d1ea0fe6625489fcb85633c25e1",
+  "script_sha256": "205752bfd39986aff439eaaa50ead481980a1cc9c58b860c49045f25c61510eb",
+  "worker_sha256": "c9ed9812c7a360c4ebe62a9984bbdc4def0a90dfcfe500d25864e02f7a5c78f3",
+  "item_1_base_validation": {
+    "checks": {
+      "valid_control_accepted": true,
+      "replay_rejected": true,
+      "unrelated_fact2_write_rejected": true,
+      "recon_rejected": true,
+      "reader_still_rejected": true,
+      "no_charge_no_proposal": true
+    },
+    "ok": true
+  },
+  "item_2_file_metadata_recovery": {
+    "passed": 2,
+    "total": 2,
+    "forged_next_ver_rejected": true,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.2172312519978732
+}
