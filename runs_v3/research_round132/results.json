@@ -1,0 +1,124 @@
+{
+  "protocol": "research_round132_review_a3b5540",
+  "commit": "9030924a104629b4d09eb747bbe8118f9fa7cc2b",
+  "script_sha256": "de5df7a72f2eb4dd691c65db22eeb754057bfc8c78a8b65a3a0564d3afa741be",
+  "items_1_2_3_unified_checks": {
+    "imbalanced_3_1": {
+      "decision": "awaiting_evidence",
+      "stages": 0,
+      "spent": 0.0
+    },
+    "stream_7_8": {
+      "r7": {
+        "decision": "awaiting_evidence",
+        "stages": 0,
+        "spent": 0.0
+      },
+      "r8": {
+        "decision": "accept",
+        "stages": 1,
+        "spent": 0.025,
+        "replayed": false
+      }
+    },
+    "nonzero_bases": {
+      "zero": {
+        "mem": [
+          0.3,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "idx": [
+          0.30000001192092896,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fact_id": 2,
+        "ok": true
+      },
+      "scalar_0625": {
+        "mem": [
+          0.925,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "idx": [
+          0.925000011920929,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fact_id": 2,
+        "ok": true
+      },
+      "ortho_0625_025": {
+        "mem": [
+          0.925,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "idx": [
+          0.925000011920929,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "fact_id": 2,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_5_reversed_weights_calibration": {
+    "calibration_be_2000": [
+      {
+        "policy": "6_2_1",
+        "accepts": 43,
+        "trials": 2000,
+        "rate": 0.0215,
+        "u95": 0.027516593851393954,
+        "mean_B": 31.54
+      },
+      {
+        "policy": "1_2_6",
+        "accepts": 49,
+        "trials": 2000,
+        "rate": 0.0245,
+        "u95": 0.030860754261790545,
+        "mean_B": 31.832
+      }
+    ],
+    "position_100_power": [
+      {
+        "rho": 0.0,
+        "p_621": 0.446,
+        "p_126": 0.616,
+        "gain_pp": 17.0,
+        "mean_B_621": 31.744,
+        "mean_B_126": 31.744
+      },
+      {
+        "rho": 0.25,
+        "p_621": 0.28,
+        "p_126": 0.466,
+        "gain_pp": 18.6,
+        "mean_B_621": 31.888,
+        "mean_B_126": 31.936
+      },
+      {
+        "rho": 0.5,
+        "p_621": 0.198,
+        "p_126": 0.34,
+        "gain_pp": 14.2,
+        "mean_B_621": 31.712,
+        "mean_B_126": 31.712
+      }
+    ],
+    "ok": true
+  },
+  "elapsed_seconds": 5.322199237009045
+}
