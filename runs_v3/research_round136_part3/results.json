@@ -1,0 +1,20 @@
+{
+  "protocol": "research_round136_part3_review_1efd399",
+  "commit": "ba01f1390ffbdc245af7f2dd6ff81e67a08759c0",
+  "script_sha256": "5eba02b5ce4e387215a243ca6a294a7c93b3b2ee7dcbc5bc61ff22d1b51e806c",
+  "worker_sha256": "08449a3090e8e03a5681b62f91e2d8c12ad591e61a7ddfe505a824735f33d3c3",
+  "item_4_10k_randomized_sessions": {
+    "sessions": 10000,
+    "total_records": 10594,
+    "strict_improvements": 10000,
+    "breakeven": 93,
+    "strict_harm": 1,
+    "defers": 1382,
+    "non_imp_sessions": 94,
+    "non_imp_u95": 0.01112525324426772,
+    "state_mismatches": 0,
+    "sql_mismatches": 0,
+    "ok": true
+  },
+  "elapsed_seconds": 206.9511337550066
+}
