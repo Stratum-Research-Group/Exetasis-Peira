@@ -18,6 +18,7 @@ Round 83–87 upgrades on top of manifold_v1.py:
 """
 from __future__ import annotations
 
+import contextlib
 import functools
 import hashlib
 import json
@@ -672,6 +673,7 @@ def verify_probe_only_interval_bound(
     max_evals: int = 300,
     slack: float = 1e-10,
     tight_bound: bool = True,
+    two_sided_bound: bool = False,
 ) -> Tuple[str, float, int, float]:
     """Interval branch-and-bound lower bound over [rho_lo, rho_hi] (8484e76, 5937ee4).
 
@@ -788,7 +790,7 @@ def verify_probe_only_interval_bound(
         a, b = pending.pop()
         if a not in cache and len(cache) >= max_evals:
             return "defer", worst_rho, len(cache), worst_bound
-        ok_a, ta, ra, ha, ma, _, wa = _eval_r(a)
+        ok_a, ta, ra, ha, ma, ea, wa = _eval_r(a)
         if not ok_a:
             return "defer", a, len(cache), -math.inf
         if ma <= 0.0:
@@ -813,6 +815,11 @@ def verify_probe_only_interval_bound(
             drift_tight = float(np.linalg.norm((wa * wa - wb * wb) * eb / wa))
             drift = min(drift, drift_tight)
         bound = tb - hb * (drift + crit * math.sqrt(ra / nu))
+        if two_sided_bound:
+            left_drift = math.sqrt(max(0.0, ra - rb))
+            if tight_bound:
+                left_drift = min(left_drift, float(np.linalg.norm((wa * wa - wb * wb) * ea / wb)))
+            bound = max(bound, ta - hb * (left_drift + crit * math.sqrt(ra / nu)))
         if bound > slack:
             if bound < worst_bound:
                 worst_bound = bound
@@ -1402,6 +1409,32 @@ def _dest_lock(path: Path) -> threading.Lock:
         return lk
 
 
+@contextlib.contextmanager
+def _cross_process_file_lock(dest: Path):
+    """Cross-process advisory file lock complementing the in-process thread lock."""
+    lock_path = dest.with_name(dest.name + ".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock_path, "a+b") as lf:
+        if os.name == "nt":
+            import msvcrt
+
+            lf.seek(0)
+            msvcrt.locking(lf.fileno(), msvcrt.LK_LOCK, 1)
+            try:
+                yield
+            finally:
+                lf.seek(0)
+                msvcrt.locking(lf.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+
+
 class ImmutableIndexStoreV2:
     """Thread-safe atomic snapshot publisher for zero-torn-read retrieval.
     Copies all owned arrays and captures calibration constants per version.
@@ -1528,7 +1561,7 @@ class ImmutableIndexStoreV2:
         """
         dest = Path(path)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        with _dest_lock(dest):
+        with _dest_lock(dest), _cross_process_file_lock(dest):
             with self._lock:
                 ver = self._version
                 Y_s = self._Y.copy()

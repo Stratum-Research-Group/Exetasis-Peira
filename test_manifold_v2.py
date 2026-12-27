@@ -854,9 +854,14 @@ class TestManifoldV2(unittest.TestCase):
         d_tight, _, ev_tight, _ = verify_probe_only_interval_bound(
             x, np.zeros(1), np.array([0.3]), X[ids], y[ids], ids, tight_bound=True
         )
+        d_two, _, ev_two, _ = verify_probe_only_interval_bound(
+            x, np.zeros(1), np.array([0.3]), X[ids], y[ids], ids, tight_bound=True, two_sided_bound=True
+        )
         self.assertEqual(d_orig, "reject")
         self.assertEqual(d_tight, "reject")
+        self.assertEqual(d_two, "reject")
         self.assertLessEqual(ev_tight, ev_orig)
+        self.assertLessEqual(ev_two, ev_tight)
 
     def test_publish_batch_idempotent_persists_across_reload(self) -> None:
         import tempfile
