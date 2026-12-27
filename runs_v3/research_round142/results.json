@@ -1,0 +1,80 @@
+{
+  "protocol": "research_round142_review_230d49c",
+  "commit": "1253738d2a4652c628154f5265e20c08798db081",
+  "script_sha256": "add4197e017bf561adbdd08231fff86cda67b674ccadf27ed7c61ebf6490ab12",
+  "worker_sha256": "3f6aa040724194b7cfd973be70346366e43ffca9673b1fb81723abdaf4ae05de",
+  "item_1_exclude_unresolved_retrieval": {
+    "cases": {
+      "origin_0.0": {
+        "raw_top_fact_id": 0,
+        "eligible_top1": {
+          "fact_id": 1,
+          "score": 0.30000001192092896
+        },
+        "fact0_eligibility": {
+          "eligible": false,
+          "status": "unresolved_corrupt",
+          "reason": "unknown_or_corrupt_origin"
+        },
+        "ok": true
+      },
+      "origin_0.125": {
+        "raw_top_fact_id": 0,
+        "eligible_top1": {
+          "fact_id": 1,
+          "score": 0.30000001192092896
+        },
+        "fact0_eligibility": {
+          "eligible": false,
+          "status": "unresolved_corrupt",
+          "reason": "unknown_or_corrupt_origin"
+        },
+        "ok": true
+      },
+      "origin_-0.125": {
+        "raw_top_fact_id": 0,
+        "eligible_top1": {
+          "fact_id": 1,
+          "score": 0.30000001192092896
+        },
+        "fact0_eligibility": {
+          "eligible": false,
+          "status": "unresolved_corrupt",
+          "reason": "unknown_or_corrupt_origin"
+        },
+        "ok": true
+      },
+      "origin_0.1": {
+        "raw_top_fact_id": 0,
+        "eligible_top1": {
+          "fact_id": 1,
+          "score": 0.30000001192092896
+        },
+        "fact0_eligibility": {
+          "eligible": false,
+          "status": "unresolved_corrupt",
+          "reason": "unknown_or_corrupt_origin"
+        },
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_2_atomic_eligibility_real_exits": {
+    "reps": 20,
+    "passed": 20,
+    "exits_code_73": 20,
+    "ok": true
+  },
+  "item_5_integrated_fused_bounded_search": {
+    "n_queries": 50,
+    "agree": "50/50",
+    "mean_cands": 4579.48,
+    "direct_fp32_p95_ms": 7.065130351838889,
+    "fused_scan_only_p95_ms": 12.78102759097237,
+    "fused_plus_bounds_rerank_p95_ms": 18.885516652517254,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 3.525815992994467
+}
