@@ -1,0 +1,63 @@
+{
+  "protocol": "research_round120_standalone_followups",
+  "commit": "dade15c07d43772dcb5ea837a4f14c527f496211",
+  "script_sha256": "f43ee59c2e36ccd608d3f3a5f7ee857654381fec515f3fcfeace6d9971768648",
+  "contention_32_workers": {
+    "disjoint_32": {
+      "n_workers": 32,
+      "index_version": 32,
+      "journal_records": 32,
+      "wall_ms": 1122.818358009681,
+      "worker_lat_p50_ms": 335.4934625021997,
+      "worker_lat_p95_ms": 512.9539524430584,
+      "worker_lat_p99_ms": 530.8218464429956,
+      "ok": true
+    },
+    "hot_row_32": {
+      "n_workers": 32,
+      "accepted_publications": 3,
+      "stale_rejected": 29,
+      "published_vids": [
+        1,
+        26,
+        32
+      ],
+      "strictly_monotone": true,
+      "wall_ms": 796.9043199991575,
+      "ok": true
+    }
+  },
+  "clustered_block_pruning": {
+    "spread_0.10": {
+      "blas_exact_ms": 7.854199007852003,
+      "unclustered": {
+        "n_tiles": 64,
+        "skip_frac": 0.0,
+        "agree": 100,
+        "batch_ms": 112.0146159955766
+      },
+      "clustered": {
+        "n_tiles": 64,
+        "skip_frac": 0.0,
+        "agree": 100,
+        "batch_ms": 106.84696400130633
+      }
+    },
+    "spread_0.25": {
+      "blas_exact_ms": 7.058816991047934,
+      "unclustered": {
+        "n_tiles": 64,
+        "skip_frac": 0.0,
+        "agree": 100,
+        "batch_ms": 116.17314300383441
+      },
+      "clustered": {
+        "n_tiles": 64,
+        "skip_frac": 0.0,
+        "agree": 100,
+        "batch_ms": 119.49493200518191
+      }
+    }
+  },
+  "elapsed_seconds": 2.614466808998259
+}
