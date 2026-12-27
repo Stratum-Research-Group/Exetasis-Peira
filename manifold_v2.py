@@ -520,6 +520,7 @@ def verify_write_with_coverage(
     group_ids: Optional[np.ndarray] = None,
     group_input_tol: float = 1e-5,
     group_corr: Optional[float] = None,
+    alpha: float = 0.05,
 ) -> Tuple[bool, str, float, float]:
     """Scale-invariant, coverage-checked, DOF-calibrated write-benefit gate (288e3f1, a581ed4, cb7c570, aec3498).
 
@@ -613,10 +614,10 @@ def verify_write_with_coverage(
     h_norm = float(np.linalg.norm(h))
     if mode == "directional":
         se_g = 2.0 * h_norm * float(np.linalg.norm(E @ d_v)) / math.sqrt(nu)
-        crit = _t_crit_95(nu) if t_margin is None else float(t_margin)
+        crit = _t_crit_alpha(nu, alpha) if t_margin is None else float(t_margin)
     elif mode == "scalar":
         se_g = 2.0 * h_norm * float(np.linalg.norm(E)) * d_norm / math.sqrt(nu * Yv.shape[1])
-        crit = _t_crit_95(nu * Yv.shape[1]) if t_margin is None else float(t_margin)
+        crit = _t_crit_alpha(nu * Yv.shape[1], alpha) if t_margin is None else float(t_margin)
     else:
         raise ValueError(f"Unknown mode: {mode}")
     bias_pen = 2.0 * float(operator_norm_bound) * d_norm * r_norm if operator_norm_bound is not None else 0.0

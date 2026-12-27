@@ -668,6 +668,36 @@ class TestManifoldV2(unittest.TestCase):
             with self.assertRaises(ValueError):
                 led.reserve("d1", split_k=2, payload_hash="different_payload")
 
+    def test_verify_write_enforces_alpha_allowance(self) -> None:
+        # Constructed t-statistic ~2.0 at nu=16: passes alpha=0.05 (t=1.746),
+        # MUST fail tighter ledger alpha=0.025 (t=2.120)!
+        rng = np.random.default_rng(112)
+        d, n = 16, 32
+        Xv = _norm_rows(rng.normal(size=(n, d)))
+        x = _norm_rows(rng.normal(size=(1, d)))[0]
+        m = np.zeros(d)
+        delta = 0.3 * x
+        # Construct deterministic residual with exact known norm
+        U, _, Vt = np.linalg.svd(Xv, full_matrices=False)
+        h = x @ ((Vt.T / np.linalg.svd(Xv, compute_uv=False)[None, :]) @ U.T)
+        h_norm = float(np.linalg.norm(h))
+        # Find orthogonal residual direction u_perp
+        w = rng.normal(size=n)
+        w -= U @ (U.T @ w)
+        w /= np.linalg.norm(w)
+        # Set g_hat = 2.0 * se_g by adjusting y_hat along delta
+        se_target = 0.05
+        e_norm = se_target * math.sqrt(n - d) / (2.0 * h_norm * float(np.linalg.norm(delta)))
+        E = np.outer(w, delta / float(np.linalg.norm(delta)) * e_norm)
+        y_hat = (2.0 * se_target + float(np.dot(delta, delta))) * (delta / (2.0 * float(np.dot(delta, delta))))
+        # Construct Yv whose projection onto U gives y_hat at x and residual E
+        M_fit = np.outer(y_hat, x) / float(np.dot(x, x))
+        Yv = Xv @ M_fit.T + E
+        ok_loose, _, _, _ = verify_write_with_coverage(x, m, delta, Xv, Yv, mode="directional", alpha=0.05)
+        ok_tight, _, _, _ = verify_write_with_coverage(x, m, delta, Xv, Yv, mode="directional", alpha=0.025)
+        self.assertTrue(ok_loose)
+        self.assertFalse(ok_tight)
+
 
 if __name__ == "__main__":
     unittest.main()
