@@ -1,0 +1,56 @@
+{
+  "protocol": "research_round134_review_37031e8",
+  "commit": "4e6076cff883fcd8b4bd1190ad9dfd65d32dd06e",
+  "script_sha256": "5ac9547e2be9e6d3db6d89a69a51400e221ac681503f992f0625137c01cb6e24",
+  "worker_sha256": "06fe86c9a206b3a252f59bf590acd40834d888a3586442f910e4aa5717bfcae5",
+  "item_1_abc_no_rollback": {
+    "revs": [
+      2,
+      3
+    ],
+    "mem": 0.6,
+    "idx": 0.6000000238418579,
+    "rA2": "stale_rejected",
+    "ok": true
+  },
+  "item_2_atomic_stage_to_intent_crashes": {
+    "cases": {
+      "after_stage_saved": {
+        "rc": 73,
+        "ok": true
+      },
+      "after_mem_replace": {
+        "rc": 73,
+        "ok": true
+      },
+      "after_idx_save": {
+        "rc": 73,
+        "ok": true
+      },
+      "after_journal": {
+        "rc": 73,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_3_query_identity_guard": {
+    "query_change_rejected": true,
+    "pubs_after": 0,
+    "ok": true
+  },
+  "item_4_session_ownership": {
+    "foreign_refused": true,
+    "foreign_jnl_len": 0,
+    "owner_jnl_len": 1,
+    "ok": true
+  },
+  "item_5_small_update_preservation": {
+    "mem_val": 0.300002,
+    "idx_val": 0.30000200867652893,
+    "expected_f64": 0.300002,
+    "expected_f32": 0.30000200867652893,
+    "ok": true
+  },
+  "elapsed_seconds": 0.5407746439886978
+}
