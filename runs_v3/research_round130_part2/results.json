@@ -1,0 +1,58 @@
+{
+  "protocol": "research_round130_part2_review_60fe2a0",
+  "commit": "cc18b1a561c1c0041a2e056febbb93cf453f867e",
+  "script_sha256": "0ce99453f7606639a35116e09fe6aef25aee8e66ef11bfc9342248491685b9be",
+  "item_4_recovery_equivalence_30_schedules": {
+    "total": 30,
+    "passed": 30,
+    "outcomes": {
+      "v1_first_crashed_recovered": 10,
+      "v2_first_v1_superseded": 20
+    },
+    "crash_cuts": {
+      "mem.json": 2,
+      "idx.npz": 8
+    },
+    "ok": true
+  },
+  "item_5_early_futility_stop": {
+    "futility_beta_thr": 0.05,
+    "n_per_level": 500,
+    "by_beta": {
+      "beta=0.00": {
+        "fixed16": 0.002,
+        "staged": 0.0,
+        "staged_mean_B": 32.0,
+        "futility": 0.0,
+        "futility_mean_B": 16.112,
+        "early_stop_rate": 0.662
+      },
+      "beta=0.15": {
+        "fixed16": 0.026,
+        "staged": 0.028,
+        "staged_mean_B": 31.408,
+        "futility": 0.028,
+        "futility_mean_B": 25.36,
+        "early_stop_rate": 0.252
+      },
+      "beta=0.50": {
+        "fixed16": 0.88,
+        "staged": 0.962,
+        "staged_mean_B": 17.408,
+        "futility": 0.962,
+        "futility_mean_B": 17.408,
+        "early_stop_rate": 0.0
+      },
+      "beta=0.80": {
+        "fixed16": 1.0,
+        "staged": 1.0,
+        "staged_mean_B": 8.912,
+        "futility": 1.0,
+        "futility_mean_B": 8.912,
+        "early_stop_rate": 0.0
+      }
+    },
+    "overall_batch_savings_pct": 24.4472182596291
+  },
+  "elapsed_seconds": 8.265111908011022
+}
