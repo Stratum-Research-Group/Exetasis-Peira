@@ -1,0 +1,262 @@
+{
+  "protocol": "research_round129_review_af71386",
+  "commit": "fcf20bcf9fea4f563c80347d6d06414032eb6cf8",
+  "script_sha256": "a68a11ec8f07ca06ece9e1005d7b52bf2c262ea13baaf34232c91178cc77fda0",
+  "item_1_budget_across_proposals_and_looks": {
+    "weights": [
+      6,
+      2,
+      1
+    ],
+    "total_spent": 0.0375,
+    "proposals": [
+      {
+        "j": 1,
+        "beta": 0.5,
+        "alpha_j": 0.025,
+        "decision": "reject",
+        "resume_identical": true,
+        "changed_evidence_rejected": true,
+        "stages": [
+          {
+            "stage": 1,
+            "B": 8,
+            "alpha_s": 0.016666666666666666,
+            "decision": "reject",
+            "evals": 1
+          },
+          {
+            "stage": 2,
+            "B": 16,
+            "alpha_s": 0.005555555555555556,
+            "decision": "reject",
+            "evals": 1
+          },
+          {
+            "stage": 3,
+            "B": 32,
+            "alpha_s": 0.002777777777777778,
+            "decision": "reject",
+            "evals": 1
+          }
+        ]
+      },
+      {
+        "j": 2,
+        "beta": 0.15,
+        "alpha_j": 0.008333333333333333,
+        "decision": "reject",
+        "resume_identical": true,
+        "changed_evidence_rejected": true,
+        "stages": [
+          {
+            "stage": 1,
+            "B": 8,
+            "alpha_s": 0.005555555555555555,
+            "decision": "reject",
+            "evals": 1
+          },
+          {
+            "stage": 2,
+            "B": 16,
+            "alpha_s": 0.0018518518518518517,
+            "decision": "reject",
+            "evals": 1
+          },
+          {
+            "stage": 3,
+            "B": 32,
+            "alpha_s": 0.0009259259259259259,
+            "decision": "reject",
+            "evals": 1
+          }
+        ]
+      },
+      {
+        "j": 3,
+        "beta": 0.8,
+        "alpha_j": 0.004166666666666667,
+        "decision": "accept",
+        "resume_identical": true,
+        "changed_evidence_rejected": true,
+        "stages": [
+          {
+            "stage": 1,
+            "B": 8,
+            "alpha_s": 0.0027777777777777775,
+            "decision": "accept",
+            "evals": 12
+          }
+        ]
+      }
+    ],
+    "ok": true
+  },
+  "item_2_interleaved_10k_sessions": {
+    "sessions": 10000,
+    "offsets_above_m": [
+      0.8,
+      0.15,
+      0.0
+    ],
+    "alphas": [
+      0.025,
+      0.008333333333333333,
+      0.004166666666666667
+    ],
+    "accepts_by_proposal": [
+      9271,
+      93,
+      1
+    ],
+    "defers_by_proposal": [
+      14,
+      2,
+      0
+    ],
+    "useful_sessions": 9271,
+    "any_harm_sessions": 94,
+    "any_harm_rate": 0.0094,
+    "any_harm_u95": 0.01112525324426772,
+    "harm_after_useful": 87,
+    "harm_after_useful_rate": 0.009384100959982742,
+    "harm_after_useful_u95": 0.01118027659285677,
+    "ok": true
+  },
+  "item_4_minimum_evidence_and_zero_df": {
+    "configs_tested": 60,
+    "zero_df_all_defer": true,
+    "sample_rows": [
+      {
+        "rank": 1,
+        "B": 4,
+        "rep": 1,
+        "nu": 3,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 4,
+        "rep": 2,
+        "nu": 3,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 4,
+        "rep": 4,
+        "nu": 3,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 5,
+        "rep": 1,
+        "nu": 4,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 5,
+        "rep": 2,
+        "nu": 4,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 5,
+        "rep": 4,
+        "nu": 4,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 6,
+        "rep": 1,
+        "nu": 5,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 6,
+        "rep": 2,
+        "nu": 5,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 6,
+        "rep": 4,
+        "nu": 5,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 8,
+        "rep": 1,
+        "nu": 7,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 8,
+        "rep": 2,
+        "nu": 7,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 8,
+        "rep": 4,
+        "nu": 7,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 12,
+        "rep": 1,
+        "nu": 11,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 12,
+        "rep": 2,
+        "nu": 11,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 1,
+        "B": 12,
+        "rep": 4,
+        "nu": 11,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      },
+      {
+        "rank": 2,
+        "B": 4,
+        "rep": 1,
+        "nu": 2,
+        "extreme_beta10_dec": "accept",
+        "evals": 2
+      }
+    ],
+    "ok": true
+  },
+  "elapsed_seconds": 6.532175187006942
+}
