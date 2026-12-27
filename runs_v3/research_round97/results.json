@@ -1,0 +1,89 @@
+{
+  "protocol": "research_round97_review_0a35e99_fixes",
+  "commit": "e03cd578809758d4c94969816e9e0c6de6a839e4",
+  "script_sha256": "c6bc220b9784e8751807c740663ebeffde76d92c243bb7ee50da24b3f6933285",
+  "Q1_checkpoint_monotonic": {
+    "vb_returned": 1,
+    "stale_va_returned": 1,
+    "disk_version_after_stale": 1,
+    "max_score_diff_after_stale": 0.0,
+    "concurrent_saves": 160,
+    "concurrent_errors": 0,
+    "concurrent_reads_ok": 3706,
+    "stray_tmp_files": 0,
+    "final_reloaded_version": 1
+  },
+  "Q2_bounded_feedback": {
+    "rejections_with_feedback": 100000,
+    "serialized_bytes": 506,
+    "ooo_feedback_ids": 0,
+    "updates": 100000,
+    "ooo_mismatches_vs_ref": 0
+  },
+  "Q3_write_policy_matrix": {
+    "w=0.00_acc=0_rej=0": {
+      "mean_served_mse": 0.0035987069223955394,
+      "mean_perm_mse": 0.0,
+      "stale_remaining": 24000
+    },
+    "w=0.00_acc=0_rej=1": {
+      "mean_served_mse": 0.0035987069223955394,
+      "mean_perm_mse": 0.0,
+      "stale_remaining": 0
+    },
+    "w=0.00_acc=1_rej=0": {
+      "mean_served_mse": 0.0035987069223955394,
+      "mean_perm_mse": 0.0,
+      "stale_remaining": 24000
+    },
+    "w=0.00_acc=1_rej=1": {
+      "mean_served_mse": 0.0035987069223955394,
+      "mean_perm_mse": 0.0,
+      "stale_remaining": 0
+    },
+    "w=0.30_acc=0_rej=0": {
+      "mean_served_mse": 0.0035987069223955394,
+      "mean_perm_mse": 6.483050986827145e-33,
+      "stale_remaining": 24000
+    },
+    "w=0.30_acc=0_rej=1": {
+      "mean_served_mse": 0.0035987069223955394,
+      "mean_perm_mse": 6.483050986827145e-33,
+      "stale_remaining": 11840
+    },
+    "w=0.30_acc=1_rej=0": {
+      "mean_served_mse": 0.0035987069223955394,
+      "mean_perm_mse": 6.483050986827145e-33,
+      "stale_remaining": 12160
+    },
+    "w=0.30_acc=1_rej=1": {
+      "mean_served_mse": 0.0035987069223955394,
+      "mean_perm_mse": 6.483050986827145e-33,
+      "stale_remaining": 0
+    }
+  },
+  "Q4_causal_gate_pipeline": {
+    "gate_enabled": {
+      "gate_ok": false,
+      "gate_reason": "interaction_matrix",
+      "published": false,
+      "version": 0,
+      "restart_max_diff": 0.0
+    },
+    "gate_disabled": {
+      "gate_ok": false,
+      "gate_reason": "interaction_matrix",
+      "published": true,
+      "version": 1,
+      "restart_max_diff": 0.0
+    },
+    "forced_reject": {
+      "gate_ok": false,
+      "gate_reason": "interaction_matrix",
+      "published": false,
+      "version": 0,
+      "restart_max_diff": 0.0
+    }
+  },
+  "elapsed_seconds": 8.0813597439992
+}

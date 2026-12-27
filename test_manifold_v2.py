@@ -275,6 +275,51 @@ class TestManifoldV2(unittest.TestCase):
         self.assertAlmostEqual(input_dependent_T(1e-10 * R, X, u), t_ref, places=6)
         self.assertEqual(input_dependent_T(0.0 * R, X, u), 0.0)
 
+    def test_checkpoint_monotonic_no_rollback(self) -> None:
+        import tempfile
+        from pathlib import Path
+        rng = np.random.default_rng(97)
+        X = _norm_rows(rng.normal(size=(24, 8)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(24, 8)).astype(np.float32))
+        mig = RollingIndexMigrator().fit(X, Y, n_probe_q=8)
+        store_old = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), np.ones(24, dtype=bool))
+        store_new = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), np.ones(24, dtype=bool))
+        new_vec = _norm_rows(rng.normal(size=(1, 8)).astype(np.float32))
+        v1 = store_new.publish_batch(np.array([0]), new_vec)
+        self.assertEqual(v1, 1)
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / "ckpt.npz"
+            self.assertEqual(store_new.save_checkpoint(ckpt), 1)
+            # Attempting to save stale v0 from another instance must NOT roll back disk
+            self.assertEqual(store_old.save_checkpoint(ckpt), 1)
+            loaded = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+            self.assertEqual(loaded._version, 1)
+            Q = _norm_rows(rng.normal(size=(6, 8)).astype(np.float32))
+            _, s_live = store_new.snapshot_and_score(Q)
+            _, s_disk = loaded.snapshot_and_score(Q)
+            self.assertEqual(float(np.max(np.abs(s_live - s_disk))), 0.0)
+
+    def test_bounded_feedback_watermark_and_ooo(self) -> None:
+        import json
+        pm = VersionedProvisionalMemoryV2(np.zeros((4, 2), dtype=np.float64), max_feedback_lateness=32)
+        prop = np.array([1.0, 0.0], dtype=np.float64)
+        cands = np.vstack([w * prop for w in pm.grid_w])
+        tgt = np.array([0.5, 0.0], dtype=np.float64)
+        for i in range(10000):
+            fid = i % 4
+            vid = i // 4
+            pm.resolve_versioned(fid, vid, False, prop, saved_cands=cands, indep_target=tgt)
+        raw = json.dumps(pm.save_state())
+        self.assertLess(len(raw), 4096)
+        self.assertEqual(len(pm.seen_feedback_ids), 0)
+        # Duplicate inside watermark must be ignored
+        u_before = pm.updates
+        self.assertFalse(pm.resolve_versioned(0, 10, False, prop, saved_cands=cands, indep_target=tgt))
+        self.assertEqual(pm.updates, u_before)
+        # Reload preserves watermark
+        reloaded = VersionedProvisionalMemoryV2.load_state(json.loads(raw))
+        self.assertFalse(reloaded.resolve_versioned(0, 10, False, prop, saved_cands=cands, indep_target=tgt))
+
 
 if __name__ == "__main__":
     unittest.main()

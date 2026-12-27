@@ -274,17 +274,58 @@ class VersionedProvisionalMemoryV2:
     and Hedge blending fed by independent checks.
     """
 
-    def __init__(self, init_mem: np.ndarray, grid_w: Tuple[float, ...] = (0.00, 0.10, 0.25, 0.50)) -> None:
+    def __init__(
+        self,
+        init_mem: np.ndarray,
+        grid_w: Tuple[float, ...] = (0.00, 0.10, 0.25, 0.50),
+        max_feedback_lateness: Optional[int] = 1024,
+    ) -> None:
         self.mem = np.array(init_mem, dtype=np.float64, copy=True)
         self.grid_w = np.asarray(grid_w, dtype=np.float64)
         self.log_w = np.zeros(len(grid_w), dtype=np.float64)
         self.prov: Dict[int, Tuple[int, np.ndarray]] = {}
         self.max_accepted_vid: Dict[int, int] = {}
         self.max_resolved_vid: Dict[int, int] = {}
-        self.seen_feedback_ids: set[Tuple[int, int]] = set()
+        self.max_feedback_lateness = max_feedback_lateness
+        self._fb_watermark: Dict[int, int] = {}
+        self._fb_ooo: Dict[int, set[int]] = {}
+        self.expired_late_feedback = 0
         self.seen_commit_ids: set[Tuple[int, int]] = set()
         self.unresolved_versions = 0
         self.updates = 0
+
+    @property
+    def seen_feedback_ids(self) -> set[Tuple[int, int]]:
+        """Out-of-order feedback IDs strictly above each fact's contiguous watermark."""
+        return {(f, v) for f, s in self._fb_ooo.items() for v in s}
+
+    def _is_feedback_seen(self, fid: int, vid: int) -> bool:
+        wm = self._fb_watermark.get(fid, -1)
+        if vid <= wm:
+            return True
+        return vid in self._fb_ooo.get(fid, ())
+
+    def _record_feedback_id(self, fid: int, vid: int) -> None:
+        wm = self._fb_watermark.get(fid, -1)
+        if vid <= wm:
+            return
+        ooo = self._fb_ooo.setdefault(fid, set())
+        ooo.add(vid)
+        while (wm + 1) in ooo:
+            wm += 1
+            ooo.remove(wm)
+        if self.max_feedback_lateness is not None and (vid - wm) > self.max_feedback_lateness:
+            new_wm = vid - self.max_feedback_lateness
+            drop = [v for v in ooo if v <= new_wm]
+            for v in drop:
+                ooo.remove(v)
+            wm = new_wm
+            while (wm + 1) in ooo:
+                wm += 1
+                ooo.remove(wm)
+        self._fb_watermark[fid] = wm
+        if not ooo:
+            self._fb_ooo.pop(fid, None)
 
     def _validate_vec(self, fid: int, arr: np.ndarray, name: str) -> np.ndarray:
         if fid < 0 or fid >= self.mem.shape[0]:
@@ -354,16 +395,18 @@ class VersionedProvisionalMemoryV2:
                 self.unresolved_versions += 1
                 return False
         else:
-            if key in self.seen_feedback_ids:
+            if self._is_feedback_seen(fid, vid):
+                if vid <= self._fb_watermark.get(fid, -1):
+                    self.expired_late_feedback += 1
                 self.unresolved_versions += 1
                 return False
 
         # 2. Apply state transition atomically after all checks pass
-        if cands_arr is not None and v_tgt is not None and key not in self.seen_feedback_ids:
+        if cands_arr is not None and v_tgt is not None and not self._is_feedback_seen(fid, vid):
             losses = np.sum((cands_arr - v_tgt[None, :]) ** 2, axis=1)
             self.log_w = 0.92 * self.log_w - 2.0 * losses
             self.log_w -= np.max(self.log_w)
-            self.seen_feedback_ids.add(key)
+            self._record_feedback_id(fid, vid)
             self.updates += 1
 
         if commit_write:
@@ -393,6 +436,10 @@ class VersionedProvisionalMemoryV2:
             "max_accepted_vid": {str(k): int(v) for k, v in self.max_accepted_vid.items()},
             "max_resolved_vid": {str(k): int(v) for k, v in self.max_resolved_vid.items()},
             "seen_commit_ids": [list(x) for x in sorted(self.seen_commit_ids)],
+            "max_feedback_lateness": self.max_feedback_lateness,
+            "fb_watermark": {str(k): int(v) for k, v in self._fb_watermark.items()},
+            "fb_ooo": {str(k): sorted(int(x) for x in v) for k, v in self._fb_ooo.items()},
+            "expired_late_feedback": int(self.expired_late_feedback),
             "seen_feedback_ids": [list(x) for x in sorted(self.seen_feedback_ids)],
             "updates": int(self.updates),
             "unresolved_versions": int(self.unresolved_versions),
@@ -400,16 +447,40 @@ class VersionedProvisionalMemoryV2:
 
     @classmethod
     def load_state(cls, state: Dict[str, Any]) -> "VersionedProvisionalMemoryV2":
-        obj = cls(np.asarray(state["mem"], dtype=np.float64), tuple(state["grid_w"]))
+        obj = cls(
+            np.asarray(state["mem"], dtype=np.float64),
+            tuple(state["grid_w"]),
+            max_feedback_lateness=state.get("max_feedback_lateness", 1024),
+        )
         obj.log_w = np.asarray(state["log_w"], dtype=np.float64)
         obj.prov = {int(k): (int(v[0]), np.asarray(v[1], dtype=np.float64)) for k, v in state["prov"].items()}
         obj.max_accepted_vid = {int(k): int(v) for k, v in state["max_accepted_vid"].items()}
         obj.max_resolved_vid = {int(k): int(v) for k, v in state["max_resolved_vid"].items()}
         obj.seen_commit_ids = {(int(a), int(b)) for a, b in state["seen_commit_ids"]}
-        obj.seen_feedback_ids = {(int(a), int(b)) for a, b in state["seen_feedback_ids"]}
+        if "fb_watermark" in state:
+            obj._fb_watermark = {int(k): int(v) for k, v in state["fb_watermark"].items()}
+            obj._fb_ooo = {int(k): {int(x) for x in v} for k, v in state.get("fb_ooo", {}).items() if v}
+            obj.expired_late_feedback = int(state.get("expired_late_feedback", 0))
+        else:
+            for a, b in state.get("seen_feedback_ids", []):
+                obj._record_feedback_id(int(a), int(b))
         obj.updates = int(state["updates"])
         obj.unresolved_versions = int(state["unresolved_versions"])
         return obj
+
+
+_DEST_LOCKS_GUARD = threading.Lock()
+_DEST_LOCKS: Dict[str, threading.Lock] = {}
+
+
+def _dest_lock(path: Path) -> threading.Lock:
+    key = os.path.normcase(str(path.resolve()))
+    with _DEST_LOCKS_GUARD:
+        lk = _DEST_LOCKS.get(key)
+        if lk is None:
+            lk = threading.Lock()
+            _DEST_LOCKS[key] = lk
+        return lk
 
 
 class ImmutableIndexStoreV2:
@@ -462,30 +533,43 @@ class ImmutableIndexStoreV2:
         return ver, out
 
     def save_checkpoint(self, path: Path | str) -> int:
-        """Atomically persist current snapshot version via unique temp file + os.replace."""
+        """Atomically persist current snapshot version with per-destination lock
+        and monotonic on-disk version guard to prevent rollback and concurrent
+        replacement races (0a35e99).
+        """
         dest = Path(path)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        with self._lock:
-            ver = self._version
-            Y_s = self._Y.copy()
-            M_s = self._mask.copy()
-            X_s = self._X_mig.copy()
-            cal = np.asarray(self._cal, dtype=np.float64)
-        fd, tmp_name = tempfile.mkstemp(dir=str(dest.parent), prefix=dest.name + ".", suffix=".tmp.npz")
-        tmp = Path(tmp_name)
-        try:
-            with os.fdopen(fd, "wb") as f:
-                np.savez(f, version=np.asarray([ver], dtype=np.int64), Y=Y_s, mask=M_s, X_mig=X_s, cal=cal)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp, dest)
-        except Exception:
+        with _dest_lock(dest):
+            with self._lock:
+                ver = self._version
+                Y_s = self._Y.copy()
+                M_s = self._mask.copy()
+                X_s = self._X_mig.copy()
+                cal = np.asarray(self._cal, dtype=np.float64)
+            # Never roll back a newer durable checkpoint already on disk
+            if dest.exists():
+                try:
+                    with np.load(dest, allow_pickle=False) as existing:
+                        disk_ver = int(existing["version"][0])
+                    if disk_ver > ver:
+                        return disk_ver
+                except Exception:
+                    pass
+            fd, tmp_name = tempfile.mkstemp(dir=str(dest.parent), prefix=dest.name + ".", suffix=".tmp.npz")
+            tmp = Path(tmp_name)
             try:
-                tmp.unlink(missing_ok=True)
-            except OSError:
-                pass
-            raise
-        return ver
+                with os.fdopen(fd, "wb") as f:
+                    np.savez(f, version=np.asarray([ver], dtype=np.int64), Y=Y_s, mask=M_s, X_mig=X_s, cal=cal)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(tmp, dest)
+            except Exception:
+                try:
+                    tmp.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                raise
+            return ver
 
     @classmethod
     def load_checkpoint(cls, path: Path | str) -> "ImmutableIndexStoreV2":
