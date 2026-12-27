@@ -1,0 +1,31 @@
+{
+  "protocol": "research_round132_part2_review_a3b5540",
+  "commit": "0ba75de2d8226c516417cdc1eb896074ec65c331",
+  "script_sha256": "369c4e988124ef21bcb2882fa399262741db3e62f968890d3fbd5da87486428a",
+  "item_4_unified_10k_trial": {
+    "sessions": 10000,
+    "stage_weights": [
+      1,
+      2,
+      6
+    ],
+    "strict_improvements": 10000,
+    "breakeven_accepts": 75,
+    "strict_harm_accepts": 0,
+    "strict_harm_after_useful": 0,
+    "max_damage_dE": 0.0,
+    "defers": 6,
+    "non_imp_sessions": 75,
+    "non_imp_rate": 0.0075,
+    "non_imp_u95": 0.00905839252615027,
+    "stage_histogram": {
+      "1": 4248,
+      "2": 5765,
+      "3": 19987
+    },
+    "reconcile_mismatches": 0,
+    "journal_attribution_mismatches": 0,
+    "ok": true
+  },
+  "elapsed_seconds": 103.1752310039883
+}
