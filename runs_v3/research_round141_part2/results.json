@@ -1,0 +1,50 @@
+{
+  "protocol": "research_round141_part2_review_72eda55",
+  "commit": "a30343bb3b2a09a8471d30cb4b70870e602b4763",
+  "script_sha256": "f5b7e4ba033c280a914f19687632daebc3a283d9d297d589beddaa2b94cd5064",
+  "worker_sha256": "091541b87c59b53dcbe39ed8a8b306227d06ee5de500c5140c4aaeed16fca20c",
+  "item_4_two_writer_recovery": {
+    "total": 80,
+    "passed": 80,
+    "exits_code_73": 80,
+    "per_cut": {
+      "after_repair_mem_replace": {
+        "passed": 20,
+        "total": 20
+      },
+      "after_repair_idx_save": {
+        "passed": 20,
+        "total": 20
+      },
+      "after_repair_journal": {
+        "passed": 20,
+        "total": 20
+      },
+      "after_repair_status": {
+        "passed": 20,
+        "total": 20
+      }
+    },
+    "failures": [],
+    "ok": true
+  },
+  "item_5_three_update_chain_revalidation": {
+    "after_repair_mem0": 0.3,
+    "old_replay_decisions": [
+      "needs_revalidation",
+      "needs_revalidation",
+      "needs_revalidation"
+    ],
+    "old_statuses": [
+      "needs_revalidation",
+      "needs_revalidation",
+      "needs_revalidation"
+    ],
+    "final_mem0": 1.2,
+    "ckpt_version": 9,
+    "journal_count": 9,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 6.883184523001546
+}
