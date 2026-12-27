@@ -1,0 +1,67 @@
+{
+  "protocol": "research_round136_review_1efd399",
+  "commit": "789ae9f2a36e925d37682708ce87d0d5b9b3cb8c",
+  "script_sha256": "7733d060fb3de1a4373dc76cd4f98ee54f1d266d9103f58aec7d7f2de1bbfd7b",
+  "worker_sha256": "08449a3090e8e03a5681b62f91e2d8c12ad591e61a7ddfe505a824735f33d3c3",
+  "item_1_same_fact_120_crashes": {
+    "cuts": {
+      "after_stage_saved": {
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_mem_replace": {
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_idx_save": {
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      },
+      "after_journal": {
+        "actual_crashes": 30,
+        "passed": 30,
+        "ok": true
+      }
+    },
+    "total_actual_crashes": 120,
+    "ok": true
+  },
+  "item_2_repair_legacy_corrupted_memory": {
+    "cases": {
+      "legacy_neg_fid": {
+        "status": "invalid_quarantined_repaired",
+        "repaired_row_val": 0.0,
+        "fact1_val": 0.3,
+        "ok": true
+      },
+      "legacy_empty_pid": {
+        "status": "invalid_quarantined_repaired",
+        "repaired_row_val": 0.0,
+        "fact1_val": 0.3,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_3_dim_and_fp32_range_before_reserve": {
+    "cases": {
+      "delta_width_mismatch": {
+        "raised": true,
+        "spent_before": 0.0,
+        "valid_spent": 0.025,
+        "ok": true
+      },
+      "fp32_overflow_target": {
+        "raised": true,
+        "spent_before": 0.0,
+        "valid_spent": 0.025,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "elapsed_seconds": 28.7182001619949
+}
