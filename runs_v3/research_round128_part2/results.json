@@ -1,0 +1,58 @@
+{
+  "protocol": "research_round128_part2_review_c1cd9e1",
+  "commit": "3716a758456be3a363aa2959fed57350ea29b1f1",
+  "script_sha256": "f580fd6ba37f2d3543290758f284fefdc7bc1d7499df044ca942e860ceaff508",
+  "item_2_waiting_writer_tx_boundaries": {
+    "cases": {
+      "post_mem_replace": {
+        "rc1": 73,
+        "rc2": 0,
+        "index_equal": true,
+        "memory_equal": true,
+        "journal_equal": true,
+        "version": 2,
+        "ledger_spent_equal": true,
+        "pending_after": 0,
+        "ok": true
+      },
+      "post_idx_replace": {
+        "rc1": 73,
+        "rc2": 0,
+        "index_equal": true,
+        "memory_equal": true,
+        "journal_equal": true,
+        "version": 2,
+        "ledger_spent_equal": true,
+        "pending_after": 0,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item_3_multi_reader_and_stale_correction": {
+    "n_readers": 3,
+    "reader_counts": [
+      620,
+      621,
+      621
+    ],
+    "distinct_generations": [
+      103,
+      103,
+      103
+    ],
+    "reader_errors": [
+      0,
+      0,
+      0
+    ],
+    "wait_p99_ms": 23.089199975656776,
+    "max_stall_ms": 25.032731995452195,
+    "final_version": 102,
+    "fact0_mem": 0.51,
+    "fact0_index": 0.5099999904632568,
+    "pending_after": 0,
+    "ok": true
+  },
+  "elapsed_seconds": 3.578843853989383
+}
