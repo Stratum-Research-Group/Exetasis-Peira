@@ -15,6 +15,7 @@ from manifold_v2 import (
     VersionedProvisionalMemoryV2,
     fit_replicate_whitener,
     input_dependent_T,
+    pooled_T,
 )
 
 
@@ -363,6 +364,61 @@ class TestManifoldV2(unittest.TestCase):
         self.assertFalse(pm.resolve_versioned(0, 2, False, prop, saved_cands=cands, indep_target=tgt, commit_write=False))
         self.assertEqual(pm.expired_late_feedback, 1)
         self.assertEqual(pm.duplicate_feedback, 1)
+
+    def test_stale_branch_higher_version_rejected(self) -> None:
+        # Exact 671733e repro: load A and B from v0; A edits row 0 & saves v1;
+        # B edits row 1 (fails v1), then edits row 2..5 (v2..v5) -> ALL rejected!
+        import tempfile
+        from pathlib import Path
+        rng = np.random.default_rng(99)
+        X = _norm_rows(rng.normal(size=(16, 8)).astype(np.float32))
+        Y = _norm_rows(rng.normal(size=(16, 8)).astype(np.float32))
+        mig = RollingIndexMigrator().fit(X, Y, n_probe_q=6)
+        v_a = _norm_rows(rng.normal(size=(1, 8)).astype(np.float32))
+        v_b = _norm_rows(rng.normal(size=(1, 8)).astype(np.float32))
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / "branch.npz"
+            base = ImmutableIndexStoreV2(mig, Y, mig.project_docs(X), np.ones(16, dtype=bool))
+            base.save_checkpoint(ckpt)
+            sa = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+            sb = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+            sa.publish_batch(np.array([0]), v_a)
+            self.assertEqual(sa.save_checkpoint(ckpt), 1)
+            # B diverges and advances past A's version -> MUST raise ValueError
+            sb.publish_batch(np.array([1]), v_b)
+            with self.assertRaises(ValueError):
+                sb.save_checkpoint(ckpt)
+            for row in (2, 4, 5):
+                sb.publish_batch(np.array([row]), v_b)
+                with self.assertRaises(ValueError):
+                    sb.save_checkpoint(ckpt)
+            # Valid child edit from A succeeds
+            sa.publish_batch(np.array([3]), v_a)
+            self.assertEqual(sa.save_checkpoint(ckpt), 2)
+            reloaded = ImmutableIndexStoreV2.load_checkpoint(ckpt)
+            self.assertEqual(reloaded._version, 2)
+            np.testing.assert_array_equal(reloaded._Y[0], v_a[0])
+
+    def test_feedback_gap_retry_classified_as_duplicate(self) -> None:
+        # Exact 671733e repro: lateness=4, send 1, 2, 3, 4, 5, 5 (missing 0)
+        pm = VersionedProvisionalMemoryV2(np.zeros((1, 2), dtype=np.float64), max_feedback_lateness=4)
+        prop = np.array([1.0, 0.0], dtype=np.float64)
+        cands = np.vstack([w * prop for w in pm.grid_w])
+        tgt = np.array([0.5, 0.0], dtype=np.float64)
+        for vid in (1, 2, 3, 4, 5):
+            self.assertTrue(pm.resolve_versioned(0, vid, False, prop, saved_cands=cands, indep_target=tgt, commit_write=False))
+        self.assertFalse(pm.resolve_versioned(0, 5, False, prop, saved_cands=cands, indep_target=tgt, commit_write=False))
+        self.assertEqual(pm.duplicate_feedback, 1)
+        self.assertEqual(pm.expired_late_feedback, 0)
+
+    def test_pooled_T_basic_and_zero_guard(self) -> None:
+        rng = np.random.default_rng(100)
+        X = _norm_rows(rng.normal(size=(128, 32)))
+        u = np.eye(32)[0]
+        R = np.outer(X[:, 0], u)
+        self.assertGreater(pooled_T(R, X), 1.0)
+        self.assertAlmostEqual(pooled_T(1e-10 * R, X), pooled_T(R, X), places=6)
+        self.assertEqual(pooled_T(0.0 * R, X), 0.0)
 
 
 if __name__ == "__main__":

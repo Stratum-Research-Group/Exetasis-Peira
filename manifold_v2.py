@@ -89,6 +89,19 @@ def input_dependent_T(R_m: np.ndarray, X_m: np.ndarray, u_hat: np.ndarray) -> fl
     return float(np.dot(xe, xe) / ee - 1.0)
 
 
+def pooled_T(R_m: np.ndarray, X_m: np.ndarray) -> float:
+    """Pooled Frobenius normalized cross-moment statistic (671733e):
+        T_pool = ||X^T R||_F^2 / ||R||_F^2 - 1
+    Direction-free across all output coordinates. Returns 0.0 on zero/negligible residuals.
+    """
+    R = np.asarray(R_m, dtype=np.float64)
+    rr = float(np.sum(R * R))
+    if rr < 1e-24:
+        return 0.0
+    XR = np.asarray(X_m, dtype=np.float64).T @ R
+    return float(np.sum(XR * XR) / rr - 1.0)
+
+
 @dataclass
 class RecallGateV2:
     """Composite recall verification gate combining S = d^2*T, all-direction
@@ -291,6 +304,8 @@ class VersionedProvisionalMemoryV2:
         self._fb_watermark: Dict[int, int] = {}
         self._fb_contiguous_wm: Dict[int, int] = {}
         self._fb_ooo: Dict[int, set[int]] = {}
+        self._fb_recent: Dict[int, set[int]] = {}
+        self._fb_max_vid: Dict[int, int] = {}
         self.duplicate_feedback = 0
         self.expired_late_feedback = 0
         self.seen_commit_ids: set[Tuple[int, int]] = set()
@@ -303,14 +318,25 @@ class VersionedProvisionalMemoryV2:
         return {(f, v) for f, s in self._fb_ooo.items() for v in s}
 
     def _is_feedback_seen(self, fid: int, vid: int) -> bool:
-        wm = self._fb_watermark.get(fid, -1)
-        if vid <= wm:
+        if vid <= self._fb_watermark.get(fid, -1):
+            return True
+        if vid in self._fb_recent.get(fid, ()):
             return True
         return vid in self._fb_ooo.get(fid, ())
 
     def _record_feedback_id(self, fid: int, vid: int) -> None:
         wm = self._fb_watermark.get(fid, -1)
         cwm = self._fb_contiguous_wm.get(fid, -1)
+        max_v = max(self._fb_max_vid.get(fid, -1), vid)
+        self._fb_max_vid[fid] = max_v
+        # Always track exact membership inside the bounded recent window (fixes 671733e gap retry)
+        rec = self._fb_recent.setdefault(fid, set())
+        rec.add(vid)
+        if self.max_feedback_lateness is not None:
+            cutoff = max_v - self.max_feedback_lateness
+            drop_r = [v for v in rec if v <= cutoff]
+            for v in drop_r:
+                rec.remove(v)
         if vid <= wm:
             return
         ooo = self._fb_ooo.setdefault(fid, set())
@@ -404,7 +430,7 @@ class VersionedProvisionalMemoryV2:
         else:
             if self._is_feedback_seen(fid, vid):
                 cwm = self._fb_contiguous_wm.get(fid, -1)
-                if vid <= cwm or vid in self._fb_ooo.get(fid, ()):
+                if vid <= cwm or vid in self._fb_ooo.get(fid, ()) or vid in self._fb_recent.get(fid, ()):
                     self.duplicate_feedback += 1
                 else:
                     self.expired_late_feedback += 1
@@ -450,6 +476,8 @@ class VersionedProvisionalMemoryV2:
             "fb_watermark": {str(k): int(v) for k, v in self._fb_watermark.items()},
             "fb_contiguous_wm": {str(k): int(v) for k, v in self._fb_contiguous_wm.items()},
             "fb_ooo": {str(k): sorted(int(x) for x in v) for k, v in self._fb_ooo.items()},
+            "fb_recent": {str(k): sorted(int(x) for x in v) for k, v in self._fb_recent.items()},
+            "fb_max_vid": {str(k): int(v) for k, v in self._fb_max_vid.items()},
             "duplicate_feedback": int(self.duplicate_feedback),
             "expired_late_feedback": int(self.expired_late_feedback),
             "seen_feedback_ids": [list(x) for x in sorted(self.seen_feedback_ids)],
@@ -476,6 +504,8 @@ class VersionedProvisionalMemoryV2:
                 for k, v in state.get("fb_contiguous_wm", state["fb_watermark"]).items()
             }
             obj._fb_ooo = {int(k): {int(x) for x in v} for k, v in state.get("fb_ooo", {}).items() if v}
+            obj._fb_recent = {int(k): {int(x) for x in v} for k, v in state.get("fb_recent", {}).items() if v}
+            obj._fb_max_vid = {int(k): int(v) for k, v in state.get("fb_max_vid", {}).items()}
             obj.duplicate_feedback = int(state.get("duplicate_feedback", 0))
             obj.expired_late_feedback = int(state.get("expired_late_feedback", 0))
         else:
@@ -510,6 +540,7 @@ class ImmutableIndexStoreV2:
         self._X_mig = np.array(X_mig, dtype=np.float32, copy=True)
         self._cal = (float(migrator.mu_nat), float(migrator.sd_nat), float(migrator.mu_mig), float(migrator.sd_mig))
         self._version = 0
+        self._parent_digest: Optional[str] = None
         self._Y = np.array(Y_init, dtype=np.float32, copy=True)
         self._mask = np.array(mask_init, dtype=bool, copy=True)
 
@@ -576,24 +607,33 @@ class ImmutableIndexStoreV2:
                 M_s = self._mask.copy()
                 X_s = self._X_mig.copy()
                 cal = np.asarray(self._cal, dtype=np.float64)
+                parent_dig = self._parent_digest
             cur_digest = self._snapshot_digest(ver, Y_s, M_s, X_s, cal)
             if dest.exists():
                 with np.load(dest, allow_pickle=False) as existing:
                     disk_ver = int(existing["version"][0])
+                    if "digest" in existing:
+                        disk_digest = str(existing["digest"].item())
+                    else:
+                        disk_digest = self._snapshot_digest(
+                            disk_ver, existing["Y"], existing["mask"], existing["X_mig"], existing["cal"]
+                        )
                     if disk_ver > ver:
                         return disk_ver
                     if disk_ver == ver:
-                        if "digest" in existing:
-                            disk_digest = str(existing["digest"].item())
-                        else:
-                            disk_digest = self._snapshot_digest(
-                                disk_ver, existing["Y"], existing["mask"], existing["X_mig"], existing["cal"]
-                            )
                         if disk_digest == cur_digest:
+                            with self._lock:
+                                self._parent_digest = cur_digest
                             return ver
                         raise ValueError(
                             f"Divergent checkpoint conflict at version {ver}: "
                             f"disk={disk_digest[:12]} != current={cur_digest[:12]}"
+                        )
+                    # Reject stale branches even when local version counter is higher (671733e)
+                    if parent_dig is not None and parent_dig != disk_digest:
+                        raise ValueError(
+                            f"Stale branch conflict saving v{ver}: "
+                            f"disk={disk_digest[:12]} (v{disk_ver}) != parent={parent_dig[:12]}"
                         )
             fd, tmp_name = tempfile.mkstemp(dir=str(dest.parent), prefix=dest.name + ".", suffix=".tmp.npz")
             tmp = Path(tmp_name)
@@ -617,6 +657,8 @@ class ImmutableIndexStoreV2:
                 except OSError:
                     pass
                 raise
+            with self._lock:
+                self._parent_digest = cur_digest
             return ver
 
     @classmethod
@@ -627,4 +669,10 @@ class ImmutableIndexStoreV2:
         mig.mu_nat, mig.sd_nat, mig.mu_mig, mig.sd_mig = float(cal[0]), float(cal[1]), float(cal[2]), float(cal[3])
         store = cls(mig, data["Y"], data["X_mig"], data["mask"])
         store._version = int(data["version"][0])
+        if "digest" in data:
+            store._parent_digest = str(data["digest"].item())
+        else:
+            store._parent_digest = cls._snapshot_digest(
+                store._version, data["Y"], data["mask"], data["X_mig"], cal
+            )
         return store
