@@ -1,0 +1,15 @@
+{
+  "round": "166_part4",
+  "commit": "66031d29beb388b3140cd61995d4637d9b0b6240",
+  "review_commit": "999df68",
+  "script_sha256": "d6baa0f7d65d87a35e27b9673ada02c09362b44b5f437728056ee71d5b7ab286",
+  "worker_sha256": "5d619584289425d1925508d6332a7b1b26f0eb628bccbf2ed445b15b1825fa14",
+  "elapsed_s": 2.028,
+  "n_trials": 100,
+  "seen_gen1_same_score": 51,
+  "seen_gen2_same_score": 49,
+  "refused": 0,
+  "invalid": 0,
+  "writer_errors": 0,
+  "all_ok": true
+}
