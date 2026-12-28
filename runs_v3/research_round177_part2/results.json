@@ -1,0 +1,18 @@
+{
+  "round": "177_part2",
+  "commit": "22473fe37faf8ecf215b35b8c3122b8c899a3b73",
+  "review_commit": "3a1e843",
+  "script_sha256": "d154684522e0c63f9ce2daa744c4435753688763c79723e3ae32e1b4719c72cb",
+  "worker_sha256": "8dded08fbe5d62fac2c3e0dec7873584e9ea7bfac916df490fb6257c2834e3f1",
+  "elapsed_s": 0.933,
+  "reader_calls": 1600,
+  "migrations_and_gen_steps": 25,
+  "cache_hits": 1562,
+  "cache_rebuilds": 12,
+  "cache_evictions": 4,
+  "refusals": 26,
+  "dups_across_channels": 0,
+  "mixed_gen_errs": 0,
+  "exceptions": [],
+  "all_ok": true
+}

@@ -1,0 +1,49 @@
+{
+  "round": "177",
+  "commit": "22473fe37faf8ecf215b35b8c3122b8c899a3b73",
+  "review_commit": "3a1e843",
+  "script_sha256": "38bb966be271190968fa02a52f4a7b4496eac7857b7399c5c7d85f5a3d53cf51",
+  "worker_sha256": "8dded08fbe5d62fac2c3e0dec7873584e9ea7bfac916df490fb6257c2834e3f1",
+  "elapsed_s": 9.368,
+  "fixed_corpus_n_docs": 57638,
+  "fresh_disjoint_queries": 1147,
+  "sample_overlap_audit": {
+    "r176_vs_r173": 472,
+    "r176_vs_r174": 497,
+    "r176_vs_r173_union_r174": 827,
+    "r176_vs_r175": 450
+  },
+  "targeted_winner_revocations_checked": 5,
+  "targeted_winner_revocations_ok": true,
+  "oracle_mismatches": 0,
+  "n_act_base_correct": 298,
+  "n_with_act_rel": 978,
+  "n_dor_rel": 628,
+  "policy_8_2": {
+    "active_id_losses": 0,
+    "active_id_ub95": 0.01,
+    "active_hit10": 564,
+    "lost_rel_active_docs": 53,
+    "dormant_hit10": 275,
+    "dormant_hit10_rate": 0.4379,
+    "overall_ndcg10": 0.3076
+  },
+  "policy_7_3": {
+    "active_id_losses": 0,
+    "active_id_ub95": 0.01,
+    "active_hit10": 546,
+    "lost_rel_active_docs": 89,
+    "dormant_hit10": 310,
+    "dormant_hit10_rate": 0.4936,
+    "overall_ndcg10": 0.3105
+  },
+  "ndcg_diff_7_3_minus_8_2_mean": 0.00287,
+  "ndcg_diff_7_3_minus_8_2_ci95": [
+    0.00031,
+    0.00534
+  ],
+  "execution_ok": true,
+  "correctness_ok": true,
+  "adoption_7_3_gate_passed": false,
+  "all_ok": true
+}
