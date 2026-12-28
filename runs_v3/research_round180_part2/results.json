@@ -1,0 +1,64 @@
+{
+  "round": "180_part2",
+  "commit": "b4edc7b07f75fbdff9c26dda5f380c524ed621c0",
+  "review_commit": "811ca04",
+  "script_sha256": "0442583c4eade20ff657ce72bfa03bf79f819ef37b3a173144cf659f105fcc70",
+  "elapsed_s": 20.444,
+  "total_verified_outputs": 22800,
+  "expected_outputs": 22800,
+  "by_density": [
+    {
+      "eligibility_density": 0.1,
+      "sessions": 1000,
+      "verified_outputs": 11400,
+      "rebuilt_compact_fp32": {
+        "rebuilds": 1000,
+        "total_ms": 2321.31,
+        "p50_ms": 2.209,
+        "p95_ms": 2.957,
+        "p99_ms": 5.484
+      },
+      "persistent_compact_fp32": {
+        "rebuilds": 10,
+        "total_ms": 820.58,
+        "p50_ms": 0.728,
+        "p95_ms": 1.411,
+        "p99_ms": 2.736
+      },
+      "fixed_avx512_int8": {
+        "rebuilds": 0,
+        "total_ms": 2282.97,
+        "p50_ms": 2.027,
+        "p95_ms": 4.184,
+        "p99_ms": 5.091
+      }
+    },
+    {
+      "eligibility_density": 0.25,
+      "sessions": 1000,
+      "verified_outputs": 11400,
+      "rebuilt_compact_fp32": {
+        "rebuilds": 1000,
+        "total_ms": 6349.44,
+        "p50_ms": 5.907,
+        "p95_ms": 9.252,
+        "p99_ms": 15.515
+      },
+      "persistent_compact_fp32": {
+        "rebuilds": 10,
+        "total_ms": 2838.07,
+        "p50_ms": 2.417,
+        "p95_ms": 5.637,
+        "p99_ms": 8.465
+      },
+      "fixed_avx512_int8": {
+        "rebuilds": 0,
+        "total_ms": 4954.81,
+        "p50_ms": 4.418,
+        "p95_ms": 9.717,
+        "p99_ms": 13.004
+      }
+    }
+  ],
+  "all_ok": true
+}

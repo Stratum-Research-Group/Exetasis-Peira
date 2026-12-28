@@ -1,0 +1,30 @@
+{
+  "round": "180",
+  "commit": "b4edc7b07f75fbdff9c26dda5f380c524ed621c0",
+  "review_commit": "811ca04",
+  "script_sha256": "6d0f95a3a366a2f5a17ec643f0ad767faa9959d9ae372fa03ac3d4ef4f834f9a",
+  "worker_sha256": "a1e1e3f25191ba8f91aa3ce134053a53f960eb14969abca0a9b7e748cc4cbdf8",
+  "elapsed_s": 1.1,
+  "item1_bounded_cache_1000": {
+    "rotations": 1000,
+    "cache_counts": {
+      "max_entries": 2,
+      "primary": 1,
+      "membership": 2,
+      "channel_slices": 2,
+      "ckpt_sha": 1,
+      "primary_evictions": 0,
+      "mem_evictions": 998,
+      "slice_evictions": 998
+    },
+    "ok": true
+  },
+  "item2_complete_validator": {
+    "clean_passed": true,
+    "missing_fields_rejected": true,
+    "nonempty_refusal_rejected": true,
+    "one_unexpected_refusal_rejected": true,
+    "ok": true
+  },
+  "all_ok": true
+}
