@@ -1,0 +1,169 @@
+{
+  "round": 160,
+  "commit": "ba166d286242131bccc6d81bb2d54ef099dc18da",
+  "review_commit": "a3adae8",
+  "script_sha256": "655b32488bb988add3c6170e95df0f88982fa132248ceb0d11be76bb74eb2e07",
+  "worker_sha256": "7e3a6efe982bca145f3a069c7e354c9aa6b532667b33f6b06ace989738efb386",
+  "elapsed_s": 26.633,
+  "all_ok": true,
+  "item_1_per_event_validation": {
+    "all_ok": true,
+    "cases": {
+      "intact_0.3_to_0.6": {
+        "ok": true,
+        "final_val": 0.6
+      },
+      "hidden_edit_0.3_to_0.8_under_0.6": {
+        "ok": true,
+        "reason": "Event v1: value_sha256 mismatch (historical tamper detected)"
+      },
+      "scalar_payload": {
+        "ok": true,
+        "reason": "Event v1: committed_value must be a list, got float"
+      },
+      "single_elem_broadcast": {
+        "ok": true,
+        "reason": "Event v1: committed_value length 1 != expected_dim 4"
+      },
+      "short_vector": {
+        "ok": true,
+        "reason": "Event v1: committed_value length 2 != expected_dim 4"
+      },
+      "oversized_vector": {
+        "ok": true,
+        "reason": "Event v1: committed_value length 5 != expected_dim 4"
+      },
+      "nan_payload": {
+        "ok": true,
+        "reason": "Event v1: nonfinite or bad-shape committed_value"
+      },
+      "inf_payload": {
+        "ok": true,
+        "reason": "Event v1: nonfinite or bad-shape committed_value"
+      },
+      "broken_chain_hash": {
+        "ok": true,
+        "reason": "Event v1: prev_event_hash chain break (got 000000000000 != exp GENESIS)"
+      }
+    }
+  },
+  "item_2_replay_1000_chained": {
+    "ok": true,
+    "counts": {
+      "accepted": 900,
+      "explicit_rejections": 100,
+      "deferrals": 0,
+      "unexpected_exceptions": 0
+    },
+    "final_publications": 900,
+    "checkpoints": [
+      {
+        "after_op": 100,
+        "n_publications": 90,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 1.341e-09
+      },
+      {
+        "after_op": 200,
+        "n_publications": 180,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 4.768e-09
+      },
+      {
+        "after_op": 300,
+        "n_publications": 270,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 7.153e-09
+      },
+      {
+        "after_op": 400,
+        "n_publications": 360,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 2.98e-09
+      },
+      {
+        "after_op": 500,
+        "n_publications": 450,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 9.537e-09
+      },
+      {
+        "after_op": 600,
+        "n_publications": 540,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 1.1921e-08
+      },
+      {
+        "after_op": 700,
+        "n_publications": 630,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 1.4305e-08
+      },
+      {
+        "after_op": 800,
+        "n_publications": 720,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 5.96e-09
+      },
+      {
+        "after_op": 900,
+        "n_publications": 810,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 1.1921e-08
+      },
+      {
+        "after_op": 1000,
+        "n_publications": 900,
+        "chain_verified": true,
+        "match_ok": true,
+        "max_diff": 9.537e-09
+      }
+    ],
+    "matching_dual_damage_detected": true,
+    "matching_dual_damage_diff": 0.5
+  },
+  "item_3_reader_content_checker": {
+    "ok": true,
+    "good_passed": true,
+    "caught_empty": [
+      true,
+      "empty_response"
+    ],
+    "caught_stale": [
+      true,
+      "stale_generation:1!=2"
+    ],
+    "caught_wrong_score": [
+      true,
+      "wrong_score:0.1!=0.6"
+    ],
+    "caught_unauthorized": [
+      true,
+      "unauthorized_revoked_fact"
+    ]
+  },
+  "item_4_pinned_snapshot_bundle": {
+    "ok": true,
+    "manifest": {
+      "store_id": "pin-r160",
+      "ckpt_version": 1,
+      "ckpt_sha256": "6b0bca6f5f115707051b79835bcfffb72cd890eef4212aa5424a27d70c6cdf7c",
+      "sidecar_sha256": "15082a7c95081abe19a9e805b3cda2a4699d362287ba55fc3c6b45fe08e21696",
+      "db_sha256": "3eb7d31965846c88247137301db5f11e15c5942b701a72c9161d57f5ade55d18"
+    },
+    "unchanged_pin_ok": true,
+    "generation_separation_ok": true,
+    "no_resurrection_after_revocation_ok": true,
+    "missing_sidecar_refused": true,
+    "missing_sidecar_reason": "Pinned snapshot missing ckpt.npz.meta.json"
+  }
+}

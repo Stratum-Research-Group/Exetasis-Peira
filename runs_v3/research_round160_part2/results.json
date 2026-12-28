@@ -1,0 +1,88 @@
+{
+  "round": "160_part2",
+  "commit": "ba166d286242131bccc6d81bb2d54ef099dc18da",
+  "review_commit": "a3adae8",
+  "script_sha256": "debb8c9f925a103a6ee9dc02374e97f21fd133c8f5cb321b76e8e679b998324b",
+  "worker_sha256": "7e3a6efe982bca145f3a069c7e354c9aa6b532667b33f6b06ace989738efb386",
+  "elapsed_s": 53.639,
+  "all_ok": true,
+  "item_5_fair_barrier_availability_450": {
+    "ok": true,
+    "total_runs": 450,
+    "bad_journal_orders": 0,
+    "modes": {
+      "immediate_refusal": {
+        "verified": 138,
+        "refused": 12,
+        "bad_content": 0,
+        "unfinished": 0,
+        "p50_ms": 10.964,
+        "p95_ms": 21.922,
+        "p99_ms": 24.314,
+        "exc_classes": {
+          "ValueError": 12
+        }
+      },
+      "bounded_retry": {
+        "verified": 150,
+        "refused": 0,
+        "bad_content": 0,
+        "unfinished": 0,
+        "p50_ms": 10.838,
+        "p95_ms": 23.907,
+        "p99_ms": 28.3,
+        "exc_classes": {}
+      },
+      "pinned_snapshot": {
+        "verified": 150,
+        "refused": 0,
+        "bad_content": 0,
+        "unfinished": 0,
+        "p50_ms": 2.117,
+        "p95_ms": 3.016,
+        "p99_ms": 3.858,
+        "exc_classes": {}
+      }
+    }
+  },
+  "item_7_signed_score_restoration": {
+    "ok": true,
+    "negative_score_demo": {
+      "raw_negative_cos": -0.3,
+      "multiplicative_0.8_score": -0.24,
+      "multiplicative_inverts_negative": true,
+      "additive_penalty_0.05_score": -0.35,
+      "additive_preserves_negative": true
+    },
+    "additive_sweep": [
+      {
+        "additive_penalty_c": 0.0,
+        "retained_recall": 0.825,
+        "restored_recall": 0.85,
+        "retention_loss": 0.0,
+        "within_1pct_budget": true
+      },
+      {
+        "additive_penalty_c": 0.02,
+        "retained_recall": 0.83,
+        "restored_recall": 0.77,
+        "retention_loss": -0.005,
+        "within_1pct_budget": true
+      },
+      {
+        "additive_penalty_c": 0.05,
+        "retained_recall": 0.835,
+        "restored_recall": 0.695,
+        "retention_loss": -0.01,
+        "within_1pct_budget": true
+      },
+      {
+        "additive_penalty_c": 0.1,
+        "retained_recall": 0.835,
+        "restored_recall": 0.485,
+        "retention_loss": -0.01,
+        "within_1pct_budget": true
+      }
+    ]
+  }
+}
