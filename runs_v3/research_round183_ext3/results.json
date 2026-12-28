@@ -1,0 +1,78 @@
+{
+  "round": "183_ext3_budget_aware_router",
+  "commit": "40132f680b3a6f299d2ae092ea2b4a7d8a8b1588",
+  "review_commit": "1edf75e",
+  "script_sha256": "d93cc11a7972d593cde7361169ac36dcd8692ac660a135aabbe201b95e5edcb7",
+  "elapsed_s": 10.935,
+  "total_verified_method_outputs": 7680,
+  "mismatches": 0,
+  "grand_total_regret_ms": {
+    "persistent_fp32": 1567.28,
+    "avx512_int8": 170.08,
+    "naive_causal": 1246.88,
+    "budget_aware_causal": 123.47
+  },
+  "rows": [
+    {
+      "density": 0.1,
+      "budget_mib": 8,
+      "regret_ms": {
+        "persistent_fp32": 160.05,
+        "avx512_int8": 16.82,
+        "naive_causal": 126.07,
+        "budget_aware_causal": 7.72
+      }
+    },
+    {
+      "density": 0.1,
+      "budget_mib": 16,
+      "regret_ms": {
+        "persistent_fp32": 118.0,
+        "avx512_int8": 25.18,
+        "naive_causal": 71.07,
+        "budget_aware_causal": 19.02
+      }
+    },
+    {
+      "density": 0.1,
+      "budget_mib": 32,
+      "regret_ms": {
+        "persistent_fp32": 53.08,
+        "avx512_int8": 71.17,
+        "naive_causal": 21.39,
+        "budget_aware_causal": 28.6
+      }
+    },
+    {
+      "density": 0.25,
+      "budget_mib": 8,
+      "regret_ms": {
+        "persistent_fp32": 416.49,
+        "avx512_int8": 0.0,
+        "naive_causal": 351.01,
+        "budget_aware_causal": 8.99
+      }
+    },
+    {
+      "density": 0.25,
+      "budget_mib": 16,
+      "regret_ms": {
+        "persistent_fp32": 416.39,
+        "avx512_int8": 0.0,
+        "naive_causal": 375.21,
+        "budget_aware_causal": -15.15
+      }
+    },
+    {
+      "density": 0.25,
+      "budget_mib": 32,
+      "regret_ms": {
+        "persistent_fp32": 403.27,
+        "avx512_int8": 56.91,
+        "naive_causal": 302.13,
+        "budget_aware_causal": 74.29
+      }
+    }
+  ],
+  "all_ok": true
+}

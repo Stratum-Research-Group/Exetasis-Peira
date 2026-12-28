@@ -71,6 +71,14 @@ Across all 12 `(rho, N)` cells, shared-corpus survival exceeds local survival by
   - `25%` (`8 / 16 / 32 MiB`): `avx512_int8` wins at all three budgets (`0.3 / 0.2 / 47.0 ms` vs `329.3 / 314.4 / 257.8 ms` causal).
   - **Systems rule:** caching/causal routing wins when the LRU budget holds `>= 4` hot permission slices; below that, `avx512_int8` dominates.
 
+- **Budget-aware causal router validation (`research_round183_ext3.py`, `7,680/7,680` verified outputs, `0` mismatches):**
+  - Admission rule: enable FP32 caching only when `(seen >= 1) and (4 * est_slice_bytes <= budget)`; otherwise route directly to `avx512_int8`.
+  - Grand total cumulative regret across all 6 `(density, budget)` regimes:
+    - `persistent_fp32`: `1,567.28 ms`
+    - `naive_causal`: `1,246.88 ms`
+    - `avx512_int8`: `170.08 ms`
+    - **`budget_aware_causal`**: **`123.47 ms`** (`92.1%` lower than `persistent_fp32`, `90.1%` lower than `naive_causal`, `27.4%` lower than `avx512_int8`).
+
 ## Artifact Checksums
 - `runs_v3/research_round183_phase1/results.json`: `2b5c511519161570714e347ace7489243623efa5cb5fab382ce719ba00dc6311`
 - `runs_v3/research_round183_phase2/results.json`: `e8c25a237dabb12ab64371167f724f76b3189e60437156f28f96ccf07e856236`
@@ -78,6 +86,7 @@ Across all 12 `(rho, N)` cells, shared-corpus survival exceeds local survival by
 - `runs_v3/research_round183_part4/results.json`: `4eda21039f4721206cc481753ca11c72d2bb7023110f04ee124a8c6744995270`
 - `runs_v3/research_round183_ext/results.json`: `cfd3968fff84e733eb32059cee1c2fd24d99123cff9f12314205925e628caa3f`
 - `runs_v3/research_round183_ext2/results.json`: `17733697dbf3b63905cc4b7ce0a9711166d77bed29730197303472f490b20da3`
+- `runs_v3/research_round183_ext3/results.json`: `e83ab6fd2547797745df08fb27984cffeb4b5ccf724bacf40c80cf1c77718061`
 
 ## Status
 All 12 Round 183 investigations (`#1`–`#12`) are complete and manifest-verified. Autonomous permanent writes and shared production serving remain in shadow mode pending independent review of Round 183.
