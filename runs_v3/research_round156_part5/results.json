@@ -1,0 +1,74 @@
+{
+  "protocol": "research_round156_part5_review_10c511e",
+  "commit": "327579bd6ebf22bbba6a1610e87b892108605c07",
+  "script_sha256": "e7137514f70eff7fb24bcc76a837e9806c5b720de8c2b29da8d6aa664cd900cc",
+  "worker_sha256": "439d9c58e7b77cc797b9cb928220699e1f3f0a6fc5f851f944cdd826396fe3fd",
+  "item_3_hard_exit_barrier_race": {
+    "passed": 30,
+    "total": 30,
+    "transient_reader_refusals": 17,
+    "ok": true
+  },
+  "item_4_bounded_reader_unavailability": {
+    "delays": [
+      {
+        "delay_ms": 0,
+        "immediate_refused": true,
+        "recovered_ms": 3.194934004568495,
+        "ok": true
+      },
+      {
+        "delay_ms": 5,
+        "immediate_refused": true,
+        "recovered_ms": 8.321236004121602,
+        "ok": true
+      },
+      {
+        "delay_ms": 25,
+        "immediate_refused": true,
+        "recovered_ms": 29.032515012659132,
+        "ok": true
+      },
+      {
+        "delay_ms": 100,
+        "immediate_refused": true,
+        "recovered_ms": 103.8188730017282,
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "item_6_12_cross_domain_and_selector": {
+    "domains": {
+      "scifact": {
+        "docs": 5183,
+        "unique_queries": 1109,
+        "test_queries": 300,
+        "int8_exact_top5": "300/300",
+        "ndcg_at_10": 0.6450816521455774,
+        "recall_at_10": 0.7833333333333333,
+        "selector_m50_prob_int8": 0.79
+      },
+      "nfcorpus": {
+        "docs": 3633,
+        "unique_queries": 3237,
+        "test_queries": 323,
+        "int8_exact_top5": "323/323",
+        "ndcg_at_10": 0.31727151366759654,
+        "recall_at_10": 0.15498797328057842,
+        "selector_m50_prob_int8": 1.0
+      },
+      "fiqa_plus_tcov_100k": {
+        "docs": 100000,
+        "unique_queries": 1000,
+        "int8_exact_top10": "10000/10000",
+        "ndcg_at_10": 0.3776553875447841,
+        "recall_at_10": 0.4520597985347983,
+        "break_even_switching_to_int4": "no_break_even"
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 2.5423481010075193
+}
