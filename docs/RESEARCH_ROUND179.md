@@ -44,6 +44,8 @@ Evaluated `k_D in {0..10}` (`k_A + k_D = 10`) on the fixed `100,000`-doc corpus 
 - `runs_v3/research_round179_part2/results.json`: `df962bb40808e84430386f78fa5707e30b619a0c800a2368ba38fbb4dfee7567`
 - `runs_v3/research_round179_part3/results.json`: `fd5cfaed37a6200d209477af4ff6f15b409655f3cda755298eebbd87a37e7f27`
 - `runs_v3/research_round179_part4/results.json`: `86b5edc3f4bc7f7684f4f3573154ac8db5514634f97170ee3f4586250406bfe7`
+- `runs_v3/research_round179_part5/results.json`: `507412ff60d2755ee2cf70da2e9953b94f19ecd15aee6013853eb6a7645f9391`
+- `runs_v3/research_round179_part6/results.json`: `4646876023a6318e8ea41a200623bc5991f3c46313027716cecf93c8329d0f52`
 
 ### 4. Fair Persistent Compact FP32 Cache vs AVX-512F (`#8`, `research_round179_part4.py`)
 `1,000` sessions sharing `10` permission masks (`1,000/1,000` exact parity at both densities):
@@ -66,6 +68,28 @@ After memoizing checkpoint SHA-256 by `(mtime_ns, size)` and precomputing `(act_
 - `cache_hits = 2,293`, `cache_rebuilds = 1`
 - Latency: **`p50 = 4.967 ms`**, **`p99 = 9.882 ms`**
 
+### 6. Independent Non-FiQA Confirmation — BEIR NFCorpus (`#4`, `research_round179_part5.py`)
+`3,633` biomedical docs, `2,590` train queries (`n_act_bc = 1,043 >= 500`, `n_dor = 2,281`, deterministic 70/30 split):
+
+| Policy | Active ID Loss | Exact 95% UB | Active Hit@10 | Dormant Hit@10 | Overall nDCG@10 | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `active_10_0` | 0/1,043 | 0.00287 | 1,713/2,511 | 0/2,281 (0.0000) | 0.2847 | `False` |
+| `dual_8_2` | 0/1,043 | 0.00287 | 1,665/2,511 | 984/2,281 (0.4314) | 0.3033 | `True` |
+| **`dual_7_3`** | **0/1,043** | **0.00287** | 1,622/2,511 | **1,102/2,281 (0.4831)** | **`0.3041`** | **`True`** |
+| `dual_6_4` | 0/1,043 | 0.00287 | 1,589/2,511 | 1,188/2,281 (0.5208) | 0.3032 | `True` |
+
+### 7. Density-Dependent Crossover Surface `L*(rho)` (`#7`, `research_round179_part6.py`)
+| `rho` | Eligible Rows | `C_F` (ms) | `Q_F` (ms) | `Q_I` (ms) | `L*(rho)` |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| `0.01` | 505 | 1.949 | 0.032 | 0.166 | 14.58 |
+| `0.05` | 2,523 | 4.449 | 0.079 | 0.296 | 20.52 |
+| `0.10` | 5,057 | 3.272 | 0.210 | 0.693 | 6.78 |
+| `0.15` | 7,446 | 3.704 | 0.413 | 1.050 | 5.82 |
+| `0.20` | 10,052 | 4.450 | 0.523 | 1.249 | 6.13 |
+| `0.25` | 12,438 | 5.094 | 0.679 | 1.591 | 5.58 |
+| `0.50` | 24,914 | 9.064 | 1.730 | 2.250 | 17.43 |
+| `1.00` | 50,000 | 18.629 | 3.705 | 1.799 | `None` (AVX-512F wins) |
+
 ## Open Items
-- Independent non-FiQA confirmation dataset (`#4`) and density-dependent crossover surface (`#7`) remain open.
-- Keep autonomous permanent writes and shared production serving in shadow mode pending review of Round 179.
+- All Round 179 items (`#1, #2, #3, #4, #6, #7, #8`) have committed results and verified manifests.
+- Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 179.

@@ -1,0 +1,473 @@
+{
+  "round": "179_part6",
+  "commit": "686e6fa570da4c3e51a6eb1823a4f160e6cb842d",
+  "script_sha256": "c4eaa56b4d3134de965105ee35062db8ffc401eb8e5377633df5ffe591ae0d21",
+  "elapsed_s": 0.522,
+  "surface": [
+    {
+      "rho": 0.01,
+      "eligible_rows": 505,
+      "C_F_ms": 1.949,
+      "Q_F_ms": 0.032,
+      "Q_I_ms": 0.166,
+      "L_star": 14.58,
+      "grid": [
+        {
+          "L": 1,
+          "pred_fp32_ms": 1.981,
+          "pred_avx512_ms": 0.166,
+          "winner": "avx512"
+        },
+        {
+          "L": 2,
+          "pred_fp32_ms": 2.013,
+          "pred_avx512_ms": 0.331,
+          "winner": "avx512"
+        },
+        {
+          "L": 3,
+          "pred_fp32_ms": 2.044,
+          "pred_avx512_ms": 0.497,
+          "winner": "avx512"
+        },
+        {
+          "L": 4,
+          "pred_fp32_ms": 2.076,
+          "pred_avx512_ms": 0.662,
+          "winner": "avx512"
+        },
+        {
+          "L": 5,
+          "pred_fp32_ms": 2.108,
+          "pred_avx512_ms": 0.828,
+          "winner": "avx512"
+        },
+        {
+          "L": 8,
+          "pred_fp32_ms": 2.204,
+          "pred_avx512_ms": 1.324,
+          "winner": "avx512"
+        },
+        {
+          "L": 16,
+          "pred_fp32_ms": 2.459,
+          "pred_avx512_ms": 2.649,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 32,
+          "pred_fp32_ms": 2.97,
+          "pred_avx512_ms": 5.298,
+          "winner": "compact_fp32"
+        }
+      ]
+    },
+    {
+      "rho": 0.05,
+      "eligible_rows": 2523,
+      "C_F_ms": 4.449,
+      "Q_F_ms": 0.079,
+      "Q_I_ms": 0.296,
+      "L_star": 20.52,
+      "grid": [
+        {
+          "L": 1,
+          "pred_fp32_ms": 4.528,
+          "pred_avx512_ms": 0.296,
+          "winner": "avx512"
+        },
+        {
+          "L": 2,
+          "pred_fp32_ms": 4.608,
+          "pred_avx512_ms": 0.592,
+          "winner": "avx512"
+        },
+        {
+          "L": 3,
+          "pred_fp32_ms": 4.687,
+          "pred_avx512_ms": 0.889,
+          "winner": "avx512"
+        },
+        {
+          "L": 4,
+          "pred_fp32_ms": 4.767,
+          "pred_avx512_ms": 1.185,
+          "winner": "avx512"
+        },
+        {
+          "L": 5,
+          "pred_fp32_ms": 4.846,
+          "pred_avx512_ms": 1.481,
+          "winner": "avx512"
+        },
+        {
+          "L": 8,
+          "pred_fp32_ms": 5.084,
+          "pred_avx512_ms": 2.37,
+          "winner": "avx512"
+        },
+        {
+          "L": 16,
+          "pred_fp32_ms": 5.72,
+          "pred_avx512_ms": 4.74,
+          "winner": "avx512"
+        },
+        {
+          "L": 32,
+          "pred_fp32_ms": 6.991,
+          "pred_avx512_ms": 9.479,
+          "winner": "compact_fp32"
+        }
+      ]
+    },
+    {
+      "rho": 0.1,
+      "eligible_rows": 5057,
+      "C_F_ms": 3.272,
+      "Q_F_ms": 0.21,
+      "Q_I_ms": 0.693,
+      "L_star": 6.78,
+      "grid": [
+        {
+          "L": 1,
+          "pred_fp32_ms": 3.482,
+          "pred_avx512_ms": 0.693,
+          "winner": "avx512"
+        },
+        {
+          "L": 2,
+          "pred_fp32_ms": 3.693,
+          "pred_avx512_ms": 1.385,
+          "winner": "avx512"
+        },
+        {
+          "L": 3,
+          "pred_fp32_ms": 3.903,
+          "pred_avx512_ms": 2.078,
+          "winner": "avx512"
+        },
+        {
+          "L": 4,
+          "pred_fp32_ms": 4.113,
+          "pred_avx512_ms": 2.77,
+          "winner": "avx512"
+        },
+        {
+          "L": 5,
+          "pred_fp32_ms": 4.323,
+          "pred_avx512_ms": 3.463,
+          "winner": "avx512"
+        },
+        {
+          "L": 8,
+          "pred_fp32_ms": 4.954,
+          "pred_avx512_ms": 5.541,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 16,
+          "pred_fp32_ms": 6.635,
+          "pred_avx512_ms": 11.082,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 32,
+          "pred_fp32_ms": 9.998,
+          "pred_avx512_ms": 22.164,
+          "winner": "compact_fp32"
+        }
+      ]
+    },
+    {
+      "rho": 0.15,
+      "eligible_rows": 7446,
+      "C_F_ms": 3.704,
+      "Q_F_ms": 0.413,
+      "Q_I_ms": 1.05,
+      "L_star": 5.82,
+      "grid": [
+        {
+          "L": 1,
+          "pred_fp32_ms": 4.117,
+          "pred_avx512_ms": 1.05,
+          "winner": "avx512"
+        },
+        {
+          "L": 2,
+          "pred_fp32_ms": 4.53,
+          "pred_avx512_ms": 2.1,
+          "winner": "avx512"
+        },
+        {
+          "L": 3,
+          "pred_fp32_ms": 4.944,
+          "pred_avx512_ms": 3.15,
+          "winner": "avx512"
+        },
+        {
+          "L": 4,
+          "pred_fp32_ms": 5.357,
+          "pred_avx512_ms": 4.2,
+          "winner": "avx512"
+        },
+        {
+          "L": 5,
+          "pred_fp32_ms": 5.77,
+          "pred_avx512_ms": 5.25,
+          "winner": "avx512"
+        },
+        {
+          "L": 8,
+          "pred_fp32_ms": 7.011,
+          "pred_avx512_ms": 8.4,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 16,
+          "pred_fp32_ms": 10.318,
+          "pred_avx512_ms": 16.801,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 32,
+          "pred_fp32_ms": 16.932,
+          "pred_avx512_ms": 33.601,
+          "winner": "compact_fp32"
+        }
+      ]
+    },
+    {
+      "rho": 0.2,
+      "eligible_rows": 10052,
+      "C_F_ms": 4.45,
+      "Q_F_ms": 0.523,
+      "Q_I_ms": 1.249,
+      "L_star": 6.13,
+      "grid": [
+        {
+          "L": 1,
+          "pred_fp32_ms": 4.973,
+          "pred_avx512_ms": 1.249,
+          "winner": "avx512"
+        },
+        {
+          "L": 2,
+          "pred_fp32_ms": 5.496,
+          "pred_avx512_ms": 2.499,
+          "winner": "avx512"
+        },
+        {
+          "L": 3,
+          "pred_fp32_ms": 6.02,
+          "pred_avx512_ms": 3.748,
+          "winner": "avx512"
+        },
+        {
+          "L": 4,
+          "pred_fp32_ms": 6.543,
+          "pred_avx512_ms": 4.997,
+          "winner": "avx512"
+        },
+        {
+          "L": 5,
+          "pred_fp32_ms": 7.067,
+          "pred_avx512_ms": 6.247,
+          "winner": "avx512"
+        },
+        {
+          "L": 8,
+          "pred_fp32_ms": 8.637,
+          "pred_avx512_ms": 9.995,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 16,
+          "pred_fp32_ms": 12.824,
+          "pred_avx512_ms": 19.99,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 32,
+          "pred_fp32_ms": 21.198,
+          "pred_avx512_ms": 39.979,
+          "winner": "compact_fp32"
+        }
+      ]
+    },
+    {
+      "rho": 0.25,
+      "eligible_rows": 12438,
+      "C_F_ms": 5.094,
+      "Q_F_ms": 0.679,
+      "Q_I_ms": 1.591,
+      "L_star": 5.58,
+      "grid": [
+        {
+          "L": 1,
+          "pred_fp32_ms": 5.773,
+          "pred_avx512_ms": 1.591,
+          "winner": "avx512"
+        },
+        {
+          "L": 2,
+          "pred_fp32_ms": 6.452,
+          "pred_avx512_ms": 3.183,
+          "winner": "avx512"
+        },
+        {
+          "L": 3,
+          "pred_fp32_ms": 7.13,
+          "pred_avx512_ms": 4.774,
+          "winner": "avx512"
+        },
+        {
+          "L": 4,
+          "pred_fp32_ms": 7.809,
+          "pred_avx512_ms": 6.365,
+          "winner": "avx512"
+        },
+        {
+          "L": 5,
+          "pred_fp32_ms": 8.488,
+          "pred_avx512_ms": 7.956,
+          "winner": "avx512"
+        },
+        {
+          "L": 8,
+          "pred_fp32_ms": 10.524,
+          "pred_avx512_ms": 12.73,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 16,
+          "pred_fp32_ms": 15.953,
+          "pred_avx512_ms": 25.46,
+          "winner": "compact_fp32"
+        },
+        {
+          "L": 32,
+          "pred_fp32_ms": 26.812,
+          "pred_avx512_ms": 50.921,
+          "winner": "compact_fp32"
+        }
+      ]
+    },
+    {
+      "rho": 0.5,
+      "eligible_rows": 24914,
+      "C_F_ms": 9.064,
+      "Q_F_ms": 1.73,
+      "Q_I_ms": 2.25,
+      "L_star": 17.43,
+      "grid": [
+        {
+          "L": 1,
+          "pred_fp32_ms": 10.794,
+          "pred_avx512_ms": 2.25,
+          "winner": "avx512"
+        },
+        {
+          "L": 2,
+          "pred_fp32_ms": 12.525,
+          "pred_avx512_ms": 4.501,
+          "winner": "avx512"
+        },
+        {
+          "L": 3,
+          "pred_fp32_ms": 14.255,
+          "pred_avx512_ms": 6.751,
+          "winner": "avx512"
+        },
+        {
+          "L": 4,
+          "pred_fp32_ms": 15.986,
+          "pred_avx512_ms": 9.002,
+          "winner": "avx512"
+        },
+        {
+          "L": 5,
+          "pred_fp32_ms": 17.716,
+          "pred_avx512_ms": 11.252,
+          "winner": "avx512"
+        },
+        {
+          "L": 8,
+          "pred_fp32_ms": 22.907,
+          "pred_avx512_ms": 18.003,
+          "winner": "avx512"
+        },
+        {
+          "L": 16,
+          "pred_fp32_ms": 36.75,
+          "pred_avx512_ms": 36.006,
+          "winner": "avx512"
+        },
+        {
+          "L": 32,
+          "pred_fp32_ms": 64.436,
+          "pred_avx512_ms": 72.013,
+          "winner": "compact_fp32"
+        }
+      ]
+    },
+    {
+      "rho": 1.0,
+      "eligible_rows": 50000,
+      "C_F_ms": 18.629,
+      "Q_F_ms": 3.705,
+      "Q_I_ms": 1.799,
+      "L_star": null,
+      "grid": [
+        {
+          "L": 1,
+          "pred_fp32_ms": 22.335,
+          "pred_avx512_ms": 1.799,
+          "winner": "avx512"
+        },
+        {
+          "L": 2,
+          "pred_fp32_ms": 26.04,
+          "pred_avx512_ms": 3.597,
+          "winner": "avx512"
+        },
+        {
+          "L": 3,
+          "pred_fp32_ms": 29.745,
+          "pred_avx512_ms": 5.396,
+          "winner": "avx512"
+        },
+        {
+          "L": 4,
+          "pred_fp32_ms": 33.45,
+          "pred_avx512_ms": 7.195,
+          "winner": "avx512"
+        },
+        {
+          "L": 5,
+          "pred_fp32_ms": 37.155,
+          "pred_avx512_ms": 8.993,
+          "winner": "avx512"
+        },
+        {
+          "L": 8,
+          "pred_fp32_ms": 48.271,
+          "pred_avx512_ms": 14.389,
+          "winner": "avx512"
+        },
+        {
+          "L": 16,
+          "pred_fp32_ms": 77.912,
+          "pred_avx512_ms": 28.779,
+          "winner": "avx512"
+        },
+        {
+          "L": 32,
+          "pred_fp32_ms": 137.195,
+          "pred_avx512_ms": 57.558,
+          "winner": "avx512"
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}
