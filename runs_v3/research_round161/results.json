@@ -1,0 +1,66 @@
+{
+  "round": 161,
+  "commit": "381bbc924e5ba0a998cdba282ceb5bc04501ac5c",
+  "review_commit": "a3c606c",
+  "script_sha256": "9a3e3409bd2baba2161d3def43e1e1b395082472b22ae49680ee667499572728",
+  "worker_sha256": "e29a4d2d54fd3bef04c646ace14ee079851a45e4b7e6d870330b895a66c3f57e",
+  "elapsed_s": 0.111,
+  "all_ok": true,
+  "item_4_pinned_auth_fail_closed": {
+    "all_ok": true,
+    "manifest": {
+      "store_id": "pin161-store",
+      "ckpt_version": 1,
+      "ckpt_sha256": "6b0bca6f5f115707051b79835bcfffb72cd890eef4212aa5424a27d70c6cdf7c",
+      "sidecar_sha256": "d0f3264cf88d6905b7a1fa71cacb98ad84e839b347096eea1cddb92cf797a419",
+      "db_sha256": "9c7ecf75e8d49b0a4902cd8a9bbc9a2bf1504831aa5f198d6d39a267bde4ba93"
+    },
+    "cases": {
+      "wal_backup_captured_committed_data": {
+        "ok": true
+      },
+      "correct_live_db_blocks_revoked": {
+        "ok": true,
+        "generation": 1
+      },
+      "missing_live_db_refused": {
+        "ok": true,
+        "reason": "Missing live authorization database: '/tmp/tmpisisvgmn/does_not_exist.sqlite'"
+      },
+      "empty_live_db_refused": {
+        "ok": true,
+        "reason": "Live authorization DB missing store_meta (empty or incomplete schema)"
+      },
+      "unrelated_live_db_refused": {
+        "ok": true,
+        "reason": "Unrelated live authorization DB: live='other-store' != pin='pin161-store'"
+      },
+      "forged_manifest_version_99_refused": {
+        "ok": true,
+        "reason": "Pinned snapshot manifest version mismatch: actual_ckpt=1 != manifest=99"
+      }
+    }
+  },
+  "item_1_terminal_binding_and_truncation": {
+    "all_ok": true,
+    "cases": {
+      "full_history_passes": {
+        "ok": true,
+        "terminal_hash": "f2b63514b5115279"
+      },
+      "truncate_to_1_rejected": {
+        "ok": true,
+        "reason": "Truncated or extended history: got 1 events != expected terminal_ver=2",
+        "prefix_diag_ok": true
+      },
+      "truncate_to_0_rejected": {
+        "ok": true,
+        "reason": "Truncated or extended history: got 0 events != expected terminal_ver=2"
+      },
+      "foreign_same_size_history_rejected": {
+        "ok": true,
+        "reason": "History session mismatch: got ['OTHER'] != expected ['S']"
+      }
+    }
+  }
+}

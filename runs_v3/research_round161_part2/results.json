@@ -1,0 +1,57 @@
+{
+  "round": "161_part2",
+  "commit": "381bbc924e5ba0a998cdba282ceb5bc04501ac5c",
+  "review_commit": "a3c606c",
+  "script_sha256": "8b2d1b236345915d2b042b7c638ec9c8a860c90b1c0d19f8130e622f5ac5e2a0",
+  "worker_sha256": "e29a4d2d54fd3bef04c646ace14ee079851a45e4b7e6d870330b895a66c3f57e",
+  "elapsed_s": 58.685,
+  "all_ok": true,
+  "strict_availability_450": {
+    "ok": true,
+    "total_runs": 450,
+    "bad_journals": 0,
+    "modes": {
+      "immediate_refusal": {
+        "verified_hist": 0,
+        "verified_curr": 142,
+        "refused": 8,
+        "bad_content": 0,
+        "unfinished": 0,
+        "writer_errors": 0,
+        "p50_ms": 9.755,
+        "p95_ms": 22.199,
+        "p99_ms": 28.881,
+        "capture_p50_ms": null,
+        "exc_classes": {
+          "ValueError": 8
+        }
+      },
+      "bounded_retry": {
+        "verified_hist": 0,
+        "verified_curr": 150,
+        "refused": 0,
+        "bad_content": 0,
+        "unfinished": 0,
+        "writer_errors": 0,
+        "p50_ms": 13.56,
+        "p95_ms": 23.153,
+        "p99_ms": 31.684,
+        "capture_p50_ms": null,
+        "exc_classes": {}
+      },
+      "pinned_snapshot": {
+        "verified_hist": 150,
+        "verified_curr": 0,
+        "refused": 0,
+        "bad_content": 0,
+        "unfinished": 0,
+        "writer_errors": 0,
+        "p50_ms": 4.672,
+        "p95_ms": 5.973,
+        "p99_ms": 7.955,
+        "capture_p50_ms": 0.908,
+        "exc_classes": {}
+      }
+    }
+  }
+}
