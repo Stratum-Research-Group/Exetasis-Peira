@@ -1,0 +1,23 @@
+{
+  "round": "172_part3",
+  "commit": "5afa19700b33333acb08ec83794de55e0e050d99",
+  "review_commit": "8a2a066",
+  "script_sha256": "7dfa5e00a1fd005d63e24c279681148f0bb55ea17d36c2e29efd46e512d3dd45",
+  "worker_sha256": "d9f5ceccc02876ccbeb665135f97eb9bca5c8259d99ef05d284cd2b3aaf369b9",
+  "elapsed_s": 0.03,
+  "rebuilds": 2,
+  "hits": 2,
+  "pre_revoke_top1": [
+    2
+  ],
+  "post_revoke_top1": [
+    0
+  ],
+  "auth_revs": [
+    1,
+    1,
+    2,
+    2
+  ],
+  "all_ok": true
+}
