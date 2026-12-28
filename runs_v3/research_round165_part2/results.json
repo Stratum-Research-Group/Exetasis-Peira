@@ -1,0 +1,103 @@
+{
+  "round": "165_part2",
+  "commit": "cd228c624d9621dccd19875ee531514b28465e6a",
+  "review_commit": "ba4a1bf",
+  "script_sha256": "96414736fd066e75b3f43808f77a43ab2e2279691d850f3ae86086221a0e3964",
+  "elapsed_s": 3.862,
+  "all_ok": true,
+  "item_6_causal_precision_selector": {
+    "ok": true,
+    "block_decisions": [
+      "int4",
+      "int8"
+    ],
+    "fixed_int8_ms": 507.66,
+    "fixed_int4_ms": 517.99,
+    "causal_selector_ms": 582.29,
+    "optimistic_oracle_ms": 571.67,
+    "causal_overhead_vs_int8_ms": 74.64,
+    "recommendation": "fixed_int8"
+  },
+  "item_8_randomized_service_crossover": {
+    "ok": true,
+    "crossover_rows": [
+      {
+        "B": 1,
+        "n_batches": 30,
+        "gemm_p50_ms": 1.088,
+        "gemm_p95_ms": 1.318,
+        "gemm_p99_ms": 1.336,
+        "per_query_p50_ms": 1.081,
+        "per_query_p95_ms": 1.363,
+        "per_query_p99_ms": 1.407,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 4,
+        "n_batches": 30,
+        "gemm_p50_ms": 2.894,
+        "gemm_p95_ms": 3.464,
+        "gemm_p99_ms": 3.688,
+        "per_query_p50_ms": 4.385,
+        "per_query_p95_ms": 5.479,
+        "per_query_p99_ms": 7.46,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 6,
+        "n_batches": 30,
+        "gemm_p50_ms": 3.752,
+        "gemm_p95_ms": 5.185,
+        "gemm_p99_ms": 5.437,
+        "per_query_p50_ms": 6.638,
+        "per_query_p95_ms": 9.452,
+        "per_query_p99_ms": 10.147,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 8,
+        "n_batches": 30,
+        "gemm_p50_ms": 3.935,
+        "gemm_p95_ms": 4.19,
+        "gemm_p99_ms": 4.437,
+        "per_query_p50_ms": 8.581,
+        "per_query_p95_ms": 9.692,
+        "per_query_p99_ms": 10.073,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 10,
+        "n_batches": 30,
+        "gemm_p50_ms": 4.767,
+        "gemm_p95_ms": 5.23,
+        "gemm_p99_ms": 5.339,
+        "per_query_p50_ms": 10.867,
+        "per_query_p95_ms": 13.051,
+        "per_query_p99_ms": 13.311,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 12,
+        "n_batches": 30,
+        "gemm_p50_ms": 5.241,
+        "gemm_p95_ms": 6.403,
+        "gemm_p99_ms": 6.973,
+        "per_query_p50_ms": 12.822,
+        "per_query_p95_ms": 17.87,
+        "per_query_p99_ms": 19.928,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 16,
+        "n_batches": 30,
+        "gemm_p50_ms": 6.028,
+        "gemm_p95_ms": 6.408,
+        "gemm_p99_ms": 6.545,
+        "per_query_p50_ms": 16.837,
+        "per_query_p95_ms": 18.89,
+        "per_query_p99_ms": 19.767,
+        "ordered_exact_match": true
+      }
+    ]
+  }
+}
