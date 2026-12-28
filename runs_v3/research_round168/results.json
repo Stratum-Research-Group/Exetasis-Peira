@@ -1,0 +1,97 @@
+{
+  "round": 168,
+  "commit": "e84a1008272d58fba9704853318677df6a60f9fb",
+  "review_commit": "69f574c",
+  "script_sha256": "bf15fcf9b9cf88a716e0c91c4ec185ee8abfe3ba17fb616058e2c4a41a2f1488",
+  "worker_sha256": "c7ad20a91e1357799e470aaea0ac386cf625be49b430bde355b69a3e0e31a8d8",
+  "elapsed_s": 1.04,
+  "all_ok": true,
+  "item_1_incomplete_live_metadata": {
+    "all_ok": true,
+    "cases": {
+      "valid_empty_eligibility_allowed": {
+        "ok": true
+      },
+      "missing_eligibility_table": {
+        "ok": true,
+        "reason": "Missing required row_eligibility table"
+      },
+      "missing_ckpt_version": {
+        "ok": true,
+        "reason": "Missing required store_meta.ckpt_version on populated store"
+      },
+      "missing_ckpt_sha256": {
+        "ok": true,
+        "reason": "Missing required store_meta.ckpt_sha256 on populated store"
+      },
+      "missing_auth_rev": {
+        "ok": true,
+        "reason": "Missing required store_meta.auth_rev on populated store"
+      },
+      "revoked_fact_blocked": {
+        "ok": true
+      }
+    }
+  },
+  "item_2_consistent_auth_snapshot": {
+    "ok": true,
+    "pre_revoke": 0,
+    "post_revoke": 100,
+    "mixed": 0
+  },
+  "item_3_immutable_schema": {
+    "all_ok": true,
+    "cases": {
+      "identical_reopen_ok": {
+        "ok": true
+      },
+      "changed_dim_4_to_1": {
+        "ok": true,
+        "reason": "Immutable outbox schema mismatch for dim: persisted=4 != requested=1"
+      },
+      "changed_nfacts_4_to_2": {
+        "ok": true,
+        "reason": "Immutable outbox schema mismatch for n_facts: persisted=4 != requested=2"
+      },
+      "zero_dim": {
+        "ok": true,
+        "reason": "dim must be a strict positive integer, got 0"
+      },
+      "bool_dim": {
+        "ok": true,
+        "reason": "dim must be a strict positive integer, got True"
+      },
+      "meta_unchanged_after_rejects": {
+        "ok": true
+      },
+      "conflicting_init_race_one_winner": {
+        "ok": true,
+        "wins": [
+          0,
+          1
+        ],
+        "rejects": [
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "item_5_observable_drainer_failure": {
+    "ok": true,
+    "failure_observed": true,
+    "errors": [
+      "peer_0:RuntimeError:injected_drainer_failure"
+    ],
+    "restart_drained": 0
+  },
+  "item_8_min_feasible_penalty_fixture": {
+    "ok": true,
+    "n": 200,
+    "allowed_losses_k": 2,
+    "min_feasible_c": 0.04,
+    "min_feasible_losses": 2,
+    "pos_only_c": 0.1982,
+    "pos_only_losses": 1
+  }
+}
