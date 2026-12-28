@@ -1,0 +1,37 @@
+{
+  "round": "168_part2",
+  "commit": "73526380a5e023f6cb3f06c859af4bf427ebcb45",
+  "review_commit": "69f574c",
+  "script_sha256": "0487a49dead8fb48e36fee84a746d0ad3ee165c377ac5734e4ec22d68bbdfa67",
+  "worker_sha256": "c7ad20a91e1357799e470aaea0ac386cf625be49b430bde355b69a3e0e31a8d8",
+  "elapsed_s": 0.142,
+  "all_ok": true,
+  "item_4_worker_to_outbox_recovery": {
+    "ok": true,
+    "rc_crash": 73,
+    "journal_versions": [
+      1,
+      2
+    ],
+    "revs": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "drained": [
+      2,
+      0
+    ]
+  },
+  "item_6_outbox_query_plan": {
+    "ok": true,
+    "plan_before": [
+      "SCAN outbox"
+    ],
+    "plan_after_partial_index": [
+      "SCAN outbox USING INDEX idx_outbox_pending"
+    ],
+    "uses_partial_index": true
+  }
+}
