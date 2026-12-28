@@ -42,7 +42,23 @@ Evaluated `k_D in {0..10}` (`k_A + k_D = 10`) on the fixed `100,000`-doc corpus 
 ## Artifact Checksums
 - `runs_v3/research_round179/results.json`: `d5ff9584dfd8d5a5f3e2c57d69bb029c11b41d64a1937dfae966c2990e977448`
 - `runs_v3/research_round179_part2/results.json`: `df962bb40808e84430386f78fa5707e30b619a0c800a2368ba38fbb4dfee7567`
+- `runs_v3/research_round179_part4/results.json`: `86b5edc3f4bc7f7684f4f3573154ac8db5514634f97170ee3f4586250406bfe7`
+
+### 4. Fair Persistent Compact FP32 Cache vs AVX-512F (`#8`, `research_round179_part4.py`)
+`1,000` sessions sharing `10` permission masks (`1,000/1,000` exact parity at both densities):
+
+| Density | Method | Rebuilds | Total (ms) | p50 (ms) | p95 (ms) | p99 (ms) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| `0.10` | `rebuilt_compact_fp32` | 1,000 | 2,147.36 | 2.076 | 3.034 | 3.873 |
+| `0.10` | `fixed_avx512_int8` | 0 | 2,015.33 | 1.897 | 3.776 | 5.372 |
+| `0.10` | **`persistent_compact_fp32`** | **10** | **766.15** | **0.699** | **1.409** | **1.916** |
+| `0.25` | `rebuilt_compact_fp32` | 1,000 | 5,398.00 | 4.941 | 8.542 | 11.390 |
+| `0.25` | `fixed_avx512_int8` | 0 | 4,219.25 | 3.849 | 8.410 | 12.543 |
+| `0.25` | **`persistent_compact_fp32`** | **10** | **2,255.24** | **2.056** | **4.139** | **7.080** |
+
+Persistent compact FP32 cuts total time by **`2.63x`** vs AVX-512F at `10%` (`p99=1.916` vs `5.372 ms`) and **`1.87x`** at `25%` (`p99=7.080` vs `12.543 ms`).
 
 ## Open Items
-- Full live `2,294`-response comparison (`#3`), independent non-FiQA confirmation dataset (`#4`), persistent compact cache reuse (`#8`), and density-dependent crossover surface (`#7`) remain open for follow-up.
-- Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 179.
+- Full live `2,294`-response API sweep (`#3`, `research_round179_part3.py`): timed out after 180s because `query_dual_channel_authoritative` re-parses and re-hashes the full 57,638-ID JSON membership lists on every call. Next step: cache parsed `(auth_act, auth_dor)` in RAM keyed by `(store_id, session_id, mv, digest)` so per-query SQLite validation checks only the 64-byte `digest`.
+- Independent non-FiQA confirmation dataset (`#4`) and density-dependent crossover surface (`#7`) remain open.
+- Keep autonomous permanent writes and shared production serving in shadow mode pending review of Round 179.

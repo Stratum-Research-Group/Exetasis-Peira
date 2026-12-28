@@ -1,0 +1,61 @@
+{
+  "round": "179_part4",
+  "commit": "acc7e6a70d1dd0874dcb99a3dc997b72e0d3a08d",
+  "script_sha256": "322966eac1c9c89f80874cec98168040200a7edc428598954fb5a9f463beb4da",
+  "elapsed_s": 17.364,
+  "by_density": [
+    {
+      "eligibility_density": 0.1,
+      "sessions": 1000,
+      "parity_checked": 1000,
+      "rebuilt_compact_fp32": {
+        "rebuilds": 1000,
+        "total_ms": 2147.36,
+        "p50_ms": 2.076,
+        "p95_ms": 3.034,
+        "p99_ms": 3.873
+      },
+      "persistent_compact_fp32": {
+        "rebuilds": 10,
+        "total_ms": 766.15,
+        "p50_ms": 0.699,
+        "p95_ms": 1.409,
+        "p99_ms": 1.916
+      },
+      "fixed_avx512_int8": {
+        "rebuilds": 0,
+        "total_ms": 2015.33,
+        "p50_ms": 1.897,
+        "p95_ms": 3.776,
+        "p99_ms": 5.372
+      }
+    },
+    {
+      "eligibility_density": 0.25,
+      "sessions": 1000,
+      "parity_checked": 1000,
+      "rebuilt_compact_fp32": {
+        "rebuilds": 1000,
+        "total_ms": 5398.0,
+        "p50_ms": 4.941,
+        "p95_ms": 8.542,
+        "p99_ms": 11.39
+      },
+      "persistent_compact_fp32": {
+        "rebuilds": 10,
+        "total_ms": 2255.24,
+        "p50_ms": 2.056,
+        "p95_ms": 4.139,
+        "p99_ms": 7.08
+      },
+      "fixed_avx512_int8": {
+        "rebuilds": 0,
+        "total_ms": 4219.25,
+        "p50_ms": 3.849,
+        "p95_ms": 8.41,
+        "p99_ms": 12.543
+      }
+    }
+  ],
+  "all_ok": true
+}
