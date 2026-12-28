@@ -52,6 +52,7 @@ Pre-sliced `50,000 x 384` raw mmap binaries outside the scope, then ran inside `
 - `runs_v3/research_round174_part2/results.json`: `e5b37112bcfd8ce0ba135b780fd681f74a4e3a33b12d88ad899f9bf8baf03b15`
 - `runs_v3/research_round174_part3/results.json`: `61eac7613a2a7be2993b8a69e510e96b61783f77f0be48ed9fbad31fc5b2ca97`
 - `runs_v3/research_round174_part4/results.json`: `d0dc27e22b622a03d019df01da4efa7fbee111898487ff1beb9447f0de09d004`
+- `runs_v3/research_round174_part5/results.json`: `c9b5bf1ec06bb1364e7ec606460517cacb14f18735ab0332f3ec2771a45dfdce`
 
 ### 7. Multi-Process Hard-Exit Recovery (`#5`, `research_round174_part4.py`)
 Ran fresh OS subprocesses invoking production `drain_outbox_exact_once_v167` with real `os._exit(73)` hard exits:
@@ -61,6 +62,13 @@ Ran fresh OS subprocesses invoking production `drain_outbox_exact_once_v167` wit
 | 100,000 | Yes | 10 | 10 | 100,000 | 0 | `False` | 4,002.0 | `True` | `0.0` |
 | 10,000 | No (`1.5 s` budget) | 7 | 6 | 6,711 | 3,289 | `True` | 1,503.0 | `False` (partial) | — |
 
+### 8. Frozen Primary Policy Through Live Serving (`#8`, `research_round174_part5.py`)
+Pre-declared primary policy **`dual_channel_7_3`** evaluated on **1,600 fresh randomized FiQA `train` queries** (strictly disjoint from test/dev, `seed=174800`), with `AuthBoundCompactCacheV174` revocation serving verification (`live_ok=True`):
+- **Active identity loss:** `0/447` (**exact one-sided 95% UB = `0.00668 <= 0.01`**)
+- **Dormant Hit@10:** **`420/859` (`0.4889`, 95% bootstrap CI `[0.4563, 0.5227]`, target `>= 0.40`)**
+- **Overall nDCG@10:** `0.3193`
+- **Adoption gate:** **`True`** (`execution_ok=True`, separated from gate decision)
+
 ## Open Items
-- Round 174 `#8` (live-serving path evaluation of one frozen policy) remains open for follow-up.
+- All eight Round 174 investigations have committed results and verified manifests.
 - Keep autonomous permanent writes and shared cache serving in shadow mode pending independent review of Round 174.
