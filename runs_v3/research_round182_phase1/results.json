@@ -1,0 +1,51 @@
+{
+  "round": "182_phase1",
+  "commit": "4b2290c68214b2e9f80036e11346537667e359c9",
+  "review_commit": "7a106e7",
+  "script_sha256": "823b582f124939bee7d0b2e4e0282c3233bbcbeb60ca927bfb0bb4a10e71be07",
+  "worker_sha256": "c43fd2f1189dde389d5a53016e09e1d2fa0f813b40eb15d83fc60c137a0fe6f3",
+  "elapsed_s": 68.551,
+  "item1_hard_byte_ceiling": {
+    "served_comb_size": 10,
+    "primary_bytes": 0,
+    "slice_bytes": 0,
+    "total_bytes": 0,
+    "admission_evicted_over_budget": 1,
+    "ok": true
+  },
+  "item2_cross_store_lru_isolation": {
+    "rejected_read_reason": "missing_authoritative_membership_ver",
+    "retained_membership_versions": [
+      2,
+      3
+    ],
+    "retained_slice_versions": [
+      2,
+      3
+    ],
+    "ok": true
+  },
+  "items3_4_validator_and_store_oracle": {
+    "clean_passed": true,
+    "cross_store_substitution_caught": true,
+    "missing_field_caught": true,
+    "wrong_refusal_reason_caught": true,
+    "nonempty_refusal_caught": true,
+    "wrong_order_caught": true,
+    "ok": true
+  },
+  "item5_concurrent_64k": {
+    "scheduled_attempts": 64000,
+    "total_attempts": 64000,
+    "elapsed_s": 68.463,
+    "writer_errors": [],
+    "totals": {
+      "n_ok": 64000,
+      "n_refused": 0,
+      "disclosures": 0,
+      "oracle_errors": 0
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,195 @@
+{
+  "round": "182_phase4",
+  "commit": "4b2290c68214b2e9f80036e11346537667e359c9",
+  "review_commit": "7a106e7",
+  "script_sha256": "a035f2a79870e2426da553766c33402c7ff90025db3a16b7e2396e062a37f378",
+  "elapsed_s": 12.208,
+  "total_verified_method_outputs": 7680,
+  "mismatches": 0,
+  "oracle_total_ms": 2061.21,
+  "cumulative_regret_ms": {
+    "always_rebuilt_fp32": 3222.3,
+    "always_avx512": 1254.74,
+    "always_persistent_fp32": 926.86,
+    "causal_router": 129.81
+  },
+  "crossover_rows": [
+    {
+      "density": 0.1,
+      "L_auth": 1,
+      "rebuilt_ms": 363.03,
+      "persistent_lru_ms": 271.14,
+      "avx512_ms": 171.85,
+      "causal_router_ms": 171.85,
+      "oracle_ms": 149.11,
+      "persist_vs_avx_speedup": 0.634,
+      "first_persist_win_L": null
+    },
+    {
+      "density": 0.1,
+      "L_auth": 2,
+      "rebuilt_ms": 166.06,
+      "persistent_lru_ms": 126.29,
+      "avx512_ms": 143.73,
+      "causal_router_ms": 102.54,
+      "oracle_ms": 91.23,
+      "persist_vs_avx_speedup": 1.138,
+      "first_persist_win_L": 2
+    },
+    {
+      "density": 0.1,
+      "L_auth": 3,
+      "rebuilt_ms": 157.01,
+      "persistent_lru_ms": 85.01,
+      "avx512_ms": 124.23,
+      "causal_router_ms": 72.08,
+      "oracle_ms": 71.84,
+      "persist_vs_avx_speedup": 1.461,
+      "first_persist_win_L": 2
+    },
+    {
+      "density": 0.1,
+      "L_auth": 4,
+      "rebuilt_ms": 151.6,
+      "persistent_lru_ms": 69.94,
+      "avx512_ms": 120.9,
+      "causal_router_ms": 60.79,
+      "oracle_ms": 60.47,
+      "persist_vs_avx_speedup": 1.728,
+      "first_persist_win_L": 2
+    },
+    {
+      "density": 0.1,
+      "L_auth": 5,
+      "rebuilt_ms": 157.63,
+      "persistent_lru_ms": 63.83,
+      "avx512_ms": 116.35,
+      "causal_router_ms": 55.55,
+      "oracle_ms": 55.47,
+      "persist_vs_avx_speedup": 1.823,
+      "first_persist_win_L": 2
+    },
+    {
+      "density": 0.1,
+      "L_auth": 8,
+      "rebuilt_ms": 170.16,
+      "persistent_lru_ms": 64.91,
+      "avx512_ms": 129.81,
+      "causal_router_ms": 57.96,
+      "oracle_ms": 57.05,
+      "persist_vs_avx_speedup": 2.0,
+      "first_persist_win_L": 2
+    },
+    {
+      "density": 0.1,
+      "L_auth": 12,
+      "rebuilt_ms": 170.54,
+      "persistent_lru_ms": 57.24,
+      "avx512_ms": 135.84,
+      "causal_router_ms": 51.6,
+      "oracle_ms": 51.6,
+      "persist_vs_avx_speedup": 2.373,
+      "first_persist_win_L": 2
+    },
+    {
+      "density": 0.1,
+      "L_auth": 20,
+      "rebuilt_ms": 162.27,
+      "persistent_lru_ms": 48.81,
+      "avx512_ms": 129.55,
+      "causal_router_ms": 45.12,
+      "oracle_ms": 45.12,
+      "persist_vs_avx_speedup": 2.654,
+      "first_persist_win_L": 2
+    },
+    {
+      "density": 0.25,
+      "L_auth": 1,
+      "rebuilt_ms": 483.88,
+      "persistent_lru_ms": 532.29,
+      "avx512_ms": 261.35,
+      "causal_router_ms": 261.35,
+      "oracle_ms": 259.58,
+      "persist_vs_avx_speedup": 0.491,
+      "first_persist_win_L": null
+    },
+    {
+      "density": 0.25,
+      "L_auth": 2,
+      "rebuilt_ms": 491.69,
+      "persistent_lru_ms": 383.04,
+      "avx512_ms": 346.08,
+      "causal_router_ms": 269.98,
+      "oracle_ms": 211.35,
+      "persist_vs_avx_speedup": 0.904,
+      "first_persist_win_L": null
+    },
+    {
+      "density": 0.25,
+      "L_auth": 3,
+      "rebuilt_ms": 436.85,
+      "persistent_lru_ms": 239.02,
+      "avx512_ms": 246.79,
+      "causal_router_ms": 176.92,
+      "oracle_ms": 176.75,
+      "persist_vs_avx_speedup": 1.033,
+      "first_persist_win_L": 3
+    },
+    {
+      "density": 0.25,
+      "L_auth": 4,
+      "rebuilt_ms": 483.19,
+      "persistent_lru_ms": 260.72,
+      "avx512_ms": 272.94,
+      "causal_router_ms": 180.9,
+      "oracle_ms": 180.47,
+      "persist_vs_avx_speedup": 1.047,
+      "first_persist_win_L": 3
+    },
+    {
+      "density": 0.25,
+      "L_auth": 5,
+      "rebuilt_ms": 480.79,
+      "persistent_lru_ms": 227.47,
+      "avx512_ms": 267.0,
+      "causal_router_ms": 179.97,
+      "oracle_ms": 175.13,
+      "persist_vs_avx_speedup": 1.174,
+      "first_persist_win_L": 3
+    },
+    {
+      "density": 0.25,
+      "L_auth": 8,
+      "rebuilt_ms": 448.41,
+      "persistent_lru_ms": 189.95,
+      "avx512_ms": 260.98,
+      "causal_router_ms": 163.17,
+      "oracle_ms": 162.73,
+      "persist_vs_avx_speedup": 1.374,
+      "first_persist_win_L": 3
+    },
+    {
+      "density": 0.25,
+      "L_auth": 12,
+      "rebuilt_ms": 479.97,
+      "persistent_lru_ms": 205.55,
+      "avx512_ms": 326.26,
+      "causal_router_ms": 188.19,
+      "oracle_ms": 160.26,
+      "persist_vs_avx_speedup": 1.587,
+      "first_persist_win_L": 3
+    },
+    {
+      "density": 0.25,
+      "L_auth": 20,
+      "rebuilt_ms": 480.44,
+      "persistent_lru_ms": 162.86,
+      "avx512_ms": 262.3,
+      "causal_router_ms": 153.04,
+      "oracle_ms": 153.04,
+      "persist_vs_avx_speedup": 1.611,
+      "first_persist_win_L": 3
+    }
+  ],
+  "all_ok": true
+}

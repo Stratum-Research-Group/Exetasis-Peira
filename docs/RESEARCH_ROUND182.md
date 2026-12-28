@@ -1,0 +1,52 @@
+# Research Round 182 — Hard Byte Ceilings, 64k Concurrent Oracle, Global Top-10 Baseline, Exact-Cosine Interference, and Causal Routing
+
+**Review baseline:** `7a106e74bdffd9eac2250e407bd59656cd0c5993`  
+**Parent repo commit:** `4b2290c68214b2e9f80036e11346537667e359c9`  
+**Worker:** `round182_worker.py` (`AuthBoundCompactCacheV182`, `evaluate_migration_metrics_v182`)
+
+## Phase 1 — Critical Integrity (`#1`–`#5`, `research_round182_phase1.py`)
+- **`#1` Hard cache memory admission (`max_bytes=1`):** `primary_bytes=0`, `slice_bytes=0`, `total_bytes=0` (previously retained `384 B` slice + `256 B` primary). `served_comb_size=10`, `ok=True`.
+- **`#2` Cross-store LRU isolation:** rejected read claiming `mv=1` with `wrong-store` did **not** promote `mv=1`; inserting `mv=3` evicted `mv=1` and retained **`[2, 3]`** on both secondary caches. `ok=True`.
+- **`#3`–`#4` Complete validator + independent store oracle:** rejected cross-store substitution (`store_errors=1`), missing fields (`missing_field_errors=1`), wrong refusal reason (`wrong_refusal_reason_errors=1`), non-empty refused output (`nonempty_refusal_errors=1`), and wrong combined order (`order_errors=1`). `ok=True`.
+- **`#5` Concurrent 64,000 scheduled reads:** `8` reader threads × `8,000` reads across two independent stores (`store-A`/`S-A`, `store-B`/`S-B`) with simultaneous revocation, membership migration (`mv=1->2`), and generation bump (`gen=1->2`): **`attempts=64000`, `n_ok=64000`, `n_refused=0`, `disclosures=0`, `oracle_errors=0`**, `elapsed_s=68.463s`, `ok=True`.
+
+## Phase 2 — Mathematical Retrieval Research (`#6`–`#10`, `research_round182_phase2.py`)
+- **`#6` Live score-merged retrieval:** `AuthBoundCompactCacheV182(..., score_merged=True)` served the identical authorized set with monotone non-increasing scores and matching `(gen, auth_rev, mv)`. `ok=True`.
+- **`#7` Unconstrained global top-10 vs reserved `7+3`:**
+  - **NFCorpus:** `global_top10 nDCG@10=0.3186`, `dor=0.5158`, `lost=128`, `ub95=0.0715`. Paired `7+3 - global_top10 = -0.002091` (95% CI **`[-0.003315, -0.000914]`** — global top-10 **significantly beats** fixed `7+3`).
+  - **SciFact:** `global_top10 nDCG@10=0.6561`, `dor=0.7856`, `lost=23`, `ub95=0.0556`. Paired `7+3 - global_top10 = -0.001239` (95% CI `[-0.003839, +0.001333]` — statistically tied).
+- **`#9`–`#10` Protected active-memory allocation `p=3` (active-first prefix):**
+  - NFCorpus: `active_hits=1936`, `lost=127`, `ub95=0.07098`, `dormant_hits=1502`, `nDCG@10=0.3072`.
+  - SciFact: `active_hits=558`, `lost=23`, `ub95=0.05562`, `dormant_hits=359`, `nDCG@10=0.5530`.
+
+## Phase 3 — Geometric Interference (`#11`–`#13`, `research_round182_phase3.py`)
+- **`#11`–`#12` Exact cosine-controlled distractors** (`y = rho*x + sqrt(1-rho^2)*u`, `x^T u = 0`): **`max_cos_err = 6.66e-16`** (`< 1e-5`). At `rho=0.50`, `N_critical=None` for all `k_D in {2..5}`; for `rho in {0.70, 0.85, 0.90, 0.95}`, `N_critical=100,000` under the calibrated `N(0.72, 0.14^2)` target score model.
+- **`#13` Semantic vs identity displacement (SciFact):**
+
+| `p_protected_active` | Identity Displacement | Mean Max Semantic Cosine |
+| ---: | ---: | ---: |
+| 0 | 0.3390 | 0.5853 |
+| 1 | 0.3390 | 0.5853 |
+| 2 | 0.3390 | 0.5853 |
+| 3 | 0.3390 | 0.5853 |
+| 5 | 0.3308 | 0.5850 |
+| 7 | 0.2646 | 0.5827 |
+| 10 | 0.0000 | 1.0000 |
+
+## Phase 4 — Computational Economics (`#14`–`#15`, `research_round182_phase4.py`)
+- `7,680/7,680` verified ordered method outputs (`0` mismatches), `32 MiB` bounded LRU cache, `oracle_total_ms=2061.21`:
+  - **`#14` Crossover:** `first_persist_win_L = 2` at `10%` eligibility (`1.138x` -> `2.654x` at `L=20`); `first_persist_win_L = 3` at `25%` eligibility (`1.033x` -> `1.611x` at `L=20`).
+  - **`#15` Cumulative Regret `R_T` (strictly causal router, zero future knowledge):**
+    - `always_rebuilt_fp32`: `3222.30 ms`
+    - `always_avx512`: `1254.74 ms`
+    - `always_persistent_fp32`: `926.86 ms`
+    - **`causal_router`**: **`129.81 ms`** (`89.7%` lower regret than `always_avx512`, `86.0%` lower than `always_persistent_fp32`)
+
+## Artifact Checksums
+- `runs_v3/research_round182_phase1/results.json`: `a42d955586ac87e84b673a779bbabf73d232a117aa592915bf19e946ba4e072c`
+- `runs_v3/research_round182_phase2/results.json`: `aa1ee45f6218e9781ed201e01f0759b23d1451f49e4279b106c088e43bed4237`
+- `runs_v3/research_round182_phase3/results.json`: `85800927c0411745f447bbb2719407e1bcd5141342e1f0851153b6acd530e06f`
+- `runs_v3/research_round182_phase4/results.json`: `ce0b11cf0c2d11140d984220779bedacbb38b1741991a5ddd1903ffddd31f457`
+
+## Status
+All 15 Round 182 investigations (`#1`–`#15`) executed and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 182.
