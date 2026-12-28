@@ -1,0 +1,25 @@
+{
+  "protocol": "research_round156_part1_review_10c511e",
+  "commit": "e158f64f01e9f9af4c15c8b72a792746cf7326ae",
+  "script_sha256": "ed889ed3578d1578c5f488d402e0d8209275dee66a7d3dcd0e7a5971c01871d6",
+  "worker_sha256": "439d9c58e7b77cc797b9cb928220699e1f3f0a6fc5f851f944cdd826396fe3fd",
+  "item_1_payload_binding": {
+    "checks": {
+      "tampered_origin_after_recon_mem": true,
+      "control_after_recon_mem": true,
+      "tampered_origin_after_recon_idx": true,
+      "control_after_recon_idx": true,
+      "tampered_proof_hash": true
+    },
+    "ok": true
+  },
+  "item_2_legacy_r154_recovery": {
+    "checks": {
+      "legacy_valid_recovered": true,
+      "legacy_mismatch_refused": true
+    },
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.2877536680025514
+}
