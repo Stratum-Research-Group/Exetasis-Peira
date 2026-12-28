@@ -1,0 +1,366 @@
+{
+  "round": 159,
+  "commit": "cd258f7ebd6ed25c13252871c30b06ae96de1aa4",
+  "review_commit": "de568c4",
+  "script_sha256": "704e757b85052d0bcb521dcb3f3ee38bf5674cde63852c174f93457871920adc",
+  "worker_sha256": "6eeb6e83d0b35bd9fffea31a4973c2921e5d11d9f7ee5ec5f5ce48f8b14f7168",
+  "elapsed_s": 25.858,
+  "all_ok": true,
+  "items_1_2_legacy_and_drift_matrix": {
+    "all_ok": true,
+    "cases": {
+      "before": {
+        "ok": true,
+        "blocked": false,
+        "intent_remaining": 0,
+        "versions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          4
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "False",
+          "True",
+          "accept"
+        ]
+      },
+      "after": {
+        "ok": true,
+        "blocked": false,
+        "intent_remaining": 0,
+        "versions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          4
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "True",
+          "True",
+          "accept"
+        ]
+      },
+      "legacy": {
+        "ok": true,
+        "blocked": false,
+        "intent_remaining": 0,
+        "versions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          4
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "True",
+          "True",
+          "accept"
+        ]
+      },
+      "drift": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 0,
+        "versions": [
+          1,
+          2
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          3
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Tampered pending reconstruction payload for '__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': got 2e2d0b2ad6fe != canonical 8e7de480b1ba"
+        ]
+      },
+      "drift_mem": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 0,
+        "versions": [
+          1,
+          2
+        ],
+        "final_state": [
+          0.125,
+          0.7250000238418579,
+          2
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Tampered pending reconstruction payload for '__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': got 2e2d0b2ad6fe != canonical 8e7de480b1ba"
+        ]
+      },
+      "legacy_gap": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 1,
+        "versions": [
+          1,
+          2
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          3
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation"
+        ]
+      },
+      "drift_missing": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 0,
+        "versions": [
+          1,
+          2
+        ],
+        "final_state": [
+          0.125,
+          0.7250000238418579,
+          2
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Missing canonical payload digest recon_rph:'__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d' for pending reconstruction"
+        ]
+      },
+      "legacy_middle": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 1,
+        "versions": [
+          1,
+          3
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          3
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation"
+        ]
+      },
+      "legacy_column": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 1,
+        "versions": [
+          1,
+          2,
+          3
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          3
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation"
+        ]
+      },
+      "legacy_origin": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 1,
+        "versions": [
+          1,
+          2,
+          3
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          3
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation"
+        ]
+      },
+      "legacy_fid": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 1,
+        "versions": [
+          1,
+          2,
+          3
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          3
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation"
+        ]
+      },
+      "legacy_session": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 1,
+        "versions": [
+          1,
+          2,
+          3
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          3
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation"
+        ]
+      },
+      "legacy_extra": {
+        "ok": true,
+        "blocked": true,
+        "intent_remaining": 1,
+        "versions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_state": [
+          0.125,
+          0.125,
+          3
+        ],
+        "budget_spent": [],
+        "outcomes": [
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation",
+          "blocked:Invalid pending_ckpt_intents op_id='__r149_internal__/recon/64ef7ec8f05b7f36c1956b1d': does not match any pending durable operation"
+        ]
+      }
+    }
+  },
+  "item_3_independent_replay_1000": {
+    "ok": true,
+    "n_ops": 1000,
+    "n_restarts": 10,
+    "counts": {
+      "accepted": 900,
+      "explicit_rejections": 100,
+      "deferrals": 0,
+      "unexpected_exceptions": 0
+    },
+    "final_publications": 900,
+    "checkpoints": [
+      {
+        "after_op": 100,
+        "n_publications": 90,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 1.341e-09
+      },
+      {
+        "after_op": 200,
+        "n_publications": 180,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 4.768e-09
+      },
+      {
+        "after_op": 300,
+        "n_publications": 270,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 7.153e-09
+      },
+      {
+        "after_op": 400,
+        "n_publications": 360,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 2.98e-09
+      },
+      {
+        "after_op": 500,
+        "n_publications": 450,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 9.537e-09
+      },
+      {
+        "after_op": 600,
+        "n_publications": 540,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 1.1921e-08
+      },
+      {
+        "after_op": 700,
+        "n_publications": 630,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 1.4305e-08
+      },
+      {
+        "after_op": 800,
+        "n_publications": 720,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 5.96e-09
+      },
+      {
+        "after_op": 900,
+        "n_publications": 810,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 1.1921e-08
+      },
+      {
+        "after_op": 1000,
+        "n_publications": 900,
+        "vers_contiguous": true,
+        "independent_replay_match": true,
+        "max_diff": 9.537e-09
+      }
+    ],
+    "matching_dual_damage_detected": true,
+    "matching_dual_damage_diff": 0.5
+  }
+}

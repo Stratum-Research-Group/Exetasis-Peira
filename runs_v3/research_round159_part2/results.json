@@ -1,0 +1,103 @@
+{
+  "round": "159_part2",
+  "commit": "cd258f7ebd6ed25c13252871c30b06ae96de1aa4",
+  "review_commit": "de568c4",
+  "script_sha256": "56465ce73270fae8d52eea0270edd7bbd8b8861c6fa871b8785a7dea551ee740",
+  "worker_sha256": "6eeb6e83d0b35bd9fffea31a4973c2921e5d11d9f7ee5ec5f5ce48f8b14f7168",
+  "elapsed_s": 15.311,
+  "all_ok": true,
+  "item_4_hard_exit_availability_150": {
+    "ok": true,
+    "total_schedules": 150,
+    "by_boundary": {
+      "before_ckpt_replace": {
+        "ok": 30,
+        "total": 30
+      },
+      "before_ckpt_meta": {
+        "ok": 30,
+        "total": 30
+      },
+      "after_stage_saved": {
+        "ok": 30,
+        "total": 30
+      },
+      "after_idx_save": {
+        "ok": 30,
+        "total": 30
+      },
+      "after_journal": {
+        "ok": 30,
+        "total": 30
+      }
+    },
+    "modes": {
+      "immediate_refusal": {
+        "verified": 120,
+        "refused": 30,
+        "unverified_reads": 0,
+        "p50_ms": 0.997,
+        "p95_ms": 1.253
+      },
+      "bounded_retry": {
+        "verified": 150,
+        "refused": 0,
+        "unverified_reads": 0,
+        "p50_ms": 6.38,
+        "p95_ms": 10.699
+      },
+      "pinned_snapshot": {
+        "verified": 0,
+        "refused": 150,
+        "unverified_reads": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      }
+    },
+    "failing_schedules": []
+  },
+  "item_8_norm_and_auth_audit": {
+    "ok": true,
+    "lambda_sweep": [
+      {
+        "lambda": 0.5,
+        "mean_norm_before": 1.0,
+        "mean_norm_after_scale": 0.5,
+        "mean_norm_after_renorm": 1.0,
+        "dot_changed_winners": 239,
+        "cos_changed_winners": 0
+      },
+      {
+        "lambda": 0.8,
+        "mean_norm_before": 1.0,
+        "mean_norm_after_scale": 0.8,
+        "mean_norm_after_renorm": 1.0,
+        "dot_changed_winners": 167,
+        "cos_changed_winners": 0
+      },
+      {
+        "lambda": 0.9,
+        "mean_norm_before": 1.0,
+        "mean_norm_after_scale": 0.9,
+        "mean_norm_after_renorm": 1.0,
+        "dot_changed_winners": 90,
+        "cos_changed_winners": 0
+      },
+      {
+        "lambda": 1.0,
+        "mean_norm_before": 1.0,
+        "mean_norm_after_scale": 1.0,
+        "mean_norm_after_renorm": 1.0,
+        "dot_changed_winners": 0,
+        "cos_changed_winners": 0
+      }
+    ],
+    "cosine_invariant_all_lambdas": true,
+    "dot_product_monotonic_control": true,
+    "auth_leakage_control": {
+      "unmasked_winner_is_unauthorized_zero": true,
+      "masked_winner_is_authorized_negative": true,
+      "ok": true
+    }
+  }
+}
