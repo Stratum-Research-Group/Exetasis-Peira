@@ -1,0 +1,63 @@
+{
+  "round": "172_part4",
+  "commit": "10f58463249d2f5709a37e4a4a1b7f65ac699147",
+  "review_commit": "8a2a066",
+  "script_sha256": "276f061ebc05ef0c11cccff864edd69cfd638166e6c2d10173515ff0c14fd31f",
+  "worker_sha256": "d9f5ceccc02876ccbeb665135f97eb9bca5c8259d99ef05d284cd2b3aaf369b9",
+  "elapsed_s": 3.458,
+  "all_ok": true,
+  "item_5_parent_observed_failures": {
+    "ok": true,
+    "exception_rc": 42,
+    "exception_attr": [
+      {
+        "batch_id": 1,
+        "worker_id": 2,
+        "exc": "RuntimeError",
+        "msg": "injected_real_drainer_exception"
+      }
+    ],
+    "restart_drained": 0,
+    "timeout_rc": 43,
+    "timeout_attr": {
+      "batch_id": 2,
+      "worker_id": 0,
+      "reason": "join_timeout"
+    }
+  },
+  "item_6_indexed_10k_deciles": {
+    "ok": true,
+    "n_ops": 10000,
+    "journal_mode": "wal",
+    "synchronous": 2,
+    "db_mb": 5.08,
+    "enqueue_total_ms": 2769.11,
+    "drain_total_ms": 373.67,
+    "enqueue_deciles_ms": [
+      273.25,
+      270.96,
+      272.05,
+      276.11,
+      280.97,
+      272.26,
+      273.06,
+      309.34,
+      273.02,
+      268.09
+    ],
+    "drain_deciles_ms": [
+      34.66,
+      35.64,
+      36.78,
+      36.82,
+      37.04,
+      36.93,
+      44.73,
+      37.72,
+      37.01,
+      36.34
+    ],
+    "max_val_diff": 0.0,
+    "terminal_hash": "f80f937ac3992e85"
+  }
+}
