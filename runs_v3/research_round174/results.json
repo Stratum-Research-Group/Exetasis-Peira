@@ -1,0 +1,64 @@
+{
+  "round": "174",
+  "commit": "5c1920bdaa7ed72e961d25c370ec9fe00f9f37ff",
+  "review_commit": "74c6170",
+  "script_sha256": "c0f438738477304763a7bc2b6b9cb66f18cd56223ef708d1e70fe63f494567de",
+  "worker_sha256": "4265a1c1a79b01d27ce51870a04c169ed602dadcc2fde82d4ea642444e141dd6",
+  "elapsed_s": 0.455,
+  "item1_pair_verification": {
+    "eq_auth_rev": [
+      3,
+      3
+    ],
+    "valid_A_top1": [
+      1
+    ],
+    "valid_B_top1": [
+      0
+    ],
+    "swap_AB_refusal": "ckpt_authority_store_id_mismatch",
+    "swap_BA_refusal": "ckpt_authority_store_id_mismatch",
+    "wrong_expected_store_refusal": "store_id_mismatch",
+    "ok": true
+  },
+  "item2_actual_fact_revisions": {
+    "fact0_ids": [
+      0
+    ],
+    "fact0_revs_expected_2": [
+      2
+    ],
+    "fact1_ids": [
+      1
+    ],
+    "fact1_revs_expected_1": [
+      1
+    ],
+    "missing_metadata_refusal": "missing_revision_metadata",
+    "ok": true
+  },
+  "item3_kv_state_reconciliation": {
+    "cases": {
+      "missing_refused_unchanged": true,
+      "extra_refused_unchanged": true,
+      "stale_refused_unchanged": true,
+      "changed_refused_unchanged": true,
+      "clean_retry_ok": true
+    },
+    "ok": true
+  },
+  "item4_warm_cache_handoffs": {
+    "ops": 1000,
+    "hits": 850,
+    "rebuilds": 151,
+    "evictions": 135,
+    "entries_retained": 16,
+    "max_entries": 16,
+    "bytes_retained": 2952,
+    "post_revoke_disclosures": 0,
+    "bad_fact_revisions": 0,
+    "refusals": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

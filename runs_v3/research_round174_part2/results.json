@@ -1,0 +1,81 @@
+{
+  "round": "174_part2",
+  "commit": "5c1920bdaa7ed72e961d25c370ec9fe00f9f37ff",
+  "review_commit": "74c6170",
+  "script_sha256": "f5dcffe7196692cb740393d29239b51518cc307f1bfdcedced20cf570c8ae319",
+  "worker_sha256": "4265a1c1a79b01d27ce51870a04c169ed602dadcc2fde82d4ea642444e141dd6",
+  "elapsed_s": 3.442,
+  "n_act_eval": 137,
+  "n_dor_eval": 266,
+  "n_any_eval": 500,
+  "forced_first_position_swap_detected": true,
+  "policies": [
+    {
+      "policy": "active_only_10_0",
+      "total_displayed_k": 10,
+      "active_id_losses": 0,
+      "active_id_ub95": 0.0216,
+      "active_rel_losses": 0,
+      "global_dormant_hit_at_1": 0,
+      "first_dormant_slot_hit": 0,
+      "dormant_hit_at_10": 0,
+      "overall_ndcg_at_10": 0.2856
+    },
+    {
+      "policy": "zero_penalty_c_0",
+      "total_displayed_k": 10,
+      "active_id_losses": 26,
+      "active_id_ub95": 0.2534,
+      "active_rel_losses": 16,
+      "global_dormant_hit_at_1": 61,
+      "first_dormant_slot_hit": 102,
+      "dormant_hit_at_10": 134,
+      "overall_ndcg_at_10": 0.375
+    },
+    {
+      "policy": "calibrated_min_feasible",
+      "total_displayed_k": 10,
+      "active_id_losses": 0,
+      "active_id_ub95": 0.0216,
+      "active_rel_losses": 0,
+      "global_dormant_hit_at_1": 4,
+      "first_dormant_slot_hit": 25,
+      "dormant_hit_at_10": 25,
+      "overall_ndcg_at_10": 0.3026
+    },
+    {
+      "policy": "dual_channel_9_1",
+      "total_displayed_k": 10,
+      "active_id_losses": 0,
+      "active_id_ub95": 0.0216,
+      "active_rel_losses": 0,
+      "global_dormant_hit_at_1": 0,
+      "first_dormant_slot_hit": 102,
+      "dormant_hit_at_10": 102,
+      "overall_ndcg_at_10": 0.3198
+    },
+    {
+      "policy": "dual_channel_8_2",
+      "total_displayed_k": 10,
+      "active_id_losses": 0,
+      "active_id_ub95": 0.0216,
+      "active_rel_losses": 0,
+      "global_dormant_hit_at_1": 0,
+      "first_dormant_slot_hit": 102,
+      "dormant_hit_at_10": 125,
+      "overall_ndcg_at_10": 0.3262
+    },
+    {
+      "policy": "dual_channel_7_3",
+      "total_displayed_k": 10,
+      "active_id_losses": 0,
+      "active_id_ub95": 0.0216,
+      "active_rel_losses": 0,
+      "global_dormant_hit_at_1": 0,
+      "first_dormant_slot_hit": 102,
+      "dormant_hit_at_10": 137,
+      "overall_ndcg_at_10": 0.3271
+    }
+  ],
+  "all_ok": true
+}

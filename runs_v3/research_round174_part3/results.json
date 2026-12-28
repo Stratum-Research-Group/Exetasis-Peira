@@ -1,0 +1,46 @@
+{
+  "round": "174_part3",
+  "cap_mode": "128m_mmap",
+  "commit": "5c1920bdaa7ed72e961d25c370ec9fe00f9f37ff",
+  "review_commit": "74c6170",
+  "script_sha256": "b4eb7b58941cb52bf7392b9531fd11190e5a3e1e2a2342877663b4609a1e1b90",
+  "worker_sha256": "4265a1c1a79b01d27ce51870a04c169ed602dadcc2fde82d4ea642444e141dd6",
+  "elapsed_s": 0.387,
+  "peak_rss_mb": 1078.97,
+  "majflt_delta": 0,
+  "queries_executed": 150,
+  "eligibility_rate": 0.1,
+  "lifetimes_3_to_7": [
+    {
+      "lifetime_q": 3,
+      "fp32_med_ms": 2.513,
+      "avx512_med_ms": 1.515,
+      "winner": "avx512"
+    },
+    {
+      "lifetime_q": 4,
+      "fp32_med_ms": 2.911,
+      "avx512_med_ms": 1.905,
+      "winner": "avx512"
+    },
+    {
+      "lifetime_q": 5,
+      "fp32_med_ms": 2.322,
+      "avx512_med_ms": 1.628,
+      "winner": "avx512"
+    },
+    {
+      "lifetime_q": 6,
+      "fp32_med_ms": 1.785,
+      "avx512_med_ms": 1.973,
+      "winner": "compact_fp32"
+    },
+    {
+      "lifetime_q": 7,
+      "fp32_med_ms": 2.05,
+      "avx512_med_ms": 2.133,
+      "winner": "compact_fp32"
+    }
+  ],
+  "all_ok": true
+}
