@@ -1,0 +1,37 @@
+{
+  "round": "168_part3",
+  "commit": "9f831fc75e2c2f392b4d98513c390a53cd6c2232",
+  "review_commit": "69f574c",
+  "script_sha256": "1832469294e19cc1c430d258495acdf97015f8da361a07803b80105714f4cfe9",
+  "elapsed_s": 27.361,
+  "n_docs": 50000,
+  "n_queries": 1000,
+  "fp32_first_count": 488,
+  "exact_ordered_top10_matches": 1000,
+  "mean_rerank_candidates": 16.04,
+  "fp32_payload_mb": 73.24,
+  "int8_compressed_mb": 18.69,
+  "fp32_p50_p95_p99_ms": [
+    3.683,
+    4.239,
+    4.592
+  ],
+  "int8_tiled_p50_p95_p99_ms": [
+    22.907,
+    29.89,
+    32.151
+  ],
+  "paired_diff_ci95_p50_ms": [
+    19.053,
+    19.428
+  ],
+  "paired_diff_ci95_p95_ms": [
+    24.85,
+    26.168
+  ],
+  "paired_diff_ci95_p99_ms": [
+    26.778,
+    28.275
+  ],
+  "all_ok": true
+}
