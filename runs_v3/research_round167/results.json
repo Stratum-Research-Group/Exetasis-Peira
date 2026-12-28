@@ -1,0 +1,98 @@
+{
+  "round": 167,
+  "commit": "83f5eb5b713e45c0d9af21d30363f3e2e1235991",
+  "review_commit": "adec0fc",
+  "script_sha256": "5d83404c3b17fdefc349ec10d9ed8738be865b00d2ca8ac9cb03493a93783c7c",
+  "worker_sha256": "6306cfcc9ecf339594c44f3a64e0b5c930801dd4b43ca512f66cec447b06d5e6",
+  "elapsed_s": 2.988,
+  "all_ok": true,
+  "item_1_concurrent_drainers": {
+    "all_ok": true,
+    "races": {
+      "2d_1p": {
+        "ok": true,
+        "total_drained": 1,
+        "events": 1,
+        "unique_sources": 1,
+        "pending_left": 0,
+        "errors": []
+      },
+      "8d_8p": {
+        "ok": true,
+        "total_drained": 8,
+        "events": 8,
+        "unique_sources": 8,
+        "pending_left": 0,
+        "errors": []
+      },
+      "32d_16p": {
+        "ok": true,
+        "total_drained": 16,
+        "events": 16,
+        "unique_sources": 16,
+        "pending_left": 0,
+        "errors": []
+      }
+    }
+  },
+  "item_2_validate_before_mutation": {
+    "all_ok": true,
+    "cases": {
+      "duplicate_revision": {
+        "ok": true,
+        "unchanged": true,
+        "reason": "Illegal revision transition for fid=0: cur=1 -> new=1 (expected 2)"
+      },
+      "jump_17": {
+        "ok": true,
+        "unchanged": true,
+        "reason": "Illegal revision transition for fid=0: cur=1 -> new=17 (expected 2)"
+      },
+      "short_vector": {
+        "ok": true,
+        "unchanged": true,
+        "reason": "Vector length 1 != store dim 4 for op_id='D'"
+      },
+      "negative_fid": {
+        "ok": true,
+        "unchanged": true,
+        "reason": "Out-of-range fid=-1 (valid 0..1)"
+      },
+      "bool_fid": {
+        "ok": true,
+        "unchanged": true,
+        "reason": "fid must be a strict int, got bool"
+      },
+      "nan_vector": {
+        "ok": true,
+        "unchanged": true,
+        "reason": "Invalid mutation vector shape=(4,) or nonfinite for op_id='G'"
+      },
+      "same_rev_race_one_winner": {
+        "ok": true,
+        "wins": [
+          0,
+          1
+        ],
+        "rejects": [
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "item_4_atomic_read_consistency": {
+    "ok": true,
+    "gen1": 53,
+    "gen2": 47,
+    "refused": 0,
+    "mixed": 0,
+    "writer_errors": 0
+  },
+  "item_8_auth_failover": {
+    "ok": true,
+    "stale_refused": true,
+    "missing_floor_refused": true,
+    "current_blocks_revoked": true
+  }
+}
