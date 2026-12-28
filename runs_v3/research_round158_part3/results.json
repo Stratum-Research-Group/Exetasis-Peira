@@ -1,0 +1,73 @@
+{
+  "protocol": "research_round158_part3_review_93605ea",
+  "commit": "09eae44642362d98f3908459aa86df16004f800a",
+  "script_sha256": "b79228945766fe7fe7ab5dc89363112bb9196e2c9794311de0684b90091d818a",
+  "worker_sha256": "ebdbb6d26bb91ac181ddb4762650b92f66538ef9ba9f3e1ea084e3af37181431",
+  "item_4_reader_availability": {
+    "delays": [
+      {
+        "delay_ms": 0,
+        "immediate_refused": true,
+        "recovered_ms": 2.9065530106890947,
+        "fact_id": 0,
+        "score": 0.125,
+        "ok": true
+      },
+      {
+        "delay_ms": 5,
+        "immediate_refused": true,
+        "recovered_ms": 8.042089000809938,
+        "fact_id": 0,
+        "score": 0.125,
+        "ok": true
+      },
+      {
+        "delay_ms": 25,
+        "immediate_refused": true,
+        "recovered_ms": 28.27194400015287,
+        "fact_id": 0,
+        "score": 0.125,
+        "ok": true
+      },
+      {
+        "delay_ms": 100,
+        "immediate_refused": true,
+        "recovered_ms": 104.60526999668218,
+        "fact_id": 0,
+        "score": 0.125,
+        "ok": true
+      }
+    ],
+    "unverified_reads": 0,
+    "ok": true
+  },
+  "item_7_cross_domain_selector": {
+    "domains": {
+      "scifact": {
+        "docs": 5183,
+        "probe_queries": 50,
+        "test_queries": 300,
+        "probe_int8_ms": 7.68890799372457,
+        "probe_int4_ms": 13.359377975575626,
+        "chosen": "int8",
+        "eval_int8_ms": 45.69435998564586,
+        "eval_int4_ms": 79.0334339835681,
+        "correct_choice": true
+      },
+      "nfcorpus": {
+        "docs": 3633,
+        "probe_queries": 50,
+        "test_queries": 323,
+        "probe_int8_ms": 6.004474009387195,
+        "probe_int4_ms": 10.8749560022261,
+        "chosen": "int8",
+        "eval_int8_ms": 34.06616501160897,
+        "eval_int4_ms": 62.49936099629849,
+        "correct_choice": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 32.679752238997025
+}
