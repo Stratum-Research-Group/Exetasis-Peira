@@ -92,6 +92,14 @@
   - Score-merged **`p=7`** drops to `0/5` (NFCorpus) and `1/5` (SciFact) at `frac_active=0.50`.
   - Score-merged **`p=9`** passes the tighter `< 3%` bound on `20/20` (NFCorpus) and `18/20` (SciFact) seeds.
 
+## Extended Offline Research Part 4 (`research_round182_offline_part4.py`)
+- **Full real BEIR FiQA (`57,638` docs, `1,000` queries) archiving-ratio sweep (`5` seeds each):**
+  - `frac=0.50`: `p=8` `ub95=0.0625` (`<5%: 0/5`), `dor=0.428`, `MRR=0.422` | `p=9` `ub95=0.0346` (`<3%: 1/5`), `dor=0.337`, `MRR=0.412`
+  - `frac=0.65`: `p=8` `ub95=0.0531` (`<5%: 1/5`), `dor=0.416`, `MRR=0.425` | `p=9` `ub95=0.0320` (`<3%: 2/5`), `dor=0.334`, `MRR=0.421`
+  - `frac=0.80`: `p=8` `ub95=0.0462` (`<5%: 4/5`), `dor=0.442`, `MRR=0.427` | `p=9` `ub95=0.0282` (`<3%: 3/5`), `dor=0.354`, `MRR=0.424`
+  - `frac=0.90`: `p=8` `ub95=0.0302` (`<5%: 5/5`), `dor=0.432`, `MRR=0.427` | `p=9` `ub95=0.0218` (`<3%: 5/5`), `dor=0.385`, `MRR=0.427`
+- **Important correction to Part 3:** While `p=8` passed `<5%` on `40/40` seeds on small corpora (`NFCorpus` 3.6k, `SciFact` 5.1k), on `FiQA-57k` heavier archiving pushes `p=8` above `5%` (`0/5` at `frac=0.50`, `1/5` at `frac=0.65`). Large-corpus deployments need `p=9` (or `frac_active >= 0.80`) to hold the `<5%` bound reliably.
+
 ## Artifact Checksums
 - `runs_v3/research_round182_phase1/results.json`: `a42d955586ac87e84b673a779bbabf73d232a117aa592915bf19e946ba4e072c`
 - `runs_v3/research_round182_phase2/results.json`: `aa1ee45f6218e9781ed201e01f0759b23d1451f49e4279b106c088e43bed4237`
@@ -102,6 +110,7 @@
 - `runs_v3/research_round182_offline/results.json`: `ce7b0cd01dc1357b79f0c210704e4edf1ebc733967bd3355412f8ad993c7b774`
 - `runs_v3/research_round182_offline_part2/results.json`: `3f54d7947f0bcb416fbc35b70c807118c2406da702406fb037a9731515703548`
 - `runs_v3/research_round182_offline_part3/results.json`: `d86f2fd5f6be7bbbc0c6609d8bf2c3c297cdf7a0b5708c671f8c9cf642b47b8e`
+- `runs_v3/research_round182_offline_part4/results.json`: `f44109ed1f2f97788e9feb43d8cd92cb12f84ab34a0c9a4961de1d29eeb0e54a`
 
 ## Status
 All 15 Round 182 investigations (`#1`–`#15`) executed and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 182.
