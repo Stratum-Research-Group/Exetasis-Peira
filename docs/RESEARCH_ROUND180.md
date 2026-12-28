@@ -37,6 +37,7 @@ Randomized 3-arm benchmark across `1,000` sessions × `2` densities (`10` shared
 - `runs_v3/research_round180_part4/results.json`: `1e5d9e193c17ac1f0ed8a13638574125869a14941c272556a9df4b010c71e443`
 - `runs_v3/research_round180_part5/results.json`: `28ba5e863943405c90c12077c12454b6edc4ad7afd5974d8af6e3e11c5fd17fb`
 - `runs_v3/research_round180_part6/results.json`: `d0a36584177740ccf6c32ec00811a72922ca134326ab43ce6755b2d4287c4ecf`
+- `runs_v3/research_round180_part7/results.json`: `8d6f685a9a89174e66ac826df008cbffcafbdcda20d51fc4abee2651399879d4`
 
 ### 4. Live Dynamic Authorization & Migration (`#3`, `research_round180_part3.py`)
 `6` scenarios through `AuthBoundCompactCacheV180.query_dual_channel_authoritative` (clean read, revoked active/dormant winners, short dormant list, all-blocked dormant channel, stale `mv=1` refusal, live migration to `mv=2`):
@@ -79,6 +80,23 @@ Uses only observable margin `m = best_dor - best_act` (`m < -0.05 -> k_D=1`, `m 
 | `fixed_6_4` | 4.00 | 807 (0.6400) | 588 (0.5158) | 0.3056 |
 | **`calibrated_margin`** | **3.01** | **824 (0.6534)** | 517 (0.4535) | **`0.3068`** |
 
+### 8. `1,000,000`-Vector Scaling & Zero-Shot SciFact Transfer (`#5` & `#6`, `research_round180_part7.py`)
+- **`1,000,000`-vector semantic interference (`100k` real + `900k` `cos=0.90` perturbed FiQA competitors):**
+| Policy | `H_A` (`n=430`) | `H_D` (`n=271`) | `nDCG@10` |
+| --- | ---: | ---: | ---: |
+| `dual_8_2` | 201 (0.4674) | 85 (0.3137) | 0.2458 |
+| `dual_7_3` | 196 (0.4558) | 93 (0.3432) | 0.2481 |
+| **`dual_6_4`** | 194 (0.4512) | **100 (0.3690)** | **`0.2511`** |
+
+- **Zero-shot transfer of NFCorpus-calibrated margin controller (`t_lo=-0.10, t_hi=+0.02`) to BEIR SciFact (`5,183` docs, `1,109` queries):**
+| Policy | Mean `k_D` | `H_A` | `H_D` | `nDCG@10` |
+| --- | ---: | ---: | ---: | ---: |
+| `fixed_10_0` | 0.00 | 625 (0.8389) | 0 (0.0000) | 0.4536 |
+| `fixed_8_2` | 2.00 | 609 (0.8174) | 317 (0.7355) | 0.5283 |
+| `fixed_7_3` | 3.00 | 606 (0.8134) | 335 (0.7773) | 0.5355 |
+| `fixed_6_4` | 4.00 | 598 (0.8027) | 341 (0.7912) | 0.5392 |
+| **`nfcorpus_transfer_margin`** | **2.95** | **604 (0.8107)** | 326 (0.7564) | **`0.5406`** |
+
 ## Open Items
-- All Round 180 investigations and extensions (`#1`–`#8`, including `500k` interference and calibrated cross-domain NFCorpus controller) have committed results and verified manifests.
+- All Round 180 investigations and extensions (`#1`–`#8`, up to `1,000,000` vectors and zero-shot NFCorpus → SciFact transfer) have committed results and verified manifests.
 - Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 180.

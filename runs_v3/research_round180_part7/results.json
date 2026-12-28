@@ -1,0 +1,98 @@
+{
+  "round": "180_part7",
+  "commit": "63dc053d13c96dac32926b60791046af3b1a2971",
+  "script_sha256": "3ab8d2f0912eb43e87772d6d22b457abad22b6537526ecf070e92ebd69e42553",
+  "elapsed_s": 30.894,
+  "item5_1m_interference": {
+    "n_docs": 1000000,
+    "n_semantic_distractors": 900000,
+    "distractor_target_cosine": 0.9,
+    "n_with_act_rel": 430,
+    "n_with_dor_rel": 271,
+    "policies": [
+      {
+        "policy": "dual_8_2",
+        "H_A": 201,
+        "H_A_rate": 0.4674,
+        "H_D": 85,
+        "H_D_rate": 0.3137,
+        "ndcg10": 0.2458
+      },
+      {
+        "policy": "dual_7_3",
+        "H_A": 196,
+        "H_A_rate": 0.4558,
+        "H_D": 93,
+        "H_D_rate": 0.3432,
+        "ndcg10": 0.2481
+      },
+      {
+        "policy": "dual_6_4",
+        "H_A": 194,
+        "H_A_rate": 0.4512,
+        "H_D": 100,
+        "H_D_rate": 0.369,
+        "ndcg10": 0.2511
+      }
+    ]
+  },
+  "item6_scifact_transfer": {
+    "dataset": "BEIR_SciFact_train_plus_test",
+    "n_docs": 5183,
+    "n_queries": 1109,
+    "n_with_act_rel": 745,
+    "n_with_dor_rel": 431,
+    "transferred_thresholds": {
+      "t_lo": -0.1,
+      "t_hi": 0.02
+    },
+    "policies": [
+      {
+        "policy": "fixed_10_0",
+        "mean_k_D": 0.0,
+        "H_A": 625,
+        "H_A_rate": 0.8389,
+        "H_D": 0,
+        "H_D_rate": 0.0,
+        "ndcg10": 0.4536
+      },
+      {
+        "policy": "fixed_8_2",
+        "mean_k_D": 2.0,
+        "H_A": 609,
+        "H_A_rate": 0.8174,
+        "H_D": 317,
+        "H_D_rate": 0.7355,
+        "ndcg10": 0.5283
+      },
+      {
+        "policy": "fixed_7_3",
+        "mean_k_D": 3.0,
+        "H_A": 606,
+        "H_A_rate": 0.8134,
+        "H_D": 335,
+        "H_D_rate": 0.7773,
+        "ndcg10": 0.5355
+      },
+      {
+        "policy": "fixed_6_4",
+        "mean_k_D": 4.0,
+        "H_A": 598,
+        "H_A_rate": 0.8027,
+        "H_D": 341,
+        "H_D_rate": 0.7912,
+        "ndcg10": 0.5392
+      },
+      {
+        "policy": "nfcorpus_transfer_margin",
+        "mean_k_D": 2.95,
+        "H_A": 604,
+        "H_A_rate": 0.8107,
+        "H_D": 326,
+        "H_D_rate": 0.7564,
+        "ndcg10": 0.5406
+      }
+    ]
+  },
+  "all_ok": true
+}
