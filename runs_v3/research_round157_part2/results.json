@@ -1,0 +1,83 @@
+{
+  "protocol": "research_round157_part2_review_1324d5b",
+  "commit": "407d92671288426ce8bd36e2dcc6b7e4949bcd28",
+  "script_sha256": "35be2332808d73d0d998f068554649957140c201298fa574582f007a236e5b9f",
+  "item_5_executed_selector": {
+    "probe_queries": 50,
+    "eval_queries": 950,
+    "probe_int8_ms": 150.80437599681318,
+    "probe_int4_ms": 193.83801199728623,
+    "probe_total_ms": 344.6441410051193,
+    "chosen_precision": "int8",
+    "fixed_int8_total_ms": 2870.311017992208,
+    "fixed_int4_total_ms": 3606.858844985254,
+    "adaptive_total_ms": 3064.150783000514,
+    "break_even": "no_break_even_int8_faster"
+  },
+  "item_6_fine_batch_crossover": {
+    "B4": {
+      "fp32_ms": 13.176818494684994,
+      "avx512_int8_ms": 7.432688507833518,
+      "winner": "avx512_int8"
+    },
+    "B6": {
+      "fp32_ms": 14.456195989623666,
+      "avx512_int8_ms": 10.78341799438931,
+      "winner": "avx512_int8"
+    },
+    "B8": {
+      "fp32_ms": 14.302488503744826,
+      "avx512_int8_ms": 14.375494996784255,
+      "winner": "fp32_gemm"
+    },
+    "B10": {
+      "fp32_ms": 15.682709999964572,
+      "avx512_int8_ms": 18.03921049577184,
+      "winner": "fp32_gemm"
+    },
+    "B12": {
+      "fp32_ms": 15.73639499838464,
+      "avx512_int8_ms": 21.329839000827633,
+      "winner": "fp32_gemm"
+    },
+    "B14": {
+      "fp32_ms": 17.246979507035576,
+      "avx512_int8_ms": 25.420888501685113,
+      "winner": "fp32_gemm"
+    },
+    "B16": {
+      "fp32_ms": 15.39602350385394,
+      "avx512_int8_ms": 29.44485300395172,
+      "winner": "fp32_gemm"
+    }
+  },
+  "item_7_local_density_predictor": {
+    "k1": {
+      "spearman_rho": 0.9896766835813496,
+      "slowest_decile_fnr": 0.1
+    },
+    "k5": {
+      "spearman_rho": 0.9826728594437506,
+      "slowest_decile_fnr": 0.1
+    },
+    "k10": {
+      "spearman_rho": 0.9847476951754679,
+      "slowest_decile_fnr": 0.2
+    },
+    "k50": {
+      "spearman_rho": 0.9888901580448135,
+      "slowest_decile_fnr": 0.13333333333333333
+    }
+  },
+  "item_8_paraphrased_selective_recall": {
+    "unauthorized_pre_auth": 0,
+    "best": {
+      "reactivation": 0.9,
+      "retain_recall": 0.99,
+      "restore_recall": 0.95
+    },
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 14.6783340999973
+}
