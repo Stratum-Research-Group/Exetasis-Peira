@@ -1,0 +1,270 @@
+{
+  "round": "183_ext_cross_corpus_beta",
+  "commit": "111ff0bae0720b3e349a1fc67b35d7ae589d5c69",
+  "review_commit": "1edf75e",
+  "script_sha256": "9be74a116bb47a5a6b8df6864dc70c4c2ab6f0ae31a7497609b757245ddacfc2",
+  "elapsed_s": 31.681,
+  "datasets": {
+    "nfcorpus": {
+      "dataset": "nfcorpus",
+      "n_queries": 100,
+      "mean_target_cosine": 0.4069,
+      "std_target_cosine": 0.1993,
+      "mae": 0.00938,
+      "max_abs_error": 0.02285,
+      "comparisons": [
+        {
+          "rho": 0.5,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.7275,
+          "empirical_gpu": 0.73,
+          "abs_error": 0.0025
+        },
+        {
+          "rho": 0.5,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.6936,
+          "empirical_gpu": 0.7,
+          "abs_error": 0.0064
+        },
+        {
+          "rho": 0.5,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.6739,
+          "empirical_gpu": 0.67,
+          "abs_error": 0.0039
+        },
+        {
+          "rho": 0.7,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.5806,
+          "empirical_gpu": 0.57,
+          "abs_error": 0.0106
+        },
+        {
+          "rho": 0.7,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.5187,
+          "empirical_gpu": 0.51,
+          "abs_error": 0.0087
+        },
+        {
+          "rho": 0.7,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.4811,
+          "empirical_gpu": 0.5,
+          "abs_error": 0.0189
+        },
+        {
+          "rho": 0.85,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.2793,
+          "empirical_gpu": 0.29,
+          "abs_error": 0.0107
+        },
+        {
+          "rho": 0.85,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.209,
+          "empirical_gpu": 0.2,
+          "abs_error": 0.009
+        },
+        {
+          "rho": 0.85,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.1879,
+          "empirical_gpu": 0.2,
+          "abs_error": 0.0121
+        },
+        {
+          "rho": 0.9,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.1677,
+          "empirical_gpu": 0.16,
+          "abs_error": 0.0077
+        },
+        {
+          "rho": 0.9,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.1272,
+          "empirical_gpu": 0.15,
+          "abs_error": 0.0228
+        },
+        {
+          "rho": 0.9,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.0999,
+          "empirical_gpu": 0.09,
+          "abs_error": 0.0099
+        },
+        {
+          "rho": 0.95,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.0273,
+          "empirical_gpu": 0.01,
+          "abs_error": 0.0173
+        },
+        {
+          "rho": 0.95,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.0102,
+          "empirical_gpu": 0.01,
+          "abs_error": 0.0002
+        },
+        {
+          "rho": 0.95,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.01,
+          "empirical_gpu": 0.01,
+          "abs_error": 0.0
+        }
+      ]
+    },
+    "fiqa": {
+      "dataset": "fiqa",
+      "n_queries": 100,
+      "mean_target_cosine": 0.5792,
+      "std_target_cosine": 0.1208,
+      "mae": 0.00778,
+      "max_abs_error": 0.0224,
+      "comparisons": [
+        {
+          "rho": 0.5,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.9784,
+          "empirical_gpu": 0.98,
+          "abs_error": 0.0016
+        },
+        {
+          "rho": 0.5,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.9635,
+          "empirical_gpu": 0.97,
+          "abs_error": 0.0065
+        },
+        {
+          "rho": 0.5,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.9603,
+          "empirical_gpu": 0.96,
+          "abs_error": 0.0003
+        },
+        {
+          "rho": 0.7,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.9384,
+          "empirical_gpu": 0.94,
+          "abs_error": 0.0016
+        },
+        {
+          "rho": 0.7,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.8967,
+          "empirical_gpu": 0.89,
+          "abs_error": 0.0067
+        },
+        {
+          "rho": 0.7,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.8657,
+          "empirical_gpu": 0.87,
+          "abs_error": 0.0043
+        },
+        {
+          "rho": 0.85,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.7043,
+          "empirical_gpu": 0.72,
+          "abs_error": 0.0157
+        },
+        {
+          "rho": 0.85,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.5976,
+          "empirical_gpu": 0.62,
+          "abs_error": 0.0224
+        },
+        {
+          "rho": 0.85,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.5154,
+          "empirical_gpu": 0.5,
+          "abs_error": 0.0154
+        },
+        {
+          "rho": 0.9,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.3946,
+          "empirical_gpu": 0.4,
+          "abs_error": 0.0054
+        },
+        {
+          "rho": 0.9,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.257,
+          "empirical_gpu": 0.26,
+          "abs_error": 0.003
+        },
+        {
+          "rho": 0.9,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.2194,
+          "empirical_gpu": 0.24,
+          "abs_error": 0.0206
+        },
+        {
+          "rho": 0.95,
+          "N": 10000,
+          "k": 3,
+          "analytical_pred": 0.1043,
+          "empirical_gpu": 0.1,
+          "abs_error": 0.0043
+        },
+        {
+          "rho": 0.95,
+          "N": 50000,
+          "k": 3,
+          "analytical_pred": 0.0541,
+          "empirical_gpu": 0.05,
+          "abs_error": 0.0041
+        },
+        {
+          "rho": 0.95,
+          "N": 100000,
+          "k": 3,
+          "analytical_pred": 0.035,
+          "empirical_gpu": 0.03,
+          "abs_error": 0.005
+        }
+      ]
+    }
+  },
+  "all_ok": true
+}

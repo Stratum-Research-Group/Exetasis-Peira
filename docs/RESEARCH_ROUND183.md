@@ -59,11 +59,25 @@
 
 Across all 12 `(rho, N)` cells, shared-corpus survival exceeds local survival by **`+9.2 pp` to `+41.7 pp`**, establishing the analytical `#9` formula as a conservative worst-case safety floor for multi-topic memory capacity.
 
+## Extensions (`research_round183_ext.py`, `research_round183_ext2.py`)
+- **Cross-corpus validation of `#9` Beta spherical interference law (`n_q=100` each, `15` `(rho, N)` cells):**
+  - **NFCorpus** (`mean_s=0.4069`): **`MAE=0.00938`**, `max_abs_error=0.02285`
+  - **FiQA-57k** (`mean_s=0.5792`): **`MAE=0.00778`**, `max_abs_error=0.02240`
+  - Together with SciFact (`MAE=0.01006`), the analytical law achieves **`<= 1.0%` MAE across all three domains**.
+- **Unconfounded `#11` causal router under tight LRU budgets & Zipfian reuse (`7,680/7,680` verified outputs, `0` mismatches):**
+  - `10%` (`8 MiB`): `avx512_int8` wins (`R_T=25.8 ms` vs `89.0 ms` causal / `114.9 ms` persistent)
+  - `10%` (`16 MiB`): `avx512_int8` wins (`R_T=44.5 ms` vs `80.0 ms` causal / `136.9 ms` persistent)
+  - `10%` (`32 MiB`): **`causal_router` wins** (`R_T=24.3 ms` vs `48.2 ms` persistent / `65.5 ms` AVX-512)
+  - `25%` (`8 / 16 / 32 MiB`): `avx512_int8` wins at all three budgets (`0.3 / 0.2 / 47.0 ms` vs `329.3 / 314.4 / 257.8 ms` causal).
+  - **Systems rule:** caching/causal routing wins when the LRU budget holds `>= 4` hot permission slices; below that, `avx512_int8` dominates.
+
 ## Artifact Checksums
 - `runs_v3/research_round183_phase1/results.json`: `2b5c511519161570714e347ace7489243623efa5cb5fab382ce719ba00dc6311`
 - `runs_v3/research_round183_phase2/results.json`: `e8c25a237dabb12ab64371167f724f76b3189e60437156f28f96ccf07e856236`
 - `runs_v3/research_round183_phase3/results.json`: `61d1d3f1c26b0430f8aac3ec7e5974ebf79bd7ecd0bf284b52c2c645dda9b277`
 - `runs_v3/research_round183_part4/results.json`: `4eda21039f4721206cc481753ca11c72d2bb7023110f04ee124a8c6744995270`
+- `runs_v3/research_round183_ext/results.json`: `cfd3968fff84e733eb32059cee1c2fd24d99123cff9f12314205925e628caa3f`
+- `runs_v3/research_round183_ext2/results.json`: `17733697dbf3b63905cc4b7ce0a9711166d77bed29730197303472f490b20da3`
 
 ## Status
 All 12 Round 183 investigations (`#1`–`#12`) are complete and manifest-verified. Autonomous permanent writes and shared production serving remain in shadow mode pending independent review of Round 183.

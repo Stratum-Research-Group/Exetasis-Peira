@@ -1,0 +1,168 @@
+{
+  "round": "183_ext2_zipf_budget",
+  "commit": "111ff0bae0720b3e349a1fc67b35d7ae589d5c69",
+  "review_commit": "1edf75e",
+  "script_sha256": "ec876b44ef5cb19b5b639957a1188a1166ed772a89f2214442b18225d3714783",
+  "elapsed_s": 13.587,
+  "total_verified_method_outputs": 7680,
+  "mismatches": 0,
+  "rows": [
+    {
+      "density": 0.1,
+      "budget_mib": 8,
+      "winner": "avx512_int8",
+      "total_ms": {
+        "rebuilt_fp32": 371.01,
+        "persistent_fp32": 349.51,
+        "avx512_int8": 260.42,
+        "causal_router": 323.61,
+        "oracle": 234.63
+      },
+      "regret_ms": {
+        "rebuilt_fp32": 136.38,
+        "persistent_fp32": 114.88,
+        "avx512_int8": 25.78,
+        "causal_router": 88.98
+      },
+      "persist_cache": {
+        "rebuilds": 135,
+        "hits": 25
+      },
+      "causal_cache": {
+        "rebuilds": 109,
+        "hits": 28
+      }
+    },
+    {
+      "density": 0.1,
+      "budget_mib": 16,
+      "winner": "avx512_int8",
+      "total_ms": {
+        "rebuilt_fp32": 383.5,
+        "persistent_fp32": 372.08,
+        "avx512_int8": 279.65,
+        "causal_router": 315.15,
+        "oracle": 235.15
+      },
+      "regret_ms": {
+        "rebuilt_fp32": 148.35,
+        "persistent_fp32": 136.92,
+        "avx512_int8": 44.5,
+        "causal_router": 79.99
+      },
+      "persist_cache": {
+        "rebuilds": 122,
+        "hits": 38
+      },
+      "causal_cache": {
+        "rebuilds": 95,
+        "hits": 42
+      }
+    },
+    {
+      "density": 0.1,
+      "budget_mib": 32,
+      "winner": "causal_router",
+      "total_ms": {
+        "rebuilt_fp32": 312.07,
+        "persistent_fp32": 232.43,
+        "avx512_int8": 249.76,
+        "causal_router": 208.59,
+        "oracle": 184.25
+      },
+      "regret_ms": {
+        "rebuilt_fp32": 127.82,
+        "persistent_fp32": 48.18,
+        "avx512_int8": 65.51,
+        "causal_router": 24.34
+      },
+      "persist_cache": {
+        "rebuilds": 96,
+        "hits": 64
+      },
+      "causal_cache": {
+        "rebuilds": 67,
+        "hits": 70
+      }
+    },
+    {
+      "density": 0.25,
+      "budget_mib": 8,
+      "winner": "avx512_int8",
+      "total_ms": {
+        "rebuilt_fp32": 887.94,
+        "persistent_fp32": 900.98,
+        "avx512_int8": 528.87,
+        "causal_router": 857.82,
+        "oracle": 528.53
+      },
+      "regret_ms": {
+        "rebuilt_fp32": 359.41,
+        "persistent_fp32": 372.45,
+        "avx512_int8": 0.34,
+        "causal_router": 329.29
+      },
+      "persist_cache": {
+        "rebuilds": 160,
+        "hits": 0
+      },
+      "causal_cache": {
+        "rebuilds": 137,
+        "hits": 0
+      }
+    },
+    {
+      "density": 0.25,
+      "budget_mib": 16,
+      "winner": "avx512_int8",
+      "total_ms": {
+        "rebuilt_fp32": 881.73,
+        "persistent_fp32": 882.44,
+        "avx512_int8": 520.21,
+        "causal_router": 834.39,
+        "oracle": 519.96
+      },
+      "regret_ms": {
+        "rebuilt_fp32": 361.76,
+        "persistent_fp32": 362.48,
+        "avx512_int8": 0.25,
+        "causal_router": 314.43
+      },
+      "persist_cache": {
+        "rebuilds": 160,
+        "hits": 0
+      },
+      "causal_cache": {
+        "rebuilds": 137,
+        "hits": 0
+      }
+    },
+    {
+      "density": 0.25,
+      "budget_mib": 32,
+      "winner": "avx512_int8",
+      "total_ms": {
+        "rebuilt_fp32": 922.74,
+        "persistent_fp32": 852.43,
+        "avx512_int8": 534.73,
+        "causal_router": 745.55,
+        "oracle": 487.73
+      },
+      "regret_ms": {
+        "rebuilt_fp32": 435.0,
+        "persistent_fp32": 364.7,
+        "avx512_int8": 46.99,
+        "causal_router": 257.81
+      },
+      "persist_cache": {
+        "rebuilds": 135,
+        "hits": 25
+      },
+      "causal_cache": {
+        "rebuilds": 109,
+        "hits": 28
+      }
+    }
+  ],
+  "all_ok": true
+}
