@@ -76,6 +76,16 @@
   - **NFCorpus:** `fixed_p7` (`ub95=0.0497`, `dor=0.4897`, `nDCG=0.3162`) dominates `adaptive_p` (`mean_p=6.774`, `ub95=0.0518`, `dor=0.4835`, `nDCG=0.3167`).
   - **SciFact:** `fixed_p7` (`ub95=0.0395`, `dor=0.7681`, `nDCG=0.6563`) dominates `adaptive_p` (`mean_p=6.494`, `ub95=0.0395`, `dor=0.7593`, `nDCG=0.6552`).
 
+## Extended Offline Research Part 2 (`research_round182_offline_part2.py`)
+- **10-seed stability audit of score-merged protected active-memory allocation (`p in {5, 7, 8}`):**
+  - **NFCorpus:** `p=5` `pass<5%=0/10` (`ub95=0.0687`), `p=7` `pass<5%=7/10` (`ub95=0.0492`), **`p=8` `pass<5%=10/10`** (`ub95=0.0332 [0.0296, 0.0389]`, `dor=0.4465`, `nDCG=0.3112`).
+  - **SciFact:** `p=5` `pass<5%=3/10` (`ub95=0.0538`), `p=7` `pass<5%=9/10` (`ub95=0.0417`), **`p=8` `pass<5%=10/10`** (`ub95=0.0331 [0.0208, 0.0422]`, `dor=0.7130`, `nDCG=0.6504`).
+  - Score-merged **`p=8`** satisfies `ub95 < 5%` on **`20/20`** partition seeds across NFCorpus & SciFact (and `4.11%` on full FiQA-57k).
+- **Chunked GPU exact-cosine distractor scaling to `1,000,000` vectors (`n_q=100` real SciFact queries):**
+  - `rho=0.850`: `H_D(k_D=3)` = `500k: 0.46`, **`1M: 0.40`** (crosses/hits the `0.40` boundary at `N=1,000,000`).
+  - `rho=0.875`: `H_D(k_D=3)` = `500k: 0.36`, `1M: 0.33`.
+  - `rho=0.900`: `H_D(k_D=3)` = `500k: 0.26`, `1M: 0.23`.
+
 ## Artifact Checksums
 - `runs_v3/research_round182_phase1/results.json`: `a42d955586ac87e84b673a779bbabf73d232a117aa592915bf19e946ba4e072c`
 - `runs_v3/research_round182_phase2/results.json`: `aa1ee45f6218e9781ed201e01f0759b23d1451f49e4279b106c088e43bed4237`
@@ -84,6 +94,7 @@
 - `runs_v3/research_round182_followup/results.json`: `cf51d4052fcbdad3136c30d90c6edaf465b389d571c51ce3bb7b8b4dfaacaf1c`
 - `runs_v3/research_round182_caveats/results.json`: `6b534cd35268e59d463b8004aab60b42fdb08373cfa203a4988d689b37332d7d`
 - `runs_v3/research_round182_offline/results.json`: `ce7b0cd01dc1357b79f0c210704e4edf1ebc733967bd3355412f8ad993c7b774`
+- `runs_v3/research_round182_offline_part2/results.json`: `3f54d7947f0bcb416fbc35b70c807118c2406da702406fb037a9731515703548`
 
 ## Status
 All 15 Round 182 investigations (`#1`–`#15`) executed and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 182.
