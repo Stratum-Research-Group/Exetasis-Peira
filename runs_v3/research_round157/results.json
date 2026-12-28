@@ -1,0 +1,38 @@
+{
+  "protocol": "research_round157_part1_review_1324d5b",
+  "commit": "bf07128de4c917b2b269dcb1436148efa0cca0ff",
+  "script_sha256": "361556421d4a9fd5e1b008c1708635095d65d2ff58788dea37016ba45c4cee23",
+  "worker_sha256": "3731d0c5bbf48634e4579217590e364f4d70d85f4015cf8fae6e7253aeba4dc2",
+  "item_1_drift_missing": {
+    "checks": {
+      "after_recon_mem_intact_no_digest": true,
+      "after_recon_mem_drift_no_digest": true,
+      "after_recon_idx_intact_no_digest": true,
+      "after_recon_idx_drift_no_digest": true,
+      "intact_control": true
+    },
+    "ok": true
+  },
+  "item_2_legacy_journal_continuity": {
+    "checks": {
+      "intact": true,
+      "drop_v3": true,
+      "wrong_ver": true,
+      "wrong_payload": true
+    },
+    "ok": true
+  },
+  "item_3_reader_fact_id_barrier_race": {
+    "passed": 45,
+    "total": 45,
+    "bad_reads": 0,
+    "transient_refusals": 29,
+    "seen_reader_fact_scores": {
+      "fid_1_sc_0.0": 14,
+      "fid_0_sc_0.125": 2
+    },
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 2.4156299589958508
+}
