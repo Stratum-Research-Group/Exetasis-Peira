@@ -1,0 +1,21 @@
+{
+  "protocol": "research_round157_part3_review_1324d5b_item4",
+  "commit": "127c68ef92784c135fd8c08826dcb8c868bdbad0",
+  "script_sha256": "e8129e18651ac2b41e4f573a51978e6a792993b87e4335a863480777d0f31cc6",
+  "worker_sha256": "3731d0c5bbf48634e4579217590e364f4d70d85f4015cf8fae6e7253aeba4dc2",
+  "restarts": 5,
+  "accepted_ops": 15,
+  "rejected_ops": 5,
+  "clean_parity": {
+    "n_records": 15,
+    "exp_accepted": 15,
+    "strictly_monotonic": true,
+    "count_ok": true,
+    "mem_idx_ok": true,
+    "ok": true
+  },
+  "dropped_publication_detected": true,
+  "tampered_value_detected": true,
+  "all_ok": true,
+  "elapsed_seconds": 0.6325086079887114
+}
