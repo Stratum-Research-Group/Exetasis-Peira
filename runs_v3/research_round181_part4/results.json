@@ -1,0 +1,16 @@
+{
+  "round": "181_part4",
+  "commit": "72a8b2488e126e67307165ab8ad63dda1ed040a3",
+  "review_commit": "afa3ccb",
+  "script_sha256": "318cd555a0cc9c3601ea7760b95079b193945c2cf1095a5f05056df251b46409",
+  "elapsed_s": 2.213,
+  "n_tasks": 45,
+  "oracle_total_ms": 360.68,
+  "cumulative_regret_ms": {
+    "always_rebuilt_fp32": 292.92,
+    "always_avx512": 254.13,
+    "linear_router": 151.05,
+    "persistent_fp32": 32.87
+  },
+  "all_ok": true
+}
