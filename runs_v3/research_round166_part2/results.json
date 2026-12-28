@@ -1,0 +1,96 @@
+{
+  "round": "166_part2",
+  "commit": "fd0129654bb52866dd3971c7ca0f9db79730e2cc",
+  "review_commit": "999df68",
+  "script_sha256": "12713876a6c45467f4b533ab6daf3ecd11b8c6869e55a8ff20ecf17095fabc49",
+  "elapsed_s": 0.334,
+  "all_ok": true,
+  "sigma_0_8": {
+    "sigma": 0.8,
+    "mean_margin": 0.3266,
+    "p50_target_cos": 0.7803,
+    "base_dormant_wins": 400,
+    "exact_margin_law_ok": true,
+    "penalty_rows": [
+      {
+        "penalty_c": 0.0,
+        "dormant_win_rate": 1.0,
+        "observed_flips": 0,
+        "predicted_flips_m_le_c": 0,
+        "prediction_mismatches": 0
+      },
+      {
+        "penalty_c": 0.05,
+        "dormant_win_rate": 0.995,
+        "observed_flips": 2,
+        "predicted_flips_m_le_c": 2,
+        "prediction_mismatches": 0
+      },
+      {
+        "penalty_c": 0.1,
+        "dormant_win_rate": 0.995,
+        "observed_flips": 2,
+        "predicted_flips_m_le_c": 2,
+        "prediction_mismatches": 0
+      },
+      {
+        "penalty_c": 0.15,
+        "dormant_win_rate": 0.9825,
+        "observed_flips": 7,
+        "predicted_flips_m_le_c": 7,
+        "prediction_mismatches": 0
+      },
+      {
+        "penalty_c": 0.25,
+        "dormant_win_rate": 0.85,
+        "observed_flips": 60,
+        "predicted_flips_m_le_c": 60,
+        "prediction_mismatches": 0
+      }
+    ]
+  },
+  "sigma_1_2": {
+    "sigma": 1.2,
+    "mean_margin": 0.2569,
+    "p50_target_cos": 0.6421,
+    "base_dormant_wins": 400,
+    "exact_margin_law_ok": true,
+    "penalty_rows": [
+      {
+        "penalty_c": 0.0,
+        "dormant_win_rate": 1.0,
+        "observed_flips": 0,
+        "predicted_flips_m_le_c": 0,
+        "prediction_mismatches": 0
+      },
+      {
+        "penalty_c": 0.05,
+        "dormant_win_rate": 0.995,
+        "observed_flips": 2,
+        "predicted_flips_m_le_c": 2,
+        "prediction_mismatches": 0
+      },
+      {
+        "penalty_c": 0.1,
+        "dormant_win_rate": 0.995,
+        "observed_flips": 2,
+        "predicted_flips_m_le_c": 2,
+        "prediction_mismatches": 0
+      },
+      {
+        "penalty_c": 0.15,
+        "dormant_win_rate": 0.955,
+        "observed_flips": 18,
+        "predicted_flips_m_le_c": 18,
+        "prediction_mismatches": 0
+      },
+      {
+        "penalty_c": 0.25,
+        "dormant_win_rate": 0.5425,
+        "observed_flips": 183,
+        "predicted_flips_m_le_c": 183,
+        "prediction_mismatches": 0
+      }
+    ]
+  }
+}
