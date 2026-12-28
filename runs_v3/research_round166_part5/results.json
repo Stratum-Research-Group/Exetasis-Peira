@@ -1,0 +1,86 @@
+{
+  "round": "166_part5",
+  "commit": "172a70dc56476bc162a0aed5e09e9e45d8ce7694",
+  "review_commit": "999df68",
+  "script_sha256": "2996094aa204e768031696e16a493b448f501b5c7c309077ee71f3ac545d911c",
+  "elapsed_s": 3.96,
+  "n_docs": 50000,
+  "fp32_payload_mb": 73.24,
+  "int8_payload_mb": 18.69,
+  "compression_ratio": 3.92,
+  "rows": [
+    {
+      "B": 1,
+      "fp32_p50_ms": 3.755,
+      "fp32_p99_ms": 4.391,
+      "int8_tiled_p50_ms": 12.019,
+      "int8_tiled_p99_ms": 16.028,
+      "ordered_exact_match": true
+    },
+    {
+      "B": 2,
+      "fp32_p50_ms": 6.707,
+      "fp32_p99_ms": 7.501,
+      "int8_tiled_p50_ms": 16.035,
+      "int8_tiled_p99_ms": 19.913,
+      "ordered_exact_match": true
+    },
+    {
+      "B": 3,
+      "fp32_p50_ms": 7.295,
+      "fp32_p99_ms": 8.039,
+      "int8_tiled_p50_ms": 16.927,
+      "int8_tiled_p99_ms": 20.751,
+      "ordered_exact_match": true
+    },
+    {
+      "B": 4,
+      "fp32_p50_ms": 7.173,
+      "fp32_p99_ms": 8.478,
+      "int8_tiled_p50_ms": 15.076,
+      "int8_tiled_p99_ms": 19.802,
+      "ordered_exact_match": true
+    },
+    {
+      "B": 6,
+      "fp32_p50_ms": 9.268,
+      "fp32_p99_ms": 32.607,
+      "int8_tiled_p50_ms": 19.725,
+      "int8_tiled_p99_ms": 27.142,
+      "ordered_exact_match": true
+    },
+    {
+      "B": 8,
+      "fp32_p50_ms": 9.652,
+      "fp32_p99_ms": 11.899,
+      "int8_tiled_p50_ms": 19.791,
+      "int8_tiled_p99_ms": 22.682,
+      "ordered_exact_match": true
+    },
+    {
+      "B": 10,
+      "fp32_p50_ms": 11.09,
+      "fp32_p99_ms": 13.896,
+      "int8_tiled_p50_ms": 22.226,
+      "int8_tiled_p99_ms": 27.765,
+      "ordered_exact_match": true
+    },
+    {
+      "B": 12,
+      "fp32_p50_ms": 12.546,
+      "fp32_p99_ms": 14.347,
+      "int8_tiled_p50_ms": 23.51,
+      "int8_tiled_p99_ms": 26.651,
+      "ordered_exact_match": true
+    },
+    {
+      "B": 16,
+      "fp32_p50_ms": 14.467,
+      "fp32_p99_ms": 15.777,
+      "int8_tiled_p50_ms": 26.734,
+      "int8_tiled_p99_ms": 30.104,
+      "ordered_exact_match": true
+    }
+  ],
+  "all_ok": true
+}
