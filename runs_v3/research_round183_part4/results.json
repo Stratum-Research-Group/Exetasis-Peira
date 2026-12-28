@@ -1,0 +1,108 @@
+{
+  "round": "183_part4",
+  "commit": "2827f13ed01c0b82220f290dde18fb311a33e8d8",
+  "review_commit": "1edf75e",
+  "script_sha256": "8213d50b18cb03a6b70ee6b414b4e3748a8b0ad5993eb2143ee995f6c2110240",
+  "elapsed_s": 27.275,
+  "n_real_scifact_queries": 120,
+  "k": 3,
+  "comparisons": [
+    {
+      "rho": 0.7,
+      "N": 12000,
+      "per_centroid_shared": 100,
+      "local_survival_k3": 0.8333,
+      "shared_survival_k3": 0.925,
+      "shared_minus_local": 0.0917
+    },
+    {
+      "rho": 0.7,
+      "N": 60000,
+      "per_centroid_shared": 500,
+      "local_survival_k3": 0.75,
+      "shared_survival_k3": 0.9083,
+      "shared_minus_local": 0.1583
+    },
+    {
+      "rho": 0.7,
+      "N": 120000,
+      "per_centroid_shared": 1000,
+      "local_survival_k3": 0.7417,
+      "shared_survival_k3": 0.8917,
+      "shared_minus_local": 0.15
+    },
+    {
+      "rho": 0.85,
+      "N": 12000,
+      "per_centroid_shared": 100,
+      "local_survival_k3": 0.625,
+      "shared_survival_k3": 0.8333,
+      "shared_minus_local": 0.2083
+    },
+    {
+      "rho": 0.85,
+      "N": 60000,
+      "per_centroid_shared": 500,
+      "local_survival_k3": 0.5417,
+      "shared_survival_k3": 0.7333,
+      "shared_minus_local": 0.1917
+    },
+    {
+      "rho": 0.85,
+      "N": 120000,
+      "per_centroid_shared": 1000,
+      "local_survival_k3": 0.5,
+      "shared_survival_k3": 0.7083,
+      "shared_minus_local": 0.2083
+    },
+    {
+      "rho": 0.9,
+      "N": 12000,
+      "per_centroid_shared": 100,
+      "local_survival_k3": 0.4167,
+      "shared_survival_k3": 0.7417,
+      "shared_minus_local": 0.325
+    },
+    {
+      "rho": 0.9,
+      "N": 60000,
+      "per_centroid_shared": 500,
+      "local_survival_k3": 0.3333,
+      "shared_survival_k3": 0.65,
+      "shared_minus_local": 0.3167
+    },
+    {
+      "rho": 0.9,
+      "N": 120000,
+      "per_centroid_shared": 1000,
+      "local_survival_k3": 0.2833,
+      "shared_survival_k3": 0.575,
+      "shared_minus_local": 0.2917
+    },
+    {
+      "rho": 0.95,
+      "N": 12000,
+      "per_centroid_shared": 100,
+      "local_survival_k3": 0.1417,
+      "shared_survival_k3": 0.5583,
+      "shared_minus_local": 0.4167
+    },
+    {
+      "rho": 0.95,
+      "N": 60000,
+      "per_centroid_shared": 500,
+      "local_survival_k3": 0.0667,
+      "shared_survival_k3": 0.3333,
+      "shared_minus_local": 0.2667
+    },
+    {
+      "rho": 0.95,
+      "N": 120000,
+      "per_centroid_shared": 1000,
+      "local_survival_k3": 0.075,
+      "shared_survival_k3": 0.2833,
+      "shared_minus_local": 0.2083
+    }
+  ],
+  "all_ok": true
+}

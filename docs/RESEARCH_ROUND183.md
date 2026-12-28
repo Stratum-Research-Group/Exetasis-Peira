@@ -50,10 +50,20 @@
 | 10% | `161.8 ms` | `46.6 ms` (`67/133`) | `75.8 ms` | **`34.5 ms`** (`27/106`) |
 | 25% | `455.5 ms` | `131.2 ms` (`67/133`) | `146.6 ms` | **`75.0 ms`** (`27/106`) |
 
+## Phase 2 Follow-Up — `#10` Local vs Shared-Corpus Interference (`research_round183_part4.py`)
+`n_q=120` real SciFact queries, `k=3`, comparing `N` local distractors around each target `x_i` vs ONE shared `N`-vector pool (`N // 120` distractors per centroid):
+- `rho=0.70, N=120k`: `local=0.7417` vs `shared=0.8917` (**`+0.1500`**)
+- `rho=0.85, N=120k`: `local=0.5000` vs `shared=0.7083` (**`+0.2083`**)
+- `rho=0.90, N=120k`: `local=0.2833` vs `shared=0.5750` (**`+0.2917`**)
+- `rho=0.95, N=120k`: `local=0.0750` vs `shared=0.2833` (**`+0.2083`**)
+
+Across all 12 `(rho, N)` cells, shared-corpus survival exceeds local survival by **`+9.2 pp` to `+41.7 pp`**, establishing the analytical `#9` formula as a conservative worst-case safety floor for multi-topic memory capacity.
+
 ## Artifact Checksums
 - `runs_v3/research_round183_phase1/results.json`: `2b5c511519161570714e347ace7489243623efa5cb5fab382ce719ba00dc6311`
 - `runs_v3/research_round183_phase2/results.json`: `e8c25a237dabb12ab64371167f724f76b3189e60437156f28f96ccf07e856236`
 - `runs_v3/research_round183_phase3/results.json`: `61d1d3f1c26b0430f8aac3ec7e5974ebf79bd7ecd0bf284b52c2c645dda9b277`
+- `runs_v3/research_round183_part4/results.json`: `4eda21039f4721206cc481753ca11c72d2bb7023110f04ee124a8c6744995270`
 
 ## Status
-All 12 Round 183 investigations implemented (note: `#10` local vs shared-corpus interference remains open for a follow-up script). Autonomous permanent writes and shared production serving remain in shadow mode pending independent review of Round 183.
+All 12 Round 183 investigations (`#1`–`#12`) are complete and manifest-verified. Autonomous permanent writes and shared production serving remain in shadow mode pending independent review of Round 183.
