@@ -1,0 +1,127 @@
+{
+  "round": "173",
+  "commit": "d839b60025fe804434e8a7767dad94e62a583a65",
+  "review_commit": "f9a43ec",
+  "script_sha256": "6296710ccee9dcc938c405daca0ade7ec89a8cdf4bf31e65b477298d39789291",
+  "worker_sha256": "10ea6fbc12228cbd105ba6690034ae25171d2d604cf6e1fc6f82e1c6220065b3",
+  "elapsed_s": 2.377,
+  "item1_cache_isolation": {
+    "s_b_s_ok": true,
+    "b_s_b_ok": true,
+    "cross_store_equal_counter_ok": true,
+    "immutable_entries_ok": true,
+    "s_shared_top1": [
+      1
+    ],
+    "s_fresh_top1": [
+      1
+    ],
+    "b_allow_top1": [
+      0
+    ],
+    "cross_store_eq_gen": [
+      1,
+      1
+    ],
+    "cross_store_eq_auth_rev": [
+      1,
+      1
+    ],
+    "ok": true
+  },
+  "item2_destination_lineage": {
+    "rollback_3to2_refused_unchanged": true,
+    "equal_len_divergent_refused_unchanged": true,
+    "op2_conflict_refused_unchanged": true,
+    "valid_interrupted_prefix_ok": true,
+    "exact_retry_idempotent_ok": true,
+    "ok": true
+  },
+  "item3_concurrent_handoffs": {
+    "schedules": 450,
+    "post_revoke_disclosures": 0,
+    "mixed_gen": 0,
+    "refusals": 0,
+    "refusal_reasons": {},
+    "stale_replica_refused": true,
+    "cache_rebuilds": 900,
+    "cache_hits": 0,
+    "ok": true
+  },
+  "item4_real_fault_boundaries": {
+    "fault_stages": {
+      "before_commit": {
+        "exit_code": 1,
+        "first_incomplete_prefix": 3,
+        "done_before_recovery": [
+          1,
+          2
+        ],
+        "recovered_event_sources": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ok": true
+      },
+      "after_commit": {
+        "exit_code": 1,
+        "first_incomplete_prefix": 4,
+        "done_before_recovery": [
+          1,
+          2,
+          3
+        ],
+        "recovered_event_sources": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ok": true
+      },
+      "ack": {
+        "exit_code": 1,
+        "first_incomplete_prefix": 4,
+        "done_before_recovery": [
+          1,
+          2,
+          3
+        ],
+        "recovered_event_sources": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ok": true
+      }
+    },
+    "parent_deadline_stall_caught": true,
+    "two_exporter_race_outcomes": [
+      {
+        "ok": true,
+        "res": {
+          "enqueued": 0,
+          "skipped_existing": 4,
+          "drained": 0
+        }
+      },
+      {
+        "ok": true,
+        "res": {
+          "enqueued": 4,
+          "skipped_existing": 0,
+          "drained": 4
+        }
+      }
+    ],
+    "double_restart_parity_ok": true,
+    "ok": true
+  },
+  "all_ok": true
+}
