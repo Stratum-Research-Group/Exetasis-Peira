@@ -35,7 +35,22 @@ Used **all `57,638` FiQA documents** with a frozen deterministic 70/30 active/do
 ## Artifact Checksums
 - `runs_v3/research_round177/results.json`: `ccaa7ddc1fd2813c22bc1dae51fd477a8dd1f28e421915fd1389021eb720c654`
 - `runs_v3/research_round177_part2/results.json`: `4c10436be50c1214c843415abec694d59d33c0385f890b03c9c622fd066e0f34`
+- `runs_v3/research_round177_part3/results.json`: `cebdcd45e514ed1e56500d05d0132d1aba3ff3cb4edefb9d993ccf15cbb2387d`
+
+### 4. Same-Process Memory Accounting Reconciliation (`#7`, `research_round177_part3.py`)
+Ran inside `systemd-run --user --scope -p MemoryMax=128M -p MemorySwapMax=0` (`parity_ok=True`):
+
+| Stage | `ru_maxrss_self` | `ru_maxrss_children` | `VmHWM` | `cgroup memory.peak` |
+| --- | ---: | ---: | ---: | ---: |
+| `before_imports` | 1,078.97 MB | 0.00 MB | 20,384 kB | 9,900,032 B |
+| `after_numpy_and_worker_imports` | 1,078.97 MB | 0.00 MB | 36,380 kB | 19,329,024 B |
+| `after_gcc_compile` | 1,078.97 MB | 121.58 MB | 36,400 kB | 105,811,968 B |
+| `after_mmap` | 1,078.97 MB | 121.58 MB | 36,448 kB | 105,811,968 B |
+| `after_scoring` | 1,078.97 MB | 121.58 MB | 143,764 kB | 105,811,968 B |
+| `after_ref_check` | 1,078.97 MB | 121.58 MB | 151,160 kB | 105,811,968 B |
+
+`ru_maxrss_self` is already `1,078.97 MB` at `before_imports` (inherited from the parent process across fork/exec), while the true cgroup v2 `memory.peak` inside the `128 MiB` scope is `105,811,968 B` (~100.9 MiB, dominated by the `gcc` child process at `121.58 MB`).
 
 ## Open Items
-- Round 177 `#7` (same-process `ru_maxrss` vs cgroup accounting reconciliation) and `#8` (out-of-sample adaptive routing evaluation) remain open for follow-up.
+- Round 177 `#8` (out-of-sample adaptive routing evaluation) remains open for follow-up.
 - Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 177.
