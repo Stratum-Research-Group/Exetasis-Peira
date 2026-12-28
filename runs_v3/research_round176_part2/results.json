@@ -1,0 +1,83 @@
+{
+  "round": "176_part2",
+  "commit": "14a9f2afb230e0fca9b3205ea56b110a8e29bdae",
+  "review_commit": "4faf456",
+  "script_sha256": "ffb44d9a9dcf01264482d147b2e6f103c9a13aefcc7803c3dcee4ce7c358d7a9",
+  "elapsed_s": 0.043,
+  "before_imports": {
+    "status": {
+      "VmHWM": "18176 kB",
+      "VmRSS": "18176 kB"
+    },
+    "cgroup": {
+      "cgroup_path": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1678896-i10065935.scope",
+      "memory.max": "134217728",
+      "memory.swap.max": "0",
+      "memory.current": "8224768",
+      "memory.peak": "8536064",
+      "stat_anon_bytes": 7712768,
+      "stat_file_bytes": 0,
+      "stat_kernel_bytes": 155648,
+      "memory_events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0",
+        "sock_throttled": "0"
+      }
+    }
+  },
+  "after_mmap": {
+    "status": {
+      "VmHWM": "32948 kB",
+      "VmRSS": "32948 kB"
+    },
+    "cgroup": {
+      "cgroup_path": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1678896-i10065935.scope",
+      "memory.max": "134217728",
+      "memory.swap.max": "0",
+      "memory.current": "16928768",
+      "memory.peak": "16928768",
+      "stat_anon_bytes": 16179200,
+      "stat_file_bytes": 0,
+      "stat_kernel_bytes": 274432,
+      "memory_events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0",
+        "sock_throttled": "0"
+      }
+    }
+  },
+  "after_scoring": {
+    "status": {
+      "VmHWM": "108496 kB",
+      "VmRSS": "108496 kB"
+    },
+    "cgroup": {
+      "cgroup_path": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1678896-i10065935.scope",
+      "memory.max": "134217728",
+      "memory.swap.max": "0",
+      "memory.current": "17190912",
+      "memory.peak": "17190912",
+      "stat_anon_bytes": 16416768,
+      "stat_file_bytes": 0,
+      "stat_kernel_bytes": 438272,
+      "memory_events": {
+        "low": "0",
+        "high": "0",
+        "max": "0",
+        "oom": "0",
+        "oom_kill": "0",
+        "oom_group_kill": "0",
+        "sock_throttled": "0"
+      }
+    }
+  },
+  "all_ok": true
+}

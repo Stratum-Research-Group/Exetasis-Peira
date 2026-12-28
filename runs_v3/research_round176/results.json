@@ -1,0 +1,40 @@
+{
+  "round": "176",
+  "commit": "14a9f2afb230e0fca9b3205ea56b110a8e29bdae",
+  "review_commit": "4faf456",
+  "script_sha256": "d57bf871a4b47477d47d9e0179d286581b973e52e5470f717c752b07c16ccb26",
+  "worker_sha256": "8dded08fbe5d62fac2c3e0dec7873584e9ea7bfac916df490fb6257c2834e3f1",
+  "elapsed_s": 0.04,
+  "item1_single_snapshot_7_3": {
+    "rev2_has_0_10": [
+      true,
+      false
+    ],
+    "rev3_has_0_10": [
+      false,
+      false
+    ],
+    "rev4_has_0_10": [
+      false,
+      true
+    ],
+    "never_both_0_and_10": true,
+    "ok": true
+  },
+  "item2_disclosure_counter": {
+    "clean_violations": 0,
+    "injected_expected": 77,
+    "injected_detected": 77,
+    "ok": true
+  },
+  "item3_independent_oracle": {
+    "clean_ok": true,
+    "fault_swap_caught": true,
+    "fault_wrong_channel_caught": true,
+    "fault_duplicate_caught": true,
+    "fault_len9_caught": true,
+    "fault_len11_caught": true,
+    "ok": true
+  },
+  "all_ok": true
+}
