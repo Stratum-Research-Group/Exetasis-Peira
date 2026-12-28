@@ -86,6 +86,12 @@
   - `rho=0.875`: `H_D(k_D=3)` = `500k: 0.36`, `1M: 0.33`.
   - `rho=0.900`: `H_D(k_D=3)` = `500k: 0.26`, `1M: 0.23`.
 
+## Extended Offline Research Part 3 (`research_round182_offline_part3.py`)
+- **Active/dormant archiving-ratio sweep (`frac_active in {0.50, 0.65, 0.80, 0.90}`, 5 seeds each on NFCorpus & SciFact):**
+  - Score-merged **`p=8`** passes `active_hit_loss_ub95 < 5%` on **`40/40` seeds** across **every** tested archiving ratio (including `frac_active=0.50`: NFCorpus `ub95=0.0408`, `dor=0.473`; SciFact `ub95=0.0351`, `dor=0.718`).
+  - Score-merged **`p=7`** drops to `0/5` (NFCorpus) and `1/5` (SciFact) at `frac_active=0.50`.
+  - Score-merged **`p=9`** passes the tighter `< 3%` bound on `20/20` (NFCorpus) and `18/20` (SciFact) seeds.
+
 ## Artifact Checksums
 - `runs_v3/research_round182_phase1/results.json`: `a42d955586ac87e84b673a779bbabf73d232a117aa592915bf19e946ba4e072c`
 - `runs_v3/research_round182_phase2/results.json`: `aa1ee45f6218e9781ed201e01f0759b23d1451f49e4279b106c088e43bed4237`
@@ -95,6 +101,7 @@
 - `runs_v3/research_round182_caveats/results.json`: `6b534cd35268e59d463b8004aab60b42fdb08373cfa203a4988d689b37332d7d`
 - `runs_v3/research_round182_offline/results.json`: `ce7b0cd01dc1357b79f0c210704e4edf1ebc733967bd3355412f8ad993c7b774`
 - `runs_v3/research_round182_offline_part2/results.json`: `3f54d7947f0bcb416fbc35b70c807118c2406da702406fb037a9731515703548`
+- `runs_v3/research_round182_offline_part3/results.json`: `d86f2fd5f6be7bbbc0c6609d8bf2c3c297cdf7a0b5708c671f8c9cf642b47b8e`
 
 ## Status
 All 15 Round 182 investigations (`#1`–`#15`) executed and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 182.
