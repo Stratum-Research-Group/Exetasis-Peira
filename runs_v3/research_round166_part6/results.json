@@ -1,0 +1,20 @@
+{
+  "round": "166_part6",
+  "commit": "616710bc94323f2914a2d26dc3ab4729d7779582",
+  "review_commit": "999df68",
+  "script_sha256": "0587751932846c5d80ab4df015654871afbb5295a9bba323d9fd699f3a1a2a3d",
+  "worker_sha256": "5d619584289425d1925508d6332a7b1b26f0eb628bccbf2ed445b15b1825fa14",
+  "elapsed_s": 3.178,
+  "n_ops": 10000,
+  "n_restarts": 10,
+  "write_and_drain_ms": 2983.45,
+  "replay_ms": 144.52,
+  "db_mb": 4.96,
+  "peak_rss_mb": 1078.97,
+  "pending_left": 0,
+  "identical_retries_noop": 200,
+  "conflicting_duplicates_caught": 100,
+  "max_val_diff": 0.0,
+  "terminal_hash": "054ce1ac159d45f7",
+  "all_ok": true
+}
