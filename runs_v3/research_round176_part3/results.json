@@ -1,0 +1,72 @@
+{
+  "round": "176_part3",
+  "commit": "df85e2e4113b43001482513f95a3a69254536427",
+  "review_commit": "4faf456",
+  "script_sha256": "fc42c736382a2d3be71e7e0c91d387db2e338b7ceceee3c8317c2199e880ede0",
+  "elapsed_s": 3.107,
+  "item6_sample_independence": {
+    "text_overlap_r173_vs_test_dev": 0,
+    "text_overlap_r174_vs_test_dev": 0,
+    "text_overlap_r175_vs_test_dev": 0,
+    "text_overlap_r175_vs_r173_r174": 0,
+    "remaining_disjoint_train_qids": 1147,
+    "remaining_manifest_sha256": "ae49ebe42439f3d5cee2407c62ac3bc73e4646b009dc485e80cf0ee6db5859ec"
+  },
+  "item5_displaced_active": {
+    "n_with_active_rel": 428,
+    "n_with_dormant_rel": 266,
+    "ndcg_diff_7_3_minus_8_2_mean": 0.00089,
+    "ndcg_diff_7_3_minus_8_2_ci95_boot": [
+      -0.00356,
+      0.00515
+    ],
+    "policies": [
+      {
+        "policy": "active_10_0",
+        "active_hit10": 271,
+        "active_hit10_rate": 0.6332,
+        "lost_relevant_active_docs_vs_active_only": 0,
+        "dormant_hit10": 0,
+        "dormant_hit10_rate": 0.0,
+        "overall_ndcg10": 0.2856
+      },
+      {
+        "policy": "zero_c0",
+        "active_hit10": 255,
+        "active_hit10_rate": 0.5958,
+        "lost_relevant_active_docs_vs_active_only": 40,
+        "dormant_hit10": 134,
+        "dormant_hit10_rate": 0.5038,
+        "overall_ndcg10": 0.375
+      },
+      {
+        "policy": "frozen_cstar",
+        "active_hit10": 271,
+        "active_hit10_rate": 0.6332,
+        "lost_relevant_active_docs_vs_active_only": 0,
+        "dormant_hit10": 25,
+        "dormant_hit10_rate": 0.094,
+        "overall_ndcg10": 0.3026
+      },
+      {
+        "policy": "dual_8_2",
+        "active_hit10": 265,
+        "active_hit10_rate": 0.6192,
+        "lost_relevant_active_docs_vs_active_only": 21,
+        "dormant_hit10": 125,
+        "dormant_hit10_rate": 0.4699,
+        "overall_ndcg10": 0.3262
+      },
+      {
+        "policy": "dual_7_3",
+        "active_hit10": 253,
+        "active_hit10_rate": 0.5911,
+        "lost_relevant_active_docs_vs_active_only": 43,
+        "dormant_hit10": 137,
+        "dormant_hit10_rate": 0.515,
+        "overall_ndcg10": 0.3271
+      }
+    ]
+  },
+  "all_ok": true
+}

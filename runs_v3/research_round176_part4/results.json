@@ -1,0 +1,100 @@
+{
+  "round": "176_part4",
+  "commit": "df85e2e4113b43001482513f95a3a69254536427",
+  "review_commit": "4faf456",
+  "script_sha256": "f26f0488a90a75815da12e0ff84bf70aa2bab3afc4a4db3d4fd58cfb58418068",
+  "elapsed_s": 2.846,
+  "n_reps_per_length": 30,
+  "exact_ordered_checks": 2160,
+  "lifetimes_1_to_8": [
+    {
+      "lifetime_q": 1,
+      "fp32_med_ms": 1.544,
+      "avx512_med_ms": 0.966,
+      "diff_mean_ms_fp32_minus_avx512": 0.656,
+      "diff_ci95_boot_ms": [
+        0.384,
+        0.8955
+      ],
+      "stat_winner": "avx512"
+    },
+    {
+      "lifetime_q": 2,
+      "fp32_med_ms": 1.472,
+      "avx512_med_ms": 1.485,
+      "diff_mean_ms_fp32_minus_avx512": 0.0599,
+      "diff_ci95_boot_ms": [
+        -0.0668,
+        0.1969
+      ],
+      "stat_winner": "inconclusive"
+    },
+    {
+      "lifetime_q": 3,
+      "fp32_med_ms": 1.775,
+      "avx512_med_ms": 2.015,
+      "diff_mean_ms_fp32_minus_avx512": -0.1964,
+      "diff_ci95_boot_ms": [
+        -0.2896,
+        -0.0963
+      ],
+      "stat_winner": "compact_fp32"
+    },
+    {
+      "lifetime_q": 4,
+      "fp32_med_ms": 1.575,
+      "avx512_med_ms": 1.964,
+      "diff_mean_ms_fp32_minus_avx512": -0.4507,
+      "diff_ci95_boot_ms": [
+        -0.5838,
+        -0.3299
+      ],
+      "stat_winner": "compact_fp32"
+    },
+    {
+      "lifetime_q": 5,
+      "fp32_med_ms": 1.879,
+      "avx512_med_ms": 2.221,
+      "diff_mean_ms_fp32_minus_avx512": -0.2745,
+      "diff_ci95_boot_ms": [
+        -0.4291,
+        -0.1
+      ],
+      "stat_winner": "compact_fp32"
+    },
+    {
+      "lifetime_q": 6,
+      "fp32_med_ms": 1.793,
+      "avx512_med_ms": 2.444,
+      "diff_mean_ms_fp32_minus_avx512": -0.7448,
+      "diff_ci95_boot_ms": [
+        -0.9141,
+        -0.5933
+      ],
+      "stat_winner": "compact_fp32"
+    },
+    {
+      "lifetime_q": 7,
+      "fp32_med_ms": 1.936,
+      "avx512_med_ms": 2.759,
+      "diff_mean_ms_fp32_minus_avx512": -1.009,
+      "diff_ci95_boot_ms": [
+        -1.1888,
+        -0.8368
+      ],
+      "stat_winner": "compact_fp32"
+    },
+    {
+      "lifetime_q": 8,
+      "fp32_med_ms": 1.836,
+      "avx512_med_ms": 3.033,
+      "diff_mean_ms_fp32_minus_avx512": -1.1015,
+      "diff_ci95_boot_ms": [
+        -1.2293,
+        -0.9705
+      ],
+      "stat_winner": "compact_fp32"
+    }
+  ],
+  "all_ok": true
+}

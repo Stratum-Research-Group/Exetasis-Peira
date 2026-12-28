@@ -41,7 +41,26 @@ Reconciles the earlier `ru_maxrss = 1078.97 MB` figure: `VmHWM` after scoring is
 ## Artifact Checksums
 - `runs_v3/research_round176/results.json`: `06600faa389cb5261403d9cfe3baec2adbaa46da1875d38f4fef93482c167e91`
 - `runs_v3/research_round176_part2/results.json`: `2783db1c9f286b6593309b087754a81fd80453ec64a4d43bb139822800bf71fc`
+- `runs_v3/research_round176_part3/results.json`: `6eb65428f63f6f1b7f321c450ff5ff67628ba9a37b583dab8060efd22ce24038`
+- `runs_v3/research_round176_part4/results.json`: `57a163afdcb52b51d759464900d36cacfd347edac1a3002d90b90a415fe50510`
+
+### 5. Displaced Active Results & Sample Independence (`#5` & `#6`, `research_round176_part3.py`)
+- **Cross-round normalized text overlap (`#6`):** `r175_vs_test_dev = 0`, `r175_vs_r173_r174 = 0`, `remaining_disjoint_train_qids = 1,147`.
+- **Paired nDCG@10 difference (`7+3 - 8+2`):** `+0.00089`, 95% bootstrap CI `[-0.00356, +0.00515]`.
+| Policy (`total_k=10`) | Active Hit@10 | Lost Rel Active Docs | Dormant Hit@10 | Overall nDCG@10 |
+| --- | ---: | ---: | ---: | ---: |
+| `active_10_0` | 271/428 | 0 | 0/266 | 0.2856 |
+| `zero_c0` | 255/428 | 40 | 134/266 | 0.3750 |
+| `frozen_cstar` | 271/428 | 0 | 25/266 | 0.3026 |
+| `dual_8_2` | 265/428 | 21 | 125/266 | 0.3262 |
+| `dual_7_3` | 253/428 | 43 | 137/266 | 0.3271 |
+
+### 6. Statistical Routing Crossover (`#8`, `research_round176_part4.py`)
+`30` randomized paired sessions per length `L=1..8` at `10%` eligibility (`2,160/2,160` exact ordered checks):
+- `L=1`: `diff=+0.6560 ms`, 95% CI `[+0.3840, +0.8955]` → **`avx512`**
+- `L=2`: `diff=+0.0599 ms`, 95% CI `[-0.0668, +0.1969]` → **`inconclusive`**
+- `L=3..8`: all strictly negative 95% CIs (`-0.1964` to `-1.1015 ms`) → **`compact_fp32`**
 
 ## Open Items
-- Round 176 `#4` (full 1,600-query live FiQA replay through `query_dual_channel_atomic`), `#5` (displaced active results paired between 8+2 and 7+3), `#6` (cross-round normalized text deduplication), and `#8` (`30+` paired routing sessions per length 1–8) remain open for follow-up.
+- Round 176 `#4` (full 1,600-query live FiQA replay through `query_dual_channel_atomic`) remains open for follow-up.
 - Keep autonomous permanent writes and shared cache serving in shadow mode pending independent review of Round 176.
