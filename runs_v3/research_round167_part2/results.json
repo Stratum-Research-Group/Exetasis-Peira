@@ -1,0 +1,33 @@
+{
+  "round": "167_part2",
+  "commit": "e88e356fe857b2790a10af66933fdc769a222502",
+  "review_commit": "adec0fc",
+  "script_sha256": "2effbddaba3b7e339cb1e41bda49e6744060a520571aab2b7a2210353074ebc0",
+  "worker_sha256": "6306cfcc9ecf339594c44f3a64e0b5c930801dd4b43ca512f66cec447b06d5e6",
+  "elapsed_s": 0.42,
+  "all_ok": true,
+  "item_3_durable_intent_recovery": {
+    "ok": true,
+    "rc_crash": 73,
+    "drained_pass1": 2,
+    "drained_pass2": 0,
+    "pending_left": 0,
+    "seq_revs": [
+      1,
+      2
+    ],
+    "seq_vals": [
+      0.3,
+      0.6
+    ]
+  },
+  "item_7_margin_quantile_calibration": {
+    "ok": true,
+    "calibrated_c": 0.0,
+    "n_positive_cal_active_margins": 0,
+    "heldout_active_recall": 1.0,
+    "heldout_dormant_recall": 1.0,
+    "heldout_active_loss": 0.0,
+    "within_1pct_budget": true
+  }
+}
