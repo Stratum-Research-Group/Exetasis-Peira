@@ -1,0 +1,56 @@
+{
+  "round": "178_part4",
+  "commit": "e67f92b360f9c0323f8346d6e06d13a9cbb80a97",
+  "review_commit": "f350dcf",
+  "script_sha256": "cf993bcd903767d08eead6582b6c94b842f2be755a715d7fc9dcc0be749e5801",
+  "worker_sha256": "5015ac97d5217242763524ebf9416bcaef31e48e72ba627da44e99b191a9f122",
+  "elapsed_s": 16.957,
+  "routing_rule": "dens<=0.10 and L>=3 -> compact_fp32 else avx512",
+  "by_density": [
+    {
+      "eligibility_density": 0.1,
+      "sessions": 1000,
+      "always_fp32": {
+        "total_ms": 2032.12,
+        "p50_ms": 1.902,
+        "p95_ms": 2.838,
+        "p99_ms": 4.512
+      },
+      "always_avx512": {
+        "total_ms": 1845.44,
+        "p50_ms": 1.652,
+        "p95_ms": 3.839,
+        "p99_ms": 4.835
+      },
+      "density_aware_routed": {
+        "total_ms": 1650.65,
+        "p50_ms": 1.697,
+        "p95_ms": 2.72,
+        "p99_ms": 3.992
+      }
+    },
+    {
+      "eligibility_density": 0.25,
+      "sessions": 1000,
+      "always_fp32": {
+        "total_ms": 4730.23,
+        "p50_ms": 4.595,
+        "p95_ms": 6.262,
+        "p99_ms": 7.516
+      },
+      "always_avx512": {
+        "total_ms": 3038.02,
+        "p50_ms": 2.765,
+        "p95_ms": 6.255,
+        "p99_ms": 7.473
+      },
+      "density_aware_routed": {
+        "total_ms": 3129.28,
+        "p50_ms": 2.833,
+        "p95_ms": 6.391,
+        "p99_ms": 7.474
+      }
+    }
+  ],
+  "all_ok": true
+}

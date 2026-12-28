@@ -1,0 +1,62 @@
+{
+  "round": "178_part3",
+  "commit": "e67f92b360f9c0323f8346d6e06d13a9cbb80a97",
+  "review_commit": "f350dcf",
+  "script_sha256": "125c6c5f4546238f3bdc6d056db7814682611b54f5e758a0a1c58bccc2080c71",
+  "worker_sha256": "5015ac97d5217242763524ebf9416bcaef31e48e72ba627da44e99b191a9f122",
+  "elapsed_s": 12.773,
+  "sample_audit": {
+    "r177_vs_r176": 323,
+    "r177_vs_r173_r175": 0,
+    "unused_after_r173_r176_excl": 824
+  },
+  "corpus_57638": {
+    "n_docs": 57638,
+    "n_with_act_rel": 978,
+    "n_with_dor_rel": 628,
+    "policy_8_2": {
+      "act_hit10": 564,
+      "lost_act_docs": 53,
+      "dor_hit10": 275,
+      "dor_hit10_rate": 0.4379,
+      "ndcg10": 0.3076
+    },
+    "policy_7_3": {
+      "act_hit10": 546,
+      "lost_act_docs": 89,
+      "dor_hit10": 310,
+      "dor_hit10_rate": 0.4936,
+      "ndcg10": 0.3105
+    },
+    "ndcg_diff_7_3_minus_8_2_mean": 0.00287,
+    "ndcg_diff_7_3_minus_8_2_ci95": [
+      0.00048,
+      0.00538
+    ]
+  },
+  "corpus_100000": {
+    "n_docs": 100000,
+    "n_with_act_rel": 978,
+    "n_with_dor_rel": 628,
+    "policy_8_2": {
+      "act_hit10": 560,
+      "lost_act_docs": 52,
+      "dor_hit10": 274,
+      "dor_hit10_rate": 0.4363,
+      "ndcg10": 0.3055
+    },
+    "policy_7_3": {
+      "act_hit10": 544,
+      "lost_act_docs": 86,
+      "dor_hit10": 307,
+      "dor_hit10_rate": 0.4889,
+      "ndcg10": 0.3086
+    },
+    "ndcg_diff_7_3_minus_8_2_mean": 0.00309,
+    "ndcg_diff_7_3_minus_8_2_ci95": [
+      0.00074,
+      0.00548
+    ]
+  },
+  "all_ok": true
+}
