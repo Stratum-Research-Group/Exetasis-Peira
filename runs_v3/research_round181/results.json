@@ -1,0 +1,28 @@
+{
+  "round": "181",
+  "commit": "45fc876d5609f906083a437db93f0353529ee5a7",
+  "review_commit": "afa3ccb",
+  "script_sha256": "79a007ca9557c326fb873deeeca65ab6d0d687d9acc409667fcc7dafaa580734",
+  "worker_sha256": "4f29e588910fa5765e17301bb561e706a2280159cda388e161123621aa153bb7",
+  "elapsed_s": 0.045,
+  "item1_true_lru_and_int_gen": {
+    "retained_membership_versions": [
+      1,
+      3
+    ],
+    "retained_slice_versions": [
+      1,
+      3
+    ],
+    "fractional_gen_1_5_refusal": "invalid_expected_gen",
+    "byte_cap_ok": true,
+    "ok": true
+  },
+  "item2_complete_validator": {
+    "clean_passed": true,
+    "wrong_refusal_reason_rejected": true,
+    "wrong_revs_rejected": true,
+    "ok": true
+  },
+  "all_ok": true
+}
