@@ -1,0 +1,45 @@
+{
+  "round": "178",
+  "commit": "fafa2320acf26c60fd81a781a17c9991b8c0650c",
+  "review_commit": "f350dcf",
+  "script_sha256": "83de530144bb9ed65244652a3d8be490d6a50acbb42c190db6a7fef48ba54e53",
+  "worker_sha256": "5015ac97d5217242763524ebf9416bcaef31e48e72ba627da44e99b191a9f122",
+  "elapsed_s": 0.735,
+  "item1_versioned_membership": {
+    "stale_reader_refusal": "membership_ver_mismatch",
+    "stale_reader_zero_ids": true,
+    "retry_current_mv_ok": true,
+    "ok": true
+  },
+  "item2_migration_failure_detection": {
+    "clean": {
+      "served": 1600,
+      "refused": 0,
+      "gen_mismatches": 0,
+      "mv_mismatches": 0,
+      "integrity_ok": true,
+      "availability_ok": true,
+      "passed": true
+    },
+    "forced_plus_1000_gen": {
+      "served": 1600,
+      "refused": 0,
+      "gen_mismatches": 1600,
+      "mv_mismatches": 0,
+      "integrity_ok": false,
+      "availability_ok": true,
+      "passed": false
+    },
+    "forced_100pct_refusal": {
+      "served": 0,
+      "refused": 1600,
+      "gen_mismatches": 0,
+      "mv_mismatches": 0,
+      "integrity_ok": true,
+      "availability_ok": false,
+      "passed": false
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

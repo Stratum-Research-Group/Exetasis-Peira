@@ -1,0 +1,32 @@
+{
+  "round": "178_part2",
+  "commit": "fafa2320acf26c60fd81a781a17c9991b8c0650c",
+  "review_commit": "f350dcf",
+  "script_sha256": "d25d1d1ef15bbeb3318e17349cf4e58c2a9c2938d0272a18e6226b5d29da3d11",
+  "worker_sha256": "5015ac97d5217242763524ebf9416bcaef31e48e72ba627da44e99b191a9f122",
+  "elapsed_s": 1.906,
+  "exact_ordered_checks": 912,
+  "by_density": [
+    {
+      "eligibility_density": 0.1,
+      "sessions": 40,
+      "total_ms_always_fp32": 61.93,
+      "total_ms_always_avx512": 70.56,
+      "total_ms_routed_actual": 52.78,
+      "regret_vs_best_fixed_ms": -9.15,
+      "routed_beats_both_fixed": true,
+      "p99_ms_routed": 2.376
+    },
+    {
+      "eligibility_density": 0.25,
+      "sessions": 40,
+      "total_ms_always_fp32": 203.67,
+      "total_ms_always_avx512": 160.96,
+      "total_ms_routed_actual": 175.05,
+      "regret_vs_best_fixed_ms": 14.1,
+      "routed_beats_both_fixed": false,
+      "p99_ms_routed": 7.945
+    }
+  ],
+  "all_ok": true
+}
