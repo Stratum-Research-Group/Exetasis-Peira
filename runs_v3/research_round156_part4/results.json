@@ -1,0 +1,88 @@
+{
+  "protocol": "research_round156_part4_review_10c511e",
+  "commit": "ecdf877af2d9ce983155ed50f9da6472b22f7589",
+  "script_sha256": "6efe5aab19af876094a9f62c5ec2eef681d54f191203f0f37c0e84a3894d22af",
+  "item_5_10k_journal_replay": {
+    "events": 10000,
+    "durable_records": 6009,
+    "parity_checks": 60,
+    "divergences": 0,
+    "earliest_divergence": null,
+    "ok": true
+  },
+  "item_14_selective_forgetting": {
+    "retired_returned_before_auth": 0,
+    "sweep": [
+      {
+        "reactivation": 0.0,
+        "retain_recall": 1.0,
+        "restore_recall": 0.0
+      },
+      {
+        "reactivation": 0.1,
+        "retain_recall": 1.0,
+        "restore_recall": 0.0
+      },
+      {
+        "reactivation": 0.2,
+        "retain_recall": 1.0,
+        "restore_recall": 0.0
+      },
+      {
+        "reactivation": 0.3,
+        "retain_recall": 1.0,
+        "restore_recall": 0.215
+      },
+      {
+        "reactivation": 0.4,
+        "retain_recall": 1.0,
+        "restore_recall": 0.895
+      },
+      {
+        "reactivation": 0.5,
+        "retain_recall": 1.0,
+        "restore_recall": 1.0
+      },
+      {
+        "reactivation": 0.6,
+        "retain_recall": 1.0,
+        "restore_recall": 1.0
+      },
+      {
+        "reactivation": 0.7,
+        "retain_recall": 1.0,
+        "restore_recall": 1.0
+      },
+      {
+        "reactivation": 0.8,
+        "retain_recall": 1.0,
+        "restore_recall": 1.0
+      },
+      {
+        "reactivation": 0.9,
+        "retain_recall": 1.0,
+        "restore_recall": 1.0
+      },
+      {
+        "reactivation": 1.0,
+        "retain_recall": 1.0,
+        "restore_recall": 1.0
+      }
+    ],
+    "best_operating_point": {
+      "reactivation": 0.5,
+      "retain_recall": 1.0,
+      "restore_recall": 1.0
+    },
+    "ok": true
+  },
+  "item_15_100k_shadow_soak": {
+    "events": 100000,
+    "parity_checks": 100,
+    "divergences": 0,
+    "harmful_writes": 0,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 0.5716567549970932
+}
