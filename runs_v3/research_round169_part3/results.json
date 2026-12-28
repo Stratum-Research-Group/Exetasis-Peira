@@ -1,0 +1,37 @@
+{
+  "round": "169_part3",
+  "commit": "cbd5861e0108b4546b56dc17c9a30e6d2eeacb43",
+  "review_commit": "0b3053e",
+  "script_sha256": "cc48764e548bf42acad95e04f5f3e3e6865a916eb3b0655eba8de55681e577df",
+  "elapsed_s": 30.551,
+  "n_docs": 50000,
+  "n_queries": 1000,
+  "fp32_payload_mb": 73.24,
+  "int8_compressed_mb": 18.69,
+  "exact_ordered_top10_tiled": 1000,
+  "exact_ordered_top10_avx512": 1000,
+  "fp32_p50_p95_p99_ms": [
+    3.645,
+    4.197,
+    4.67
+  ],
+  "tiled_int8_p50_p95_p99_ms": [
+    23.052,
+    30.19,
+    35.384
+  ],
+  "fused_avx512_int8_p50_p95_p99_ms": [
+    1.523,
+    1.942,
+    2.244
+  ],
+  "paired_p99_ci95_avx512_minus_fp32_ms": [
+    -2.831,
+    -2.196
+  ],
+  "paired_p99_ci95_avx512_minus_tiled_ms": [
+    -37.845,
+    -31.364
+  ],
+  "all_ok": true
+}
