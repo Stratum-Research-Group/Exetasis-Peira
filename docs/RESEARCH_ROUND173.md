@@ -52,7 +52,42 @@ On the exact same 100k docs / 1k human-written FiQA queries (`Q[0:500]` calibrat
 ## Artifact Checksums
 - `runs_v3/research_round173/results.json`: `cc2c27a0bc02e4e11f634b5040da373fb2278e4b4823ce80ecfdf966735122c7`
 - `runs_v3/research_round173_part2/results.json`: `a81a82c4e57b8613cc8ea12bf1283b8c01cc4fc300615797149fd0697a474f09`
+- `runs_v3/research_round173_part3/results.json`: `b395b2951e43354163f2dc00e370ddaf214b7517f711fb90311aaf0c3006711d`
+- `runs_v3/research_round173_part4/results_uncapped.json`: `481f60362b143ce4096ae805dc6ccbb9b4319ac62ee50b95bf5211200c15930f`
+- `runs_v3/research_round173_part5/results.json`: `1ac47ac2bc0f6c595a332fa0498676d3633a1a719f4b9f9afe4e31186ea60f70`
+
+## Follow-up Results (#5, #6, #8)
+
+### 6. Indexed vs Unindexed Scaling with Restarts Every 100 Ops (`#5`, `research_round173_part3.py`)
+| Ops | Indexed | Restarts | Query Plan | Enqueue (ms) | Drain (ms) | Replay (ms) | DB (MB) | OK |
+| ---: | --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 10,000 | Yes | 100 | `SCAN outbox USING INDEX idx_outbox_pending` | 2,651.67 | 389.54 | 104.23 | 3.75 | `True` |
+| 10,000 | No | 100 | `SCAN outbox` | 2,616.92 | 2,086.62 | 102.41 | 3.75 | `True` |
+| 100,000 | Yes | 1,000 | `SCAN outbox USING INDEX idx_outbox_pending` | 28,286.57 | 4,507.73 | 1,142.22 | 37.88 | `True` |
+
+- **10k drain speedup (indexed vs unindexed):** `5.36x`.
+- **Per-decile drain (ms):** 10k indexed stays flat `[37.38..40.50]`; 10k unindexed grows linearly `[49.80..368.59]` (`O(n^2)` total); 100k indexed stays flat `[393.34..550.94]` across 1,000 restarts.
+- Unindexed 100k omitted due to `O(n^2)` scan cost.
+
+### 7. Mask-Lifetime Crossover 1–16 (`#6`, `research_round173_part4.py`)
+Swept every lifetime `L=1..16` with independently drawn masks at `10%`, `50%`, and `100%` eligibility (`50,000 x 384`, `3` reps each, exact ordered ID checks against full lexicographic FP32 reference):
+- **Uncapped:** `288/288` exact ordered ID checks passed; `forced_mismatch_control_caught=True`.
+  - `elig=0.10`: **`first_compact_fp32_win_L = 5`** (AVX-512F wins `L=1..4`, compact FP32 wins `L=5..16`).
+  - `elig=0.50`: `first_compact_fp32_win_L = None` (AVX-512F wins all `L=1..16`).
+  - `elig=1.00`: `first_compact_fp32_win_L = None` (AVX-512F wins all `L=1..16`).
+- **128 MiB cgroup cap (`systemd-run --user --scope -p MemoryMax=128M -p MemorySwapMax=0`):** process OOM-killed (`exit=137`) during `np.load` of the 148 MiB `.npz` archive.
+
+### 8. Independent Fresh Loss Budget Confirmation (`#8`, `research_round173_part5.py`)
+Evaluated **1,600 fresh, strictly disjoint real BEIR FiQA `train` queries** (`n_act=485 >= 299`, `n_dor=867`):
+
+| Policy | Active ID Loss | Exact 95% UB | Active Rel Loss | Dormant Channel Hit@1 | 1% Bound Proven |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `zero_penalty_c_0` | 80/485 | 0.19521 | 43/485 | 170/867 (0.1961) | `False` |
+| `calibrated_min_feasible_frozen` (`c*=0.170029`) | 1/485 | 0.00974 | 0/485 | 13/867 (0.0150) | `True` |
+| `dual_channel_9_1` | 0/485 | 0.00616 | 0/485 | 315/867 (0.3633) | `True` |
+
+Both `calibrated_min_feasible_frozen` (`0.974%`) and `dual_channel_9_1` (`0.616%`) independently prove the `<=1%` active-loss bound at 95% confidence. `dual_channel_9_1` delivers `24.2x` more dormant channel top-1 hits than the frozen scalar penalty (`315/867` vs `13/867`) with zero active losses.
 
 ## Open Items
-- Round 173 `#5` (indexed vs unindexed 10k/100k scaling with restarts every 100 ops), `#6` (mask-lifetime 1–16 sweep with forced mismatch control), and `#8` (fresh sample with `n >= 299` baseline-correct queries) remain open for follow-up.
+- Capped 128 MiB sweep for `#6` would require a pre-sliced raw mmap binary (`50000 x 384 float32` = ~73 MiB) to avoid loading the full 148 MiB `.npz`.
 - Keep autonomous permanent writes in shadow mode pending independent review of Round 173.
