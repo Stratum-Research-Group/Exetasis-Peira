@@ -1,0 +1,44 @@
+{
+  "round": "181_part5",
+  "commit": "2793ba70dd09dc957d5a9e8b255340d69f32f0ef",
+  "review_commit": "afa3ccb",
+  "script_sha256": "bd8a878fbfb3d208a7b71dbce22dff5a1ead993584b217494f8a31ec5fe42803",
+  "worker_sha256": "4f29e588910fa5765e17301bb561e706a2280159cda388e161123621aa153bb7",
+  "elapsed_s": 0.456,
+  "multistore_concurrent": {
+    "elapsed_s": 0.419,
+    "n_readers": 8,
+    "reads_per_reader": 80,
+    "writer_errors": [],
+    "concurrent_totals": {
+      "n_ok": 640,
+      "n_refused": 0,
+      "disclosures": 0,
+      "cross_store_mismatch": 0,
+      "gen_mismatch": 0,
+      "mv_mismatch": 0,
+      "ar_floor_viol": 0
+    },
+    "retained_membership_count": 2,
+    "retained_slice_count": 2,
+    "post_migration_validator": {
+      "n_required": 2,
+      "n_served": 2,
+      "n_successful": 2,
+      "n_incorrect": 0,
+      "missing_field_errors": 0,
+      "nonempty_refusal_errors": 0,
+      "wrong_refusal_reason_errors": 0,
+      "rev_errors": 0,
+      "integrity_I": 1.0,
+      "availability_A": 1.0,
+      "correct_refusal_R": 1.0,
+      "integrity_ok": true,
+      "availability_ok": true,
+      "refusal_ok": true,
+      "passed": true
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

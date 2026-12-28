@@ -60,12 +60,51 @@ Evaluated across `n_tasks=45` (`oracle_total_ms=360.68`, `elapsed_s=2.213s`):
 
 `persistent_fp32` cuts cumulative regret by `87.1%` vs `always_avx512` and `78.2%` vs `linear_router`.
 
+### 6. Concurrent Multi-Store Migration & Authorization (`#3`, `research_round181_part5.py`)
+Two independent stores (`store-A` / `S-A` and `store-B` / `S-B`) hammered simultaneously by `8` reader threads (`640` concurrent reads) and `2` writer threads executing live revocation of winning fact `0`, membership migrations `mv=1 -> 2 -> 3`, and checkpoint generation bump `gen=1 -> 2` on a shared `AuthBoundCompactCacheV181(max_entries=2)`:
+- `writer_errors = []`, `n_ok = 640`, `n_refused = 0`
+- `disclosures = 0`, `cross_store_mismatch = 0`, `gen_mismatch = 0`, `mv_mismatch = 0`, `ar_floor_viol = 0`
+- `retained_membership_count = 2`, `retained_slice_count = 2`
+- `post_migration_validator`: `passed = True`, `I = 1.0`, `A = 1.0`, `R = 1.0` (cross-store mismatch and stale `mv=1` refused with empty IDs).
+
+### 7. Independent Active-Relevance Tolerance (`#4`, `research_round181_part6.py`)
+Score-merged `10+0`..`6+4` evaluated on full BEIR NFCorpus and SciFact (offline `all-MiniLM-L6-v2`):
+
+| Dataset | Policy | Active Hits | Lost vs `10+0` | Clopper-Pearson `ub95` | Dormant Hits (`Hit@10`) | `nDCG@10` (`Δ` vs `10+0`) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| NFCorpus | `10+0` | 2,104 | 0 | 0.0014 | 0 (0.00%) | 0.2697 (+0.0000) |
+| NFCorpus | `9+1` | 2,067 | 37 | 0.0231 | 1,091 (37.66%) | 0.3054 (+0.0357) |
+| NFCorpus | `8+2` | 2,019 | 85 | 0.0482 | 1,325 (45.74%) | 0.3122 (+0.0424) |
+| NFCorpus | `7+3` | 1,982 | 122 | 0.0671 | 1,463 (50.50%) | **0.3155 (+0.0457)** |
+| NFCorpus | `6+4` | 1,950 | 154 | 0.0832 | 1,541 (53.19%) | 0.3155 (+0.0457) |
+| SciFact | `10+0` | 611 | 0 | 0.0049 | 0 (0.00%) | 0.4452 (+0.0000) |
+| SciFact | `9+1` | 601 | 10 | 0.0276 | 274 (63.87%) | 0.6339 (+0.1887) |
+| SciFact | `8+2` | 593 | 18 | 0.0434 | 322 (75.06%) | 0.6526 (+0.2075) |
+| SciFact | `7+3` | 592 | 19 | 0.0453 | 337 (78.55%) | **0.6562 (+0.2111)** |
+| SciFact | `6+4` | 580 | 31 | 0.0679 | 343 (79.95%) | 0.6541 (+0.2089) |
+
+None of the non-trivial dual-channel allocations satisfy a strict `1%` active-relevance displacement bound; `8+2` stays under `5%` on both datasets (`ub95 = 4.82%` NFCorpus, `4.34%` SciFact), and `7+3` peaks on `nDCG@10` on both datasets.
+
+### 8. Persistent Compact FP32 Cache Under Realistic Constraints (`#8`, `research_round181_part7.py`)
+`150` sessions per scenario, `32 MiB` bounded LRU cache, randomized arm execution order, changing authorization lifetimes `L_auth in {1, 5, 25}`, and **7,380/7,380 verified ordered method outputs (`0` mismatches)**:
+
+| Density | `L_auth` | Rebuilt FP32 | Persistent FP32 LRU (hits/reb) | AVX-512 INT8 | Persist / AVX |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10% | 1 | 228.8 ms | 246.1 ms (0/150) | **198.7 ms** | `0.81x` |
+| 10% | 5 | 221.6 ms | **96.3 ms** (120/30) | 178.8 ms | **`1.86x`** |
+| 10% | 25 | 221.0 ms | **69.0 ms** (144/6) | 178.5 ms | **`2.59x`** |
+| 25% | 1 | 692.1 ms | 718.4 ms (0/150) | **462.4 ms** | `0.64x` |
+| 25% | 5 | 649.2 ms | **314.6 ms** (120/30) | 445.0 ms | **`1.42x`** |
+| 25% | 25 | 617.7 ms | **226.7 ms** (144/6) | 430.4 ms | **`1.90x`** |
+
 ## Artifact Checksums
 - `runs_v3/research_round181/results.json`: `2da3af59e192f0e263a334f6399586fdf704c1842ac331c0a396878b3d3fc0cf`
 - `runs_v3/research_round181_part2/results.json`: `32918624e3106155a79c1cd0f088d205b314038a5d95a7f95c7dc3dd18a5c39d`
 - `runs_v3/research_round181_part3/results.json`: `0ae1f307730d81bd92d77788e65804a2a9d8d35512f31a3f1c9cde3b3ba8ad6a`
 - `runs_v3/research_round181_part4/results.json`: `f37d6d409d62554ed7b4668ee9427dc3f506fe1d8c4cf9712d5105077c2bbab8`
+- `runs_v3/research_round181_part5/results.json`: `e6e6985facc616f03d37e41c46bfd6b6feaac697589311803c6d6f102c20a33b`
+- `runs_v3/research_round181_part6/results.json`: `073d7b9f8892f04f023410ec48e43e171a18afa3f407840e6da01b52fc1354c7`
+- `runs_v3/research_round181_part7/results.json`: `281db654b6943a5d9ee5caf6fdf1b06e35d51c1b810cedbff209e769102dd0b2`
 
-## Open Items
-- Round 181 `#3` (concurrent multi-store migration/auth), `#4` (independent active-relevance tolerance), and `#8` (persistent cache under realistic constraints) remain open for follow-up.
-- Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 181.
+## Status
+All eight Round 181 investigations (`#1`–`#8`) are implemented, executed, and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 181.

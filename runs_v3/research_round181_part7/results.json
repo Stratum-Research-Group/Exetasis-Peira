@@ -1,0 +1,200 @@
+{
+  "round": "181_part7",
+  "commit": "2793ba70dd09dc957d5a9e8b255340d69f32f0ef",
+  "review_commit": "afa3ccb",
+  "script_sha256": "0c42e2a9ebf3c134680c5e1e6d76fbb72f5a87c7ffc2eb72694c4e5995b649dd",
+  "elapsed_s": 6.587,
+  "max_cache_bytes": 33554432,
+  "total_verified_query_positions": 2460,
+  "total_verified_method_outputs": 7380,
+  "mismatches": 0,
+  "scenarios": [
+    {
+      "density": 0.1,
+      "auth_lifetime_sessions": 1,
+      "verified_queries": 410,
+      "rebuilt_fp32": {
+        "total_ms": 228.77,
+        "p50_ms": 1.47,
+        "p95_ms": 2.099,
+        "p99_ms": 2.935,
+        "rebuilds": 150
+      },
+      "persistent_fp32_lru": {
+        "total_ms": 246.09,
+        "p50_ms": 1.531,
+        "p95_ms": 2.518,
+        "p99_ms": 3.469,
+        "rebuilds": 150,
+        "hits": 0,
+        "evictions": 146,
+        "peak_budget_bytes": 33554432,
+        "end_used_bytes": 30715392
+      },
+      "avx512_int8": {
+        "total_ms": 198.7,
+        "p50_ms": 1.269,
+        "p95_ms": 2.044,
+        "p99_ms": 2.306
+      },
+      "speedup_persist_vs_avx": 0.807,
+      "speedup_persist_vs_rebuilt": 0.93
+    },
+    {
+      "density": 0.1,
+      "auth_lifetime_sessions": 5,
+      "verified_queries": 410,
+      "rebuilt_fp32": {
+        "total_ms": 221.64,
+        "p50_ms": 1.392,
+        "p95_ms": 2.277,
+        "p99_ms": 2.691,
+        "rebuilds": 150
+      },
+      "persistent_fp32_lru": {
+        "total_ms": 96.35,
+        "p50_ms": 0.398,
+        "p95_ms": 2.009,
+        "p99_ms": 2.64,
+        "rebuilds": 30,
+        "hits": 120,
+        "evictions": 26,
+        "peak_budget_bytes": 33554432,
+        "end_used_bytes": 30715392
+      },
+      "avx512_int8": {
+        "total_ms": 178.82,
+        "p50_ms": 1.192,
+        "p95_ms": 2.128,
+        "p99_ms": 2.515
+      },
+      "speedup_persist_vs_avx": 1.856,
+      "speedup_persist_vs_rebuilt": 2.3
+    },
+    {
+      "density": 0.1,
+      "auth_lifetime_sessions": 25,
+      "verified_queries": 410,
+      "rebuilt_fp32": {
+        "total_ms": 220.98,
+        "p50_ms": 1.426,
+        "p95_ms": 2.055,
+        "p99_ms": 2.631,
+        "rebuilds": 150
+      },
+      "persistent_fp32_lru": {
+        "total_ms": 68.97,
+        "p50_ms": 0.395,
+        "p95_ms": 0.807,
+        "p99_ms": 1.928,
+        "rebuilds": 6,
+        "hits": 144,
+        "evictions": 2,
+        "peak_budget_bytes": 33554432,
+        "end_used_bytes": 30720000
+      },
+      "avx512_int8": {
+        "total_ms": 178.49,
+        "p50_ms": 1.177,
+        "p95_ms": 2.073,
+        "p99_ms": 2.478
+      },
+      "speedup_persist_vs_avx": 2.588,
+      "speedup_persist_vs_rebuilt": 3.204
+    },
+    {
+      "density": 0.25,
+      "auth_lifetime_sessions": 1,
+      "verified_queries": 410,
+      "rebuilt_fp32": {
+        "total_ms": 692.1,
+        "p50_ms": 4.492,
+        "p95_ms": 6.038,
+        "p99_ms": 7.189,
+        "rebuilds": 150
+      },
+      "persistent_fp32_lru": {
+        "total_ms": 718.39,
+        "p50_ms": 4.591,
+        "p95_ms": 6.635,
+        "p99_ms": 7.666,
+        "rebuilds": 150,
+        "hits": 0,
+        "evictions": 149,
+        "peak_budget_bytes": 33554432,
+        "end_used_bytes": 18984960
+      },
+      "avx512_int8": {
+        "total_ms": 462.42,
+        "p50_ms": 3.18,
+        "p95_ms": 4.963,
+        "p99_ms": 5.903
+      },
+      "speedup_persist_vs_avx": 0.644,
+      "speedup_persist_vs_rebuilt": 0.963
+    },
+    {
+      "density": 0.25,
+      "auth_lifetime_sessions": 5,
+      "verified_queries": 410,
+      "rebuilt_fp32": {
+        "total_ms": 649.25,
+        "p50_ms": 4.176,
+        "p95_ms": 5.945,
+        "p99_ms": 6.841,
+        "rebuilds": 150
+      },
+      "persistent_fp32_lru": {
+        "total_ms": 314.58,
+        "p50_ms": 1.708,
+        "p95_ms": 4.764,
+        "p99_ms": 5.926,
+        "rebuilds": 30,
+        "hits": 120,
+        "evictions": 29,
+        "peak_budget_bytes": 33554432,
+        "end_used_bytes": 18984960
+      },
+      "avx512_int8": {
+        "total_ms": 444.98,
+        "p50_ms": 2.954,
+        "p95_ms": 4.906,
+        "p99_ms": 5.761
+      },
+      "speedup_persist_vs_avx": 1.415,
+      "speedup_persist_vs_rebuilt": 2.064
+    },
+    {
+      "density": 0.25,
+      "auth_lifetime_sessions": 25,
+      "verified_queries": 410,
+      "rebuilt_fp32": {
+        "total_ms": 617.72,
+        "p50_ms": 4.112,
+        "p95_ms": 4.893,
+        "p99_ms": 5.346,
+        "rebuilds": 150
+      },
+      "persistent_fp32_lru": {
+        "total_ms": 226.72,
+        "p50_ms": 1.508,
+        "p95_ms": 2.37,
+        "p99_ms": 4.264,
+        "rebuilds": 6,
+        "hits": 144,
+        "evictions": 5,
+        "peak_budget_bytes": 33554432,
+        "end_used_bytes": 19155456
+      },
+      "avx512_int8": {
+        "total_ms": 430.37,
+        "p50_ms": 2.925,
+        "p95_ms": 4.626,
+        "p99_ms": 5.054
+      },
+      "speedup_persist_vs_avx": 1.898,
+      "speedup_persist_vs_rebuilt": 2.725
+    }
+  ],
+  "all_ok": true
+}
