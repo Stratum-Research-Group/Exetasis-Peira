@@ -1,0 +1,51 @@
+{
+  "round": "183_phase1",
+  "commit": "3fe3522821b363e75445f81460bd3ca33d55881e",
+  "review_commit": "1edf75e",
+  "script_sha256": "9fa52e11a6d5076d76bdaca3d9903dcdbfabe17abd5efce92f177e1230ffd75e",
+  "worker_sha256": "cb861966147a06a02853b86c8f65b948a02d28898e94695d72a6512b57acad67",
+  "elapsed_s": 1.639,
+  "item2_genuine_byte_accounting": {
+    "served_comb_size": 10,
+    "x_comp_bytes": 0,
+    "elig_ids_bytes": 0,
+    "other_primary_bytes": 0,
+    "primary_bytes": 0,
+    "slice_bytes": 0,
+    "total_bytes": 0,
+    "ok": true
+  },
+  "item3_committed_y_score_merge": {
+    "top3": [
+      2,
+      0,
+      1
+    ],
+    "top3_revs": [
+      1,
+      0,
+      0
+    ],
+    "top3_scores": [
+      0.35,
+      0.0,
+      0.0
+    ],
+    "ok": true
+  },
+  "item4_refused_revs_validator": {
+    "clean_passed": true,
+    "refused_rev_99_rejected": true,
+    "refused_gen_1_rejected": true,
+    "ok": true
+  },
+  "item5_forced_barrier_schedules": {
+    "n_schedules": 20,
+    "total_reads": 2000,
+    "disclosures": 0,
+    "ordering_errors": 0,
+    "refused_stale_mv": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

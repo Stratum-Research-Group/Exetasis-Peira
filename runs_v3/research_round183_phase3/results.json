@@ -1,0 +1,60 @@
+{
+  "round": "183_phase3",
+  "commit": "3fe3522821b363e75445f81460bd3ca33d55881e",
+  "review_commit": "1edf75e",
+  "script_sha256": "02030d9d43fc87bd5bff8f4310c618ce914a1f9ddc5c48b88e3344d141478d00",
+  "elapsed_s": 3.242,
+  "total_verified_method_outputs": 3200,
+  "mismatches": 0,
+  "summary_rows": [
+    {
+      "density": 0.1,
+      "total_ms": {
+        "rebuilt_fp32": 257.22,
+        "persistent_fp32": 141.98,
+        "avx512_int8": 171.22,
+        "causal_router": 129.91,
+        "oracle": 95.43
+      },
+      "regret_ms": {
+        "rebuilt_fp32": 161.79,
+        "persistent_fp32": 46.56,
+        "avx512_int8": 75.79,
+        "causal_router": 34.48
+      },
+      "persist_cache": {
+        "rebuilds": 67,
+        "hits": 133
+      },
+      "causal_cache": {
+        "rebuilds": 27,
+        "hits": 106
+      }
+    },
+    {
+      "density": 0.25,
+      "total_ms": {
+        "rebuilt_fp32": 773.21,
+        "persistent_fp32": 448.9,
+        "avx512_int8": 464.27,
+        "causal_router": 392.67,
+        "oracle": 317.69
+      },
+      "regret_ms": {
+        "rebuilt_fp32": 455.51,
+        "persistent_fp32": 131.21,
+        "avx512_int8": 146.57,
+        "causal_router": 74.98
+      },
+      "persist_cache": {
+        "rebuilds": 67,
+        "hits": 133
+      },
+      "causal_cache": {
+        "rebuilds": 27,
+        "hits": 106
+      }
+    }
+  ],
+  "all_ok": true
+}
