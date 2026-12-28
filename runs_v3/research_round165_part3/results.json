@@ -1,0 +1,52 @@
+{
+  "round": "165_part3",
+  "commit": "315b456257bac3108e88c5468bf94910e1b6a107",
+  "review_commit": "ba4a1bf",
+  "script_sha256": "edd6fef3bf4ab75ed2890d8bb0fb9e8c23135cba47727adcf631a1742a225d4c",
+  "elapsed_s": 0.326,
+  "n_active_queries": 300,
+  "n_dormant_queries": 300,
+  "all_ok": true,
+  "methods": [
+    {
+      "method": "additive_c_0.00",
+      "active_recall": 1.0,
+      "dormant_recall": 1.0,
+      "active_losses_vs_base": 0,
+      "one_sided_95_upper_bound": 0.00994,
+      "meets_1pct_bound": true
+    },
+    {
+      "method": "additive_c_0.05",
+      "active_recall": 1.0,
+      "dormant_recall": 1.0,
+      "active_losses_vs_base": 0,
+      "one_sided_95_upper_bound": 0.00994,
+      "meets_1pct_bound": true
+    },
+    {
+      "method": "additive_c_0.10",
+      "active_recall": 1.0,
+      "dormant_recall": 1.0,
+      "active_losses_vs_base": 0,
+      "one_sided_95_upper_bound": 0.00994,
+      "meets_1pct_bound": true
+    },
+    {
+      "method": "additive_c_0.15",
+      "active_recall": 1.0,
+      "dormant_recall": 1.0,
+      "active_losses_vs_base": 0,
+      "one_sided_95_upper_bound": 0.00994,
+      "meets_1pct_bound": true
+    },
+    {
+      "method": "multiplicative_w_0.80",
+      "active_recall": 1.0,
+      "dormant_recall": 0.9967,
+      "active_losses_vs_base": 0,
+      "one_sided_95_upper_bound": 0.00994,
+      "meets_1pct_bound": true
+    }
+  ]
+}
