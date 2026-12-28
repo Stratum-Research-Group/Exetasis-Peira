@@ -51,7 +51,16 @@ Pre-sliced `50,000 x 384` raw mmap binaries outside the scope, then ran inside `
 - `runs_v3/research_round174/results.json`: `08f43ada110ca18d76d3be56465bf295a0f89bf687da75d9cf3e42dd8ddb63d6`
 - `runs_v3/research_round174_part2/results.json`: `e5b37112bcfd8ce0ba135b780fd681f74a4e3a33b12d88ad899f9bf8baf03b15`
 - `runs_v3/research_round174_part3/results.json`: `61eac7613a2a7be2993b8a69e510e96b61783f77f0be48ed9fbad31fc5b2ca97`
+- `runs_v3/research_round174_part4/results.json`: `d0dc27e22b622a03d019df01da4efa7fbee111898487ff1beb9447f0de09d004`
+
+### 7. Multi-Process Hard-Exit Recovery (`#5`, `research_round174_part4.py`)
+Ran fresh OS subprocesses invoking production `drain_outbox_exact_once_v167` with real `os._exit(73)` hard exits:
+| Ops | Indexed | Fresh Procs | Hard Exits (`73`) | Done | Pending | Budget Hit | Drain (ms) | Replay OK | `max_abs_diff` |
+| ---: | --- | ---: | ---: | ---: | ---: | --- | ---: | --- | ---: |
+| 10,000 | Yes | 10 | 10 | 10,000 | 0 | `False` | 1,030.7 | `True` | `0.0` |
+| 100,000 | Yes | 10 | 10 | 100,000 | 0 | `False` | 4,002.0 | `True` | `0.0` |
+| 10,000 | No (`1.5 s` budget) | 7 | 6 | 6,711 | 3,289 | `True` | 1,503.0 | `False` (partial) | — |
 
 ## Open Items
-- Round 174 `#5` (fresh multi-process hard-exit recovery at 10k/100k) and `#8` (live-serving path evaluation of one frozen policy) remain open for follow-up.
+- Round 174 `#8` (live-serving path evaluation of one frozen policy) remains open for follow-up.
 - Keep autonomous permanent writes and shared cache serving in shadow mode pending independent review of Round 174.

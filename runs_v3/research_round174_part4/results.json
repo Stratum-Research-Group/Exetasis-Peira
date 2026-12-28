@@ -1,0 +1,62 @@
+{
+  "round": "174_part4",
+  "commit": "eb0b33bfdc7110d197d5066e480e18fd1354e4f9",
+  "review_commit": "74c6170",
+  "script_sha256": "17980cd92178f9a45e4c51aa1925d3d54a27b93d26e3c68e58b525ddf33e8355",
+  "worker_sha256": "4265a1c1a79b01d27ce51870a04c169ed602dadcc2fde82d4ea642444e141dd6",
+  "elapsed_s": 41.235,
+  "runs": [
+    {
+      "n_ops": 10000,
+      "indexed": true,
+      "crash_every": 1000,
+      "time_budget_s": null,
+      "budget_hit": false,
+      "processes_spawned": 10,
+      "hard_exits_73": 10,
+      "done_ops": 10000,
+      "remaining_pending": 0,
+      "enqueue_ms": 2786.97,
+      "drain_ms": 1030.72,
+      "replay_ms": 105.56,
+      "max_abs_diff": 0.0,
+      "db_size_mb": 3.75,
+      "replay_ok": true
+    },
+    {
+      "n_ops": 100000,
+      "indexed": true,
+      "crash_every": 10000,
+      "time_budget_s": null,
+      "budget_hit": false,
+      "processes_spawned": 10,
+      "hard_exits_73": 10,
+      "done_ops": 100000,
+      "remaining_pending": 0,
+      "enqueue_ms": 27938.73,
+      "drain_ms": 4002.03,
+      "replay_ms": 1181.21,
+      "max_abs_diff": 0.0,
+      "db_size_mb": 37.875,
+      "replay_ok": true
+    },
+    {
+      "n_ops": 10000,
+      "indexed": false,
+      "crash_every": 1000,
+      "time_budget_s": 1.5,
+      "budget_hit": true,
+      "processes_spawned": 7,
+      "hard_exits_73": 6,
+      "done_ops": 6711,
+      "remaining_pending": 3289,
+      "enqueue_ms": 2665.91,
+      "drain_ms": 1502.95,
+      "replay_ms": 0.0,
+      "max_abs_diff": null,
+      "db_size_mb": 2.953,
+      "replay_ok": false
+    }
+  ],
+  "all_ok": true
+}
