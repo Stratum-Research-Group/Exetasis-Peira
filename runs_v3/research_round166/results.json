@@ -1,0 +1,66 @@
+{
+  "round": 166,
+  "commit": "f6c7535d3fce933562d3d138096473b439eba927",
+  "review_commit": "999df68",
+  "script_sha256": "cc9ca7e4d1ad5de4afc48eff95a580d05b4b12422c5ce4dad47ffd04aec577ae",
+  "worker_sha256": "5d619584289425d1925508d6332a7b1b26f0eb628bccbf2ed445b15b1825fa14",
+  "elapsed_s": 0.117,
+  "all_ok": true,
+  "item_1_chronological_outbox": {
+    "ok": true,
+    "z_then_a_revs": [
+      1,
+      2
+    ],
+    "z_then_a_final_val": 0.6,
+    "pending_left": 0,
+    "rc_mid_drain_crash": 73,
+    "interleaved_ok": true
+  },
+  "item_2_op_identity_binding": {
+    "all_ok": true,
+    "cases": {
+      "identical_retry_noop": {
+        "ok": true
+      },
+      "empty_op_id": {
+        "ok": true,
+        "reason": "Invalid nonempty op_id: ''"
+      },
+      "dup_op_changed_fid": {
+        "ok": true,
+        "reason": "Conflicting duplicate op_id='op1': existing=(0,1,21d59b08) != new=(1,1,21d59b08)"
+      },
+      "dup_op_changed_rev": {
+        "ok": true,
+        "reason": "Conflicting duplicate op_id='op1': existing=(0,1,21d59b08) != new=(0,2,21d59b08)"
+      },
+      "dup_op_changed_value": {
+        "ok": true,
+        "reason": "Conflicting duplicate op_id='op1': existing=(0,1,21d59b08) != new=(0,1,bd093385)"
+      }
+    }
+  },
+  "item_3_mandatory_auth_rev": {
+    "all_ok": true,
+    "cases": {
+      "atomic_auth_rev_increment": {
+        "ok": true,
+        "rev0": 1,
+        "rev1": 2
+      },
+      "omitted_floor_refused": {
+        "ok": true,
+        "reason": "expected_min_auth_rev is required when serving pinned snapshots (refusing omitted floor)"
+      },
+      "stale_backup_refused": {
+        "ok": true,
+        "reason": "Stale live authorization DB: auth_rev=1 < expected_min_auth_rev=2"
+      },
+      "fresh_live_db_blocks_revoked": {
+        "ok": true,
+        "auth_rev": 2
+      }
+    }
+  }
+}
