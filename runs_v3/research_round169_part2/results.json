@@ -1,0 +1,41 @@
+{
+  "round": "169_part2",
+  "commit": "6ebb643ad8c1eebcdd651b191da8d1ea7d763523",
+  "review_commit": "0b3053e",
+  "script_sha256": "0b844c3c328fb7d071d9a160abb888b74aebdce612b9e94db4c5b1a63111b72c",
+  "worker_sha256": "8c14dc87d875f3bcf7837f1c92439ffda55f394218a7a250eb0cab6d6b04caf3",
+  "elapsed_s": 3.633,
+  "all_ok": true,
+  "item_5_exception_and_timeout_propagation": {
+    "ok": true,
+    "join_timeout_detected": true,
+    "exception_recorded": [
+      {
+        "batch_id": 3,
+        "worker_id": 1,
+        "exc": "RuntimeError",
+        "msg": "injected_drainer_exception"
+      }
+    ]
+  },
+  "item_6_indexed_vs_unindexed_5k_drain": {
+    "ok": true,
+    "unindexed": {
+      "indexed": false,
+      "n_ops": 5000,
+      "drain_ms": 664.58,
+      "plan": [
+        "SCAN outbox"
+      ]
+    },
+    "indexed": {
+      "indexed": true,
+      "n_ops": 5000,
+      "drain_ms": 165.95,
+      "plan": [
+        "SCAN outbox USING INDEX idx_outbox_pending"
+      ]
+    },
+    "speedup_x": 4.0
+  }
+}
