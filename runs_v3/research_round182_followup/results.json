@@ -1,0 +1,239 @@
+{
+  "round": "182_followup",
+  "commit": "b9c9648b4b6b76d6c96b59317e8f885fd30e3592",
+  "review_commit": "7a106e7",
+  "script_sha256": "393efca1c2faa267acb38da521581f7c1ab239e1575a975de927efdd2418a484",
+  "worker_sha256": "8e36c0d420647e149f0cb2a14dcdf3e0f0efc85cfe3299c2e17a06b32c874348",
+  "elapsed_s": 28.038,
+  "live_score_merged_revocation": {
+    "revoked_winner_id": 0,
+    "winner_removed_ok": true,
+    "stale_mv_refused_ok": true,
+    "ok": true
+  },
+  "datasets": {
+    "nfcorpus": {
+      "dataset": "nfcorpus",
+      "global_top10": {
+        "active_hits": 1935,
+        "active_hits_lost": 128,
+        "active_hit_loss_ub95": 0.071496,
+        "dormant_hits": 1502,
+        "dormant_hit_rate": 0.515797,
+        "nDCG_10": 0.318622
+      },
+      "score_merged_protected": [
+        {
+          "p_protected_active": 0,
+          "active_hits": 1935,
+          "active_hits_lost": 128,
+          "active_hit_loss_ub95": 0.071496,
+          "dormant_hits": 1502,
+          "dormant_hit_rate": 0.515797,
+          "nDCG_10": 0.318545,
+          "delta_ndcg_vs_global": -7.7e-05,
+          "ci95_vs_global": [
+            -0.000251,
+            0.000107
+          ]
+        },
+        {
+          "p_protected_active": 1,
+          "active_hits": 1935,
+          "active_hits_lost": 128,
+          "active_hit_loss_ub95": 0.071496,
+          "dormant_hits": 1502,
+          "dormant_hit_rate": 0.515797,
+          "nDCG_10": 0.318545,
+          "delta_ndcg_vs_global": -7.7e-05,
+          "ci95_vs_global": [
+            -0.000251,
+            0.000107
+          ]
+        },
+        {
+          "p_protected_active": 2,
+          "active_hits": 1935,
+          "active_hits_lost": 128,
+          "active_hit_loss_ub95": 0.071496,
+          "dormant_hits": 1502,
+          "dormant_hit_rate": 0.515797,
+          "nDCG_10": 0.318545,
+          "delta_ndcg_vs_global": -7.7e-05,
+          "ci95_vs_global": [
+            -0.000251,
+            0.000107
+          ]
+        },
+        {
+          "p_protected_active": 3,
+          "active_hits": 1936,
+          "active_hits_lost": 127,
+          "active_hit_loss_ub95": 0.07098,
+          "dormant_hits": 1502,
+          "dormant_hit_rate": 0.515797,
+          "nDCG_10": 0.318547,
+          "delta_ndcg_vs_global": -7.5e-05,
+          "ci95_vs_global": [
+            -0.000248,
+            0.000121
+          ]
+        },
+        {
+          "p_protected_active": 5,
+          "active_hits": 1942,
+          "active_hits_lost": 121,
+          "active_hit_loss_ub95": 0.067881,
+          "dormant_hits": 1493,
+          "dormant_hit_rate": 0.512706,
+          "nDCG_10": 0.318655,
+          "delta_ndcg_vs_global": 3.3e-05,
+          "ci95_vs_global": [
+            -0.000381,
+            0.000467
+          ]
+        },
+        {
+          "p_protected_active": 7,
+          "active_hits": 1977,
+          "active_hits_lost": 86,
+          "active_hit_loss_ub95": 0.049668,
+          "dormant_hits": 1426,
+          "dormant_hit_rate": 0.489698,
+          "nDCG_10": 0.31625,
+          "delta_ndcg_vs_global": -0.002372,
+          "ci95_vs_global": [
+            -0.003462,
+            -0.001305
+          ]
+        },
+        {
+          "p_protected_active": 10,
+          "active_hits": 2063,
+          "active_hits_lost": 0,
+          "active_hit_loss_ub95": 0.001451,
+          "dormant_hits": 0,
+          "dormant_hit_rate": 0.0,
+          "nDCG_10": 0.268899,
+          "delta_ndcg_vs_global": -0.049724,
+          "ci95_vs_global": [
+            -0.05468,
+            -0.044393
+          ]
+        }
+      ]
+    },
+    "scifact": {
+      "dataset": "scifact",
+      "global_top10": {
+        "active_hits": 558,
+        "active_hits_lost": 23,
+        "active_hit_loss_ub95": 0.055621,
+        "dormant_hits": 359,
+        "dormant_hit_rate": 0.785558,
+        "nDCG_10": 0.65611
+      },
+      "score_merged_protected": [
+        {
+          "p_protected_active": 0,
+          "active_hits": 558,
+          "active_hits_lost": 23,
+          "active_hit_loss_ub95": 0.055621,
+          "dormant_hits": 359,
+          "dormant_hit_rate": 0.785558,
+          "nDCG_10": 0.65611,
+          "delta_ndcg_vs_global": 0.0,
+          "ci95_vs_global": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "p_protected_active": 1,
+          "active_hits": 558,
+          "active_hits_lost": 23,
+          "active_hit_loss_ub95": 0.055621,
+          "dormant_hits": 359,
+          "dormant_hit_rate": 0.785558,
+          "nDCG_10": 0.65611,
+          "delta_ndcg_vs_global": 0.0,
+          "ci95_vs_global": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "p_protected_active": 2,
+          "active_hits": 558,
+          "active_hits_lost": 23,
+          "active_hit_loss_ub95": 0.055621,
+          "dormant_hits": 359,
+          "dormant_hit_rate": 0.785558,
+          "nDCG_10": 0.65611,
+          "delta_ndcg_vs_global": 0.0,
+          "ci95_vs_global": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "p_protected_active": 3,
+          "active_hits": 558,
+          "active_hits_lost": 23,
+          "active_hit_loss_ub95": 0.055621,
+          "dormant_hits": 359,
+          "dormant_hit_rate": 0.785558,
+          "nDCG_10": 0.65611,
+          "delta_ndcg_vs_global": 0.0,
+          "ci95_vs_global": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "p_protected_active": 5,
+          "active_hits": 559,
+          "active_hits_lost": 22,
+          "active_hit_loss_ub95": 0.053631,
+          "dormant_hits": 358,
+          "dormant_hit_rate": 0.78337,
+          "nDCG_10": 0.656378,
+          "delta_ndcg_vs_global": 0.000268,
+          "ci95_vs_global": [
+            -0.000521,
+            0.000999
+          ]
+        },
+        {
+          "p_protected_active": 7,
+          "active_hits": 566,
+          "active_hits_lost": 15,
+          "active_hit_loss_ub95": 0.039477,
+          "dormant_hits": 351,
+          "dormant_hit_rate": 0.768053,
+          "nDCG_10": 0.656314,
+          "delta_ndcg_vs_global": 0.000204,
+          "ci95_vs_global": [
+            -0.001806,
+            0.002278
+          ]
+        },
+        {
+          "p_protected_active": 10,
+          "active_hits": 581,
+          "active_hits_lost": 0,
+          "active_hit_loss_ub95": 0.005143,
+          "dormant_hits": 0,
+          "dormant_hit_rate": 0.0,
+          "nDCG_10": 0.432123,
+          "delta_ndcg_vs_global": -0.223988,
+          "ci95_vs_global": [
+            -0.250073,
+            -0.198797
+          ]
+        }
+      ]
+    }
+  },
+  "all_ok": true
+}

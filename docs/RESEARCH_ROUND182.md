@@ -42,11 +42,18 @@
     - `always_persistent_fp32`: `926.86 ms`
     - **`causal_router`**: **`129.81 ms`** (`89.7%` lower regret than `always_avx512`, `86.0%` lower than `always_persistent_fp32`)
 
+## Follow-Up — Score-Merged Protected Active Allocation & Live Revocation (`research_round182_followup.py`)
+- **Live `score_merged=True` revocation & migration safety:** `winner_removed_ok=True`, `stale_mv_refused_ok=True`, `ok=True`.
+- **Score-merged protected active-memory allocation** `sort_by_score(A_prot(p) U Top_{10-p}[(A U D) \ A_prot(p)])`:
+  - **NFCorpus (`global_top10 = 0.3186`):** `p=3` jumps `0.3072 -> 0.3185`; `p=5` matches global (`0.3187`, CI `[-0.000381, +0.000467]`); **`p=7`** achieves `ub95=4.97%` (`< 5%`) with `dor=48.97%` and `nDCG@10=0.3162`.
+  - **SciFact (`global_top10 = 0.6561`):** `p=3` jumps `0.5530 -> 0.6561` (`+0.1031` nDCG@10); `p=5` hits `0.6564` (CI `[-0.000521, +0.000999]`); **`p=7`** achieves `ub95=3.95%` (`< 5%`) with `dor=76.81%` and `nDCG@10=0.6563`.
+
 ## Artifact Checksums
 - `runs_v3/research_round182_phase1/results.json`: `a42d955586ac87e84b673a779bbabf73d232a117aa592915bf19e946ba4e072c`
 - `runs_v3/research_round182_phase2/results.json`: `aa1ee45f6218e9781ed201e01f0759b23d1451f49e4279b106c088e43bed4237`
 - `runs_v3/research_round182_phase3/results.json`: `85800927c0411745f447bbb2719407e1bcd5141342e1f0851153b6acd530e06f`
 - `runs_v3/research_round182_phase4/results.json`: `ce0b11cf0c2d11140d984220779bedacbb38b1741991a5ddd1903ffddd31f457`
+- `runs_v3/research_round182_followup/results.json`: `cf51d4052fcbdad3136c30d90c6edaf465b389d571c51ce3bb7b8b4dfaacaf1c`
 
 ## Status
 All 15 Round 182 investigations (`#1`–`#15`) executed and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 182.
