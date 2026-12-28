@@ -1,0 +1,58 @@
+{
+  "round": "180_part4",
+  "commit": "115b2ad9a623e6cc3b5330efef1dbc4094e47623",
+  "review_commit": "811ca04",
+  "script_sha256": "5345afc537955029c799832319205b81973ac96356644d5a76ad85bf514e7d84",
+  "elapsed_s": 1.495,
+  "n_docs": 100000,
+  "n_queries": 500,
+  "adaptive_rule": "m = best_dor - best_act; m<-0.05 -> k_D=1, m>0.05 -> k_D=5, else k_D=3",
+  "policies": [
+    {
+      "policy": "fixed_10_0",
+      "mean_k_D": 0.0,
+      "H_A": 276,
+      "H_A_rate": 0.6419,
+      "H_D": 0,
+      "H_D_rate": 0.0,
+      "ndcg10": 0.2888
+    },
+    {
+      "policy": "fixed_8_2",
+      "mean_k_D": 2.0,
+      "H_A": 266,
+      "H_A_rate": 0.6186,
+      "H_D": 122,
+      "H_D_rate": 0.4502,
+      "ndcg10": 0.3271
+    },
+    {
+      "policy": "fixed_7_3",
+      "mean_k_D": 3.0,
+      "H_A": 259,
+      "H_A_rate": 0.6023,
+      "H_D": 136,
+      "H_D_rate": 0.5018,
+      "ndcg10": 0.3308
+    },
+    {
+      "policy": "fixed_6_4",
+      "mean_k_D": 4.0,
+      "H_A": 256,
+      "H_A_rate": 0.5953,
+      "H_D": 148,
+      "H_D_rate": 0.5461,
+      "ndcg10": 0.3349
+    },
+    {
+      "policy": "causal_adaptive_margin",
+      "mean_k_D": 2.5,
+      "H_A": 258,
+      "H_A_rate": 0.6,
+      "H_D": 125,
+      "H_D_rate": 0.4613,
+      "ndcg10": 0.3294
+    }
+  ],
+  "all_ok": true
+}

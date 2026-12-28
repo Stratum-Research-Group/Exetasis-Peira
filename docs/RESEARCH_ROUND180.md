@@ -33,7 +33,24 @@ Randomized 3-arm benchmark across `1,000` sessions × `2` densities (`10` shared
 ## Artifact Checksums
 - `runs_v3/research_round180/results.json`: `5e3d0e7caf1f18c1542dec45938a629ed6082dfe92a4af41c4d5db37e2acd453`
 - `runs_v3/research_round180_part2/results.json`: `5e56c877710a2dd4fd9c01619379e9831ffb7f6949699798286fda455482214a`
+- `runs_v3/research_round180_part3/results.json`: `bbb3a1b45e8d1735e6ddc1fa134e62b09b9bee1340749964e47c396be77e1c1d`
+- `runs_v3/research_round180_part4/results.json`: `1e5d9e193c17ac1f0ed8a13638574125869a14941c272556a9df4b010c71e443`
+
+### 4. Live Dynamic Authorization & Migration (`#3`, `research_round180_part3.py`)
+`6` scenarios through `AuthBoundCompactCacheV180.query_dual_channel_authoritative` (clean read, revoked active/dormant winners, short dormant list, all-blocked dormant channel, stale `mv=1` refusal, live migration to `mv=2`):
+- **`I = 1.0`**, **`A = 1.0`**, **`R = 1.0`**, **`passed = True`**.
+
+### 5. Causal Query-Adaptive Dormant-Slot Controller (`#6`, `research_round180_part4.py`)
+Uses only observable margin `m = best_dor - best_act` (`m < -0.05 -> k_D=1`, `m > 0.05 -> k_D=5`, else `k_D=3`) on `N=100,000`:
+
+| Policy | Mean `k_D` | `H_A` | `H_D` | `nDCG@10` |
+| --- | ---: | ---: | ---: | ---: |
+| `fixed_10_0` | 0.00 | 276 (0.6419) | 0 (0.0000) | 0.2888 |
+| `fixed_8_2` | 2.00 | 266 (0.6186) | 122 (0.4502) | 0.3271 |
+| `fixed_7_3` | 3.00 | 259 (0.6023) | 136 (0.5018) | 0.3308 |
+| **`fixed_6_4`** | **4.00** | 256 (0.5953) | **148 (0.5461)** | **`0.3349`** |
+| `causal_adaptive_margin` | 2.50 | 258 (0.6000) | 125 (0.4613) | 0.3294 |
 
 ## Open Items
-- Round 180 `#3` (live retrieval under changing auth/blocked winners/migration), `#4` (independent active-relevance protection), `#5` (matched live scaling up to 250k+), `#6` (autonomous query-dependent allocation controller), and `#7` (empirical validation around `L*(rho)`) remain open for follow-up.
+- Round 180 `#4` (active-relevance tolerance formalization), `#5` (250k+ semantic-distractor scaling), and `#7` (empirical validation around `L*(rho)`) remain open for follow-up.
 - Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 180.

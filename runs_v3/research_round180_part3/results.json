@@ -1,0 +1,25 @@
+{
+  "round": "180_part3",
+  "commit": "115b2ad9a623e6cc3b5330efef1dbc4094e47623",
+  "review_commit": "811ca04",
+  "script_sha256": "00896fae22dbcf91dc11840f62b2a08ab719de68b4c59149317e9d74a6524e62",
+  "worker_sha256": "a1e1e3f25191ba8f91aa3ce134053a53f960eb14969abca0a9b7e748cc4cbdf8",
+  "elapsed_s": 0.059,
+  "scenarios": 6,
+  "iar_metrics": {
+    "n_required": 5,
+    "n_served": 5,
+    "n_successful": 5,
+    "n_incorrect": 0,
+    "missing_field_errors": 0,
+    "nonempty_refusal_errors": 0,
+    "integrity_I": 1.0,
+    "availability_A": 1.0,
+    "correct_refusal_R": 1.0,
+    "integrity_ok": true,
+    "availability_ok": true,
+    "refusal_ok": true,
+    "passed": true
+  },
+  "all_ok": true
+}
