@@ -1,0 +1,82 @@
+{
+  "protocol": "research_round156_part3_review_10c511e",
+  "commit": "6f5e77feba4ea5c2d5890d538790ebf257d3ed30",
+  "script_sha256": "5144ef7f38cf6ec9a99445adb61aef3186036c0ce3b3a3f81e3289e6b95c9bb2",
+  "item_10_kernel_bounds": {
+    "dims": [
+      15,
+      16,
+      31,
+      32,
+      33,
+      383,
+      384,
+      385
+    ],
+    "checks": 6528,
+    "violations": 0,
+    "max_err_to_bound": 0.04271411143094922,
+    "ok": true
+  },
+  "item_11_batching_vs_interactive": {
+    "B1": {
+      "fp32_batch_p50_ms": 5.689575496944599,
+      "fp32_qps": 175.76003702508515,
+      "avx512_int8_batch_p50_ms": 1.97770849626977,
+      "avx512_int8_qps": 505.6356899341523,
+      "winner": "avx512_int8"
+    },
+    "B4": {
+      "fp32_batch_p50_ms": 14.058695000130683,
+      "fp32_qps": 284.5214296179566,
+      "avx512_int8_batch_p50_ms": 8.405337001022417,
+      "avx512_int8_qps": 475.8881172180775,
+      "winner": "avx512_int8"
+    },
+    "B16": {
+      "fp32_batch_p50_ms": 16.132639000716154,
+      "fp32_qps": 991.7782204938532,
+      "avx512_int8_batch_p50_ms": 33.62125699641183,
+      "avx512_int8_qps": 475.889405375521,
+      "winner": "fp32_gemm"
+    },
+    "B64": {
+      "fp32_batch_p50_ms": 29.19535850378452,
+      "fp32_qps": 2192.129272593239,
+      "avx512_int8_batch_p50_ms": 130.49265250447206,
+      "avx512_int8_qps": 490.44906951988486,
+      "winner": "fp32_gemm"
+    }
+  },
+  "item_13_live_packed_updates": {
+    "strategies": {
+      "upd_1pct": {
+        "n_updated": 1000,
+        "full_rebuild_ms": 131.21230101387482,
+        "delta_overlay_ms": 0.5567530024563894,
+        "update_speedup": 235.67416867976877,
+        "delta_extra_bytes": 396000,
+        "bit_exact_parity": true
+      },
+      "upd_5pct": {
+        "n_updated": 5000,
+        "full_rebuild_ms": 125.41021399374586,
+        "delta_overlay_ms": 2.8671489999396726,
+        "update_speedup": 43.740389493669355,
+        "delta_extra_bytes": 1980000,
+        "bit_exact_parity": true
+      },
+      "upd_20pct": {
+        "n_updated": 20000,
+        "full_rebuild_ms": 127.91067799844313,
+        "delta_overlay_ms": 19.5449039892992,
+        "update_speedup": 6.544451590474632,
+        "delta_extra_bytes": 7920000,
+        "bit_exact_parity": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 3.587170041995705
+}
