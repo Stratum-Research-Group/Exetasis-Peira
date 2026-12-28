@@ -1,0 +1,67 @@
+{
+  "round": 172,
+  "commit": "781a2e31722dc31c3d17e0d09836839cc78a88eb",
+  "review_commit": "8a2a066",
+  "script_sha256": "6501f83958dbf00add11ff1fbbb5b1878d5d91f00270ab4ef502fd78c93be8fb",
+  "worker_sha256": "d9f5ceccc02876ccbeb665135f97eb9bca5c8259d99ef05d284cd2b3aaf369b9",
+  "elapsed_s": 0.053,
+  "all_ok": true,
+  "cases": {
+    "readonly_inspector": {
+      "ok": true
+    },
+    "fractional_sql_vid_2_5_rejected": {
+      "ok": true,
+      "dest_snap": [
+        0,
+        0,
+        0
+      ],
+      "reason": "source v2 SQL vid must be a strict integer, got float (2.5)"
+    },
+    "existing_dest_op2_conflict_atomic": {
+      "ok": true,
+      "before": [
+        1,
+        1,
+        1
+      ],
+      "after": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Destination outbox conflict for op_id='op2': existing=(1,1,a3b5d31d) != incoming=(0,2,3ab0cb0c)"
+    },
+    "intact_bound_export": {
+      "ok": true
+    },
+    "exact_17row_boundary_tie": {
+      "ok": true,
+      "got": [
+        16,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "expected": [
+        16,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  }
+}
