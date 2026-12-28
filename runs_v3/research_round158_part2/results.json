@@ -1,0 +1,56 @@
+{
+  "protocol": "research_round158_part2_review_93605ea",
+  "commit": "5ca5cef90648421f2c360f67a32f7e1de759e55e",
+  "script_sha256": "1054be87e8cae267b1fd21f4a719afc9fde883ed3e6835b5cd8f4a8f070b7751",
+  "item_5_e2e_batch_crossover": {
+    "B4": {
+      "fp32_e2e_ms": 17.100527504226193,
+      "avx512_int8_e2e_ms": 11.518886996782385,
+      "winner": "avx512_int8"
+    },
+    "B6": {
+      "fp32_e2e_ms": 19.890410505468026,
+      "avx512_int8_e2e_ms": 16.435366982477717,
+      "winner": "avx512_int8"
+    },
+    "B8": {
+      "fp32_e2e_ms": 21.831444988492876,
+      "avx512_int8_e2e_ms": 21.937814497505315,
+      "winner": "fp32_gemm"
+    },
+    "B10": {
+      "fp32_e2e_ms": 25.118669494986534,
+      "avx512_int8_e2e_ms": 27.787987011834048,
+      "winner": "fp32_gemm"
+    },
+    "B12": {
+      "fp32_e2e_ms": 27.040932996897027,
+      "avx512_int8_e2e_ms": 33.81914949568454,
+      "winner": "fp32_gemm"
+    },
+    "B14": {
+      "fp32_e2e_ms": 30.77247549663298,
+      "avx512_int8_e2e_ms": 39.503327003330924,
+      "winner": "fp32_gemm"
+    },
+    "B16": {
+      "fp32_e2e_ms": 30.106578502454795,
+      "avx512_int8_e2e_ms": 43.98488299921155,
+      "winner": "fp32_gemm"
+    }
+  },
+  "item_6_wall_time_predictor": {
+    "n_q": 500,
+    "spearman_rho_density_vs_wall_ms": 0.3050671263047418,
+    "slowest_decile_fnr": 0.72
+  },
+  "item_8_live_overlay_restoration": {
+    "reactivation": 0.9,
+    "retain_recall": 0.995,
+    "restore_recall": 0.96,
+    "merge_parity_ok": true,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 6.571696754021104
+}
