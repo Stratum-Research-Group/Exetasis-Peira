@@ -1,0 +1,27 @@
+{
+  "round": "170_part2",
+  "commit": "07b8440506aa09c6ae4ef0055f1d5549d6294d2c",
+  "review_commit": "15f1260",
+  "script_sha256": "794b94eff12065471df3f2b1344f60679857c6e75849542a70c8fe3671ee5e10",
+  "worker_sha256": "7b80c3889dc6915adeb2b01468aa5accf3ca5b36fcbe2d2930f439333ab9b788",
+  "elapsed_s": 14.673,
+  "all_ok": true,
+  "item_4_live_authority_handoff_150": {
+    "ok": true,
+    "schedules": 150,
+    "stale_refused": 50,
+    "omit_refused": 50,
+    "current_ok": 50,
+    "post_revocation_leaks": 0
+  },
+  "item_6_randomized_10_pairs": {
+    "ok": true,
+    "n_pairs": 10,
+    "n_ops_each": 2000,
+    "unindexed_mean_ms": 147.77,
+    "indexed_mean_ms": 70.96,
+    "speedup_x": 2.08,
+    "min_diff_ms": 65.51,
+    "max_diff_ms": 90.58
+  }
+}
