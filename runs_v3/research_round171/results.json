@@ -1,0 +1,57 @@
+{
+  "round": 171,
+  "commit": "816ae13a6a7da921fca93bdbdb56998e06744172",
+  "review_commit": "ac13426",
+  "script_sha256": "025ddec4aec5fe81661ce0045416aab1283528c34ffe8a7f430c0fd975421da1",
+  "worker_sha256": "e9eda7b3985fa8af189dbf73d35687b116e35c928c6e1c81b15dcfb84cea21bc",
+  "elapsed_s": 0.057,
+  "all_ok": true,
+  "export_integrity": {
+    "all_ok": true,
+    "cases": {
+      "default_unbound_refused": {
+        "ok": true,
+        "reason": "expected_session_id, expected_terminal_ver, and expected_terminal_eh are required (refusing unbound "
+      },
+      "invalid_second_vid_zero_dest_mutation": {
+        "ok": true,
+        "reason": "Source v2: SQL/JSON column mismatch (including vid/next_rev)"
+      },
+      "intact_bound_export": {
+        "ok": true
+      }
+    }
+  },
+  "malformed_masks": {
+    "all_ok": true,
+    "cases": {
+      "nan_mask": {
+        "ok": true,
+        "reason": "eligible mask must be bool or binary integer array, got dtype=float64"
+      },
+      "neg_one_mask": {
+        "ok": true,
+        "reason": "integer eligible mask must contain only binary values {0, 1}"
+      },
+      "value_two_mask": {
+        "ok": true,
+        "reason": "integer eligible mask must contain only binary values {0, 1}"
+      },
+      "float_mask": {
+        "ok": true,
+        "reason": "eligible mask must be bool or binary integer array, got dtype=float32"
+      },
+      "2d_mask": {
+        "ok": true,
+        "reason": "eligible mask must be 1D of length 16, got shape (1, 16)"
+      },
+      "wrong_len_mask": {
+        "ok": true,
+        "reason": "eligible mask must be 1D of length 16, got shape (15,)"
+      },
+      "valid_binary_int_mask": {
+        "ok": true
+      }
+    }
+  }
+}

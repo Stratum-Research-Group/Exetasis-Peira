@@ -1,0 +1,70 @@
+{
+  "round": "171_part2",
+  "commit": "816ae13a6a7da921fca93bdbdb56998e06744172",
+  "review_commit": "ac13426",
+  "script_sha256": "fe9da79c99ae82895a1fb40af6003471e3e85ff05c64fae93e2522d83fb62d5d",
+  "worker_sha256": "e9eda7b3985fa8af189dbf73d35687b116e35c928c6e1c81b15dcfb84cea21bc",
+  "elapsed_s": 4.311,
+  "n_docs": 50000,
+  "n_queries_per_regime": 300,
+  "regimes": {
+    "elig_100pct": {
+      "ok": true,
+      "eligible_count": 50000,
+      "fp32_compact_setup_ms": 0.0,
+      "opt_fp32_p50_p99_ms": [
+        3.328,
+        3.954
+      ],
+      "avx2_p50_p99_ms": [
+        1.762,
+        2.378
+      ],
+      "avx512_p50_p99_ms": [
+        1.45,
+        2.122
+      ],
+      "exact_match_avx2": 300,
+      "exact_match_avx512": 300
+    },
+    "elig_50pct": {
+      "ok": true,
+      "eligible_count": 25031,
+      "fp32_compact_setup_ms": 8.024,
+      "opt_fp32_p50_p99_ms": [
+        1.679,
+        2.135
+      ],
+      "avx2_p50_p99_ms": [
+        1.891,
+        2.368
+      ],
+      "avx512_p50_p99_ms": [
+        1.683,
+        2.16
+      ],
+      "exact_match_avx2": 300,
+      "exact_match_avx512": 300
+    },
+    "elig_10pct": {
+      "ok": true,
+      "eligible_count": 4927,
+      "fp32_compact_setup_ms": 6.347,
+      "opt_fp32_p50_p99_ms": [
+        0.109,
+        0.257
+      ],
+      "avx2_p50_p99_ms": [
+        0.272,
+        0.444
+      ],
+      "avx512_p50_p99_ms": [
+        0.221,
+        0.374
+      ],
+      "exact_match_avx2": 300,
+      "exact_match_avx512": 300
+    }
+  },
+  "all_ok": true
+}
