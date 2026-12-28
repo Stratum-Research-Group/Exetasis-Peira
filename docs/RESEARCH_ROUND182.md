@@ -62,6 +62,20 @@
     - `rho=0.90`: `10k: 0.4417`, `50k: 0.3167`, `100k: 0.2917` (crosses `0.40` between `10k` and `50k`)
     - `rho=0.95`: `10k: 0.1667`, `50k: 0.0833`, `100k: 0.0667`
 
+## Extended Offline Research (`research_round182_offline.py`)
+- **Full real BEIR FiQA (`57,638` docs, `n_q=1,000`, `act_el=819`, `dor_el=574`):**
+  - `global_top10`: `nDCG@10=0.3655`, `dor=0.5122`
+  - `p=5`: **`nDCG@10=0.3656`** (matches global), `ub95=0.0897`, `dor=0.5070`
+  - `p=7`: `nDCG@10=0.3651`, `ub95=0.0670`, `dor=0.4948`
+  - **`p=8`**: `nDCG@10=0.3605`, **`ub95=0.0411` (`< 5%`)**, `dor=0.4373`
+  - `p=10`: `nDCG@10=0.2669`, `ub95=0.0060`, `dor=0.0000`
+- **Chunked GPU exact-cosine distractor scaling to `500,000` vectors (`n_q=100` real SciFact queries):**
+  - `rho=0.85`: `H_D(k_D=3)` = `100k: 0.53`, `250k: 0.48`, `500k: 0.46`
+  - `rho=0.90`: `H_D(k_D=3)` = `100k: 0.33`, `250k: 0.27`, `500k: 0.26`
+- **Margin-adaptive score-merged `p*(q)` vs fixed `p=5` / `p=7`:**
+  - **NFCorpus:** `fixed_p7` (`ub95=0.0497`, `dor=0.4897`, `nDCG=0.3162`) dominates `adaptive_p` (`mean_p=6.774`, `ub95=0.0518`, `dor=0.4835`, `nDCG=0.3167`).
+  - **SciFact:** `fixed_p7` (`ub95=0.0395`, `dor=0.7681`, `nDCG=0.6563`) dominates `adaptive_p` (`mean_p=6.494`, `ub95=0.0395`, `dor=0.7593`, `nDCG=0.6552`).
+
 ## Artifact Checksums
 - `runs_v3/research_round182_phase1/results.json`: `a42d955586ac87e84b673a779bbabf73d232a117aa592915bf19e946ba4e072c`
 - `runs_v3/research_round182_phase2/results.json`: `aa1ee45f6218e9781ed201e01f0759b23d1451f49e4279b106c088e43bed4237`
@@ -69,6 +83,7 @@
 - `runs_v3/research_round182_phase4/results.json`: `ce0b11cf0c2d11140d984220779bedacbb38b1741991a5ddd1903ffddd31f457`
 - `runs_v3/research_round182_followup/results.json`: `cf51d4052fcbdad3136c30d90c6edaf465b389d571c51ce3bb7b8b4dfaacaf1c`
 - `runs_v3/research_round182_caveats/results.json`: `6b534cd35268e59d463b8004aab60b42fdb08373cfa203a4988d689b37332d7d`
+- `runs_v3/research_round182_offline/results.json`: `ce7b0cd01dc1357b79f0c210704e4edf1ebc733967bd3355412f8ad993c7b774`
 
 ## Status
 All 15 Round 182 investigations (`#1`–`#15`) executed and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 182.
