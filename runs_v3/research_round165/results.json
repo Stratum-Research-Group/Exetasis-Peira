@@ -1,0 +1,77 @@
+{
+  "round": 165,
+  "commit": "006f8bbcdcb71df21771ff971e6f5e1118aa10b6",
+  "review_commit": "ba4a1bf",
+  "script_sha256": "7d8a415374707462a2b7df88a59caaa0bca9f4bada32abd5a7acc7620216c9fe",
+  "worker_sha256": "35d8562448162f90eeac149d3e2e1b5819e661205540c515d09fd5200a5b7b3e",
+  "elapsed_s": 0.125,
+  "all_ok": true,
+  "item_1_auth_freshness": {
+    "all_ok": true,
+    "cases": {
+      "fresh_live_db_blocks_revoked": {
+        "ok": true,
+        "auth_rev": 2
+      },
+      "pin_db_as_live_refused": {
+        "ok": true,
+        "reason": "Pin snapshot DB cannot be supplied as live authorization DB"
+      },
+      "missing_eligibility_table_refused": {
+        "ok": true,
+        "reason": "Live authorization DB missing required row_eligibility table"
+      },
+      "stale_backup_refused": {
+        "ok": true,
+        "reason": "Stale live authorization DB: auth_rev=1 < expected_min_auth_rev=2"
+      }
+    }
+  },
+  "item_2_strict_mixed_validation": {
+    "all_ok": true,
+    "cases": {
+      "valid_mixed_sequence": {
+        "ok": true
+      },
+      "single_element_broadcast": {
+        "ok": true,
+        "reason": "Invalid vector payload at seq=1: expected list of len 4"
+      },
+      "negative_fact_id": {
+        "ok": true,
+        "reason": "Out-of-range fact_id=-1 (valid 0..3) at seq=1"
+      },
+      "revision_jump_17": {
+        "ok": true,
+        "reason": "Illegal revision transition for fid=0 at seq=1: 0 -> 17 (expected 1)"
+      },
+      "unknown_event_kind": {
+        "ok": true,
+        "reason": "Unknown event kind 'unknown' at seq=1"
+      },
+      "replay_nonexistent_op": {
+        "ok": true,
+        "reason": "idempotent_replay of unseen/nonexistent op 'never_seen' at seq=1"
+      }
+    }
+  },
+  "item_3_atomic_outbox_recovery": {
+    "ok": true,
+    "rc_crash": 73,
+    "rc_retry1": 0,
+    "rc_retry2": 0,
+    "revs": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "item_4_identical_score_distinct_revisions": {
+    "ok": true,
+    "score_gen1": 0.3,
+    "score_gen2": 0.3,
+    "gen1": 1,
+    "gen2": 2
+  }
+}
