@@ -1,0 +1,136 @@
+{
+  "round": "166_part3",
+  "commit": "5b4257cfa92a11d96f6168609b13c3f56b93579d",
+  "review_commit": "999df68",
+  "script_sha256": "b2d13f58e2eefc146e3c7f91a81fe23ebea8764c6b7179df0e22d08699c73a8e",
+  "worker_sha256": "5d619584289425d1925508d6332a7b1b26f0eb628bccbf2ed445b15b1825fa14",
+  "elapsed_s": 3.11,
+  "all_ok": true,
+  "boundaries": {
+    "before_ckpt_replace": {
+      "ok": true,
+      "rcs": [
+        73,
+        0,
+        0,
+        73,
+        0,
+        0
+      ],
+      "journal_versions": [
+        1,
+        2
+      ],
+      "pending_left": 0,
+      "revs": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "mem_val": 0.6,
+      "idx_val": 0.6,
+      "replay_val": 0.6
+    },
+    "before_ckpt_meta": {
+      "ok": true,
+      "rcs": [
+        73,
+        0,
+        0,
+        73,
+        0,
+        0
+      ],
+      "journal_versions": [
+        1,
+        2
+      ],
+      "pending_left": 0,
+      "revs": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "mem_val": 0.6,
+      "idx_val": 0.6,
+      "replay_val": 0.6
+    },
+    "after_stage_saved": {
+      "ok": true,
+      "rcs": [
+        73,
+        0,
+        0,
+        73,
+        0,
+        0
+      ],
+      "journal_versions": [
+        1,
+        2
+      ],
+      "pending_left": 0,
+      "revs": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "mem_val": 0.6,
+      "idx_val": 0.6,
+      "replay_val": 0.6
+    },
+    "after_idx_save": {
+      "ok": true,
+      "rcs": [
+        73,
+        0,
+        0,
+        73,
+        0,
+        0
+      ],
+      "journal_versions": [
+        1,
+        2
+      ],
+      "pending_left": 0,
+      "revs": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "mem_val": 0.6,
+      "idx_val": 0.6,
+      "replay_val": 0.6
+    },
+    "after_journal": {
+      "ok": true,
+      "rcs": [
+        73,
+        0,
+        0,
+        73,
+        0,
+        0
+      ],
+      "journal_versions": [
+        1,
+        2
+      ],
+      "pending_left": 0,
+      "revs": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "mem_val": 0.6,
+      "idx_val": 0.6,
+      "replay_val": 0.6
+    }
+  }
+}
