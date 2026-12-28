@@ -1,0 +1,39 @@
+{
+  "round": "172_part5",
+  "commit": "b27774ca3833285697df8da6177e2ce1b2d536ac",
+  "review_commit": "8a2a066",
+  "script_sha256": "1f2e1ed6f24778d399715432feecd6903eee20a97f4174c655fe241196101bda",
+  "worker_sha256": "d9f5ceccc02876ccbeb665135f97eb9bca5c8259d99ef05d284cd2b3aaf369b9",
+  "elapsed_s": 2.654,
+  "n_docs": 100000,
+  "n_active_docs": 69809,
+  "n_dormant_docs": 30191,
+  "calibration_base_correct_active": 164,
+  "calibration_penalty_c_exact": 0.17002898454666138,
+  "calibration_losses": 1,
+  "heldout_evaluation": [
+    {
+      "method": "zero_penalty_c_0",
+      "penalty_c": 0.0,
+      "heldout_active_base_correct": 137,
+      "heldout_active_losses": 26,
+      "heldout_active_loss_rate": 0.1898,
+      "one_sided_95_upper_bound": 0.2534,
+      "heldout_dormant_queries": 266,
+      "heldout_dormant_hit_at_1": 0.2293,
+      "heldout_dormant_hit_at_10": 0.5038
+    },
+    {
+      "method": "calibrated_min_feasible",
+      "penalty_c": 0.17002898454666138,
+      "heldout_active_base_correct": 137,
+      "heldout_active_losses": 0,
+      "heldout_active_loss_rate": 0.0,
+      "one_sided_95_upper_bound": 0.0216,
+      "heldout_dormant_queries": 266,
+      "heldout_dormant_hit_at_1": 0.015,
+      "heldout_dormant_hit_at_10": 0.094
+    }
+  ],
+  "all_ok": true
+}
