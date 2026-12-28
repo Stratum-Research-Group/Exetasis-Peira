@@ -1,0 +1,157 @@
+{
+  "round": "180_part5",
+  "commit": "a737be0d37e6aaac919daee572a8f7197b8d0046",
+  "review_commit": "811ca04",
+  "script_sha256": "53e3e23506dbf005b9dad625e9f3a943fda11563e516295a74203442c5115c32",
+  "elapsed_s": 7.002,
+  "item7_empirical_crossover": [
+    {
+      "rho": 0.1,
+      "predicted_L_star": 6.78,
+      "checks": [
+        {
+          "L": 3,
+          "fp32_ms": 3.088,
+          "avx512_ms": 2.21,
+          "predicted": "avx512",
+          "actual": "avx512",
+          "match": true
+        },
+        {
+          "L": 6,
+          "fp32_ms": 2.379,
+          "avx512_ms": 2.863,
+          "predicted": "avx512",
+          "actual": "compact_fp32",
+          "match": false
+        },
+        {
+          "L": 7,
+          "fp32_ms": 2.588,
+          "avx512_ms": 2.31,
+          "predicted": "compact_fp32",
+          "actual": "avx512",
+          "match": false
+        },
+        {
+          "L": 12,
+          "fp32_ms": 3.234,
+          "avx512_ms": 4.772,
+          "predicted": "compact_fp32",
+          "actual": "compact_fp32",
+          "match": true
+        }
+      ]
+    },
+    {
+      "rho": 0.25,
+      "predicted_L_star": 5.58,
+      "checks": [
+        {
+          "L": 3,
+          "fp32_ms": 7.295,
+          "avx512_ms": 4.196,
+          "predicted": "avx512",
+          "actual": "avx512",
+          "match": true
+        },
+        {
+          "L": 5,
+          "fp32_ms": 6.582,
+          "avx512_ms": 4.992,
+          "predicted": "avx512",
+          "actual": "avx512",
+          "match": true
+        },
+        {
+          "L": 6,
+          "fp32_ms": 5.763,
+          "avx512_ms": 5.226,
+          "predicted": "compact_fp32",
+          "actual": "avx512",
+          "match": false
+        },
+        {
+          "L": 12,
+          "fp32_ms": 6.906,
+          "avx512_ms": 9.079,
+          "predicted": "compact_fp32",
+          "actual": "compact_fp32",
+          "match": true
+        }
+      ]
+    },
+    {
+      "rho": 0.5,
+      "predicted_L_star": 17.43,
+      "checks": [
+        {
+          "L": 8,
+          "fp32_ms": 20.217,
+          "avx512_ms": 14.661,
+          "predicted": "avx512",
+          "actual": "avx512",
+          "match": true
+        },
+        {
+          "L": 16,
+          "fp32_ms": 31.134,
+          "avx512_ms": 27.08,
+          "predicted": "avx512",
+          "actual": "avx512",
+          "match": true
+        },
+        {
+          "L": 18,
+          "fp32_ms": 33.751,
+          "avx512_ms": 28.833,
+          "predicted": "compact_fp32",
+          "actual": "avx512",
+          "match": false
+        },
+        {
+          "L": 24,
+          "fp32_ms": 43.391,
+          "avx512_ms": 42.887,
+          "predicted": "compact_fp32",
+          "actual": "avx512",
+          "match": false
+        }
+      ]
+    }
+  ],
+  "item5_250k_semantic_distractors": {
+    "n_docs": 250000,
+    "n_semantic_distractors": 150000,
+    "distractor_target_cosine": 0.9,
+    "n_with_act_rel": 430,
+    "n_with_dor_rel": 271,
+    "policies": [
+      {
+        "policy": "dual_8_2",
+        "H_A": 244,
+        "H_A_rate": 0.5674,
+        "H_D": 107,
+        "H_D_rate": 0.3948,
+        "ndcg10": 0.2949
+      },
+      {
+        "policy": "dual_7_3",
+        "H_A": 236,
+        "H_A_rate": 0.5488,
+        "H_D": 120,
+        "H_D_rate": 0.4428,
+        "ndcg10": 0.2968
+      },
+      {
+        "policy": "dual_6_4",
+        "H_A": 232,
+        "H_A_rate": 0.5395,
+        "H_D": 131,
+        "H_D_rate": 0.4834,
+        "ndcg10": 0.2975
+      }
+    ]
+  },
+  "all_ok": true
+}
