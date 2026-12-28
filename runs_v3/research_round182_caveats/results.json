@@ -1,0 +1,342 @@
+{
+  "round": "182_caveats",
+  "commit": "b8ca7cc90bcb507550ea217b88a3ae3b3bafcc5b",
+  "review_commit": "7a106e7",
+  "script_sha256": "bef30d6c6c4e48cf98d3f8de95ac1650d1b2b9b54b9a93834f7a778488bca1b9",
+  "elapsed_s": 29.35,
+  "item8_multiseed_2x2": {
+    "n_seeds": 5,
+    "per_seed": [
+      {
+        "seed": 182080,
+        "mean_kd_adaptive": 3.0234,
+        "A_fixed_7_3_active_first": 0.523846,
+        "B_adaptive_active_first": 0.531476,
+        "C_fixed_7_3_score_merged": 0.656396,
+        "D_adaptive_score_merged": 0.656475,
+        "E_randomized_score_merged": 0.650432,
+        "B_minus_A": {
+          "mean": 0.00763,
+          "ci95": [
+            0.005483,
+            0.009482
+          ]
+        },
+        "D_minus_C": {
+          "mean": 7.9e-05,
+          "ci95": [
+            -0.00171,
+            0.00177
+          ]
+        },
+        "D_minus_E": {
+          "mean": 0.006043,
+          "ci95": [
+            0.002416,
+            0.009814
+          ]
+        }
+      },
+      {
+        "seed": 182081,
+        "mean_kd_adaptive": 3.0559,
+        "A_fixed_7_3_active_first": 0.525805,
+        "B_adaptive_active_first": 0.533509,
+        "C_fixed_7_3_score_merged": 0.655589,
+        "D_adaptive_score_merged": 0.655688,
+        "E_randomized_score_merged": 0.649419,
+        "B_minus_A": {
+          "mean": 0.007704,
+          "ci95": [
+            0.005733,
+            0.009657
+          ]
+        },
+        "D_minus_C": {
+          "mean": 9.9e-05,
+          "ci95": [
+            -0.001709,
+            0.002008
+          ]
+        },
+        "D_minus_E": {
+          "mean": 0.006269,
+          "ci95": [
+            0.00268,
+            0.009965
+          ]
+        }
+      },
+      {
+        "seed": 182082,
+        "mean_kd_adaptive": 3.11,
+        "A_fixed_7_3_active_first": 0.523845,
+        "B_adaptive_active_first": 0.531358,
+        "C_fixed_7_3_score_merged": 0.655873,
+        "D_adaptive_score_merged": 0.655488,
+        "E_randomized_score_merged": 0.649976,
+        "B_minus_A": {
+          "mean": 0.007513,
+          "ci95": [
+            0.00585,
+            0.009129
+          ]
+        },
+        "D_minus_C": {
+          "mean": -0.000385,
+          "ci95": [
+            -0.001719,
+            0.000858
+          ]
+        },
+        "D_minus_E": {
+          "mean": 0.005513,
+          "ci95": [
+            0.001509,
+            0.010066
+          ]
+        }
+      },
+      {
+        "seed": 182083,
+        "mean_kd_adaptive": 3.0649,
+        "A_fixed_7_3_active_first": 0.528139,
+        "B_adaptive_active_first": 0.535384,
+        "C_fixed_7_3_score_merged": 0.655515,
+        "D_adaptive_score_merged": 0.655197,
+        "E_randomized_score_merged": 0.650922,
+        "B_minus_A": {
+          "mean": 0.007246,
+          "ci95": [
+            0.005197,
+            0.009376
+          ]
+        },
+        "D_minus_C": {
+          "mean": -0.000318,
+          "ci95": [
+            -0.002531,
+            0.001996
+          ]
+        },
+        "D_minus_E": {
+          "mean": 0.004274,
+          "ci95": [
+            0.000602,
+            0.008589
+          ]
+        }
+      },
+      {
+        "seed": 182084,
+        "mean_kd_adaptive": 3.0054,
+        "A_fixed_7_3_active_first": 0.5353,
+        "B_adaptive_active_first": 0.540813,
+        "C_fixed_7_3_score_merged": 0.655562,
+        "D_adaptive_score_merged": 0.654303,
+        "E_randomized_score_merged": 0.652525,
+        "B_minus_A": {
+          "mean": 0.005513,
+          "ci95": [
+            0.003389,
+            0.007487
+          ]
+        },
+        "D_minus_C": {
+          "mean": -0.001259,
+          "ci95": [
+            -0.003183,
+            0.000688
+          ]
+        },
+        "D_minus_E": {
+          "mean": 0.001777,
+          "ci95": [
+            -0.00133,
+            0.005577
+          ]
+        }
+      }
+    ],
+    "summary_means": {
+      "A_fixed_7_3_active_first": 0.527387,
+      "B_adaptive_active_first": 0.534508,
+      "C_fixed_7_3_score_merged": 0.655787,
+      "D_adaptive_score_merged": 0.65543,
+      "E_randomized_score_merged": 0.650655
+    },
+    "mean_B_minus_A": 0.007121,
+    "mean_D_minus_C": -0.000357,
+    "mean_D_minus_E": 0.004775,
+    "seeds_where_C_beats_D": 3,
+    "seeds_where_B_beats_A": 5
+  },
+  "item12_materialized_vectors": {
+    "n_real_scifact_queries": 120,
+    "exact_cosine_max_abs_err_fp32": 2.980232238769531e-07,
+    "cosine_err_lt_1e5": true,
+    "surface": [
+      {
+        "rho": 0.5,
+        "points": [
+          {
+            "N": 10000,
+            "H_D": {
+              "kD_2": 0.9417,
+              "kD_3": 0.9417,
+              "kD_4": 0.95,
+              "kD_5": 0.9583
+            }
+          },
+          {
+            "N": 50000,
+            "H_D": {
+              "kD_2": 0.9167,
+              "kD_3": 0.9333,
+              "kD_4": 0.9333,
+              "kD_5": 0.9417
+            }
+          },
+          {
+            "N": 100000,
+            "H_D": {
+              "kD_2": 0.9,
+              "kD_3": 0.9167,
+              "kD_4": 0.925,
+              "kD_5": 0.9333
+            }
+          }
+        ]
+      },
+      {
+        "rho": 0.7,
+        "points": [
+          {
+            "N": 10000,
+            "H_D": {
+              "kD_2": 0.825,
+              "kD_3": 0.8417,
+              "kD_4": 0.8583,
+              "kD_5": 0.8667
+            }
+          },
+          {
+            "N": 50000,
+            "H_D": {
+              "kD_2": 0.7417,
+              "kD_3": 0.7583,
+              "kD_4": 0.7667,
+              "kD_5": 0.7833
+            }
+          },
+          {
+            "N": 100000,
+            "H_D": {
+              "kD_2": 0.7417,
+              "kD_3": 0.7417,
+              "kD_4": 0.7417,
+              "kD_5": 0.7417
+            }
+          }
+        ]
+      },
+      {
+        "rho": 0.85,
+        "points": [
+          {
+            "N": 10000,
+            "H_D": {
+              "kD_2": 0.625,
+              "kD_3": 0.6583,
+              "kD_4": 0.675,
+              "kD_5": 0.6917
+            }
+          },
+          {
+            "N": 50000,
+            "H_D": {
+              "kD_2": 0.5333,
+              "kD_3": 0.5583,
+              "kD_4": 0.5833,
+              "kD_5": 0.6
+            }
+          },
+          {
+            "N": 100000,
+            "H_D": {
+              "kD_2": 0.475,
+              "kD_3": 0.5,
+              "kD_4": 0.5167,
+              "kD_5": 0.5333
+            }
+          }
+        ]
+      },
+      {
+        "rho": 0.9,
+        "points": [
+          {
+            "N": 10000,
+            "H_D": {
+              "kD_2": 0.4083,
+              "kD_3": 0.4417,
+              "kD_4": 0.4667,
+              "kD_5": 0.4833
+            }
+          },
+          {
+            "N": 50000,
+            "H_D": {
+              "kD_2": 0.3,
+              "kD_3": 0.3167,
+              "kD_4": 0.3583,
+              "kD_5": 0.3583
+            }
+          },
+          {
+            "N": 100000,
+            "H_D": {
+              "kD_2": 0.2833,
+              "kD_3": 0.2917,
+              "kD_4": 0.3,
+              "kD_5": 0.325
+            }
+          }
+        ]
+      },
+      {
+        "rho": 0.95,
+        "points": [
+          {
+            "N": 10000,
+            "H_D": {
+              "kD_2": 0.15,
+              "kD_3": 0.1667,
+              "kD_4": 0.1833,
+              "kD_5": 0.2
+            }
+          },
+          {
+            "N": 50000,
+            "H_D": {
+              "kD_2": 0.05,
+              "kD_3": 0.0833,
+              "kD_4": 0.1083,
+              "kD_5": 0.125
+            }
+          },
+          {
+            "N": 100000,
+            "H_D": {
+              "kD_2": 0.05,
+              "kD_3": 0.0667,
+              "kD_4": 0.0667,
+              "kD_5": 0.0667
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "all_ok": true
+}

@@ -48,12 +48,27 @@
   - **NFCorpus (`global_top10 = 0.3186`):** `p=3` jumps `0.3072 -> 0.3185`; `p=5` matches global (`0.3187`, CI `[-0.000381, +0.000467]`); **`p=7`** achieves `ub95=4.97%` (`< 5%`) with `dor=48.97%` and `nDCG@10=0.3162`.
   - **SciFact (`global_top10 = 0.6561`):** `p=3` jumps `0.5530 -> 0.6561` (`+0.1031` nDCG@10); `p=5` hits `0.6564` (CI `[-0.000521, +0.000999]`); **`p=7`** achieves `ub95=3.95%` (`< 5%`) with `dor=76.81%` and `nDCG@10=0.6563`.
 
+## Caveat Closures (`research_round182_caveats.py`)
+- **`#8` Multi-seed 2×2 interaction replication (5 fresh SciFact partition seeds, frozen NFCorpus thresholds):**
+  - `B - A` (active-first): **`+0.007121`** (`5/5` seeds positive) — confirms the presentation-order effect is fully reproducible.
+  - `D - C` (score-merged): **`-0.000357`** (`3/5` seeds negative) — adaptive advantage disappears once score-merged.
+  - `D - E` (vs matched random allocation): `+0.004775`.
+- **`#12` Materialized real-vector exact-cosine distractors on GPU (`n_q=120` real SciFact queries, `N in {10k, 50k, 100k}`):**
+  - **`max_cos_err_fp32 = 2.98e-07`** (`< 1e-5`).
+  - Empirical `H_D(k_D=3)` from real `q @ Y.T` scoring:
+    - `rho=0.50`: `10k: 0.9417`, `50k: 0.9333`, `100k: 0.9167`
+    - `rho=0.70`: `10k: 0.8417`, `50k: 0.7583`, `100k: 0.7417`
+    - `rho=0.85`: `10k: 0.6583`, `50k: 0.5583`, `100k: 0.5000`
+    - `rho=0.90`: `10k: 0.4417`, `50k: 0.3167`, `100k: 0.2917` (crosses `0.40` between `10k` and `50k`)
+    - `rho=0.95`: `10k: 0.1667`, `50k: 0.0833`, `100k: 0.0667`
+
 ## Artifact Checksums
 - `runs_v3/research_round182_phase1/results.json`: `a42d955586ac87e84b673a779bbabf73d232a117aa592915bf19e946ba4e072c`
 - `runs_v3/research_round182_phase2/results.json`: `aa1ee45f6218e9781ed201e01f0759b23d1451f49e4279b106c088e43bed4237`
 - `runs_v3/research_round182_phase3/results.json`: `85800927c0411745f447bbb2719407e1bcd5141342e1f0851153b6acd530e06f`
 - `runs_v3/research_round182_phase4/results.json`: `ce0b11cf0c2d11140d984220779bedacbb38b1741991a5ddd1903ffddd31f457`
 - `runs_v3/research_round182_followup/results.json`: `cf51d4052fcbdad3136c30d90c6edaf465b389d571c51ce3bb7b8b4dfaacaf1c`
+- `runs_v3/research_round182_caveats/results.json`: `6b534cd35268e59d463b8004aab60b42fdb08373cfa203a4988d689b37332d7d`
 
 ## Status
 All 15 Round 182 investigations (`#1`–`#15`) executed and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 182.
