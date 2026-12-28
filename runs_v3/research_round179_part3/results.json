@@ -1,0 +1,29 @@
+{
+  "round": "179_part3",
+  "commit": "22347072c992ed58f0f1fd4a91b506430990bfab",
+  "script_sha256": "5de410f018994981490ffef0a0e7de31b3208ac702d9e91117f0fd1510ad52a8",
+  "worker_sha256": "bd61cc2bd286a0478997a022014bfffebcb62d343f3d848ec6351c1a93bfa3ea",
+  "elapsed_s": 20.442,
+  "n_queries": 1147,
+  "total_live_responses": 2294,
+  "fixed_corpus_n_docs": 57638,
+  "cache_hits": 2293,
+  "cache_rebuilds": 1,
+  "latency_p50_ms": 4.967,
+  "latency_p95_ms": 6.176,
+  "latency_p99_ms": 9.882,
+  "iar_metrics": {
+    "n_required": 2294,
+    "n_served": 2294,
+    "n_successful": 2294,
+    "n_incorrect": 0,
+    "integrity_I": 1.0,
+    "availability_A": 1.0,
+    "correct_refusal_R": null,
+    "integrity_ok": true,
+    "availability_ok": true,
+    "refusal_ok": true,
+    "passed": true
+  },
+  "all_ok": true
+}

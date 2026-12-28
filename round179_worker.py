@@ -5276,6 +5276,193 @@ class AuthBoundCompactCacheV179(AuthBoundCompactCacheV178):
     def __init__(self, max_entries: int = 64) -> None:
         super().__init__(max_entries=max_entries)
         self._membership_cache: Dict[Tuple[str, str, int, str], Tuple[set[int], set[int]]] = {}
+        self._ckpt_sha_cache: Dict[str, Tuple[int, int, str]] = {}
+        self._channel_slice_cache: Dict[
+            Tuple[Any, ...],
+            Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray],
+        ] = {}
+
+    def _fast_file_sha256(self, ck_p: str) -> str:
+        st_info = os.stat(ck_p)
+        sig = (int(st_info.st_mtime_ns), int(st_info.st_size))
+        with self._lock:
+            cached = self._ckpt_sha_cache.get(str(ck_p))
+            if cached is not None and cached[0] == sig[0] and cached[1] == sig[1]:
+                return cached[2]
+        digest = _file_sha256(ck_p)
+        with self._lock:
+            self._ckpt_sha_cache[str(ck_p)] = (sig[0], sig[1], digest)
+        return digest
+
+    def _query_atomic_fast(
+        self,
+        ck_p: str,
+        stg_p: str,
+        pub_p: str,
+        session_id: str,
+        qv: np.ndarray,
+        auth_act: set[int],
+        auth_dor: set[int],
+        auth_dig: str,
+        mv: int,
+        k_active: int,
+        k_dormant: int,
+        min_auth_rev: int | None,
+        expected_store_id: str,
+        expected_gen: int | None,
+    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, int, int, int, List[int], str | None]:
+        e = np.empty(0, dtype=np.int64)
+        if min_auth_rev is None or isinstance(min_auth_rev, bool) or not isinstance(min_auth_rev, int) or min_auth_rev < 0:
+            self._refuse("missing_required_min_auth_rev")
+            return e, e, e, -1, -1, mv, [], "missing_required_min_auth_rev"
+        if not Path(stg_p).exists() or not Path(ck_p).exists() or not Path(pub_p).exists():
+            self._refuse("missing_store_file")
+            return e, e, e, -1, -1, mv, [], "missing_store_file"
+        meta_sidecar = Path(str(ck_p) + ".meta.json")
+        if not meta_sidecar.exists():
+            self._refuse("missing_ckpt_meta_sidecar")
+            return e, e, e, -1, -1, mv, [], "missing_ckpt_meta_sidecar"
+
+        entry: ImmutableCacheEntryV173 | None = None
+        cur_key: Tuple[Any, ...] | None = None
+        conn = sqlite3.connect(str(stg_p), isolation_level=None, timeout=30.0)
+        pconn = sqlite3.connect(str(pub_p), isolation_level=None, timeout=30.0)
+        try:
+            conn.execute("BEGIN")
+            pconn.execute("BEGIN")
+            try:
+                meta = {str(r[0]): str(r[1]) for r in conn.execute("SELECT key, value FROM store_meta").fetchall()}
+                for req in ("store_id", "ckpt_version", "ckpt_sha256", "auth_rev"):
+                    if req not in meta:
+                        self._refuse(f"missing_store_meta_{req}")
+                        return e, e, e, -1, -1, mv, [], f"missing_store_meta_{req}"
+                store_id = meta["store_id"]
+                if store_id != expected_store_id:
+                    self._refuse("store_id_mismatch")
+                    return e, e, e, -1, -1, mv, [], "store_id_mismatch"
+                auth_rev = int(meta["auth_rev"])
+                if auth_rev < min_auth_rev:
+                    self._refuse("stale_auth_rev")
+                    return e, e, e, -1, -1, mv, [], "stale_auth_rev"
+
+                sc_meta = json.loads(meta_sidecar.read_text(encoding="utf-8"))
+                if str(sc_meta.get("store_id", "")) != store_id:
+                    self._refuse("ckpt_authority_store_id_mismatch")
+                    return e, e, e, -1, -1, mv, [], "ckpt_authority_store_id_mismatch"
+                db_ck_sha = meta["ckpt_sha256"]
+                if db_ck_sha != str(sc_meta.get("ckpt_sha256", "")):
+                    self._refuse("ckpt_authority_sha256_mismatch")
+                    return e, e, e, -1, -1, mv, [], "ckpt_authority_sha256_mismatch"
+                actual_ck_sha = self._fast_file_sha256(ck_p)
+                if actual_ck_sha != db_ck_sha:
+                    self._refuse("ckpt_file_sha256_mismatch")
+                    return e, e, e, -1, -1, mv, [], "ckpt_file_sha256_mismatch"
+                db_ck_ver = int(meta["ckpt_version"])
+                if db_ck_ver != int(sc_meta.get("ckpt_version", -1)):
+                    self._refuse("ckpt_authority_version_mismatch")
+                    return e, e, e, -1, -1, mv, [], "ckpt_authority_version_mismatch"
+                if expected_gen is not None and db_ck_ver != int(expected_gen):
+                    self._refuse("generation_mismatch")
+                    return e, e, e, -1, -1, mv, [], "generation_mismatch"
+
+                if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='proposals'").fetchone() is None:
+                    self._refuse("missing_revision_metadata")
+                    return e, e, e, -1, -1, mv, [], "missing_revision_metadata"
+                if pconn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='publications'").fetchone() is None:
+                    self._refuse("missing_publications_table")
+                    return e, e, e, -1, -1, mv, [], "missing_publications_table"
+
+                prop_map = {
+                    str(r[0]): (int(r[1]), int(r[2]))
+                    for r in conn.execute("SELECT prop_id, fact_id, target_rev FROM proposals WHERE status='committed'").fetchall()
+                }
+                pub_map: Dict[str, Tuple[int, int]] = {}
+                for ikey, pf, pv, rj in pconn.execute("SELECT idempotency_key, fid, vid, record_json FROM publications ORDER BY rowid ASC").fetchall():
+                    rec = json.loads(str(rj))
+                    j_fid, j_vid = int(rec["fact_id"]), int(rec["next_rev"])
+                    if int(pf) != j_fid or int(pv) != j_vid:
+                        self._refuse("publication_sql_json_mismatch")
+                        return e, e, e, -1, -1, mv, [], "publication_sql_json_mismatch"
+                    pub_map[str(ikey)] = (j_fid, j_vid)
+                for ikey, p_fv in pub_map.items():
+                    if ikey not in prop_map:
+                        self._refuse("missing_committed_proposal_row")
+                        return e, e, e, -1, -1, mv, [], "missing_committed_proposal_row"
+                    if prop_map[ikey] != p_fv:
+                        self._refuse("proposal_publication_rev_mismatch")
+                        return e, e, e, -1, -1, mv, [], "proposal_publication_rev_mismatch"
+
+                rev_digest = hashlib.sha256(json.dumps(sorted(pub_map.items()), sort_keys=True).encode("utf-8")).hexdigest()
+                cur_key = (
+                    f"{store_id}|{Path(ck_p).resolve()}|{Path(stg_p).resolve()}",
+                    session_id, db_ck_ver, auth_rev, actual_ck_sha, rev_digest,
+                )
+                with self._lock:
+                    entry = self._entries.get(cur_key)
+                    if entry is not None:
+                        self._entries.move_to_end(cur_key)
+                        self.hits += 1
+                if entry is None:
+                    st = ImmutableIndexStoreV2.load_checkpoint(ck_p)
+                    gen = int(st._version)
+                    if gen != db_ck_ver:
+                        self._refuse("ckpt_loaded_version_mismatch")
+                        return e, e, e, -1, -1, mv, [], "ckpt_loaded_version_mismatch"
+                    Y = np.asarray(st._Y, dtype=np.float32)
+                    n_facts = int(Y.shape[0])
+                    revs_list = [0] * n_facts
+                    for ckey in getattr(st, "_committed_keys", ()):
+                        ck_s = str(ckey)
+                        if ck_s not in pub_map or ck_s not in prop_map:
+                            self._refuse("missing_committed_proposal_rev")
+                            return e, e, e, -1, -1, mv, [], "missing_committed_proposal_rev"
+                        pf, tr = pub_map[ck_s]
+                        if 0 <= pf < n_facts and tr > revs_list[pf]:
+                            revs_list[pf] = tr
+                    blocked = {
+                        int(r[0])
+                        for r in conn.execute("SELECT fact_id FROM row_eligibility WHERE session_id=? AND eligible=0", (session_id,)).fetchall()
+                    }
+                    elig_ids = np.array([i for i in range(n_facts) if i not in blocked], dtype=np.int64)
+                    X_comp = np.ascontiguousarray(Y[elig_ids], dtype=np.float32) if elig_ids.size > 0 else np.empty((0, Y.shape[1]), dtype=np.float32)
+                    new_entry = ImmutableCacheEntryV173(cur_key[:4], X_comp, elig_ids, gen, auth_rev, tuple(revs_list))
+                    with self._lock:
+                        self._entries[cur_key] = new_entry
+                        entry = new_entry
+                        while len(self._entries) > self.max_entries:
+                            self._entries.popitem(last=False)
+                            self.evictions += 1
+                        self.rebuilds += 1
+                        self._update_peak_locked()
+            finally:
+                if conn.in_transaction:
+                    conn.execute("ROLLBACK")
+                if pconn.in_transaction:
+                    pconn.execute("ROLLBACK")
+        finally:
+            conn.close()
+            pconn.close()
+
+        assert entry is not None and cur_key is not None
+        skey = (cur_key, mv, auth_dig)
+        with self._lock:
+            slices = self._channel_slice_cache.get(skey)
+        if slices is None:
+            act_mask = np.array([int(x) in auth_act for x in entry.elig_ids.tolist()], dtype=bool)
+            dor_mask = np.array([int(x) in auth_dor for x in entry.elig_ids.tolist()], dtype=bool)
+            act_sub_ids = entry.elig_ids[act_mask]
+            dor_sub_ids = entry.elig_ids[dor_mask]
+            act_sub_X = np.ascontiguousarray(entry.X_comp[act_mask], dtype=np.float32) if act_sub_ids.size > 0 else np.empty((0, entry.X_comp.shape[1]), dtype=np.float32)
+            dor_sub_X = np.ascontiguousarray(entry.X_comp[dor_mask], dtype=np.float32) if dor_sub_ids.size > 0 else np.empty((0, entry.X_comp.shape[1]), dtype=np.float32)
+            slices = (act_sub_X, act_sub_ids, dor_sub_X, dor_sub_ids)
+            with self._lock:
+                self._channel_slice_cache[skey] = slices
+        act_sub_X, act_sub_ids, dor_sub_X, dor_sub_ids = slices
+        act_ids = opt_fp32_topk_exact_ties_v172(act_sub_X, act_sub_ids, qv, k=k_active)
+        dor_ids = opt_fp32_topk_exact_ties_v172(dor_sub_X, dor_sub_ids, qv, k=k_dormant)
+        comb_ids = np.concatenate([act_ids, dor_ids]).astype(np.int64, copy=False)
+        comb_revs = [entry.fact_revs[int(i)] for i in comb_ids.tolist()]
+        return act_ids, dor_ids, comb_ids, entry.gen, entry.auth_rev, mv, comb_revs, None
 
     def query_dual_channel_authoritative(
         self,
@@ -5368,7 +5555,7 @@ class AuthBoundCompactCacheV179(AuthBoundCompactCacheV178):
                 self._refuse("membership_content_mismatch")
                 return e, e, e, -1, -1, mv, [], "membership_content_mismatch"
 
-        return self.query_dual_channel_versioned(
+        return self._query_atomic_fast(
             ck_p,
             stg_p,
             pub_p,
@@ -5376,12 +5563,12 @@ class AuthBoundCompactCacheV179(AuthBoundCompactCacheV178):
             qv,
             auth_act,
             auth_dor,
+            auth_dig,
             mv,
             k_active=k_active,
             k_dormant=k_dormant,
             min_auth_rev=min_auth_rev,
             expected_store_id=expected_store_id,
-            expected_membership_ver=mv,
             expected_gen=expected_gen,
         )
 

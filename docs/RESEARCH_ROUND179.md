@@ -40,8 +40,9 @@ Evaluated `k_D in {0..10}` (`k_A + k_D = 10`) on the fixed `100,000`-doc corpus 
 **Utility frontier (`k_D*` vs `V_D / V_A`):** `0.10 -> 9+1`, `0.25 -> 8+2`, **`0.50..1.50 -> 6+4`**. Moving `7+3 -> 6+4` sacrifices only 3 active hits (`259 -> 256`) to recover `+12` dormant hits (`136 -> 148`) and reaches the global `nDCG@10` peak (`0.3349`).
 
 ## Artifact Checksums
-- `runs_v3/research_round179/results.json`: `6a25cef974411419c614e1c773bc9edb48a329171ea57acdd2314ff0704f2fbd`
+- `runs_v3/research_round179/results.json`: `725cb982109fa9363a9d7c6473660fd92fecc991db36f45a9a64cca092947e4a`
 - `runs_v3/research_round179_part2/results.json`: `df962bb40808e84430386f78fa5707e30b619a0c800a2368ba38fbb4dfee7567`
+- `runs_v3/research_round179_part3/results.json`: `fd5cfaed37a6200d209477af4ff6f15b409655f3cda755298eebbd87a37e7f27`
 - `runs_v3/research_round179_part4/results.json`: `86b5edc3f4bc7f7684f4f3573154ac8db5514634f97170ee3f4586250406bfe7`
 
 ### 4. Fair Persistent Compact FP32 Cache vs AVX-512F (`#8`, `research_round179_part4.py`)
@@ -58,7 +59,13 @@ Evaluated `k_D in {0..10}` (`k_A + k_D = 10`) on the fixed `100,000`-doc corpus 
 
 Persistent compact FP32 cuts total time by **`2.63x`** vs AVX-512F at `10%` (`p99=1.916` vs `5.372 ms`) and **`1.87x`** at `25%` (`p99=7.080` vs `12.543 ms`).
 
+### 5. Full Live 2,294-Response API Sweep (`#3`, `research_round179_part3.py`)
+After memoizing checkpoint SHA-256 by `(mtime_ns, size)` and precomputing `(act_sub_X, dor_sub_X)` channel slices inside `AuthBoundCompactCacheV179`, the full `1,147 x 2 = 2,294` live comparison against the fixed `57,638`-doc FiQA corpus dropped from `>180 s` timeout to **`22 s`**:
+- **`total_live_responses = 2,294`** (`8+2` and `7+3` on every query)
+- **`integrity_I = 1.0`**, **`availability_A = 1.0`**, **`passed = True`**
+- `cache_hits = 2,293`, `cache_rebuilds = 1`
+- Latency: **`p50 = 4.967 ms`**, **`p99 = 9.882 ms`**
+
 ## Open Items
-- Full live `2,294`-response API sweep (`#3`, `research_round179_part3.py`): timed out after 180s even after adding digest-keyed membership caching to `AuthBoundCompactCacheV179` because `query_dual_channel_atomic` re-hashes the ~170 MB `.npz` checkpoint via `_file_sha256(ck_p)` (`~390 GB` across `2,294` calls) AND rebuilds Python-level channel boolean masks over `57,638` rows on every query. Next step: stat-verify/cache checkpoint digests + precomputed `(act_sub_X, dor_sub_X)` slices inside the immutable cache entry (invalidated on `mtime_ns/size` or `ck_sha256` change).
 - Independent non-FiQA confirmation dataset (`#4`) and density-dependent crossover surface (`#7`) remain open.
 - Keep autonomous permanent writes and shared production serving in shadow mode pending review of Round 179.
