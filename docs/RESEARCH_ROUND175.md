@@ -42,7 +42,19 @@ Thread-safe `AuthBoundCompactCacheV175` (`threading.RLock`, `max_entries=16`) ac
 ## Artifact Checksums
 - `runs_v3/research_round175/results.json`: `87d330ec434a038a0cd49c01c4e307e5f540161afad17cc7fa35f1184fde0cbd`
 - `runs_v3/research_round175_part2/results.json`: `d6590ae1e2ea1810906ef5592ee6cc39338205937397336b86e1e9354894c910`
+- `runs_v3/research_round175_part3/results.json`: `26dd79d75c31b0a5ecae893d60c3a4a978d39c1277e5ab9964d35910c6d7998b`
+
+### 6. Capped 128 MiB Routing with Per-Query Parity (`#7`, `research_round175_part3.py`)
+Ran inside `systemd-run --user --scope -p MemoryMax=128M -p MemorySwapMax=0` across `L=4..8` (`5` randomized paired reps each, `10%` eligibility, raw mmap slices):
+- **`exact_ordered_checks = 300/300`** against full eligible lexicographic FP32 sorting (verified outside the timer for every timed call).
+- **`forced_mismatch_control_caught = True`**, `majflt_delta = 0`.
+- Paired medians & `(fp32 - avx512)` ranges:
+  - `L=4`: `fp32=1.355 ms`, `avx512=1.661 ms`, diff `[-3.660, -0.089]` → `compact_fp32`
+  - `L=5`: `fp32=1.406 ms`, `avx512=1.956 ms`, diff `[-1.465, -0.323]` → `compact_fp32`
+  - `L=6`: `fp32=1.546 ms`, `avx512=2.195 ms`, diff `[-0.865, +0.910]` → `compact_fp32`
+  - `L=7`: `fp32=1.610 ms`, `avx512=2.355 ms`, diff `[-0.876, +0.005]` → `compact_fp32`
+  - `L=8`: `fp32=1.723 ms`, `avx512=2.930 ms`, diff `[-1.428, -0.311]` → `compact_fp32`
 
 ## Open Items
-- Round 175 `#7` (capped mmap routing with per-query ordered ID checks and forced mismatch control) remains open for follow-up.
+- All eight Round 175 investigations have committed results and verified manifests.
 - Keep autonomous permanent writes and shared cache serving in shadow mode pending independent review of Round 175.
