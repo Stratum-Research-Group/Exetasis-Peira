@@ -40,7 +40,7 @@ Evaluated `k_D in {0..10}` (`k_A + k_D = 10`) on the fixed `100,000`-doc corpus 
 **Utility frontier (`k_D*` vs `V_D / V_A`):** `0.10 -> 9+1`, `0.25 -> 8+2`, **`0.50..1.50 -> 6+4`**. Moving `7+3 -> 6+4` sacrifices only 3 active hits (`259 -> 256`) to recover `+12` dormant hits (`136 -> 148`) and reaches the global `nDCG@10` peak (`0.3349`).
 
 ## Artifact Checksums
-- `runs_v3/research_round179/results.json`: `d5ff9584dfd8d5a5f3e2c57d69bb029c11b41d64a1937dfae966c2990e977448`
+- `runs_v3/research_round179/results.json`: `6a25cef974411419c614e1c773bc9edb48a329171ea57acdd2314ff0704f2fbd`
 - `runs_v3/research_round179_part2/results.json`: `df962bb40808e84430386f78fa5707e30b619a0c800a2368ba38fbb4dfee7567`
 - `runs_v3/research_round179_part4/results.json`: `86b5edc3f4bc7f7684f4f3573154ac8db5514634f97170ee3f4586250406bfe7`
 
@@ -59,6 +59,6 @@ Evaluated `k_D in {0..10}` (`k_A + k_D = 10`) on the fixed `100,000`-doc corpus 
 Persistent compact FP32 cuts total time by **`2.63x`** vs AVX-512F at `10%` (`p99=1.916` vs `5.372 ms`) and **`1.87x`** at `25%` (`p99=7.080` vs `12.543 ms`).
 
 ## Open Items
-- Full live `2,294`-response API sweep (`#3`, `research_round179_part3.py`): timed out after 180s because `query_dual_channel_authoritative` re-parses and re-hashes the full 57,638-ID JSON membership lists on every call. Next step: cache parsed `(auth_act, auth_dor)` in RAM keyed by `(store_id, session_id, mv, digest)` so per-query SQLite validation checks only the 64-byte `digest`.
+- Full live `2,294`-response API sweep (`#3`, `research_round179_part3.py`): timed out after 180s even after adding digest-keyed membership caching to `AuthBoundCompactCacheV179` because `query_dual_channel_atomic` re-hashes the ~170 MB `.npz` checkpoint via `_file_sha256(ck_p)` (`~390 GB` across `2,294` calls) AND rebuilds Python-level channel boolean masks over `57,638` rows on every query. Next step: stat-verify/cache checkpoint digests + precomputed `(act_sub_X, dor_sub_X)` slices inside the immutable cache entry (invalidated on `mtime_ns/size` or `ck_sha256` change).
 - Independent non-FiQA confirmation dataset (`#4`) and density-dependent crossover surface (`#7`) remain open.
 - Keep autonomous permanent writes and shared production serving in shadow mode pending review of Round 179.

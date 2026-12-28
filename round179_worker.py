@@ -5273,6 +5273,10 @@ class AuthBoundCompactCacheV179(AuthBoundCompactCacheV178):
         `channel_membership` and refuses if caller-supplied pools disagree with it!
     """
 
+    def __init__(self, max_entries: int = 64) -> None:
+        super().__init__(max_entries=max_entries)
+        self._membership_cache: Dict[Tuple[str, str, int, str], Tuple[set[int], set[int]]] = {}
+
     def query_dual_channel_authoritative(
         self,
         ck_p: str,
@@ -5320,27 +5324,41 @@ class AuthBoundCompactCacheV179(AuthBoundCompactCacheV178):
             if tbl is None:
                 self._refuse("missing_membership_table")
                 return e, e, e, -1, -1, mv, [], "missing_membership_table"
-            row = conn.execute(
-                "SELECT active_json, dormant_json, digest FROM channel_membership "
+            dig_row = conn.execute(
+                "SELECT digest FROM channel_membership "
                 "WHERE store_id=? AND session_id=? AND membership_ver=?",
                 (str(expected_store_id), str(session_id), mv),
             ).fetchone()
+            if dig_row is None:
+                self._refuse("missing_authoritative_membership_ver")
+                return e, e, e, -1, -1, mv, [], "missing_authoritative_membership_ver"
+            auth_dig = str(dig_row[0])
+            mkey = (str(expected_store_id), str(session_id), mv, auth_dig)
+            with self._lock:
+                cached_m = self._membership_cache.get(mkey)
+            if cached_m is not None:
+                auth_act, auth_dor = cached_m
+            else:
+                row = conn.execute(
+                    "SELECT active_json, dormant_json FROM channel_membership "
+                    "WHERE store_id=? AND session_id=? AND membership_ver=?",
+                    (str(expected_store_id), str(session_id), mv),
+                ).fetchone()
+                if row is None:
+                    self._refuse("missing_authoritative_membership_ver")
+                    return e, e, e, -1, -1, mv, [], "missing_authoritative_membership_ver"
+                auth_act = {int(x) for x in json.loads(str(row[0]))}
+                auth_dor = {int(x) for x in json.loads(str(row[1]))}
+                if auth_act & auth_dor:
+                    self._refuse("authoritative_membership_overlap")
+                    return e, e, e, -1, -1, mv, [], "authoritative_membership_overlap"
+                if _membership_digest_v179(auth_act, auth_dor) != auth_dig:
+                    self._refuse("authoritative_membership_corrupt")
+                    return e, e, e, -1, -1, mv, [], "authoritative_membership_corrupt"
+                with self._lock:
+                    self._membership_cache[mkey] = (auth_act, auth_dor)
         finally:
             conn.close()
-
-        if row is None:
-            self._refuse("missing_authoritative_membership_ver")
-            return e, e, e, -1, -1, mv, [], "missing_authoritative_membership_ver"
-
-        auth_act = {int(x) for x in json.loads(str(row[0]))}
-        auth_dor = {int(x) for x in json.loads(str(row[1]))}
-        auth_dig = str(row[2])
-        if auth_act & auth_dor:
-            self._refuse("authoritative_membership_overlap")
-            return e, e, e, -1, -1, mv, [], "authoritative_membership_overlap"
-        if _membership_digest_v179(auth_act, auth_dor) != auth_dig:
-            self._refuse("authoritative_membership_corrupt")
-            return e, e, e, -1, -1, mv, [], "authoritative_membership_corrupt"
 
         if supplied_active_pool is not None or supplied_dormant_pool is not None:
             if supplied_active_pool is None or supplied_dormant_pool is None:

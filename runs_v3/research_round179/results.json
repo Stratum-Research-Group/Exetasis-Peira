@@ -1,9 +1,9 @@
 {
   "round": "179",
-  "commit": "e4c01e6088358cd2bcf498372cd4237c5dc01b6f",
+  "commit": "403ae34f7272a16e497c27bc3605c139ac93e50f",
   "script_sha256": "3bf49159d8aae28de14ad795b980f4a26e85db12ed1d9915a9554b92305317ac",
-  "worker_sha256": "35788e68531d0f624f1e8ae34fe498ee0890192a3ebeaa3ff4404a3740028952",
-  "elapsed_s": 0.033,
+  "worker_sha256": "4796f8c25aa7d042600f1d1f1e7dda41c7f2c6a5088c93a0f2cfb6dc8b5c30c2",
+  "elapsed_s": 0.05,
   "item1_authoritative_membership": {
     "conflicting_rewrite_blocked": true,
     "overlap_blocked": true,
