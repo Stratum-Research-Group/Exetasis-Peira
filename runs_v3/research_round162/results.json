@@ -1,0 +1,109 @@
+{
+  "round": 162,
+  "commit": "4ba306ca1f75ae00107b74fe62d8701db435ad48",
+  "review_commit": "a3c606c",
+  "script_sha256": "69e7025c0092b0ba3e2389c9587514532354d0a877d70a17ee930e972ba019b6",
+  "worker_sha256": "e29a4d2d54fd3bef04c646ace14ee079851a45e4b7e6d870330b895a66c3f57e",
+  "elapsed_s": 23.94,
+  "all_ok": true,
+  "mixed_replay_1000_real_worker": {
+    "ok": true,
+    "counts": {
+      "accept": 800,
+      "reject": 50,
+      "idempotent_replay": 50,
+      "revoke": 50,
+      "reinstate": 50,
+      "unexpected_exceptions": 0
+    },
+    "total_events": 1000,
+    "checkpoints": [
+      {
+        "after_op": 100,
+        "seq": 100,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 7.45e-10
+      },
+      {
+        "after_op": 200,
+        "seq": 200,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 1.49e-09
+      },
+      {
+        "after_op": 300,
+        "seq": 300,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 5.96e-09
+      },
+      {
+        "after_op": 400,
+        "seq": 400,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 2.98e-09
+      },
+      {
+        "after_op": 500,
+        "seq": 500,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 0.0
+      },
+      {
+        "after_op": 600,
+        "seq": 600,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 1.1921e-08
+      },
+      {
+        "after_op": 700,
+        "seq": 700,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 5.96e-09
+      },
+      {
+        "after_op": 800,
+        "seq": 800,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 5.96e-09
+      },
+      {
+        "after_op": 900,
+        "seq": 900,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 1.1921e-08
+      },
+      {
+        "after_op": 1000,
+        "seq": 1000,
+        "val_match": true,
+        "elig_match": true,
+        "max_diff": 0.0
+      }
+    ],
+    "matching_dual_damage_detected": true,
+    "matching_dual_damage_diff": 0.5
+  },
+  "mixed_replay_10000_chained_ledger": {
+    "ok": true,
+    "n_ops": 10000,
+    "counts": {
+      "accept": 8000,
+      "reject": 500,
+      "revoke": 500,
+      "reinstate": 500,
+      "idempotent_replay": 500
+    },
+    "replay_ms": 85.76,
+    "max_val_diff": 0.0,
+    "terminal_hash": "a61f42e2fed4a39f"
+  }
+}
