@@ -1,0 +1,57 @@
+{
+  "round": "175",
+  "commit": "2cf258597b5fdf774b1fa899239e83d0c439373a",
+  "review_commit": "e5e8ca1",
+  "script_sha256": "665eadd6a27476710a5bc1a8bc461d5daf6528d60909525b2efd9ad4cd887ac3",
+  "worker_sha256": "fcb1a587b1134f0d9b9f8c8196c95e4d3c2d0286103e793ecc9834f970253c88",
+  "elapsed_s": 5.953,
+  "item1_mandatory_authority": {
+    "ar_backup": 1,
+    "ar_live": 2,
+    "missing_min_auth_rev_refusal": "missing_required_min_auth_rev",
+    "missing_expected_store_id_refusal": "missing_expected_store_id",
+    "same_store_backup_refusal": "stale_auth_rev",
+    "ok": true
+  },
+  "item2_revision_reconciliation": {
+    "cases": {
+      "tamper_2_to_17": {
+        "warm_refusal": "proposal_publication_rev_mismatch",
+        "cold_refusal": "proposal_publication_rev_mismatch",
+        "warm_zero_ids": true,
+        "cold_zero_ids": true,
+        "ok": true
+      },
+      "missing_proposal": {
+        "warm_refusal": "missing_committed_proposal_row",
+        "cold_refusal": "missing_committed_proposal_row",
+        "warm_zero_ids": true,
+        "cold_zero_ids": true,
+        "ok": true
+      },
+      "wrong_fact": {
+        "warm_refusal": "proposal_publication_rev_mismatch",
+        "cold_refusal": "proposal_publication_rev_mismatch",
+        "warm_zero_ids": true,
+        "cold_zero_ids": true,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item3_concurrent_10k": {
+    "total_calls": 10000,
+    "workers": 8,
+    "hits": 9972,
+    "rebuilds": 28,
+    "evictions": 12,
+    "refusals": 0,
+    "peak_bytes_retained": 3000,
+    "entries_retained": 16,
+    "stale_disclosures": 0,
+    "mixed_tuples": 0,
+    "exceptions": [],
+    "ok": true
+  },
+  "all_ok": true
+}
