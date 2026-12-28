@@ -1,0 +1,76 @@
+{
+  "round": 169,
+  "commit": "b3a41c6b41405a4be0fd8370b6e96263060bf535",
+  "review_commit": "0b3053e",
+  "script_sha256": "04182db39e69e9d907d7e125a54df5d4a93c2de3b7a1b30ca16c47ed569a17c2",
+  "worker_sha256": "8c14dc87d875f3bcf7837f1c92439ffda55f394218a7a250eb0cab6d6b04caf3",
+  "elapsed_s": 0.33,
+  "all_ok": true,
+  "item_1_delayed_export_exact_history": {
+    "ok": true,
+    "exp1": {
+      "enqueued": 2,
+      "skipped_existing": 0,
+      "drained": 2
+    },
+    "exp2": {
+      "enqueued": 0,
+      "skipped_existing": 2,
+      "drained": 0
+    },
+    "seq_revs": [
+      1,
+      2
+    ],
+    "seq_vals": [
+      0.3,
+      0.6
+    ]
+  },
+  "item_2_concurrent_init_races_100": {
+    "ok": true,
+    "matching_passed": 50,
+    "conflicting_passed": 50,
+    "unhandled": 0
+  },
+  "item_3_incomplete_schema_recovery": {
+    "all_ok": true,
+    "cases": {
+      "missing_dim": {
+        "ok": true,
+        "reason": "Incomplete persisted outbox schema: missing required key 'dim'"
+      },
+      "missing_n_facts": {
+        "ok": true,
+        "reason": "Incomplete persisted outbox schema: missing required key 'n_facts'"
+      },
+      "missing_schema_version": {
+        "ok": true,
+        "reason": "Incomplete persisted outbox schema: missing required key 'schema_version'"
+      },
+      "missing_all_meta": {
+        "ok": true,
+        "reason": "Incomplete persisted outbox schema: missing required key 'n_facts'"
+      }
+    }
+  },
+  "item_4_live_failover_floor": {
+    "ok": true,
+    "omit_refused": true,
+    "stale_refused": true,
+    "curr_ok": true
+  },
+  "item_6_fresh_init_pending_index": {
+    "ok": true,
+    "plan": [
+      "SCAN outbox USING INDEX idx_outbox_pending"
+    ]
+  },
+  "item_8_exact_penalty_precision": {
+    "ok": true,
+    "exact_c": 0.0400004,
+    "reported_losses": 2,
+    "deployed_losses": 2,
+    "nan_rejected": true
+  }
+}
