@@ -1,0 +1,106 @@
+{
+  "round": 164,
+  "commit": "f8f5eb7ee5df237c5905662d329184aef5dfab43",
+  "review_commit": "a3c606c",
+  "script_sha256": "d73a3d9fbc40dd3d6687a29e45f2ddd2ce0dae869223b1e69abc8eaa65eb54a1",
+  "elapsed_s": 5.982,
+  "all_ok": true,
+  "item_6_selector_under_drift": {
+    "ok": true,
+    "n_docs": 20000,
+    "n_queries": 500,
+    "build_int8_ms": 17.72,
+    "build_int4_ms": 17.86,
+    "fixed_int8_total_ms": 663.18,
+    "fixed_int4_total_ms": 648.72,
+    "frozen_selector_total_ms": 721.78,
+    "exact_top10_agreement_int8": 0.732,
+    "exact_top10_agreement_int4": 0.024,
+    "recommendation": "fixed_int8",
+    "selector_overhead_vs_int8_ms": 58.6
+  },
+  "item_7_calibrated_signed_restoration": {
+    "ok": true,
+    "chosen_penalty_c": 0.12,
+    "cal_sweep": [
+      {
+        "c": 0.0,
+        "cal_ret_recall": 1.0,
+        "cal_res_recall": 1.0,
+        "cal_loss": 0.0
+      },
+      {
+        "c": 0.02,
+        "cal_ret_recall": 1.0,
+        "cal_res_recall": 0.99,
+        "cal_loss": 0.0
+      },
+      {
+        "c": 0.05,
+        "cal_ret_recall": 1.0,
+        "cal_res_recall": 0.99,
+        "cal_loss": 0.0
+      },
+      {
+        "c": 0.08,
+        "cal_ret_recall": 1.0,
+        "cal_res_recall": 0.99,
+        "cal_loss": 0.0
+      },
+      {
+        "c": 0.12,
+        "cal_ret_recall": 1.0,
+        "cal_res_recall": 0.99,
+        "cal_loss": 0.0
+      }
+    ],
+    "heldout_retained_recall": 1.0,
+    "heldout_restored_recall": 1.0,
+    "heldout_retention_loss": 0.0,
+    "within_1pct_budget": true
+  },
+  "item_8_batch_and_latency_predictor": {
+    "ok": true,
+    "batch_crossover": [
+      {
+        "B": 6,
+        "gemm_p50_ms": 4.416,
+        "gemm_p99_ms": 15.449,
+        "per_query_p50_ms": 9.128,
+        "per_query_p99_ms": 10.207,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 8,
+        "gemm_p50_ms": 4.345,
+        "gemm_p99_ms": 4.888,
+        "per_query_p50_ms": 11.202,
+        "per_query_p99_ms": 12.051,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 10,
+        "gemm_p50_ms": 5.78,
+        "gemm_p99_ms": 10.07,
+        "per_query_p50_ms": 15.514,
+        "per_query_p99_ms": 32.992,
+        "ordered_exact_match": true
+      },
+      {
+        "B": 12,
+        "gemm_p50_ms": 5.901,
+        "gemm_p99_ms": 6.319,
+        "per_query_p50_ms": 17.561,
+        "per_query_p99_ms": 18.975,
+        "ordered_exact_match": true
+      }
+    ],
+    "heldout_slowest_decile_gap_predictor": {
+      "frozen_gap_threshold": 0.052949,
+      "heldout_actual_slow": 46,
+      "heldout_caught": 6,
+      "heldout_fnr": 0.8696,
+      "note": "Score-gap alone misses most wall-time slowest-decile queries; keep fixed INT8 without latency routing."
+    }
+  }
+}
