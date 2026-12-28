@@ -1,0 +1,22 @@
+{
+  "round": "167_part3",
+  "commit": "cfc7ffc906b6260d5c043c62afb6f0f9615ac6e3",
+  "review_commit": "adec0fc",
+  "script_sha256": "058481aece2f77842447e00fc49c68939a86b031b6768948d32ab23ec2decfcb",
+  "worker_sha256": "6306cfcc9ecf339594c44f3a64e0b5c930801dd4b43ca512f66cec447b06d5e6",
+  "elapsed_s": 6.924,
+  "n_ops": 10000,
+  "concurrent_drainers_per_batch": 4,
+  "write_and_drain_ms": 6754.45,
+  "replay_ms": 131.66,
+  "db_mb": 5.08,
+  "peak_rss_mb": 1078.97,
+  "unique_source_seqs": 10000,
+  "pending_left": 0,
+  "retries_noop": 100,
+  "invalid_rejected": 50,
+  "injected_child_failure_detected": true,
+  "max_val_diff": 0.0,
+  "terminal_hash": "2eade6a699a4b3e3",
+  "all_ok": true
+}
