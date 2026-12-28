@@ -1,0 +1,73 @@
+{
+  "round": "170_part3",
+  "commit": "a336cf47c2b8e54e021ab058ad453e67f7e45fa7",
+  "review_commit": "15f1260",
+  "script_sha256": "0ceb6de98efd5128ce9f2eb02b3e053571815894d0cf74d940322c06eed8cb93",
+  "worker_sha256": "7b80c3889dc6915adeb2b01468aa5accf3ca5b36fcbe2d2930f439333ab9b788",
+  "elapsed_s": 12.945,
+  "n_docs": 50000,
+  "n_queries_per_regime": 300,
+  "regimes": {
+    "elig_100pct": {
+      "ok": true,
+      "eligible_count": 50000,
+      "fp32_p50_p99_ms": [
+        20.627,
+        24.228
+      ],
+      "avx2_p50_p99_ms": [
+        2.063,
+        2.732
+      ],
+      "avx512_p50_p99_ms": [
+        1.806,
+        2.668
+      ],
+      "exact_match_avx2": 300,
+      "exact_match_avx512": 300,
+      "unauthorized_avx2": 0,
+      "unauthorized_avx512": 0
+    },
+    "elig_50pct": {
+      "ok": true,
+      "eligible_count": 24832,
+      "fp32_p50_p99_ms": [
+        9.62,
+        12.749
+      ],
+      "avx2_p50_p99_ms": [
+        2.126,
+        3.087
+      ],
+      "avx512_p50_p99_ms": [
+        1.868,
+        2.523
+      ],
+      "exact_match_avx2": 300,
+      "exact_match_avx512": 300,
+      "unauthorized_avx2": 0,
+      "unauthorized_avx512": 0
+    },
+    "elig_10pct": {
+      "ok": true,
+      "eligible_count": 5065,
+      "fp32_p50_p99_ms": [
+        1.334,
+        2.212
+      ],
+      "avx2_p50_p99_ms": [
+        0.544,
+        1.102
+      ],
+      "avx512_p50_p99_ms": [
+        0.441,
+        0.972
+      ],
+      "exact_match_avx2": 300,
+      "exact_match_avx512": 300,
+      "unauthorized_avx2": 0,
+      "unauthorized_avx512": 0
+    }
+  },
+  "all_ok": true
+}
