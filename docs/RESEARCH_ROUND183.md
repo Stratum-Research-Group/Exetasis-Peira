@@ -79,6 +79,14 @@ Across all 12 `(rho, N)` cells, shared-corpus survival exceeds local survival by
     - `avx512_int8`: `170.08 ms`
     - **`budget_aware_causal`**: **`123.47 ms`** (`92.1%` lower than `persistent_fp32`, `90.1%` lower than `naive_causal`, `27.4%` lower than `avx512_int8`).
 
+- **Dimensionality scaling of `#9` Beta spherical interference law (`research_round183_ext4.py`, `s=0.65`, `rho=0.85`, `k=3`):**
+  - `d=64`: `N_crit=1,000` (`P(100k)=0.0000`)
+  - `d=128`: `N_crit=10,000` (`P(100k)=0.0000`, GPU spot-check `0.0` vs `0.0`)
+  - `d=384`: `N_crit=10,000,000` (`P(100k)=0.9999`, `P(1M)=0.9680`, GPU spot-check `1.0` vs `1.0`)
+  - `d=768`: `N_crit > 10,000,000` (`P(1M)=1.0000`, GPU spot-check `1.0` vs `1.0`)
+  - `d=1536`: `N_crit > 10,000,000` (`P(1M)=1.0000`)
+  - All three GPU spot-checks matched the analytical Beta law with **`abs_err = 0.0`**.
+
 ## Artifact Checksums
 - `runs_v3/research_round183_phase1/results.json`: `2b5c511519161570714e347ace7489243623efa5cb5fab382ce719ba00dc6311`
 - `runs_v3/research_round183_phase2/results.json`: `e8c25a237dabb12ab64371167f724f76b3189e60437156f28f96ccf07e856236`
@@ -87,6 +95,7 @@ Across all 12 `(rho, N)` cells, shared-corpus survival exceeds local survival by
 - `runs_v3/research_round183_ext/results.json`: `cfd3968fff84e733eb32059cee1c2fd24d99123cff9f12314205925e628caa3f`
 - `runs_v3/research_round183_ext2/results.json`: `17733697dbf3b63905cc4b7ce0a9711166d77bed29730197303472f490b20da3`
 - `runs_v3/research_round183_ext3/results.json`: `e83ab6fd2547797745df08fb27984cffeb4b5ccf724bacf40c80cf1c77718061`
+- `runs_v3/research_round183_ext4/results.json`: `a88c6f18cc8c444ce4df011cc6b6ac99d94f0ad1b6c5ac1ac3967556532bc45f`
 
 ## Status
 All 12 Round 183 investigations (`#1`–`#12`) are complete and manifest-verified. Autonomous permanent writes and shared production serving remain in shadow mode pending independent review of Round 183.
