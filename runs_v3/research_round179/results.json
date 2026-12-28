@@ -1,0 +1,42 @@
+{
+  "round": "179",
+  "commit": "e4c01e6088358cd2bcf498372cd4237c5dc01b6f",
+  "script_sha256": "3bf49159d8aae28de14ad795b980f4a26e85db12ed1d9915a9554b92305317ac",
+  "worker_sha256": "35788e68531d0f624f1e8ae34fe498ee0890192a3ebeaa3ff4404a3740028952",
+  "elapsed_s": 0.033,
+  "item1_authoritative_membership": {
+    "conflicting_rewrite_blocked": true,
+    "overlap_blocked": true,
+    "authoritative_match_ok": true,
+    "conflicting_supplied_refusal": "membership_content_mismatch",
+    "fractional_2_5_refusal": "invalid_expected_membership_ver",
+    "ok": true
+  },
+  "item2_iar_metrics": {
+    "clean": {
+      "n_required": 1600,
+      "n_served": 1600,
+      "n_successful": 1600,
+      "n_incorrect": 0,
+      "integrity_I": 1.0,
+      "availability_A": 1.0,
+      "correct_refusal_R": null,
+      "integrity_ok": true,
+      "availability_ok": true,
+      "refusal_ok": true,
+      "passed": true
+    },
+    "refusal_rates_rejected": {
+      "1pct": true,
+      "10pct": true,
+      "50pct": true,
+      "99pct": true,
+      "1599_of_1600": true,
+      "100pct": true
+    },
+    "wrong_ids_rejected": true,
+    "swapped_channels_rejected": true,
+    "ok": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,149 @@
+{
+  "round": "179_part2",
+  "commit": "e4c01e6088358cd2bcf498372cd4237c5dc01b6f",
+  "script_sha256": "94db412a315aa0b4c9e6a0bcb22b0d0f7df04029e0fc54c559a8dd53bc43d07e",
+  "elapsed_s": 1.061,
+  "n_docs": 100000,
+  "n_queries": 500,
+  "n_with_act_rel": 430,
+  "n_with_dor_rel": 271,
+  "allocation_curve": [
+    {
+      "k_A": 10,
+      "k_D": 0,
+      "H_A": 276,
+      "H_A_rate": 0.6419,
+      "H_D": 0,
+      "H_D_rate": 0.0,
+      "ndcg10": 0.2888
+    },
+    {
+      "k_A": 9,
+      "k_D": 1,
+      "H_A": 272,
+      "H_A_rate": 0.6326,
+      "H_D": 96,
+      "H_D_rate": 0.3542,
+      "ndcg10": 0.3192
+    },
+    {
+      "k_A": 8,
+      "k_D": 2,
+      "H_A": 266,
+      "H_A_rate": 0.6186,
+      "H_D": 122,
+      "H_D_rate": 0.4502,
+      "ndcg10": 0.3271
+    },
+    {
+      "k_A": 7,
+      "k_D": 3,
+      "H_A": 259,
+      "H_A_rate": 0.6023,
+      "H_D": 136,
+      "H_D_rate": 0.5018,
+      "ndcg10": 0.3308
+    },
+    {
+      "k_A": 6,
+      "k_D": 4,
+      "H_A": 256,
+      "H_A_rate": 0.5953,
+      "H_D": 148,
+      "H_D_rate": 0.5461,
+      "ndcg10": 0.3349
+    },
+    {
+      "k_A": 5,
+      "k_D": 5,
+      "H_A": 237,
+      "H_A_rate": 0.5512,
+      "H_D": 156,
+      "H_D_rate": 0.5756,
+      "ndcg10": 0.3273
+    },
+    {
+      "k_A": 4,
+      "k_D": 6,
+      "H_A": 223,
+      "H_A_rate": 0.5186,
+      "H_D": 160,
+      "H_D_rate": 0.5904,
+      "ndcg10": 0.3226
+    },
+    {
+      "k_A": 3,
+      "k_D": 7,
+      "H_A": 210,
+      "H_A_rate": 0.4884,
+      "H_D": 161,
+      "H_D_rate": 0.5941,
+      "ndcg10": 0.3212
+    },
+    {
+      "k_A": 2,
+      "k_D": 8,
+      "H_A": 187,
+      "H_A_rate": 0.4349,
+      "H_D": 164,
+      "H_D_rate": 0.6052,
+      "ndcg10": 0.3119
+    },
+    {
+      "k_A": 1,
+      "k_D": 9,
+      "H_A": 145,
+      "H_A_rate": 0.3372,
+      "H_D": 166,
+      "H_D_rate": 0.6125,
+      "ndcg10": 0.2907
+    },
+    {
+      "k_A": 0,
+      "k_D": 10,
+      "H_A": 0,
+      "H_A_rate": 0.0,
+      "H_D": 171,
+      "H_D_rate": 0.631,
+      "ndcg10": 0.1666
+    }
+  ],
+  "utility_frontier": [
+    {
+      "VD_over_VA": 0.1,
+      "optimal_k_D": 1,
+      "optimal_k_A": 9
+    },
+    {
+      "VD_over_VA": 0.25,
+      "optimal_k_D": 2,
+      "optimal_k_A": 8
+    },
+    {
+      "VD_over_VA": 0.5,
+      "optimal_k_D": 4,
+      "optimal_k_A": 6
+    },
+    {
+      "VD_over_VA": 0.75,
+      "optimal_k_D": 4,
+      "optimal_k_A": 6
+    },
+    {
+      "VD_over_VA": 1.0,
+      "optimal_k_D": 4,
+      "optimal_k_A": 6
+    },
+    {
+      "VD_over_VA": 1.25,
+      "optimal_k_D": 4,
+      "optimal_k_A": 6
+    },
+    {
+      "VD_over_VA": 1.5,
+      "optimal_k_D": 4,
+      "optimal_k_A": 6
+    }
+  ],
+  "all_ok": true
+}
