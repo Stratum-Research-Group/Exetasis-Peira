@@ -1,0 +1,30 @@
+{
+  "round": 163,
+  "commit": "d14d68b5ace364d6143c3266675b7cf426b77fce",
+  "review_commit": "a3c606c",
+  "script_sha256": "b0d25b6e16606a0fe7f13d16b33d236b839e8ec6fe57ebb87b4ee602e0af0013",
+  "elapsed_s": 2.582,
+  "all_ok": true,
+  "n_ops": 100000,
+  "counts": {
+    "accept": 80000,
+    "reject": 5000,
+    "revoke": 5000,
+    "reinstate": 5000,
+    "idempotent_replay": 5000
+  },
+  "write_ms": 1122.18,
+  "replay_ms": 846.54,
+  "db_bytes": 27095040,
+  "max_val_diff": 0.0,
+  "terminal_hash": "a1096a8647b9863a",
+  "exact_ok": true,
+  "mid_stream_tamper_detected": {
+    "ok": true,
+    "reason": "Mixed ledger digest mismatch at seq=50000"
+  },
+  "truncation_detected": {
+    "ok": true,
+    "reason": "Mixed ledger length 99999 != expected 100000"
+  }
+}
