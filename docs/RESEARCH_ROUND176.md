@@ -43,6 +43,7 @@ Reconciles the earlier `ru_maxrss = 1078.97 MB` figure: `VmHWM` after scoring is
 - `runs_v3/research_round176_part2/results.json`: `2783db1c9f286b6593309b087754a81fd80453ec64a4d43bb139822800bf71fc`
 - `runs_v3/research_round176_part3/results.json`: `6eb65428f63f6f1b7f321c450ff5ff67628ba9a37b583dab8060efd22ce24038`
 - `runs_v3/research_round176_part4/results.json`: `57a163afdcb52b51d759464900d36cacfd347edac1a3002d90b90a415fe50510`
+- `runs_v3/research_round176_part5/results.json`: `07913cd3cc278b4bfb179c3fad3ba2c7dd2368bd6554a02b4443ea948e2af9b5`
 
 ### 5. Displaced Active Results & Sample Independence (`#5` & `#6`, `research_round176_part3.py`)
 - **Cross-round normalized text overlap (`#6`):** `r175_vs_test_dev = 0`, `r175_vs_r173_r174 = 0`, `remaining_disjoint_train_qids = 1,147`.
@@ -61,6 +62,16 @@ Reconciles the earlier `ru_maxrss = 1078.97 MB` figure: `VmHWM` after scoring is
 - `L=2`: `diff=+0.0599 ms`, 95% CI `[-0.0668, +0.1969]` → **`inconclusive`**
 - `L=3..8`: all strictly negative 95% CIs (`-0.1964` to `-1.1015 ms`) → **`compact_fp32`**
 
+### 7. Full 1,600-Query Live FiQA Replay (`#4`, `research_round176_part5.py`)
+Executed all `1,600` real FiQA queries through **`AuthBoundCompactCacheV176.query_dual_channel_atomic`** against a real checkpointed `5,000`-doc FiQA corpus (`store_id="fiqa-live-176"`), with `14` real live revocations across both channels:
+- `cache_hits = 1,592`, `cache_rebuilds = 8`, `refusals = 0`
+- **`oracle_mismatches = 0/1,600`** (independent eligible FP32 oracle checked every query)
+- **`disclosure_violations = 0/1,600`** (independent permission history checked every query)
+- **`active_identity_losses = 0/696`**
+- **`dormant_hit10 = 637/888 (0.7173)`**
+- Latency: `p50 = 11.728 ms`, `p95 = 12.920 ms`, `p99 = 14.146 ms`
+- `live_serving_verified = True`
+
 ## Open Items
-- Round 176 `#4` (full 1,600-query live FiQA replay through `query_dual_channel_atomic`) remains open for follow-up.
+- All eight Round 176 investigations now have committed results and verified manifests.
 - Keep autonomous permanent writes and shared cache serving in shadow mode pending independent review of Round 176.
