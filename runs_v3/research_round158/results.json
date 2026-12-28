@@ -1,0 +1,27 @@
+{
+  "protocol": "research_round158_review_93605ea",
+  "commit": "7b930dfc931f4445770eb171e07f9049d206e747",
+  "script_sha256": "47b143706be2043eb490ec9780cea5cf94c8290497009f10e4540300cc12c749",
+  "worker_sha256": "ebdbb6d26bb91ac181ddb4762650b92f66538ef9ba9f3e1ea084e3af37181431",
+  "item_1_2_complete_journal_validation": {
+    "checks": {
+      "intact": true,
+      "drop_v3": true,
+      "drop_v2": true,
+      "sql_ver_99_vs_json_3": true,
+      "tampered_verified_origin": true
+    },
+    "ok": true
+  },
+  "item_3_1000_persistent_ops": {
+    "restarts": 10,
+    "total_ops": 1000,
+    "accepted": 900,
+    "rejected": 100,
+    "vers_ok": true,
+    "mem_idx_ok": true,
+    "ok": true
+  },
+  "all_ok": true,
+  "elapsed_seconds": 24.421121339983074
+}
