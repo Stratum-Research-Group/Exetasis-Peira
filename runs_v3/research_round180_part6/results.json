@@ -1,0 +1,96 @@
+{
+  "round": "180_part6",
+  "commit": "4bca2ba971c8787b7de53f8ea0ba0218bb9c20aa",
+  "script_sha256": "5a8ddd4c6cbf56538087c1c599381c094ee641e5f5135716c79c7fb258961937",
+  "elapsed_s": 24.155,
+  "item5_500k_interference": {
+    "n_docs": 500000,
+    "n_semantic_distractors": 400000,
+    "distractor_target_cosine": 0.9,
+    "n_with_act_rel": 430,
+    "n_with_dor_rel": 271,
+    "policies": [
+      {
+        "policy": "dual_8_2",
+        "H_A": 223,
+        "H_A_rate": 0.5186,
+        "H_D": 93,
+        "H_D_rate": 0.3432,
+        "ndcg10": 0.267
+      },
+      {
+        "policy": "dual_7_3",
+        "H_A": 218,
+        "H_A_rate": 0.507,
+        "H_D": 107,
+        "H_D_rate": 0.3948,
+        "ndcg10": 0.2695
+      },
+      {
+        "policy": "dual_6_4",
+        "H_A": 209,
+        "H_A_rate": 0.486,
+        "H_D": 117,
+        "H_D_rate": 0.4317,
+        "ndcg10": 0.2693
+      }
+    ]
+  },
+  "item6_nfcorpus_calibrated_controller": {
+    "n_docs": 3633,
+    "n_cal": 1295,
+    "n_heldout": 1295,
+    "calibrated_thresholds": {
+      "t_lo": -0.1,
+      "t_hi": 0.02
+    },
+    "policies": [
+      {
+        "policy": "fixed_10_0",
+        "mean_k_D": 0.0,
+        "H_A": 875,
+        "H_A_rate": 0.6939,
+        "H_D": 0,
+        "H_D_rate": 0.0,
+        "ndcg10": 0.2878
+      },
+      {
+        "policy": "fixed_8_2",
+        "mean_k_D": 2.0,
+        "H_A": 847,
+        "H_A_rate": 0.6717,
+        "H_D": 469,
+        "H_D_rate": 0.4114,
+        "ndcg10": 0.3041
+      },
+      {
+        "policy": "fixed_7_3",
+        "mean_k_D": 3.0,
+        "H_A": 822,
+        "H_A_rate": 0.6519,
+        "H_D": 538,
+        "H_D_rate": 0.4719,
+        "ndcg10": 0.3056
+      },
+      {
+        "policy": "fixed_6_4",
+        "mean_k_D": 4.0,
+        "H_A": 807,
+        "H_A_rate": 0.64,
+        "H_D": 588,
+        "H_D_rate": 0.5158,
+        "ndcg10": 0.3056
+      },
+      {
+        "policy": "calibrated_margin",
+        "mean_k_D": 3.01,
+        "H_A": 824,
+        "H_A_rate": 0.6534,
+        "H_D": 517,
+        "H_D_rate": 0.4535,
+        "ndcg10": 0.3068
+      }
+    ]
+  },
+  "all_ok": true
+}

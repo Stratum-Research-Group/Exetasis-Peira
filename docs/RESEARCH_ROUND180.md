@@ -36,6 +36,7 @@ Randomized 3-arm benchmark across `1,000` sessions × `2` densities (`10` shared
 - `runs_v3/research_round180_part3/results.json`: `bbb3a1b45e8d1735e6ddc1fa134e62b09b9bee1340749964e47c396be77e1c1d`
 - `runs_v3/research_round180_part4/results.json`: `1e5d9e193c17ac1f0ed8a13638574125869a14941c272556a9df4b010c71e443`
 - `runs_v3/research_round180_part5/results.json`: `28ba5e863943405c90c12077c12454b6edc4ad7afd5974d8af6e3e11c5fd17fb`
+- `runs_v3/research_round180_part6/results.json`: `d0a36584177740ccf6c32ec00811a72922ca134326ab43ce6755b2d4287c4ecf`
 
 ### 4. Live Dynamic Authorization & Migration (`#3`, `research_round180_part3.py`)
 `6` scenarios through `AuthBoundCompactCacheV180.query_dual_channel_authoritative` (clean read, revoked active/dormant winners, short dormant list, all-blocked dormant channel, stale `mv=1` refusal, live migration to `mv=2`):
@@ -61,6 +62,23 @@ Uses only observable margin `m = best_dor - best_act` (`m < -0.05 -> k_D=1`, `m 
 | `dual_7_3` | 236 (0.5488) | 120 (0.4428) | 0.2968 |
 | **`dual_6_4`** | 232 (0.5395) | **131 (0.4834)** | **`0.2975`** |
 
+### 7. `500k` Semantic Interference & Calibrated NFCorpus Margin Controller (`#5` & `#6`, `research_round180_part6.py`)
+- **`500,000`-vector semantic interference (`100k` real + `400k` `cos=0.90` perturbed FiQA competitors):**
+| Policy | `H_A` (`n=430`) | `H_D` (`n=271`) | `nDCG@10` |
+| --- | ---: | ---: | ---: |
+| `dual_8_2` | 223 (0.5186) | 93 (0.3432) | 0.2670 |
+| **`dual_7_3`** | **218 (0.5070)** | 107 (0.3948) | **`0.2695`** |
+| `dual_6_4` | 209 (0.4860) | **117 (0.4317)** | 0.2693 |
+
+- **Calibrated cross-domain margin controller on BEIR NFCorpus (disjoint `50/50` split, calibrated `t_lo=-0.10, t_hi=+0.02`):**
+| Policy | Mean `k_D` | `H_A` | `H_D` | `nDCG@10` |
+| --- | ---: | ---: | ---: | ---: |
+| `fixed_10_0` | 0.00 | 875 (0.6939) | 0 (0.0000) | 0.2878 |
+| `fixed_8_2` | 2.00 | 847 (0.6717) | 469 (0.4114) | 0.3041 |
+| `fixed_7_3` | 3.00 | 822 (0.6519) | 538 (0.4719) | 0.3056 |
+| `fixed_6_4` | 4.00 | 807 (0.6400) | 588 (0.5158) | 0.3056 |
+| **`calibrated_margin`** | **3.01** | **824 (0.6534)** | 517 (0.4535) | **`0.3068`** |
+
 ## Open Items
-- All priority Round 180 investigations (`#1, #2, #3, #5, #6, #7, #8`) have committed results and verified manifests.
+- All Round 180 investigations and extensions (`#1`–`#8`, including `500k` interference and calibrated cross-domain NFCorpus controller) have committed results and verified manifests.
 - Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 180.
