@@ -47,11 +47,18 @@ Larger memory budgets (`16, 32, 64, 128 MiB`) × slice admission thresholds `M i
   - `alpha=0.90`: `0.9500` (`gap=+0.9500`)
   - Clustering reduces effective independent competitor count `N_eff`, making the i.i.d. Beta/PGF law a strictly conservative lower bound on survival.
 
+## Phase 2 Follow-Up — `#6` Cross-Domain 2×2 Interaction (`research_round184_part5.py`)
+`5` fresh partition seeds each on BEIR **NFCorpus** and full BEIR **FiQA-57k** (frozen margin rule `t_lo=-0.10, t_hi=+0.02`):
+- **NFCorpus:** `B - A = +0.000962` (**`5/5` > 0**), `D - C = -0.000262` (**`C > D: 5/5`**), `D - E = +0.002387`
+- **FiQA-57k:** `B - A = +0.001613` (**`5/5` > 0**), `D - C = -0.001043` (**`C > D: 4/5`**), `D - E = +0.002704`
+- Combined with SciFact (`20/20` `B > A`), the active-first presentation-order artifact replicates on **`30/30` seeds across all three domains**, while fixed `7+3` score-merged wins `5/5` (NFCorpus) and `4/5` (FiQA-57k).
+
 ## Artifact Checksums
 - `runs_v3/research_round184_phase1/results.json`: `b4b6588a31212ecbc0010003cf5798075f5951aa76c8a14bf05462b85ea690b6`
 - `runs_v3/research_round184_phase2/results.json`: `416e627f3e26cbdf98bb4b065993ac4a432ca62e77434a5a72195b44652d9424`
 - `runs_v3/research_round184_phase3/results.json`: `f00e6986444ff8405de87b85db119a07e1f6f8a353a33556662a66dba8f97a25`
 - `runs_v3/research_round184_part4/results.json`: `972fb498a6eb18d28752305391aa5660d5065fa9a125b71718795178650103a8`
+- `runs_v3/research_round184_part5/results.json`: `138de966c6a1b704f6fd42e6d3168e7db7bef0338a46157f45c6678ece2387c6`
 
 ## Status
 All critical Phase 1 fixes (`#1`–`#3`, `#12`), exact crossings (`#7`), PGF formulation (`#8`), and larger-budget admission sweep (`#10`–`#11`) are complete and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 184.
