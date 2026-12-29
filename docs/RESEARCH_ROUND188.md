@@ -32,10 +32,18 @@
 - **Unmemoized `AuthBoundCompactCacheV183`:** `437.09 ms` (`p50=0.861 ms`)
 - **Speedup:** **`1.346×`**
 
+## Follow-Up — `#10` Multi-Centroid PGF & `#11` ArguAna `p=9` 10-Seed Tie Audit (`research_round188_part4.py`)
+- **`#11` ArguAna (`1,406` queries, `10` fresh seeds, actual worker selector `select_protected_score_merged_v186`):**
+  - Exact rank-10 boundary ties (`|s_10 - s_11| < 1e-6`): **`22`** (all deterministically resolved).
+  - **`p=9`:** `ub95_mean=0.0318`, **`ub95_max=0.0401`**, **`<5% = 10/10`**, `dor=0.2877`.
+- **`#10` 3-domain overlapping semantic clusters (`[(30k, 0.72), (15k, 0.84), (5k, 0.90)]`, `250` GPU trials):**
+  - **`pgf_pred = 0.9338`**, **`gpu_emp = 0.9240`**, **`abs_err = 0.0098`**.
+
 ## Artifact Checksums
 - `runs_v3/research_round188_phase1/results.json`: `a456ca331334f0b5767de72a526f0f8fed8ca0381771b9b6f5c5cc6befbe8884`
 - `runs_v3/research_round188_phase2/results.json`: `52eb169cafbf14d5b4e76ed2fdb90c1841e9efa583b85e684a6f50cdd7365674`
 - `runs_v3/research_round188_phase3/results.json`: `b5ff49df875edf7ee00e6b00f56981244a20640296334ff7ade906f015ecc9d7`
+- `runs_v3/research_round188_part4/results.json`: `83243cdf4e6fcc597809a289484fa42a826286bf763b5b3487aab818d63b8540`
 
 ## Status
 Round 188 Phases 1–3 complete and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 188.

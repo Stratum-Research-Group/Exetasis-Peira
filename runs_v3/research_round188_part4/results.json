@@ -1,0 +1,107 @@
+{
+  "round": "188_part4_arguana_p9_and_multicentroid",
+  "commit": "f342945d7f576e3a365a1ff1396966180bf6d3df",
+  "review_commit": "f229a5e",
+  "script_sha256": "ebe601467c1c9d122bca17d3130aace0061d6e8c4c71000fa254847e9c1e02ae",
+  "elapsed_s": 13.424,
+  "item11_arguana_p9_10seed": {
+    "n_queries": 1406,
+    "rank10_boundary_ties_lt_1e6": 22,
+    "p9_ub95_mean": 0.03184,
+    "p9_ub95_max": 0.04009,
+    "p9_pass_lt_5pct": "10/10",
+    "p9_dor_mean": 0.2877,
+    "per_seed": [
+      {
+        "seed": 188400,
+        "lost": 23,
+        "n_base": 808,
+        "ub95": 0.04009,
+        "dor": 0.3091
+      },
+      {
+        "seed": 188401,
+        "lost": 17,
+        "n_base": 778,
+        "ub95": 0.0326,
+        "dor": 0.3006
+      },
+      {
+        "seed": 188402,
+        "lost": 14,
+        "n_base": 766,
+        "ub95": 0.02843,
+        "dor": 0.299
+      },
+      {
+        "seed": 188403,
+        "lost": 19,
+        "n_base": 776,
+        "ub95": 0.03572,
+        "dor": 0.2808
+      },
+      {
+        "seed": 188404,
+        "lost": 12,
+        "n_base": 798,
+        "ub95": 0.02425,
+        "dor": 0.2751
+      },
+      {
+        "seed": 188405,
+        "lost": 18,
+        "n_base": 778,
+        "ub95": 0.03412,
+        "dor": 0.2829
+      },
+      {
+        "seed": 188406,
+        "lost": 16,
+        "n_base": 793,
+        "ub95": 0.03048,
+        "dor": 0.2727
+      },
+      {
+        "seed": 188407,
+        "lost": 14,
+        "n_base": 764,
+        "ub95": 0.0285,
+        "dor": 0.2982
+      },
+      {
+        "seed": 188408,
+        "lost": 13,
+        "n_base": 765,
+        "ub95": 0.02688,
+        "dor": 0.2704
+      },
+      {
+        "seed": 188409,
+        "lost": 20,
+        "n_base": 775,
+        "ub95": 0.03728,
+        "dor": 0.2883
+      }
+    ]
+  },
+  "item10_multi_centroid": {
+    "spec": [
+      [
+        30000,
+        0.72
+      ],
+      [
+        15000,
+        0.84
+      ],
+      [
+        5000,
+        0.9
+      ]
+    ],
+    "pgf_pred": 0.9338,
+    "gpu_emp": 0.924,
+    "abs_err": 0.0098
+  },
+  "all_ok": true
+}
