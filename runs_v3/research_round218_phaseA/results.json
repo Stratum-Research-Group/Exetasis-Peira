@@ -1,0 +1,44 @@
+{
+  "round": "218_phaseA",
+  "commit": "2a7c2a3afcad8e626046dfa88ae9fa7a3f9d0204",
+  "review_commit": "bb07f14",
+  "script_sha256": "792131c82261c9708b43461b1d0c3012f4ac2fac557677d07db526faad76379b",
+  "worker_sha256": "152165e5fd7e7fbd008d948fbae72056110cdaf52479fb0e8070c200e9b432b8",
+  "elapsed_s": 0.486,
+  "item1_diff_fact_recovery": {
+    "ok": true,
+    "journal": [
+      1,
+      2
+    ],
+    "rec2_noop": true
+  },
+  "item2_independent_rev_gen": {
+    "ok": true,
+    "max_gen": 20
+  },
+  "item3_atomic_pending_read": {
+    "ok": true,
+    "pre_reason": "incomplete_publication_pending_intent"
+  },
+  "item4_predecessor_classification": {
+    "ok": true,
+    "intact_requires_retry": true,
+    "corrupt_reason": "unrelated_checkpoint_corruption"
+  },
+  "item5_value_verification": {
+    "ok": true,
+    "mismatch_reason": "checkpoint_value_mismatch"
+  },
+  "item9_transition_schedule": {
+    "ok": true,
+    "passed": 6,
+    "total": 6
+  },
+  "item11_response_oracle": {
+    "ok": true,
+    "passed": 7,
+    "total": 7
+  },
+  "all_ok": true
+}
