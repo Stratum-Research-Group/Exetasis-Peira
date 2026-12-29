@@ -1,0 +1,96 @@
+{
+  "round": "200",
+  "commit": "9be586442c88c54dfbddc1a4d57f18ed92c14902",
+  "review_commit": "b7ec5ae",
+  "script_sha256": "7368f2fdd0bb7b8189ad4c35fd64870b0fe8e14b6cf1e2ca2e67c8818c8e4610",
+  "worker_sha256": "7afb275000997dc42f6eccda3f14188c0d8425dd46f5a1e059296c7f5670efbc",
+  "elapsed_s": 32.827,
+  "item1_two_writer_rollback": {
+    "writer_b_res": {
+      "ok": true,
+      "skipped_stale": false,
+      "disk_version": 3,
+      "attempts": 1
+    },
+    "writer_a_res": {
+      "ok": false,
+      "skipped_stale": true,
+      "disk_version": 3,
+      "attempted_version": 2
+    },
+    "final_meta_version": 3,
+    "post_race_retrieval_ok": true,
+    "ok": true
+  },
+  "item2_multistore_isolation": {
+    "clean_both_stores_ok": true,
+    "cross_store_sub_rejected": true,
+    "ok": true
+  },
+  "item3_per_transition_avail": {
+    "dead_gen2_rejected": true,
+    "healthy_all_gens_accepted": true,
+    "ok": true
+  },
+  "item4_strided_coverage": {
+    "stride2": {
+      "hull_span_bytes": 1023,
+      "touched_bytes": 512
+    },
+    "broadcast": {
+      "hull_span_bytes": 256,
+      "touched_bytes": 256
+    },
+    "ok": true
+  },
+  "item5_real_rank10_1000q": {
+    "n_docs": 57638,
+    "n_queries": 1000,
+    "min_rank10_11_margin": 2.74e-06,
+    "order_mismatches": 0,
+    "set_mismatches": 0,
+    "ok": true
+  },
+  "item6_oos_frozen_utility": {
+    "frozen_w_adopt": 0.1,
+    "datasets": {
+      "quora_0_2000": {
+        "delta_u": 0.07915,
+        "max_ub95": 0.00918,
+        "pass": true
+      },
+      "quora_2000_4000": {
+        "delta_u": 0.08211,
+        "max_ub95": 0.00654,
+        "pass": true
+      },
+      "scidocs": {
+        "delta_u": 0.00375,
+        "max_ub95": 0.04615,
+        "pass": true
+      }
+    },
+    "ok": true
+  },
+  "item7_oracle_validated_latency": {
+    "identical_corrupt_rejected": true,
+    "benchmarks": {
+      "57638": {
+        "cold_med_ms": 1250.37,
+        "y_only_med_ms": 26.32,
+        "warm_med_ms": 4.673,
+        "all_arms_match_fp64_oracle": true,
+        "ok": true
+      },
+      "100000": {
+        "cold_med_ms": 1001.83,
+        "y_only_med_ms": 43.56,
+        "warm_med_ms": 7.111,
+        "all_arms_match_fp64_oracle": true,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
