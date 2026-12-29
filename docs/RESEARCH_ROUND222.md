@@ -18,10 +18,25 @@
 | `#4` Windows checkpoint replacement (`WinError 5`) | `replace_checkpoint_atomic_v219` bounded exponential backoff retry on `PermissionError` | Transient sharing violation → succeeded (`attempts=3`); persistent → timeout, dst unchanged |
 | `#5` Mandatory durable memory parity (6×3 = **18 cells**) | `_check_strict_disk_and_mem_v222`: **fail-closed** on missing explicit, missing auto, `{}`, short array, stale value (`mem.json` FP64 `atol=1e-9`; `idx.npz` bit-exact FP32 `np.array_equal`) | **`18 / 18 PASS`** across `before_ckpt_meta`, `after_idx_save`, `after_journal` |
 
+## Part 2 — `#6`–`#11` Multi-Pending, 8-Proc Recovery, 500 Bound Exits, 64k Lifecycle & Oracle (`research_round222_part2_durability.py`, `68.811s`)
+
+- **Script:** `research_round222_part2_durability.py` (`sha256=0fe22efce1bfed735cf0c65c65b546ccc6ff922d71026ded695070f9109b9aa3`)
+- **Results:** `runs_v3/research_round222_part2_durability/results.json` (`sha256=bf37a4f72e20d00dd917e689291a7b997a7800f94ca8484004d254c4fa423039`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `3bcd654175c1e7c5b04fe509cc4f9b12bf61fa1e`
+
+| Item | Result | Summary |
+| --- | --- | --- |
+| `#6` | **`PASS`** | Multi-pending reconciliation (`2`, `4`, `8`, `16` pending ops): `predecessor_intact=true, requires_retry=true, mutated=false` across all 4 counts. |
+| `#7` | **`PASS`** | **8 competing recovery processes** on interrupted recovery: **`8/8 ok`**, **`1` repair**, **`7` idempotent no-ops**, exact journal `[1, 2]`, 5-way parity OK. |
+| `#8` | **`500 / 500 PASS`** | 500 genuine OS child exits (`exitcode == 137`) with explicit durable `record_op_generation_binding_v222` + strict fail-closed memory parity (`mem.json` FP64 `atol=1e-9` & `idx.npz` bit-exact FP32). |
+| `#9`/`#10` | **`PASS`** | 64,000-request dual-store lifecycle with **NO request-index exclusion**: **`63,995`** served, **`5`** legal transient, **`0`** errors, **`0`** disclosures (`99.9922%`), `7/7` transition combos confirmed. |
+| `#11` | **`8 / 8 PASS`** | Complete independent response oracle controls. |
+
 ## Verification & Open Gates
 
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`).
+- **Manifests & frozen worker:** Both Round 222 manifests (`phaseA`, `part2_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
 - **Open gates:**
-  - Remaining Round 222 core items: **`#6`–`#15`** (plus extended research programme `#16`–`#45`).
-  - Independent Round 223 review (including native Windows confirmation of `round222_worker.py`).
+  - Remaining Round 222 core items: **`#12`–`#15`** (plus extended research programme `#16`–`#45`).
+  - Independent Round 223 review (including native Windows confirmation of `3bcd654` and the Part 2 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
