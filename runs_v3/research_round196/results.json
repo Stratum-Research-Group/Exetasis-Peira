@@ -1,0 +1,105 @@
+{
+  "round": "196",
+  "commit": "6f725ac2120c473d5c7832ac674fcbf8357a64d4",
+  "review_commit": "69ed609",
+  "script_sha256": "40fa77fb369bd9c02eb1d3881e5d0ebe73ecf485d3af98d3165034dc9df82b40",
+  "worker_sha256": "fdfdc777148a1f0df1342a5efb6da86a5af5c26b86307ac7a6efe60532a6b714",
+  "elapsed_s": 45.061,
+  "item1_refusal_class": {
+    "may_transient_accepted": true,
+    "refusal_on_must_serve_rejected": true,
+    "ok": true
+  },
+  "item2_schedule": {
+    "clean_schedule_accepted": true,
+    "wrong_class_rejected": true,
+    "missing_id_rejected": true,
+    "ok": true
+  },
+  "item3_expiry_64k": {
+    "total_scheduled": 64000,
+    "served_ok": 63987,
+    "transient_refusals_ok": 13,
+    "expected_refusals_ok": 0,
+    "errors": 0,
+    "availability": 0.999797,
+    "passed": true,
+    "superseded_intervals_closed": 3,
+    "expiry_violations": 0,
+    "gen2_ok": 63640,
+    "ok": true
+  },
+  "item4_file_coord_memmap": {
+    "independent_mappings_1024": 1024,
+    "disjoint_readonly_views_256": 256,
+    "direct_partial_mmap_4096": 4096,
+    "mixed_ndarray_alias_512": 512,
+    "ok": true
+  },
+  "item5_near_tie": {
+    "delta": 1e-07,
+    "trials": 1000,
+    "fp64_flips": 0,
+    "fp32_flips": 18,
+    "ok": true
+  },
+  "item6_iut_scidocs": {
+    "dataset": "beir/scidocs",
+    "h0": "any seed loss >= 5%",
+    "policies": {
+      "global_p0": {
+        "iut_p_max": 1.0,
+        "reject_5pct_all_seeds": false
+      },
+      "p7_merged": {
+        "iut_p_max": 1.0,
+        "reject_5pct_all_seeds": false
+      },
+      "p8_merged": {
+        "iut_p_max": 0.99028,
+        "reject_5pct_all_seeds": false
+      },
+      "p9_merged": {
+        "iut_p_max": 0.02006,
+        "reject_5pct_all_seeds": true
+      }
+    },
+    "ok": true
+  },
+  "item7_interleaved_3arm": {
+    "benchmarks": {
+      "57638": {
+        "median_ms": {
+          "warm_both": 4.046,
+          "y_only": 26.605,
+          "cold_none": 402.627
+        },
+        "iqr_ms": {
+          "warm_both": 0.452,
+          "y_only": 1.208,
+          "cold_none": 3.199
+        },
+        "y_memo_savings_ms": 376.02,
+        "slice_savings_ms": 22.56,
+        "ok": true
+      },
+      "100000": {
+        "median_ms": {
+          "warm_both": 6.529,
+          "y_only": 44.589,
+          "cold_none": 651.301
+        },
+        "iqr_ms": {
+          "warm_both": 0.432,
+          "y_only": 0.56,
+          "cold_none": 10.208
+        },
+        "y_memo_savings_ms": 606.71,
+        "slice_savings_ms": 38.06,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
