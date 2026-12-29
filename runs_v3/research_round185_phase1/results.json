@@ -1,0 +1,51 @@
+{
+  "round": "185_phase1",
+  "commit": "e7d857e83611926b62a17daf8293b75707978dda",
+  "review_commit": "1473bf9",
+  "script_sha256": "f40d3325817be4e44252b83837015c32d368dc7c4a0ae5d6d5cbdad33bd42ec2",
+  "worker_sha256": "2975ee710f2882629be90b8ada510386c969ec489abe2527984fec1db2f76334",
+  "elapsed_s": 0.06,
+  "items1_3_refusals_and_counters": {
+    "refusal_reasons": {
+      "stale_mv": "membership_ver_mismatch",
+      "wrong_store": "missing_authoritative_membership_ver",
+      "bad_gen": "generation_mismatch",
+      "stale_ar": "stale_auth_rev"
+    },
+    "all_refusals_normalized": true,
+    "y_counter_parity": true,
+    "aux_metadata_parity": true,
+    "snapshot": {
+      "x_comp_bytes": 256,
+      "elig_ids_bytes": 128,
+      "other_primary_bytes": 0,
+      "primary_bytes": 384,
+      "slice_bytes": 768,
+      "total_bytes": 1408,
+      "y_cache_bytes": 256,
+      "store_id_map_len": 2,
+      "slice_cache_len": 2,
+      "y_cache_len": 1,
+      "y_cache_evictions": 0,
+      "y_cache_loads": 1,
+      "y_cache_hits": 10,
+      "primary_evictions": 0,
+      "slice_evictions": 9,
+      "mem_evictions": 9
+    },
+    "ok": true
+  },
+  "item2_concurrent_validator": {
+    "zero_rejected": true,
+    "unexp_rejected": true,
+    "missing_rejected": true,
+    "good_accepted": true,
+    "ok": true
+  },
+  "item4_actual_selector": {
+    "checks": 1200,
+    "mismatches": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

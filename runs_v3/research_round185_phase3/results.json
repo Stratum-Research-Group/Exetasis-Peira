@@ -1,0 +1,63 @@
+{
+  "round": "185_phase3_randomized_m6",
+  "commit": "e7d857e83611926b62a17daf8293b75707978dda",
+  "review_commit": "1473bf9",
+  "script_sha256": "e5d8d3e94717632ada868cbc470d226d442c04392c1e110351e00fda1eaff040",
+  "elapsed_s": 6.283,
+  "verified_checks": 1200,
+  "mismatches": 0,
+  "rows": [
+    {
+      "budget_mib": 32,
+      "totals_ms": {
+        "avx512": 376.18,
+        "persistent": 845.66,
+        "M4": 414.88,
+        "M6": 379.53
+      },
+      "m6_minus_avx_same_kernel": {
+        "n": 200,
+        "total_delta_ms": 3.35
+      },
+      "m6_minus_avx_cache_kernel": {
+        "n": 0,
+        "total_delta_ms": 0.0
+      }
+    },
+    {
+      "budget_mib": 64,
+      "totals_ms": {
+        "avx512": 363.49,
+        "persistent": 689.25,
+        "M4": 374.36,
+        "M6": 369.01
+      },
+      "m6_minus_avx_same_kernel": {
+        "n": 200,
+        "total_delta_ms": 5.52
+      },
+      "m6_minus_avx_cache_kernel": {
+        "n": 0,
+        "total_delta_ms": 0.0
+      }
+    },
+    {
+      "budget_mib": 128,
+      "totals_ms": {
+        "avx512": 515.34,
+        "persistent": 592.36,
+        "M4": 499.47,
+        "M6": 506.48
+      },
+      "m6_minus_avx_same_kernel": {
+        "n": 24,
+        "total_delta_ms": 4.89
+      },
+      "m6_minus_avx_cache_kernel": {
+        "n": 176,
+        "total_delta_ms": -13.75
+      }
+    }
+  ],
+  "all_ok": true
+}

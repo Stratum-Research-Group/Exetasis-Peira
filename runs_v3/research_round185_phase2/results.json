@@ -1,0 +1,94 @@
+{
+  "round": "185_phase2_triplet_counterexample",
+  "commit": "e7d857e83611926b62a17daf8293b75707978dda",
+  "review_commit": "1473bf9",
+  "script_sha256": "f3154f6b1b72c941d4ac5e47c715ae2528665e3d161f7b2dd98678064edca7e8",
+  "elapsed_s": 2.483,
+  "p_gt_d384_s065_rho085": 6.824942360643034e-07,
+  "exact_counterexample_N999999": {
+    "g1_independent": 0.967954,
+    "g3_triplets": 0.796524,
+    "gN_one_group": 0.999999,
+    "non_monotonic_confirmed": true
+  },
+  "multiplicity_curve_N1M": [
+    {
+      "group_size_g": 1,
+      "n_independent_groups": 1000000,
+      "max_bad_groups_allowed": 2,
+      "analytical_survival": 0.967954
+    },
+    {
+      "group_size_g": 2,
+      "n_independent_groups": 500000,
+      "max_bad_groups_allowed": 1,
+      "analytical_survival": 0.95347
+    },
+    {
+      "group_size_g": 3,
+      "n_independent_groups": 333333,
+      "max_bad_groups_allowed": 0,
+      "analytical_survival": 0.796524
+    },
+    {
+      "group_size_g": 4,
+      "n_independent_groups": 250000,
+      "max_bad_groups_allowed": 0,
+      "analytical_survival": 0.843139
+    },
+    {
+      "group_size_g": 5,
+      "n_independent_groups": 200000,
+      "max_bad_groups_allowed": 0,
+      "analytical_survival": 0.872407
+    },
+    {
+      "group_size_g": 10,
+      "n_independent_groups": 100000,
+      "max_bad_groups_allowed": 0,
+      "analytical_survival": 0.934027
+    },
+    {
+      "group_size_g": 50,
+      "n_independent_groups": 20000,
+      "max_bad_groups_allowed": 0,
+      "analytical_survival": 0.986443
+    },
+    {
+      "group_size_g": 1000,
+      "n_independent_groups": 1000,
+      "max_bad_groups_allowed": 0,
+      "analytical_survival": 0.999318
+    },
+    {
+      "group_size_g": 1000000,
+      "n_independent_groups": 1,
+      "max_bad_groups_allowed": 0,
+      "analytical_survival": 0.999999
+    }
+  ],
+  "gpu_mc_checks_s063_N99999": [
+    {
+      "group_size_g": 1,
+      "n_groups": 99999,
+      "pred": 0.9981,
+      "emp_gpu": 1.0,
+      "abs_err": 0.0019
+    },
+    {
+      "group_size_g": 3,
+      "n_groups": 33333,
+      "pred": 0.9233,
+      "emp_gpu": 0.93,
+      "abs_err": 0.0067
+    },
+    {
+      "group_size_g": 99999,
+      "n_groups": 1,
+      "pred": 1.0,
+      "emp_gpu": 1.0,
+      "abs_err": 0.0
+    }
+  ],
+  "all_ok": true
+}
