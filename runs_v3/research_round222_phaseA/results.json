@@ -1,0 +1,134 @@
+{
+  "round": "222_phaseA",
+  "commit": "d7135d2668f9215a46c89f280fbbb4841770c27a",
+  "review_commit": "8f564f7",
+  "script_sha256": "6c86694d492522ed5de00c8357f5d4f38df7c4bc8ccb785ede38cf11b2e67587",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 2.863,
+  "item1_small_delta_counterexamples": {
+    "cases": {
+      "0.35_vs_0.70": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner",
+        "prop_status": "pending_apply"
+      },
+      "0.35_vs_0.3500001": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner",
+        "prop_status": "pending_apply"
+      },
+      "0.00_vs_0.0000001": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner",
+        "prop_status": "pending_apply"
+      }
+    },
+    "ok": true
+  },
+  "item2_durable_bindings": {
+    "gens": {
+      "gen_2": {
+        "ok": true,
+        "ckpt_version": 2
+      },
+      "gen_5": {
+        "ok": true,
+        "ckpt_version": 5
+      },
+      "gen_20": {
+        "ok": true,
+        "ckpt_version": 20
+      },
+      "gen_100": {
+        "ok": true,
+        "ckpt_version": 100
+      }
+    },
+    "ok": true
+  },
+  "item3_4_atomic_and_replace": {
+    "item3_ok": true,
+    "item4_ok": true,
+    "ok": true
+  },
+  "item5_18_cell_matrix": {
+    "passed": 18,
+    "total": 18,
+    "matrix": {
+      "before_ckpt_meta:missing_explicit": {
+        "ok": true,
+        "reason": "missing_persisted_memory"
+      },
+      "before_ckpt_meta:missing_auto": {
+        "ok": true,
+        "reason": "missing_persisted_memory"
+      },
+      "before_ckpt_meta:empty_json": {
+        "ok": true,
+        "reason": "invalid_persisted_memory_schema"
+      },
+      "before_ckpt_meta:short_array": {
+        "ok": true,
+        "reason": "invalid_persisted_memory_schema"
+      },
+      "before_ckpt_meta:stale_value": {
+        "ok": true,
+        "reason": "durable_parity_mismatch_before_commit"
+      },
+      "before_ckpt_meta:correct_value": {
+        "ok": true,
+        "reason": null
+      },
+      "after_idx_save:missing_explicit": {
+        "ok": true,
+        "reason": "missing_persisted_memory"
+      },
+      "after_idx_save:missing_auto": {
+        "ok": true,
+        "reason": "missing_persisted_memory"
+      },
+      "after_idx_save:empty_json": {
+        "ok": true,
+        "reason": "invalid_persisted_memory_schema"
+      },
+      "after_idx_save:short_array": {
+        "ok": true,
+        "reason": "invalid_persisted_memory_schema"
+      },
+      "after_idx_save:stale_value": {
+        "ok": true,
+        "reason": "durable_parity_mismatch_before_commit"
+      },
+      "after_idx_save:correct_value": {
+        "ok": true,
+        "reason": null
+      },
+      "after_journal:missing_explicit": {
+        "ok": true,
+        "reason": "missing_persisted_memory"
+      },
+      "after_journal:missing_auto": {
+        "ok": true,
+        "reason": "missing_persisted_memory"
+      },
+      "after_journal:empty_json": {
+        "ok": true,
+        "reason": "invalid_persisted_memory_schema"
+      },
+      "after_journal:short_array": {
+        "ok": true,
+        "reason": "invalid_persisted_memory_schema"
+      },
+      "after_journal:stale_value": {
+        "ok": true,
+        "reason": "durable_parity_mismatch_before_commit"
+      },
+      "after_journal:correct_value": {
+        "ok": true,
+        "reason": null
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
