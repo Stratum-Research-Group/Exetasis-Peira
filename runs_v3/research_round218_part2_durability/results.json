@@ -1,0 +1,118 @@
+{
+  "round": "218_part2_durability",
+  "commit": "291c99edaf994d5e29e9bd056ceab8d834dccb09",
+  "review_commit": "bb07f14",
+  "script_sha256": "1dbcf38bd4e9d6532c70b43826e437f4a54dd1ad2f451334850f22ce3dda8516",
+  "worker_sha256": "152165e5fd7e7fbd008d948fbae72056110cdaf52479fb0e8070c200e9b432b8",
+  "elapsed_s": 61.639,
+  "item6_multi_pending": {
+    "counts": {
+      "2": {
+        "ok": true,
+        "pending_op": "pend_0"
+      },
+      "4": {
+        "ok": true,
+        "pending_op": "pend_0"
+      },
+      "8": {
+        "ok": true,
+        "pending_op": "pend_0"
+      },
+      "16": {
+        "ok": true,
+        "pending_op": "pend_0"
+      }
+    },
+    "ok": true
+  },
+  "item7_crash_during_recovery": {
+    "ok": true,
+    "journal": [
+      1,
+      2
+    ],
+    "value_ok": true
+  },
+  "item8_500_exits": {
+    "total_trials": 500,
+    "total_exit137": 500,
+    "total_passed": 500,
+    "competing": {
+      "total": 25,
+      "ok": 25
+    },
+    "per_boundary": {
+      "after_mem_replace": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      },
+      "before_ckpt_replace": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      },
+      "before_ckpt_meta": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      },
+      "after_idx_save": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      },
+      "after_journal": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      }
+    },
+    "ok": true
+  },
+  "item10_continuous_disclosure_64k": {
+    "scheduled": 64000,
+    "served": 63997,
+    "transient": 3,
+    "errors": 0,
+    "disclosures": 0,
+    "injected_caught": true,
+    "schedule_check": {
+      "ok": true,
+      "availability": 0.999953
+    },
+    "observed": {
+      "G": {
+        "attempted": 1,
+        "succeeded": 1
+      },
+      "M": {
+        "attempted": 1,
+        "succeeded": 1
+      },
+      "A": {
+        "attempted": 1,
+        "succeeded": 1
+      },
+      "G+M": {
+        "attempted": 1,
+        "succeeded": 1
+      },
+      "G+A": {
+        "attempted": 1,
+        "succeeded": 1
+      },
+      "M+A": {
+        "attempted": 1,
+        "succeeded": 1
+      },
+      "G+M+A": {
+        "attempted": 1,
+        "succeeded": 1
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
