@@ -1,0 +1,62 @@
+{
+  "round": "221_phaseA",
+  "commit": "48f1160c495c0a00a878c47b46f739539be587dc",
+  "review_commit": "792ad38",
+  "script_sha256": "d47c629bc7bc226bff0b2fdb68d7583fdd1bc2cb1f805a465faceeb9c631ef7b",
+  "worker_sha256": "931d1ad6ff1242147a1e72ed256c3b77bedb9c41cc45c6073030e070e6813ce9",
+  "elapsed_s": 2.565,
+  "item1_after_idx_save_gens": {
+    "ok": true,
+    "gens": {
+      "gen_2": {
+        "ok": true,
+        "ckpt_version": 2,
+        "parity_5way": true
+      },
+      "gen_5": {
+        "ok": true,
+        "ckpt_version": 5,
+        "parity_5way": true
+      },
+      "gen_20": {
+        "ok": true,
+        "ckpt_version": 20,
+        "parity_5way": true
+      },
+      "gen_100": {
+        "ok": true,
+        "ckpt_version": 100,
+        "parity_5way": true
+      }
+    }
+  },
+  "item2_stolen_owner_refused": {
+    "ok": true,
+    "gens": {
+      "gen_1": {
+        "ok": true,
+        "reason": "missing_predecessor_journal"
+      },
+      "gen_2": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner"
+      },
+      "gen_5": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner"
+      },
+      "gen_20": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner"
+      }
+    }
+  },
+  "item5_stale_mem_refused_before_commit": {
+    "ok": true,
+    "reason": "durable_parity_mismatch_before_commit",
+    "detail": "persisted_memory_mismatch",
+    "prop_status": "pending_apply",
+    "intents_left": 1
+  },
+  "all_ok": true
+}
