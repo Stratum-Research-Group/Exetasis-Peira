@@ -213,12 +213,19 @@
 
 - **Total FP32 vs FP64 query–seed mismatches across all 4 encoders:** **`0 / 69,040`**.
 
+## Part 19 — Extended Programme `#16` (Full 1M-op Soak): Persistent Mixed-Operation Soak (`research_round222_part19_soak1m.py`, `1,776.646s`)
+
+- **Script:** `research_round222_part19_soak1m.py` (`sha256=3bb86fbbf0b780821d6b197a45ac75b75db21a2f4d08b56e6d8b907c74a4aea4`)
+- **Results:** `runs_v3/research_round222_part19_soak1m/results.json` (`sha256=31537826f8e74148a986aae0d0c591f6fa012a64b9c835329490580e8a13e9c7`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `2b1d88e1c2612ce78ab2241051e1526f4349f3f9`
+- **Summary:** **`1,000,000`** mixed operations in `1,776.646s` (`29m 37s`): `2,031` writes (**`2,032` contiguous journal generations**, `journal_ok=true`), `5,081` idempotent retries, `1,455` revocations, `1,455` reinstatements, `2,943` membership migrations, **`987,035` oracle-verified authenticated reads**, `20` periodic recoveries, **`0` disclosures**, **`0` errors**.
+- **Scaling observation:** Interval runtime grew from `90.0s` (`0–100k` ops, gens `1→209`) to `245.0s` (`900k–1M` ops, gens `1813→2032`), reflecting linear full-journal validation cost as history grows — a concrete optimization target for future rounds.
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **18** Round 222 manifests (`phaseA` through `part18_model_indep`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **19** Round 222 manifests (`phaseA` through `part19_soak1m`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.545s`, verified on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **30 / 30** extended investigations (`#16` [10k & 100k soaks], `#17`–`#45`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **30 / 30** extended investigations (**including full 1M-op soak `#16`, 4-encoder model independence `#42`, and preregistered 10th BEIR collection `nq` `#43`**) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 18 Round 222 commits).
-  - `#16` full 1M overnight soak (10k and 100k soaks complete).
+  - Independent Round 223 review (including native Windows confirmation of all 19 Round 222 commits starting at `3bcd654`).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
