@@ -1,0 +1,38 @@
+{
+  "round": "214_phaseA",
+  "commit": "99d175ed0bdde07091fa7cc2c8cd41c3626276e9",
+  "review_commit": "538eff3",
+  "script_sha256": "f8f43a83dc88960c8a99a1c304e22b9c56576553ff66112ba96beff663afdbd1",
+  "worker_sha256": "edd9c63c8f09a513bcd3537db83586e2bc92f491e9a75fe65305e4f5bbb085a2",
+  "elapsed_s": 0.099,
+  "boundaries_real_sqlite_journal": {
+    "before_ckpt_meta": {
+      "sqlite_journal": [
+        1,
+        2
+      ],
+      "retry_idempotent_replay": true,
+      "served": true,
+      "ok": true
+    },
+    "after_idx_save": {
+      "sqlite_journal": [
+        1,
+        2
+      ],
+      "retry_idempotent_replay": true,
+      "served": true,
+      "ok": true
+    },
+    "after_journal": {
+      "sqlite_journal": [
+        1,
+        2
+      ],
+      "retry_idempotent_replay": true,
+      "served": true,
+      "ok": true
+    }
+  },
+  "all_ok": true
+}
