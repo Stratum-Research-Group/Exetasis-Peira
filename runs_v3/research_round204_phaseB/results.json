@@ -1,0 +1,32 @@
+{
+  "round": "204_phaseB",
+  "commit": "2cc95a87584c4bcf265888ec21dbd6aa6cfe3878",
+  "review_commit": "ccfb892",
+  "script_sha256": "63f6780e74d02825778f0aab1d391da5742d442ed53de3abbd2c050653ce5988",
+  "worker_sha256": "7029a2dc921ea7bbe68cbcda12c7338967c592d9aa3c6a15b9d085469b3b0067",
+  "elapsed_s": 1.194,
+  "item9_lock_lifetime": {
+    "writes": 1000,
+    "retained": 0,
+    "ok": true
+  },
+  "item10_strict_elig_gids": {
+    "clean_ids": [
+      10,
+      20,
+      30
+    ],
+    "nan_rej": true,
+    "len_rej": true,
+    "dup_rej": true,
+    "bool_rej": true,
+    "ok": true
+  },
+  "item12_randomized": {
+    "v203_ms": 4.0,
+    "ap64_ms": 5.507,
+    "speedup": 1.38,
+    "ok": true
+  },
+  "all_ok": true
+}
