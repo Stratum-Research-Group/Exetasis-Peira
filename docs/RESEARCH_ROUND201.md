@@ -58,5 +58,13 @@
   - **`mismatches_vs_fp64 = 0 / 200`**
   - Median latency: **`selective_fp64 = 4.025 ms`** (uses `np.argpartition` top-11) vs `fp32` full sort `7.657 ms` vs `full_fp64` **`9.173 ms`** (**`2.28×`** faster than full FP64).
 
+## Part 7 — Dual-Channel 7+3 Selective FP64 at `57,638` & `100,000` Docs
+
+- **Artifact:** `runs_v3/research_round201_part7/results.json` (`sha256=83c7cb88993c42cf1d692bbe42753a55200a386350b2091685ed58e34b3a86d1`), verified via `MANIFEST.sha256`
+- **Script:** `research_round201_part7.py` (`100` real queries/scale, exact FP64 merge on the 10 winning candidates)
+- **`57,638` docs:** **`0/100`** mismatches vs full FP64, **`p50=3.860 ms`**, **`p99=4.923 ms`** vs full FP64 `8.590 ms` (**`2.23×`** speedup).
+- **`100,000` docs:** **`0/100`** mismatches vs full FP64, **`p50=6.868 ms`**, **`p99=8.425 ms`** vs full FP64 `15.509 ms` (**`2.26×`** speedup); dormant channel naturally exercised all 3 modes (`fp32: 97`, `fp64_cand: 2`, `fp64_full: 1`).
+
+
 
 

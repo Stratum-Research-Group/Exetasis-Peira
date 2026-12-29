@@ -1,0 +1,52 @@
+{
+  "round": "201_part7_dual_channel_selective_fp64",
+  "commit": "6f3e51f5009dcadace09e61ac149a3e2335d6d8e",
+  "review_commit": "bbb41d9",
+  "script_sha256": "16e83dd0728797ebb0d0aad36c2974516d5a2fcace732f875174f42906bc3fd2",
+  "elapsed_s": 3.656,
+  "benchmarks": {
+    "57638": {
+      "n_docs": 57638,
+      "n_queries": 100,
+      "mismatches_vs_fp64": 0,
+      "act_modes": {
+        "fp32": 100,
+        "fp64_cand": 0,
+        "fp64_full": 0
+      },
+      "dor_modes": {
+        "fp32": 100,
+        "fp64_cand": 0,
+        "fp64_full": 0
+      },
+      "sel_p50_ms": 3.86,
+      "sel_p95_ms": 4.48,
+      "sel_p99_ms": 4.923,
+      "full_fp64_p50_ms": 8.59,
+      "speedup_vs_full_fp64": 2.23,
+      "ok": true
+    },
+    "100000": {
+      "n_docs": 100000,
+      "n_queries": 100,
+      "mismatches_vs_fp64": 0,
+      "act_modes": {
+        "fp32": 100,
+        "fp64_cand": 0,
+        "fp64_full": 0
+      },
+      "dor_modes": {
+        "fp32": 97,
+        "fp64_cand": 2,
+        "fp64_full": 1
+      },
+      "sel_p50_ms": 6.868,
+      "sel_p95_ms": 7.911,
+      "sel_p99_ms": 8.425,
+      "full_fp64_p50_ms": 15.509,
+      "speedup_vs_full_fp64": 2.26,
+      "ok": true
+    }
+  },
+  "all_ok": true
+}
