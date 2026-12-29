@@ -1,0 +1,130 @@
+{
+  "round": "199",
+  "commit": "2155782b10480f59c5b267fd55703d746e2bee9d",
+  "review_commit": "485db19",
+  "script_sha256": "e74b88717c6ef8667b519938cdd33ff57660f057843a0c7247f0d5aa8d9150b9",
+  "worker_sha256": "d6072b4f8942c132dfa1c20aa2c3f3e5b625ff6f2dddbc51a757ba8ed5be5484",
+  "elapsed_s": 29.07,
+  "items_1_2_3_multigen": {
+    "total_scheduled": 4000,
+    "accounted": 4000,
+    "req_id_reconciled": true,
+    "served_ok": 3965,
+    "transient_refusals_ok": 35,
+    "expected_refusals_ok": 0,
+    "unexpected_refusals": 0,
+    "oracle_errors": 0,
+    "disclosures": 0,
+    "integrity": 1.0,
+    "availability": 0.99125,
+    "refusal_accuracy": 1.0,
+    "passed": true,
+    "gen_seen": {
+      "1": 79,
+      "2": 95,
+      "3": 3791
+    },
+    "writer_errors": [],
+    "corrupted_len10_rejected": true,
+    "avail_3_of_4000_rejected": true,
+    "ok": true
+  },
+  "item4_separated_accounting": {
+    "forward": {
+      "unique_ndarray_bytes": 512,
+      "unique_mmap_handle_bytes": 2560,
+      "unique_file_span_bytes": 1536
+    },
+    "reversed": {
+      "unique_ndarray_bytes": 512,
+      "unique_mmap_handle_bytes": 2560,
+      "unique_file_span_bytes": 1536
+    },
+    "order_independent": true,
+    "ok": true
+  },
+  "item5_real_rank10": {
+    "n_docs": 57638,
+    "n_queries": 200,
+    "min_rank10_11_margin": 1.34e-05,
+    "order_mismatches": 0,
+    "set_mismatches": 0,
+    "ok": true
+  },
+  "item6_frozen_utility": {
+    "frozen_w_adopt": 0.1,
+    "max_ub95_limit": 0.05,
+    "datasets": {
+      "quora_disjoint": {
+        "u_active_only": 0.97887,
+        "u_p9": 1.06098,
+        "delta_u": 0.08211,
+        "max_ub95": 0.00654,
+        "passes_frozen_policy": true
+      },
+      "scidocs": {
+        "u_active_only": 0.57452,
+        "u_p9": 0.57827,
+        "delta_u": 0.00375,
+        "max_ub95": 0.04615,
+        "passes_frozen_policy": true
+      }
+    },
+    "ok": true
+  },
+  "item7_validated_latency": {
+    "all_refused_rejected": true,
+    "benchmarks": {
+      "57638": {
+        "cold": {
+          "ok": true,
+          "valid": 10,
+          "total": 10,
+          "median_ms": 838.241,
+          "iqr_ms": 577.992
+        },
+        "y_only": {
+          "ok": true,
+          "valid": 10,
+          "total": 10,
+          "median_ms": 26.365,
+          "iqr_ms": 1.528
+        },
+        "warm": {
+          "ok": true,
+          "valid": 10,
+          "total": 10,
+          "median_ms": 4.555,
+          "iqr_ms": 0.503
+        },
+        "ok": true
+      },
+      "100000": {
+        "cold": {
+          "ok": true,
+          "valid": 10,
+          "total": 10,
+          "median_ms": 1229.293,
+          "iqr_ms": 307.964
+        },
+        "y_only": {
+          "ok": true,
+          "valid": 10,
+          "total": 10,
+          "median_ms": 48.914,
+          "iqr_ms": 1.773
+        },
+        "warm": {
+          "ok": true,
+          "valid": 10,
+          "total": 10,
+          "median_ms": 7.855,
+          "iqr_ms": 0.418
+        },
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
