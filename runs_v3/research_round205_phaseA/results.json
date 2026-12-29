@@ -1,0 +1,77 @@
+{
+  "round": "205_phaseA",
+  "commit": "32852bc531fff8c14ffde94009cd8916628d6c78",
+  "review_commit": "cb82d7b",
+  "script_sha256": "f66a8bd6a184bd121a6b4d1bf426aa51761d8baae92e54294c589920175ad0e7",
+  "worker_sha256": "3dfbe76f46c69bddde86d7dfae8b5b3f7feba35b75d574d9f8debf78e3c3c9ee",
+  "elapsed_s": 0.085,
+  "sqlite_hash_path": {
+    "got_store_id": "store-A",
+    "ok": true
+  },
+  "inner_response_provenance": {
+    "good_reason": "ok",
+    "spoof_reason": "inner_store_provenance_mismatch",
+    "ok": true
+  },
+  "local_mutex_deadline": {
+    "timed_out": true,
+    "elapsed_ms": 50.1,
+    "timeout_ms": 50.0,
+    "ok": true
+  },
+  "empty_schedule_validation": {
+    "empty_rejected": true,
+    "missing_phase_rejected": true,
+    "clean_ok": true,
+    "ok": true
+  },
+  "meta_schema_validation": {
+    "incoming_ver_only_rej": true,
+    "empty_sha_rej": true,
+    "disk_ver_only_rej": true,
+    "ok": true
+  },
+  "sigkill_5_boundaries": {
+    "boundaries": {
+      "before_lock_acquire": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_lock_before_tmp_write": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_tmp_write_before_replace": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_replace_before_unlock": {
+        "exitcode": -9,
+        "post_crash_version": 2,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_unlock_before_return": {
+        "exitcode": -9,
+        "post_crash_version": 2,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      }
+    },
+    "recovered_count": "5/5",
+    "ok": true
+  },
+  "all_ok": true
+}
