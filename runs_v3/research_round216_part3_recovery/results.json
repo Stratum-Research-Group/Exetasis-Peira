@@ -1,0 +1,125 @@
+{
+  "round": "216_part3_recovery_matrix",
+  "commit": "a30f6fc0ed135c0dc31b02ec7a76562b0fc44b36",
+  "review_commit": "146c86a",
+  "script_sha256": "6e788b45bebed4d327f9912e183772cff7ceccb3d03a964d3034c77731d76c01",
+  "worker_sha256": "23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869",
+  "elapsed_s": 0.276,
+  "item1_five_boundary_strict_replay": {
+    "after_mem_replace": {
+      "ok": true,
+      "replay_ok": true,
+      "replay_versions": [
+        1,
+        2
+      ],
+      "replay_errors": [],
+      "pre_recovery_reason": null,
+      "rec1_requires_retry": true,
+      "rec2_idempotent_noop": true,
+      "db_ver": 2,
+      "meta_ver": 2,
+      "intents_left": 0,
+      "post_read_schema_ok": true
+    },
+    "before_ckpt_replace": {
+      "ok": true,
+      "replay_ok": true,
+      "replay_versions": [
+        1,
+        2
+      ],
+      "replay_errors": [],
+      "pre_recovery_reason": null,
+      "rec1_requires_retry": true,
+      "rec2_idempotent_noop": true,
+      "db_ver": 2,
+      "meta_ver": 2,
+      "intents_left": 0,
+      "post_read_schema_ok": true
+    },
+    "before_ckpt_meta": {
+      "ok": true,
+      "replay_ok": true,
+      "replay_versions": [
+        1,
+        2
+      ],
+      "replay_errors": [],
+      "pre_recovery_reason": "incomplete_publication_pending_intent",
+      "rec1_requires_retry": false,
+      "rec2_idempotent_noop": true,
+      "db_ver": 2,
+      "meta_ver": 2,
+      "intents_left": 0,
+      "post_read_schema_ok": true
+    },
+    "after_idx_save": {
+      "ok": true,
+      "replay_ok": true,
+      "replay_versions": [
+        1,
+        2
+      ],
+      "replay_errors": [],
+      "pre_recovery_reason": "incomplete_publication_pending_intent",
+      "rec1_requires_retry": false,
+      "rec2_idempotent_noop": true,
+      "db_ver": 2,
+      "meta_ver": 2,
+      "intents_left": 0,
+      "post_read_schema_ok": true
+    },
+    "after_journal": {
+      "ok": true,
+      "replay_ok": true,
+      "replay_versions": [
+        1,
+        2
+      ],
+      "replay_errors": [],
+      "pre_recovery_reason": null,
+      "rec1_requires_retry": false,
+      "rec2_idempotent_noop": true,
+      "db_ver": 2,
+      "meta_ver": 2,
+      "intents_left": 0,
+      "post_read_schema_ok": true
+    }
+  },
+  "item3_journal_controls": {
+    "missing_journal": {
+      "ok": true,
+      "reason": "missing_authoritative_journal"
+    },
+    "non_sqlite_journal": {
+      "ok": true,
+      "reason": "missing_authoritative_journal"
+    },
+    "conflicting_target_version": {
+      "ok": true,
+      "reason": "duplicate_journal_version",
+      "db_ver": 1,
+      "meta_ver": 1
+    }
+  },
+  "item4_rev_vs_gen_tracking": {
+    "ok": true,
+    "fact_id": 3,
+    "prev_rev": 0,
+    "next_rev": 1,
+    "ver": 3
+  },
+  "item7_unrelated_corruption": {
+    "ok": true,
+    "no_intent": "unrelated_checkpoint_corruption",
+    "with_intent": "unrelated_checkpoint_corruption"
+  },
+  "item8_intact_predecessor": {
+    "ok": true
+  },
+  "item9_pre_recovery_gate": {
+    "ok": true
+  },
+  "all_ok": true
+}

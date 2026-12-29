@@ -34,10 +34,26 @@
 | Dormant-hit mismatches | **`0 / 7,675`** (`0` per seed) |
 | Max `|ΔnDCG@10|` | **`0.0`** (`0.0` per seed) |
 
+## Part 3 — `#1`, `#3`, `#4`, `#7`, `#8`, `#9` Recovery & Replay Matrix (`research_round216_part3_recovery_matrix.py`, `0.276s`)
+
+- **Script:** `research_round216_part3_recovery_matrix.py` (`sha256=6e788b45bebed4d327f9912e183772cff7ceccb3d03a964d3034c77731d76c01`)
+- **Results:** `runs_v3/research_round216_part3_recovery/results.json` (`sha256=6cc37c3b69ea597565e6b5a18792187600142a892e291bce9006dbd856284c20`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `a30f6fc0ed135c0dc31b02ec7a76562b0fc44b36`
+
+| Item | Test | Result |
+| --- | --- | --- |
+| `#1` | Five-boundary strict terminal replay (`after_mem_replace`, `before_ckpt_replace`, `before_ckpt_meta`, `after_idx_save`, `after_journal`; no dedup, full `event_hash` + `value_sha256` chain, `[1, 2]`, `db_ver=meta_ver=2`, `intents_left=0`, post-read schema OK) | **`5 / 5 PASS`** |
+| `#3` | Journal controls (`missing_journal`, `non_sqlite_journal`, conflicting `idempotency_key` at target version `2` leaving `db_ver=1, meta_ver=1`) | **`3 / 3 PASS`** |
+| `#4` | Independent fact-revision vs checkpoint-generation tracking (`fact_id=3`, `prev_rev=0`, `next_rev=1`, `ver=3`) | **`PASS`** |
+| `#7` | Unrelated checkpoint corruption rejected with `mutated=false` (with and without pending intent) | **`PASS`** |
+| `#8` | Intact predecessor classification (`after_mem_replace`: `predecessor_intact=true`, `requires_retry=true`, `mutated=false`, journal `[1]`) | **`PASS`** |
+| `#9` | Pre-recovery publication visibility (`incomplete_publication_pending_intent` before recovery; served cleanly after) | **`PASS`** |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 216 manifests (`phaseA`, `part2_ordered_audit`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.683s`).
+- **Manifests & frozen worker:** All **3** Round 216 manifests (`phaseA`, `part2_ordered_audit`, `part3_recovery`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.683s`, verified in Phase A on the unchanged frozen worker).
 - **Open gates:**
-  - Independent Round 217 review (including native Windows confirmation of `ca5bb94` and the Part 2 commit).
+  - Remaining Round 216 items: `#10` (500 crash/interrupted-recovery trials), `#11` (independent response/ranking validation), `#12` (seven-transition 64k dynamic lifecycle), `#13` (bounded cache & authenticated serving economics), `#15` (complete utility frontier).
+  - Independent Round 217 review (including native Windows confirmation of `ca5bb94`, `a30f6fc`, and the Part 3 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
