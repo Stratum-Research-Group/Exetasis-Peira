@@ -69,12 +69,22 @@
 | `#24` Critical density (`ρ=0.40`, `k=10`, `30` trials) | **`PASS`** | At `d=32`: `Hit@10` drops from `0.9333` (`N=500`) to **`0.0`** (`N ≥ 2,000`). Across `d ∈ {64, 128, 256, 384, 768, 1536}`: **`1.0`** through `N=10,000`. |
 | `#26` Forgetting curves (`t=0..1000`) | **`PASS`** | At `t=1,000`: exponential `5e-5`, power-law `0.04762`, fixed lifetime `0.0`, evidence-dependent (`e=3`) **`0.08208`**. |
 
+## Part 6 — Extended Programme `#17`, `#39`: Cascading Recovery & Cache Policy Competition (`research_round222_part6_cascade_cache.py`)
+
+- **Script:** `research_round222_part6_cascade_cache.py`
+- **Results:** `runs_v3/research_round222_part6_cascade_cache/results.json` (`sha256=3bcee9c1057f3ae71b284cf6591ced54b55c397802491b7079cd469eae760a86`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `4f8ebcd1d6db4a0c3f56c2a8c68fb0128d2eae33`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#17` Cascading recovery interruption | **`5 / 5 PASS`** | Depths `1, 2, 4, 8, 16` consecutive genuine `os._exit(137)` exits: all converge cleanly to `[1, 2]` with `rec2_noop=true` and full 5-way durable parity. |
+| `#39` Cache policy competition (`10k` req, `cap=64`, `70/30` skew) | **`PASS`** | **`LFU` `70.06%`** vs `LRU` `53.26%` vs `FIFO` `45.74%`. |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **5** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **6** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **6** extended investigations (`#21`–`#26`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **8** extended investigations (`#17`, `#21`–`#26`, `#39`) completed and verified on Linux.
 - **Open gates:**
-  - Remaining extended programme items (`#16`–`#20`, `#27`–`#45`).
-  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, `3e92ff3`, `041ebd2`, and the Part 5 commit).
+  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, `3e92ff3`, `041ebd2`, `4f8ebcd`, and the Part 6 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

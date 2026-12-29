@@ -1,0 +1,65 @@
+{
+  "round": "222_part6_cascade_cache",
+  "commit": "4f8ebcd1d6db4a0c3f56c2a8c68fb0128d2eae33",
+  "review_commit": "8f564f7",
+  "script_sha256": "3d93349fbb32a7d0ab92505f678bc64ffd0c46ebba9a3ae40865681b1c552c74",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 0.212,
+  "item17_cascading_recovery": {
+    "depths": {
+      "1": {
+        "ok": true,
+        "exits_137": 1,
+        "journal": [
+          1,
+          2
+        ]
+      },
+      "2": {
+        "ok": true,
+        "exits_137": 2,
+        "journal": [
+          1,
+          2
+        ]
+      },
+      "4": {
+        "ok": true,
+        "exits_137": 4,
+        "journal": [
+          1,
+          2
+        ]
+      },
+      "8": {
+        "ok": true,
+        "exits_137": 8,
+        "journal": [
+          1,
+          2
+        ]
+      },
+      "16": {
+        "ok": true,
+        "exits_137": 16,
+        "journal": [
+          1,
+          2
+        ]
+      }
+    },
+    "ok": true
+  },
+  "item39_cache_competition": {
+    "n_requests": 10000,
+    "capacity": 64,
+    "keyspace": 512,
+    "hit_rate": {
+      "LRU": 0.5326,
+      "FIFO": 0.4574,
+      "LFU": 0.7006
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
