@@ -1,0 +1,89 @@
+{
+  "round": "219_part2_durability",
+  "commit": "ed17f33e42b59cd2085925d30a8ff438a92d2d89",
+  "review_commit": "0034986",
+  "script_sha256": "9b068142599eee5a0b3b5da2e69e5df92a09d37bdb805fec2a0eb7b456474d18",
+  "worker_sha256": "72e752a64054d1b932324f673e3ef327019522a4a9a3182bc5b20085e4ee90a9",
+  "elapsed_s": 64.142,
+  "item6_multi_pending": {
+    "counts": {
+      "2": {
+        "ok": true,
+        "pending_op": "pend_0"
+      },
+      "4": {
+        "ok": true,
+        "pending_op": "pend_0"
+      },
+      "8": {
+        "ok": true,
+        "pending_op": "pend_0"
+      },
+      "16": {
+        "ok": true,
+        "pending_op": "pend_0"
+      }
+    },
+    "ok": true
+  },
+  "item7_genuine_recovery_exit": {
+    "ok": true,
+    "exitcode": 137,
+    "journal": [
+      1,
+      2
+    ],
+    "actual_disk_value_ok": true
+  },
+  "item8_500_exits_disk_verified": {
+    "total_trials": 500,
+    "total_exit137": 500,
+    "total_passed": 500,
+    "competing": {
+      "total": 25,
+      "ok": 25
+    },
+    "per_boundary": {
+      "after_mem_replace": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      },
+      "before_ckpt_replace": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      },
+      "before_ckpt_meta": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      },
+      "after_idx_save": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      },
+      "after_journal": {
+        "trials": 100,
+        "exit137": 100,
+        "passed": 100
+      }
+    },
+    "ok": true
+  },
+  "item9_10_lifecycle_64k": {
+    "scheduled": 64000,
+    "served": 63997,
+    "transient": 3,
+    "errors": 0,
+    "disclosures": 0,
+    "injected_caught": true,
+    "schedule_check": {
+      "ok": true,
+      "availability": 0.999953
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
