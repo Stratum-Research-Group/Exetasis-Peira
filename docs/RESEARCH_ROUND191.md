@@ -61,3 +61,21 @@ The mild monotonic drift (`0.4700 -> 0.5450`, `±0.045` = `1.8 SE`) across fixed
 - `MAE = 0.0154`, `spread = 0.0505`.
 - Both extremes (`gamma = -0.1762` and `+0.9690`) hit the exact same **`0.5055`** (`z = +0.49`), confirming the Round 191 `0.4700 -> 0.5450` drift was 400-trial sampling noise and that survival depends on `q^T c_i`, not centroid overlap `gamma`.
 
+## Part 3 — Dynamic 64k Revocation + 50k × 384-D FP32 Economics
+
+- **Artifact:** `runs_v3/research_round191_part3/results.json` (`sha256=b0c244ea6c3e8f705fba40eb27875fe12c794d015d4ce9d720505a92c7ac2cf4`), verified via `MANIFEST.sha256`
+- **Script:** `research_round191_part3.py`
+- **Unit tests:** `60/60 OK` (`0.562s`)
+
+### `#3` Dynamic 64,000-Request Two-Store Concurrent Validation
+- Phase 1: `48,000` requests across `4` live membership rotations (`mv=1..4`) on both `store-A` and `store-B`.
+- Mid-flight targeted revocation of winning **`doc 2`** on `store-A` (`eligible=0`).
+- Phase 2: `16,000` post-revocation requests on `store-A` (winner revoked) and `store-B` (`doc 2` still valid).
+- Result: **`64,000/64,000`** served & validated against full `validate_live_response_v191` oracle, **`0`** oracle errors, **`0`** disclosures.
+
+### `#6` Realistic 50,000-Doc × 384-D FP32 Serving Economics (`r174_slices`)
+- Throughput: **`321.4 qps`** (`1,000` exact score-merged `7+3` queries)
+- Latency: **`p50=3.0073 ms`**, **`p99=4.0727 ms`**
+- Memory accounting: `unique_backing_bytes_v191 = 76,800,000 B` (exact `50,000 × 384 × 4`) vs naive view-sum `153,600,000 B` (**2.0× double-count prevented**).
+
+
