@@ -1,0 +1,37 @@
+{
+  "round": "209_phaseC",
+  "commit": "30dd8d4fadc979a3e8aa68602eb836b63ee584e5",
+  "review_commit": "3b1b4c6",
+  "script_sha256": "0665751b692c2e9030c6cb6244eb5dbfff8c88d31db2d62da9c413c01e056aa8",
+  "worker_sha256": "a1d581b3e7e09e7be06aea10c4dbe13d5e85015d282b98d9819e01650c22da11",
+  "elapsed_s": 22.718,
+  "kernel_1000_fully_validated": {
+    "57638": {
+      "requests": 1000,
+      "validated": 1000,
+      "mismatches": 0,
+      "p50_ms": 4.052,
+      "p95_ms": 4.885,
+      "p99_ms": 5.163,
+      "ok": true
+    },
+    "100000": {
+      "requests": 1000,
+      "validated": 1000,
+      "mismatches": 0,
+      "p50_ms": 7.246,
+      "p95_ms": 8.323,
+      "p99_ms": 8.899,
+      "ok": true
+    }
+  },
+  "e2e_snapshot_1000": {
+    "requests": 1000,
+    "errors": 0,
+    "p50_ms": 0.428,
+    "p95_ms": 0.515,
+    "p99_ms": 0.592,
+    "ok": true
+  },
+  "all_ok": true
+}

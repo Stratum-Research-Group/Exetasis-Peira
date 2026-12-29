@@ -28,10 +28,19 @@
 - **Live mid-run revocation (`1,000` queries, doc `2` revoked at query `200`):** **`disclosures=0`**, **`schema_errors=0`**.
 - **5-boundary Linux `SIGKILL` recovery:** `recovered="5/5"`, `dup_idempotent=true`.
 
+## Phase C — 100% Output-Validated Serving Economics (`research_round209_phaseC.py`, `22.718s`)
+
+- **Script:** `research_round209_phaseC.py` (`sha256=0665751b692c2e9030c6cb6244eb5dbfff8c88d31db2d62da9c413c01e056aa8`)
+- **Results:** `runs_v3/research_round209_phaseC/results.json` (`sha256=fe3ec39ffa633c88722c4e8317e42bb9b87ccc0831cebdb8f92bddd23da807f8`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **1,000/1,000 validated warm kernel requests:**
+  - `57,638` docs: `0/1000` mismatches, `p50=4.052 ms`, `p95=4.885 ms`, `p99=5.163 ms`.
+  - `100,000` docs: `0/1000` mismatches, `p50=7.246 ms`, `p95=8.323 ms`, `p99=8.899 ms`.
+- **1,000 live end-to-end `query_authoritative_snapshot_v209` requests (256-doc SQLite + SHA-256 + schema validation):** `errors=0`, `p50=0.428 ms`, `p95=0.515 ms`, `p99=0.592 ms`.
+
 ## Verification & Open Gates
 
-- **Shared worker consistency:** Both Round 209 manifests (`phaseA`, `phaseB`) report exact `worker_sha256=a1d581b3e7e09e7be06aea10c4dbe13d5e85015d282b98d9819e01650c22da11`.
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.541s`).
+- **Shared worker consistency:** All **3** Round 209 manifests (`phaseA`, `phaseB`, `phaseC`) report exact `worker_sha256=a1d581b3e7e09e7be06aea10c4dbe13d5e85015d282b98d9819e01650c22da11`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.664s`).
 - **Open gates:**
   - Native Windows confirmation of `unified_staged_worker_v209` rejected-write immutability and `query_authoritative_snapshot_v209` live revocation/binding remains open for independent Round 210 review.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
