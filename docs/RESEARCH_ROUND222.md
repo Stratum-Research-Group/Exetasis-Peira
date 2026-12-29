@@ -197,12 +197,28 @@
 | 104 | 1,871 | 3 | 0.1603% | 0.4139% | 46.089% | 0.47282 → 0.84174 | 0 |
 | 105 | 1,866 | 2 | 0.1072% | 0.3370% | 45.713% | 0.47213 → 0.84008 | 0 |
 
+## Part 18 — Extended Programme `#42`: Embedding-Model Independence (`nq`, `research_round222_part18_model_indep.py`, `633.07s`)
+
+- **Script:** `research_round222_part18_model_indep.py` (`sha256=c56d739e158d37d620a6aac699ab3e2293b6635281ca1ae8adaa23bc2188b68f`)
+- **Results:** `runs_v3/research_round222_part18_model_indep/results.json` (`sha256=14773f2121b673ce86b829a3a231952d82d6b1781d7e4f303c7c20e0d85e5014`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `771505b5d3fb405e578ec4734bbbda5f40d2ea66`
+- **Protocol:** Exact same `nq` `50,000`-doc corpus, `3,452` queries, and partition seeds `101..105` as Part 17, evaluated across **4 encoders / 3 independent model families / 2 dimensionalities (`384`-d & `768`-d)** with proper family-specific prompt prefixes (`Represent this sentence for searching relevant passages: ` for BGE; `query: `/`passage: ` for E5).
+
+| Encoder | Dim | Mean Base Hits | Max CP 95% Upper | 5% / 1% Gate | Dormant Hit@10 (`p=9`) | `nDCG@10` AO → `p=9` (Rel. Gain) | FP32/FP64 MM |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `all-MiniLM-L6-v2` *(Part 17 ref)* | 384 | 1,855.8 | 0.5662% | **`PASS` / `PASS`** | 46.582% | 0.46624 → 0.84087 (`+80.35%`) | `0 / 17,260` |
+| `BAAI/bge-small-en-v1.5` | 384 | 1,857.2 | 0.4148% | **`PASS` / `PASS`** | 47.984% | 0.47030 → 0.86016 (`+82.90%`) | `0 / 17,260` |
+| `intfloat/e5-small-v2` | 384 | 1,864.0 | 0.2612% | **`PASS` / `PASS`** | 49.496% | 0.47831 → 0.88507 (`+85.04%`) | `0 / 17,260` |
+| `BAAI/bge-base-en-v1.5` | 768 | 1,868.2 | 0.4161% | **`PASS` / `PASS`** | 49.079% | 0.47800 → 0.87982 (`+84.06%`) | `0 / 17,260` |
+
+- **Total FP32 vs FP64 query–seed mismatches across all 4 encoders:** **`0 / 69,040`**.
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **17** Round 222 manifests (`phaseA` through `part17_nq_prereg`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **18** Round 222 manifests (`phaseA` through `part18_model_indep`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.545s`, verified on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **29** extended investigations (`#16` [10k & 100k soaks], `#17`–`#41`, `#43`, `#44`, `#45`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **30 / 30** extended investigations (`#16` [10k & 100k soaks], `#17`–`#45`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 17 Round 222 commits).
-  - Remaining extended items: `#16` full 1M overnight soak, `#42` embedding-model independence (no second encoder cached locally).
+  - Independent Round 223 review (including native Windows confirmation of all 18 Round 222 commits).
+  - `#16` full 1M overnight soak (10k and 100k soaks complete).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
