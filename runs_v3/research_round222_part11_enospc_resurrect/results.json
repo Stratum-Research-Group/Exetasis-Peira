@@ -1,0 +1,22 @@
+{
+  "round": "222_part11_enospc_resurrect",
+  "commit": "067f54db9687c766cc50951c31097b4f565a453e",
+  "review_commit": "8f564f7",
+  "script_sha256": "fa6a5c7784df523118a1f1f4b299aac4c89b8ba5e9c92afc4b9312630d27eedf",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 0.038,
+  "item18_enospc": {
+    "caught_enospc": true,
+    "intact_before": true,
+    "restored_ok": true,
+    "ok": true
+  },
+  "item29_resurrection": {
+    "in_act_init": true,
+    "in_dor_mid": true,
+    "in_act_final": true,
+    "parity_ok": true,
+    "ok": true
+  },
+  "all_ok": true
+}

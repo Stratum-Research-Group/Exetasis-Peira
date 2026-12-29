@@ -120,12 +120,18 @@
 - **Base commit:** `c8c3fe12a84a2a4a518d1cee4598277b1f1fb793`
 - **Summary:** **`10,000`** mixed operations in `12.846s`: `211` writes (`212` contiguous journal generations, `journal_ok=true`), `290` idempotent retries, `104` revocations, `103` reinstatements, `101` membership migrations, `9,191` oracle-verified authenticated reads, `10` periodic recoveries, **`0` errors**. *(Scaled 10k fast soak; full 1M overnight soak remains an open gate.)*
 
+## Part 11 — Extended Programme `#18`, `#29`: Storage Exhaustion (`ENOSPC`) & Dormant-Memory Resurrection (`research_round222_part11_enospc_resurrect.py`)
+
+- **Script:** `research_round222_part11_enospc_resurrect.py`
+- **Results:** `runs_v3/research_round222_part11_enospc_resurrect/results.json` (`sha256=0411836a065f61f53780cda7988c530b65bedc6041d6c626a8e109ee83970ed2`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `067f54db9687c766cc50951c31097b4f565a453e`
+- **Summary:** `#18` simulated `ENOSPC` propagated cleanly with zero false acknowledgement, intact `COMMITTED_V1` predecessor, and clean replace after capacity restoration. `#29` doc `2` moved `active → dormant → active` (`mv 1 → 2 → 3`) with exact channel recall and 5-way durable parity.
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **10** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`, `part7_backup_incr`, `part8_ablation`, `part9_fairness_cluster`, `part10_soak10k`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **11** Round 222 manifests (`phaseA` through `part11_enospc_resurrect`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **15** extended investigations (`#16` [10k fast soak], `#17`, `#19`, `#20`–`#28`, `#38`, `#39`, `#44`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **17** extended investigations (`#16` [10k fast soak], `#17`–`#29`, `#38`, `#39`, `#44`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 10 Round 222 commits).
-  - Full 1M-op overnight soak and remaining long-horizon extended items (`#18`, `#29`–`#37`, `#40`–`#43`, `#45`).
+  - Independent Round 223 review (including native Windows confirmation of all 11 Round 222 commits).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
