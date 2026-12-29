@@ -1,0 +1,103 @@
+{
+  "round": "198",
+  "commit": "644416ecc1dd44ad38964896f70696ff78f92ae6",
+  "review_commit": "5849de2",
+  "script_sha256": "66c3800a5589411172ca9d68319e7c7352246fefa2c0f32caa0406cd97128b97",
+  "worker_sha256": "5e3d19d6e1e116a599d590d1d0d28ddfd625975c544f1634ecf46bda5eb635e3",
+  "elapsed_s": 18.666,
+  "item1_windows_retry": {
+    "simulated_200_completed": 200,
+    "mean_attempts_per_write": 6.0,
+    "exhausted_raised": true,
+    "leftover_temp_files": 0,
+    "ok": true
+  },
+  "item2_multigen_concurrency": {
+    "total_reads": 4000,
+    "gen_seen": {
+      "1": 74,
+      "2": 94,
+      "3": 3812
+    },
+    "transient_refusals_ok": 20,
+    "unhandled_exceptions": 0,
+    "bad_responses": 0,
+    "writer_errors": [],
+    "ok": true
+  },
+  "item3_transition_availability": {
+    "half_refused_rejected": true,
+    "95pct_served_accepted": true,
+    "ok": true
+  },
+  "item4_overlapping_memmaps": {
+    "overlap_fwd": {
+      "unique_owner_bytes": 1536,
+      "unique_memmap_span_bytes": 1536
+    },
+    "overlap_rev": {
+      "unique_owner_bytes": 1536,
+      "unique_memmap_span_bytes": 1536
+    },
+    "nested_fwd": {
+      "unique_owner_bytes": 1024,
+      "unique_memmap_span_bytes": 1024
+    },
+    "nested_rev": {
+      "unique_owner_bytes": 1024,
+      "unique_memmap_span_bytes": 1024
+    },
+    "ok": true
+  },
+  "item5_doc_id_instability": {
+    "trials": 1000,
+    "rows": {
+      "1e-06": {
+        "order_flips": 0,
+        "set_changes": 0
+      },
+      "1e-07": {
+        "order_flips": 0,
+        "set_changes": 0
+      },
+      "1e-08": {
+        "order_flips": 4,
+        "set_changes": 0
+      }
+    },
+    "ok": true
+  },
+  "item6_utility_breakeven": {
+    "breakeven_p9_vs_active_only": {
+      "quora_disjoint": {
+        "active_hit_drop": 0.00141,
+        "dormant_hit_gain": 0.8352,
+        "w_star_vd_over_va": 0.00169
+      },
+      "scidocs": {
+        "active_hit_drop": 0.01647,
+        "dormant_hit_gain": 0.20222,
+        "w_star_vd_over_va": 0.08145
+      }
+    },
+    "ok": true
+  },
+  "item7_y_decomposition": {
+    "decomposition": {
+      "57638": {
+        "disk_load_and_sha_ms": 370.9,
+        "slice_build_ms": 21.43,
+        "warm_query_ms": 4.003,
+        "ok": true
+      },
+      "100000": {
+        "disk_load_and_sha_ms": 604.42,
+        "slice_build_ms": 38.85,
+        "warm_query_ms": 6.707,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
