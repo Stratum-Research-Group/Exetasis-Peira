@@ -49,11 +49,26 @@
 | `#8` | Intact predecessor classification (`after_mem_replace`: `predecessor_intact=true`, `requires_retry=true`, `mutated=false`, journal `[1]`) | **`PASS`** |
 | `#9` | Pre-recovery publication visibility (`incomplete_publication_pending_intent` before recovery; served cleanly after) | **`PASS`** |
 
+## Part 4 — `#10` 500 Interrupted-Publication & Recovery Trials (`research_round216_part4_500_crashes.py`, `7.305s`)
+
+- **Script:** `research_round216_part4_500_crashes.py` (`sha256=4fc1e7b9538fee761b873c0deca91dbe424c149e620d188486e710437ecb69ac`)
+- **Results:** `runs_v3/research_round216_part4_500_crashes/results.json` (`sha256=056941829331622ded055c5f1afb986647060da05798b04cb8ebd73b88d2524c`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `28f914c46400efdb1b774ba39609751dfa369055`
+
+| Boundary | Trials | Passed | Strict Replay OK | Pre-recovery Blocked |
+| --- | --- | --- | --- | --- |
+| `after_mem_replace` | `100` | **`100`** | `100` | n/a |
+| `before_ckpt_replace` | `100` | **`100`** | `100` | n/a |
+| `before_ckpt_meta` | `100` | **`100`** | `100` | `100` |
+| `after_idx_save` | `100` | **`100`** | `100` | `100` |
+| `after_journal` | `100` | **`100`** | `100` | n/a |
+| **Total** | **`500`** | **`500 / 500`** | **`500 / 500`** | **`200 / 200`** |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **3** Round 216 manifests (`phaseA`, `part2_ordered_audit`, `part3_recovery`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
+- **Manifests & frozen worker:** All **4** Round 216 manifests (`phaseA`, `part2_ordered_audit`, `part3_recovery`, `part4_500_crashes`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.683s`, verified in Phase A on the unchanged frozen worker).
 - **Open gates:**
-  - Remaining Round 216 items: `#10` (500 crash/interrupted-recovery trials), `#11` (independent response/ranking validation), `#12` (seven-transition 64k dynamic lifecycle), `#13` (bounded cache & authenticated serving economics), `#15` (complete utility frontier).
-  - Independent Round 217 review (including native Windows confirmation of `ca5bb94`, `a30f6fc`, and the Part 3 commit).
+  - Remaining Round 216 items: `#11` (independent response/ranking validation), `#12` (seven-transition 64k dynamic lifecycle), `#13` (bounded cache & authenticated serving economics), `#15` (complete utility frontier).
+  - Independent Round 217 review (including native Windows confirmation of `ca5bb94`, `a30f6fc`, `28f914c`, and the Part 4 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

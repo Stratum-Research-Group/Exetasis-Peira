@@ -1,0 +1,44 @@
+{
+  "round": "216_part4_500_crashes",
+  "commit": "28f914c46400efdb1b774ba39609751dfa369055",
+  "review_commit": "146c86a",
+  "script_sha256": "4fc1e7b9538fee761b873c0deca91dbe424c149e620d188486e710437ecb69ac",
+  "worker_sha256": "23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869",
+  "elapsed_s": 7.305,
+  "total_trials": 500,
+  "total_passed": 500,
+  "per_boundary": {
+    "after_mem_replace": {
+      "trials": 100,
+      "passed": 100,
+      "strict_replay_ok": 100,
+      "pre_recovery_blocked": null
+    },
+    "before_ckpt_replace": {
+      "trials": 100,
+      "passed": 100,
+      "strict_replay_ok": 100,
+      "pre_recovery_blocked": null
+    },
+    "before_ckpt_meta": {
+      "trials": 100,
+      "passed": 100,
+      "strict_replay_ok": 100,
+      "pre_recovery_blocked": 100
+    },
+    "after_idx_save": {
+      "trials": 100,
+      "passed": 100,
+      "strict_replay_ok": 100,
+      "pre_recovery_blocked": 100
+    },
+    "after_journal": {
+      "trials": 100,
+      "passed": 100,
+      "strict_replay_ok": 100,
+      "pre_recovery_blocked": null
+    }
+  },
+  "failures": [],
+  "all_ok": true
+}
