@@ -1,0 +1,21 @@
+{
+  "round": "211_phaseA",
+  "commit": "04f8f4cb996ff97b4ae44904f7f742a363809e9c",
+  "script_sha256": "443c6f5bac062742dab15cf4eb7d7f4e440eafb62fe3af89c40e1106180aeaee",
+  "worker_sha256": "3c515b421ddc8cee6a88d4e9a17f3f5f4e85b45607f0c666351517c8a111e5ab",
+  "elapsed_s": 0.101,
+  "non_commit_guard": {
+    "reason": "staged_not_committed",
+    "db_ver": 1,
+    "meta_ver": 1,
+    "ok": true
+  },
+  "eight_proc_barrier_race": {
+    "winners": 1,
+    "db_ver": 2,
+    "meta_ver": 2,
+    "sha_consistent": true,
+    "ok": true
+  },
+  "all_ok": true
+}
