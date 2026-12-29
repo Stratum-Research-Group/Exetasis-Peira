@@ -1,0 +1,71 @@
+{
+  "round": "206_phaseB",
+  "commit": "5dfbba817c20c8cea0215368100599ac90156e04",
+  "review_commit": "c5b2c7d",
+  "script_sha256": "12248573c5eb6b2864467fb51fa067bdc3f28d1c422c5302b27b56791a084bbb",
+  "worker_sha256": "29bc31ba34956eec6a5ece2c3713bd47a12bb5fb3eb3ee240a723a056d0b4672",
+  "elapsed_s": 1.108,
+  "deadline_storm": {
+    "timed_out": "12/12",
+    "min_ms": 50.11,
+    "max_ms": 50.2,
+    "ok": true
+  },
+  "concurrent_advance_verified_sha": {
+    "final_version": 26,
+    "corrupt": 0,
+    "errors": 0,
+    "retained": 0,
+    "ok": true
+  },
+  "sigkill_5_boundaries": {
+    "boundaries": {
+      "before_lock_acquire": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_lock_before_tmp_write": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_tmp_write_before_replace": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_replace_before_unlock": {
+        "exitcode": -9,
+        "post_crash_version": 2,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_unlock_before_return": {
+        "exitcode": -9,
+        "post_crash_version": 2,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      }
+    },
+    "recovered_count": "5/5",
+    "ok": true
+  },
+  "tiesafe_bench_57638": {
+    "n_queries": 30,
+    "mismatches": 0,
+    "v203_ms": 4.174,
+    "ts64_ms": 20.813,
+    "speedup": 4.99,
+    "ok": true
+  },
+  "all_ok": true
+}

@@ -22,10 +22,28 @@
 | `#6` Checkpoint digest consistency | `_is_valid_meta_schema_v206` enforces `^[0-9a-f]{64}$` and `write_sidecar_v206` verifies actual SHA-256 of `ck_p` on disk (`verify_file_digest=True`) | `non_hex_reason="invalid_meta_schema"`, `wrong_digest_reason="ckpt_digest_mismatch"`, `good_ok=true`, `ok=true` |
 | Tie-safe FP64 reference | `argpart_fp64_tiesafe_v206` includes all candidates `>= k`-th score before deterministic `(-score, idx)` sort | `top10=[0..9]`, `ok=true` |
 
+## Phase B — Numerical, Memory, Deadline & `SIGKILL` (`research_round206_phaseB.py`, `1.108s`)
+
+- **Script:** `research_round206_phaseB.py` (`sha256=12248573c5eb6b2864467fb51fa067bdc3f28d1c422c5302b27b56791a084bbb`)
+- **Results:** `runs_v3/research_round206_phaseB/results.json` (`sha256=989ece93f71b1e6bf746c054e5902f418f89e0aaa745813d1ab62323cbaa2f4e`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Deadline storm:** `12/12` timed out in **`[50.11, 50.20] ms`** (`50.0 ms` deadline).
+- **Concurrent monotonic advance (`8 × 25`, `verify_file_digest=True`):** `final_version=26`, `corrupt=0`, `errors=0`, `retained=0`.
+- **5-boundary Linux `SIGKILL` recovery (real 64-hex SHA-256):** `recovered_count="5/5"`, `dup_idempotent=true`.
+- **Tie-safe FP64 reference bench (`57,638` docs, `n_queries=30`):** `0` mismatches, `v203_ms=4.174` vs `ts64_ms=20.813` (`4.99×`).
+
+## Phase C — 3-Store Provenance, Serving Economics & 64k Schedule (`research_round206_phaseC.py`, `2.405s`)
+
+- **Script:** `research_round206_phaseC.py` (`sha256=2c53985e813a271e3fc3d8b1b377af0d355f52688fef459f07fef29da34b14ff`)
+- **Results:** `runs_v3/research_round206_phaseC/results.json` (`sha256=37eb51435b8b09609092f56864ebb2cacb7a0ed428fe4ae743658066fd27a570`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **3-store fail-closed provenance (`store#A 206/stage#A.sqlite`):** `store-A` → `ok`; 8-tuple → `missing_inner_store_provenance`; `store-B` / `store-C` → `inner_store_provenance_mismatch`.
+- **Dual-channel tie-safe economics (`n_queries=30`):** `57,638` docs: `0` mismatches, `4.414` vs `21.477 ms` (`4.87×`); `100,000` docs: `0` mismatches, `7.735` vs `35.675 ms` (`4.61×`).
+- **64,000-request strict schedule + 6 negative controls:** `stable_gen1` (`30,000/30,000`), `transition_1_to_2` (`3,900/4,000`, `100` refused), `stable_gen2` (`30,000/30,000`), `ok=true`.
+
 ## Verification & Open Gates
 
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.551s`).
+- **Shared worker consistency:** All **3** Round 206 manifests (`phaseA`, `phaseB`, `phaseC`) report exact `worker_sha256=29bc31ba34956eec6a5ece2c3713bd47a12bb5fb3eb3ee240a723a056d0b4672`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.550s`).
 - **Open gates:**
-  - Remaining Round 206 phases (native Windows confirmation of `#1`, `#3`, `#5`, `#6`, and the tie-safe FP64 reference) remain open for independent Round 207 review.
+  - Native Windows confirmation of `#1`, `#3`, `#5`, `#6`, and the tie-safe FP64 reference remains open for independent Round 207 review.
   - Note: `query_with_provenance_v206` now strictly requires an explicit 9th provenance element from any underlying reader; wiring a production 9-tuple SQLite-snapshot reader into the legacy `AuthBoundCompactCacheV199.query_dual_channel_authoritative` method remains an explicit integration step before leaving shadow mode.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

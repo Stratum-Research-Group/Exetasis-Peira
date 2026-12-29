@@ -1,0 +1,53 @@
+{
+  "round": "206_phaseC",
+  "commit": "5dfbba817c20c8cea0215368100599ac90156e04",
+  "review_commit": "c5b2c7d",
+  "script_sha256": "2c53985e813a271e3fc3d8b1b377af0d355f52688fef459f07fef29da34b14ff",
+  "worker_sha256": "29bc31ba34956eec6a5ece2c3713bd47a12bb5fb3eb3ee240a723a056d0b4672",
+  "elapsed_s": 2.405,
+  "three_store_provenance": {
+    "a_reason": "ok",
+    "eight_tuple_reason": "missing_inner_store_provenance",
+    "b_reason": "inner_store_provenance_mismatch",
+    "c_reason": "inner_store_provenance_mismatch",
+    "ok": true
+  },
+  "dual_channel_tiesafe_economics": {
+    "57638": {
+      "mismatches": 0,
+      "v203_ms": 4.414,
+      "ts64_ms": 21.477,
+      "speedup": 4.87,
+      "ok": true
+    },
+    "100000": {
+      "mismatches": 0,
+      "v203_ms": 7.735,
+      "ts64_ms": 35.675,
+      "speedup": 4.61,
+      "ok": true
+    }
+  },
+  "schedule_64k_accounting": {
+    "total": 64000,
+    "by_phase": {
+      "transition_1_to_2": {
+        "scheduled": 4000,
+        "served": 3900,
+        "refused": 100
+      },
+      "stable_gen1": {
+        "scheduled": 30000,
+        "served": 30000,
+        "refused": 0
+      },
+      "stable_gen2": {
+        "scheduled": 30000,
+        "served": 30000,
+        "refused": 0
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
