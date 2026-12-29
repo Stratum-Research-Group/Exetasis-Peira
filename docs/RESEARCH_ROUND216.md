@@ -64,11 +64,22 @@
 | `after_journal` | `100` | **`100`** | `100` | n/a |
 | **Total** | **`500`** | **`500 / 500`** | **`500 / 500`** | **`200 / 200`** |
 
+## Part 5 — `#11` Response Schema Controls & `#12` Seven-Transition 64k Lifecycle (`research_round216_part5_validation_and_64k.py`, `52.626s`)
+
+- **Script:** `research_round216_part5_validation_and_64k.py` (`sha256=c460fc98acb9abda60f94246229da57c286496f5d659528e6d43e04e5738348a`)
+- **Results:** `runs_v3/research_round216_part5_val64k/results.json` (`sha256=da631830686887d42fc54d29adb3cf9f0e38facb0e1765abe59af60f39f5d085`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `56b8ef7d1d7c47a153c7228272282805f6721df8`
+
+| Item | Result | Summary |
+| --- | --- | --- |
+| `#11` | **`9 / 9 PASS`** | `valid_baseline` accepted; `bool_gen`, `float_gen`, `bool_mv`, `float_mv` → `invalid_int:*`; `short_ckpt_sha256` → `invalid_ckpt_sha256_format`; `missing_actual_store_id` → `key_mismatch`; `blank_inner_store_id` → `blank_store_id`; `duplicate_comb_id` → `duplicate_ids`. |
+| `#12` | **`PASS`** | Two-store dynamic lifecycle exercising all 7 combinations (`G`, `M`, `A`, `G+M`, `G+A`, `M+A`, `G+M+A`): **`64,000`** scheduled, **`63,996`** served, **`4`** legal transient refusals, **`0`** errors, **`0`** disclosures (`99.9938%` availability). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **4** Round 216 manifests (`phaseA`, `part2_ordered_audit`, `part3_recovery`, `part4_500_crashes`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
+- **Manifests & frozen worker:** All **5** Round 216 manifests (`phaseA`, `part2_ordered_audit`, `part3_recovery`, `part4_500_crashes`, `part5_val64k`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.683s`, verified in Phase A on the unchanged frozen worker).
 - **Open gates:**
-  - Remaining Round 216 items: `#11` (independent response/ranking validation), `#12` (seven-transition 64k dynamic lifecycle), `#13` (bounded cache & authenticated serving economics), `#15` (complete utility frontier).
-  - Independent Round 217 review (including native Windows confirmation of `ca5bb94`, `a30f6fc`, `28f914c`, and the Part 4 commit).
+  - Remaining Round 216 items: `#13` (bounded cache & authenticated serving economics), `#15` (complete utility frontier).
+  - Independent Round 217 review (including native Windows confirmation of `ca5bb94`, `a30f6fc`, `28f914c`, `56b8ef7`, and the Part 5 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

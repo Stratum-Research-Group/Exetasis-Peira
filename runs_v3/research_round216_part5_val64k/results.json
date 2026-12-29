@@ -1,0 +1,88 @@
+{
+  "round": "216_part5_val64k",
+  "commit": "56b8ef7d1d7c47a153c7228272282805f6721df8",
+  "review_commit": "146c86a",
+  "script_sha256": "c460fc98acb9abda60f94246229da57c286496f5d659528e6d43e04e5738348a",
+  "worker_sha256": "23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869",
+  "elapsed_s": 52.626,
+  "item11_schema_controls": {
+    "passed": 9,
+    "total": 9,
+    "controls": {
+      "valid_baseline": {
+        "expected_ok": true,
+        "got_ok": true,
+        "reason": null,
+        "passed": true
+      },
+      "bool_gen": {
+        "expected_ok": false,
+        "got_ok": false,
+        "reason": "invalid_int:gen",
+        "passed": true
+      },
+      "float_gen": {
+        "expected_ok": false,
+        "got_ok": false,
+        "reason": "invalid_int:gen",
+        "passed": true
+      },
+      "bool_mv": {
+        "expected_ok": false,
+        "got_ok": false,
+        "reason": "invalid_int:mv",
+        "passed": true
+      },
+      "float_mv": {
+        "expected_ok": false,
+        "got_ok": false,
+        "reason": "invalid_int:mv",
+        "passed": true
+      },
+      "short_ckpt_sha256": {
+        "expected_ok": false,
+        "got_ok": false,
+        "reason": "invalid_ckpt_sha256_format",
+        "passed": true
+      },
+      "missing_actual_store_id": {
+        "expected_ok": false,
+        "got_ok": false,
+        "reason": "key_mismatch:missing=['actual_store_id']:extra=[]",
+        "passed": true
+      },
+      "blank_inner_store_id": {
+        "expected_ok": false,
+        "got_ok": false,
+        "reason": "blank_store_id",
+        "passed": true
+      },
+      "duplicate_comb_id": {
+        "expected_ok": false,
+        "got_ok": false,
+        "reason": "duplicate_ids",
+        "passed": true
+      }
+    },
+    "ok": true
+  },
+  "item12_seven_transition_64k": {
+    "scheduled": 64000,
+    "served": 63996,
+    "transient_refusals": 4,
+    "errors": 0,
+    "disclosures": 0,
+    "availability_pct": 99.9938,
+    "transitions_executed": [
+      "store-A:G",
+      "store-A:M",
+      "store-A:A",
+      "store-A:G+M",
+      "store-A:G+A",
+      "store-A:M+A",
+      "store-A:G+M+A"
+    ],
+    "ok": true
+  },
+  "all_ok": true
+}
