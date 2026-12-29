@@ -18,3 +18,12 @@
 | 5 | Paired geometric invariance (FP64) | **Verified** | Query-preserving orthogonal reflection across `4,096` FP64 vectors: **`max_score_diff=1.527e-16`**. |
 | 6 | Simultaneous Bonferroni Quora bounds | **Verified** | Exact match to review `b6cf49c`: `p=8` → `0.01161` (fails `<1%`), **`p=9`** → **`0.00828`** (**passes `<1%` simultaneously across all 5 masks**). |
 | 7 | Isolated authenticated cache economics | **Verified** | Warm `AuthBoundCompactCacheV194` vs rebuilt (`max_bytes=1`, `reb_own=0 B`): `57,638` docs → **`4.46 ms`** vs `254.14 ms` (**`56.99×`**); `100,000` docs → **`7.091 ms`** vs `413.53 ms` (**`58.32×`**). |
+
+## Part 2 — `#4` Multi-Handle `np.memmap` Inode Deduplication
+
+- **Artifact:** `runs_v3/research_round194_part2/results.json` (`sha256=0281a720ba3d9ed3bb3631429d33cd038bfda7dc8846d2e3c733908cbef0709f`), verified via `MANIFEST.sha256`
+- **Script:** `research_round194_part2.py`
+- **Result:** `accounting_report_inode_v194` keys both owner bytes and offset-aware merged spans by `(st_dev, st_ino)`:
+  - 3 separate overlapping handles (`[512,1024)`, `[1024,1536)`, `[768,1280)`) on one `4,096 B` file → **`owner=4,096 B`**, **`span=1,024 B`**.
+  - Adding a 4th disjoint handle (`[2048,2560)`) → **`owner=4,096 B`**, **`span=1,536 B`**.
+

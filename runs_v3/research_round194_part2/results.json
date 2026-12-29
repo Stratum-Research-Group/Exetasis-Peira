@@ -1,0 +1,16 @@
+{
+  "round": "194_part2_inode_memmap_dedup",
+  "commit": "142a6c9be77448f339e9e3a7e1db5ae51f1b34bd",
+  "review_commit": "b6cf49c",
+  "script_sha256": "d4f958b3c7b708c86cdff2068ce6b3489a1f1c9a7dd634c6e25f41c9d6334d66",
+  "elapsed_s": 0.002,
+  "three_overlapping_handles": {
+    "unique_owner_bytes": 4096,
+    "unique_memmap_span_bytes": 1024
+  },
+  "four_handles_with_disjoint_512": {
+    "unique_owner_bytes": 4096,
+    "unique_memmap_span_bytes": 1536
+  },
+  "all_ok": true
+}
