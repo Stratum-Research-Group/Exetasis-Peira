@@ -1,0 +1,10 @@
+{
+  "policy": "p9_merged",
+  "baseline": "active_only_10_0",
+  "w_adopt_vd_over_va": 0.1,
+  "min_delta_u": 0.0,
+  "max_active_loss_ub95": 0.05,
+  "strict_1pct_ub95": 0.01,
+  "min_dormant_hit10": 0.2,
+  "archive_frac": 0.35
+}

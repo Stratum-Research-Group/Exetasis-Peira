@@ -23,3 +23,10 @@
 | 12 | Matched selection speedup decomposition (`57,638` docs) | **Verified** | `fullsort_fp64 = 9.209 ms` → `argpart_fp64 = 5.606 ms` (**`1.64×`** partial sort) → `argpart_fp32 = 4.196 ms` (**`1.34×`** precision) → `selective_fp64_v202 = 4.143 ms` (`0` mm). |
 | 14 | Reduced (`50k`) vs Full (`522,931`) Quora (`p=9`) | **Verified** | `50k`: `nDCG=0.94287`, `dor=0.95643`, `ub95=0.00205`; `523k`: `nDCG=0.83277`, `dor=0.82033`, `ub95=0.00918`. |
 | 15 | Dual-channel selective FP64 vs matched tie-safe `argpart-FP64` | **Verified** | `57,638`: **`0` mm**, `4.254 ms` vs `5.578 ms` (**`1.31×`**); `100,000`: **`0` mm**, `6.940 ms` vs `9.133 ms` (**`1.32×`**). |
+
+## Part 4 — `#13` Standalone Preregistered Utility Audit (`prereg_round202.json`)
+
+- **Preregistration:** `runs_v3/research_round202_part4/prereg_round202.json` (`sha256=8f5d22919a0f...`, `p=9`, `w=0.10`, `min_dormant=0.20`, `max_ub95=0.05`)
+- **Artifact:** `runs_v3/research_round202_part4/results.json` (`sha256=d6339c0563e41bb861b61ed92d68d4620496f276cbd942a0563a9f3ac5021414`), verified via `MANIFEST.sha256`
+- **Summary:** **`5/5` pass `≤5%` prereg**, **`4/5` pass strict `≤1%`** (all 4 Quora slices pass `≤1%`; SciDocs passes `≤5%` with `ΔU=+0.00375`, `dor=0.2022`, `ub95=0.04615`).
+

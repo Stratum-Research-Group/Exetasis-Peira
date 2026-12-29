@@ -1,0 +1,63 @@
+{
+  "round": "202_part4_prereg_utility_audit",
+  "commit": "086ede20d8e2704a0c91aba5a6c8b2f1dc3e06a1",
+  "review_commit": "df9f26c",
+  "script_sha256": "983b74740944b3bd70d65b3c6be9e145d4f966e456a03d766174624f4e4a01b1",
+  "prereg_sha256": "8f5d22919a0f8588a44fc82420aedc7626a5a9bd16a003da1c0dcfb5a31a5d15",
+  "elapsed_s": 0.002,
+  "prereg": {
+    "policy": "p9_merged",
+    "baseline": "active_only_10_0",
+    "w_adopt_vd_over_va": 0.1,
+    "min_delta_u": 0.0,
+    "max_active_loss_ub95": 0.05,
+    "strict_1pct_ub95": 0.01,
+    "min_dormant_hit10": 0.2,
+    "archive_frac": 0.35
+  },
+  "datasets": {
+    "quora_50k_0_2000": {
+      "source_sha256": "a009599eb1f76855e546345b5dace2ffcf3dcddaaae724f7c497a1bb051c4944",
+      "delta_u": 0.09564,
+      "dormant_hit10": 0.95643,
+      "max_ub95": 0.00205,
+      "pass_5pct_prereg": true,
+      "pass_1pct_strict": true
+    },
+    "quora_523k_0_2000": {
+      "source_sha256": "102abed90e32c87e16a5a407dbcbfb1faf506b6c126763c9ec652a09b490e092",
+      "delta_u": 0.07915,
+      "dormant_hit10": 0.82033,
+      "max_ub95": 0.00918,
+      "pass_5pct_prereg": true,
+      "pass_1pct_strict": true
+    },
+    "quora_523k_2000_4000": {
+      "source_sha256": "f7cfee926e5946cea673e063cbda708a7fa75c3d0b0c96bb74e981459ef11d1a",
+      "delta_u": 0.08211,
+      "dormant_hit10": 0.8352,
+      "max_ub95": 0.00654,
+      "pass_5pct_prereg": true,
+      "pass_1pct_strict": true
+    },
+    "scidocs_25k": {
+      "source_sha256": "aab085a35fbe239f2a18450aecebfa51a8d3010b5bdc124dab5c0a9d84dc94e2",
+      "delta_u": 0.00375,
+      "dormant_hit10": 0.20222,
+      "max_ub95": 0.04615,
+      "pass_5pct_prereg": true,
+      "pass_1pct_strict": false
+    },
+    "quora_50k_4000_6000_holdout": {
+      "source_sha256": "d24f2ccf38aea0b7f0866d2fccd3e01c2d189d1ae3c0dfabff22c4b7293a8ff4",
+      "delta_u": 0.09604,
+      "dormant_hit10": 0.96186,
+      "max_ub95": 0.00345,
+      "pass_5pct_prereg": true,
+      "pass_1pct_strict": true
+    }
+  },
+  "pass_5pct_count": "5/5",
+  "pass_1pct_count": "4/5",
+  "all_ok": true
+}
