@@ -1,0 +1,32 @@
+{
+  "round": "186_phase1",
+  "commit": "76d921e311303ce25ac67b7323fd657ff9434212",
+  "review_commit": "be11d25",
+  "script_sha256": "576a8a66382f91317610f79ac48e27789812738db635467bf21de60b1f4b4efc",
+  "worker_sha256": "b7b415150f20bab2796eaa72e2cb0088190911d29547488e24efa814e18ce681",
+  "elapsed_s": 0.089,
+  "item1_strict_concurrent_validator": {
+    "neg_ok": false,
+    "neg_disc": false,
+    "bool_ok": false,
+    "float_sched": false,
+    "bad_min_avail": false,
+    "zero_sched": false,
+    "good": true,
+    "ok": true
+  },
+  "item2_deep_byte_parity": {
+    "normal_reported_bytes": 1024,
+    "normal_deep_bytes": 1024,
+    "normal_discrepancy": 0,
+    "max_bytes_1_deep_bytes": 0,
+    "max_bytes_1_discrepancy": 0,
+    "ok": true
+  },
+  "item3_selector_sensitivity": {
+    "real_mismatches": 0,
+    "broken_selector_mismatches_caught": 584,
+    "ok": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,249 @@
+{
+  "round": "186_phase2_g_vs_k_and_imperfect",
+  "commit": "76d921e311303ce25ac67b7323fd657ff9434212",
+  "review_commit": "be11d25",
+  "script_sha256": "f5f2318052660104058cdc4fda9ce2dc2dacf99460e982e888082e150e792fe2",
+  "elapsed_s": 1.911,
+  "g_vs_k_sweep_N1M": {
+    "k1": {
+      "worst_g": 1,
+      "worst_survival": 0.505355,
+      "g1_survival": 0.505355,
+      "curve": [
+        {
+          "g": 1,
+          "survival": 0.505355
+        },
+        {
+          "g": 2,
+          "survival": 0.710883
+        },
+        {
+          "g": 3,
+          "survival": 0.796524
+        },
+        {
+          "g": 4,
+          "survival": 0.843139
+        },
+        {
+          "g": 5,
+          "survival": 0.872407
+        },
+        {
+          "g": 6,
+          "survival": 0.892482
+        },
+        {
+          "g": 8,
+          "survival": 0.918226
+        },
+        {
+          "g": 10,
+          "survival": 0.934027
+        },
+        {
+          "g": 15,
+          "survival": 0.95552
+        },
+        {
+          "g": 20,
+          "survival": 0.966451
+        },
+        {
+          "g": 1000000,
+          "survival": 0.999999
+        }
+      ]
+    },
+    "k3": {
+      "worst_g": 3,
+      "worst_survival": 0.796524,
+      "g1_survival": 0.967954,
+      "curve": [
+        {
+          "g": 1,
+          "survival": 0.967954
+        },
+        {
+          "g": 2,
+          "survival": 0.95347
+        },
+        {
+          "g": 3,
+          "survival": 0.796524
+        },
+        {
+          "g": 4,
+          "survival": 0.843139
+        },
+        {
+          "g": 5,
+          "survival": 0.872407
+        },
+        {
+          "g": 6,
+          "survival": 0.892482
+        },
+        {
+          "g": 8,
+          "survival": 0.918226
+        },
+        {
+          "g": 10,
+          "survival": 0.934027
+        },
+        {
+          "g": 15,
+          "survival": 0.95552
+        },
+        {
+          "g": 20,
+          "survival": 0.966451
+        },
+        {
+          "g": 1000000,
+          "survival": 0.999999
+        }
+      ]
+    },
+    "k5": {
+      "worst_g": 5,
+      "worst_survival": 0.872407,
+      "g1_survival": 0.999298,
+      "curve": [
+        {
+          "g": 1,
+          "survival": 0.999298
+        },
+        {
+          "g": 2,
+          "survival": 0.994861
+        },
+        {
+          "g": 3,
+          "survival": 0.977732
+        },
+        {
+          "g": 4,
+          "survival": 0.986998
+        },
+        {
+          "g": 5,
+          "survival": 0.872407
+        },
+        {
+          "g": 6,
+          "survival": 0.892482
+        },
+        {
+          "g": 8,
+          "survival": 0.918226
+        },
+        {
+          "g": 10,
+          "survival": 0.934027
+        },
+        {
+          "g": 15,
+          "survival": 0.95552
+        },
+        {
+          "g": 20,
+          "survival": 0.966451
+        },
+        {
+          "g": 1000000,
+          "survival": 0.999999
+        }
+      ]
+    },
+    "k10": {
+      "worst_g": 10,
+      "worst_survival": 0.934027,
+      "g1_survival": 1.0,
+      "curve": [
+        {
+          "g": 1,
+          "survival": 1.0
+        },
+        {
+          "g": 2,
+          "survival": 0.999971
+        },
+        {
+          "g": 3,
+          "survival": 0.999907
+        },
+        {
+          "g": 4,
+          "survival": 0.999271
+        },
+        {
+          "g": 5,
+          "survival": 0.99149
+        },
+        {
+          "g": 6,
+          "survival": 0.994001
+        },
+        {
+          "g": 8,
+          "survival": 0.996561
+        },
+        {
+          "g": 10,
+          "survival": 0.934027
+        },
+        {
+          "g": 15,
+          "survival": 0.95552
+        },
+        {
+          "g": 20,
+          "survival": 0.966451
+        },
+        {
+          "g": 1000000,
+          "survival": 0.999999
+        }
+      ]
+    }
+  },
+  "imperfect_triplets_gpu": {
+    "d": 384,
+    "s": 0.63,
+    "rho": 0.85,
+    "N": 99999,
+    "k": 3,
+    "g": 3,
+    "trials": 400,
+    "rows": [
+      {
+        "eta_within_group_corr": 0.0,
+        "gpu_survival_k3": 1.0
+      },
+      {
+        "eta_within_group_corr": 0.5,
+        "gpu_survival_k3": 0.995
+      },
+      {
+        "eta_within_group_corr": 0.7,
+        "gpu_survival_k3": 1.0
+      },
+      {
+        "eta_within_group_corr": 0.85,
+        "gpu_survival_k3": 0.9925
+      },
+      {
+        "eta_within_group_corr": 0.95,
+        "gpu_survival_k3": 0.98
+      },
+      {
+        "eta_within_group_corr": 1.0,
+        "gpu_survival_k3": 0.91
+      }
+    ]
+  },
+  "all_ok": true
+}
