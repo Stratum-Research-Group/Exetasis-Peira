@@ -1,0 +1,28 @@
+{
+  "round": "189_part4_ownership_and_10k_live",
+  "commit": "c3c8e07dde8d080bb0e7b4a1e9319d2802be09c9",
+  "review_commit": "94e25b4",
+  "script_sha256": "73eda39537634d5193e150cebb4a8190753393177870dc4bea5d872de8e1bafa",
+  "worker_sha256": "957b79d7c2285de68eaadac501c7d0cfb08cec8efa7b55e1040bd1e7f7958305",
+  "elapsed_s": 4.6,
+  "item3_backing_ownership": {
+    "max_bytes_1_backing_bytes": 0,
+    "cache_10k_end_backing_bytes": 34816,
+    "store_id_map_len": 4,
+    "slice_cache_len": 4,
+    "ok": true
+  },
+  "item11_live_10k_serving": {
+    "n_facts": 256,
+    "n_queries": 10000,
+    "membership_rotations": 5,
+    "validated_passed": 10000,
+    "p50_ms": 0.43,
+    "p95_ms": 0.586,
+    "p99_ms": 0.651,
+    "y_cache_loads": 1,
+    "y_cache_hits": 9999,
+    "ok": true
+  },
+  "all_ok": true
+}
