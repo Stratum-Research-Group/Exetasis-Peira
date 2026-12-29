@@ -1,0 +1,91 @@
+{
+  "round": "197",
+  "commit": "6a5987ef9223101da3fa982a5fff5397ec1f27b0",
+  "review_commit": "2f22889",
+  "script_sha256": "b25627256aa77bb7751a9a23582b685918ba92e3131a265841ecf8c7e331c192",
+  "worker_sha256": "2696dbf9e8f707433921e0412e031402bdd4921a0e6bca8a1f556b75c17f2856",
+  "elapsed_s": 22.157,
+  "items_1_2_3_three_class_schedule": {
+    "total_scheduled": 1000,
+    "served_ok": 900,
+    "transient_refusals_ok": 0,
+    "expected_refusals_ok": 100,
+    "errors": 0,
+    "availability": 1.0,
+    "passed": true,
+    "strict_overlap_violations": 0,
+    "injected_post_stable_refusal_rejected": true,
+    "ok": true
+  },
+  "item4_order_independent_ownership": {
+    "forward": {
+      "unique_owner_bytes": 1536,
+      "unique_memmap_span_bytes": 1536
+    },
+    "reversed": {
+      "unique_owner_bytes": 1536,
+      "unique_memmap_span_bytes": 1536
+    },
+    "order_independent": true,
+    "ok": true
+  },
+  "item5_ties_vs_reversals": {
+    "trials": 1000,
+    "rows": {
+      "1e-06": {
+        "preserved": 1000,
+        "exact_ties": 0,
+        "strict_reversals": 0
+      },
+      "1e-07": {
+        "preserved": 970,
+        "exact_ties": 30,
+        "strict_reversals": 0
+      },
+      "1e-08": {
+        "preserved": 93,
+        "exact_ties": 906,
+        "strict_reversals": 1
+      }
+    },
+    "ok": true
+  },
+  "item6_cross_domain_summary": {
+    "quora_disjoint_p9": {
+      "ndcg10": 0.8508,
+      "dormant_hit10": 0.8352,
+      "max_ub95": 0.00654
+    },
+    "scidocs_p9": {
+      "ndcg10": 0.20266,
+      "dormant_hit10": 0.20222,
+      "max_ub95": 0.04615,
+      "iut_p_max": 0.020059
+    },
+    "ok": true
+  },
+  "item7_paired_identical_queries": {
+    "benchmarks": {
+      "57638": {
+        "n_paired_queries": 15,
+        "ranking_agreement_100pct": true,
+        "median_y_savings_ms": 386.06,
+        "iqr_y_savings_ms": 6.5,
+        "median_slice_savings_ms": 21.38,
+        "iqr_slice_savings_ms": 0.76,
+        "ok": true
+      },
+      "100000": {
+        "n_paired_queries": 15,
+        "ranking_agreement_100pct": true,
+        "median_y_savings_ms": 677.38,
+        "iqr_y_savings_ms": 20.47,
+        "median_slice_savings_ms": 40.16,
+        "iqr_slice_savings_ms": 1.81,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
