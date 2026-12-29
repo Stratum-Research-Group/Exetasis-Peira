@@ -80,11 +80,22 @@
 | `#17` Cascading recovery interruption | **`5 / 5 PASS`** | Depths `1, 2, 4, 8, 16` consecutive genuine `os._exit(137)` exits: all converge cleanly to `[1, 2]` with `rec2_noop=true` and full 5-way durable parity. |
 | `#39` Cache policy competition (`10k` req, `cap=64`, `70/30` skew) | **`PASS`** | **`LFU` `70.06%`** vs `LRU` `53.26%` vs `FIFO` `45.74%`. |
 
+## Part 7 — Extended Programme `#19`, `#38`: Backup/Restore & Incremental Maintenance Crossover (`research_round222_part7_backup_incr.py`, `0.843s`)
+
+- **Script:** `research_round222_part7_backup_incr.py` (`sha256=91badca42a6c747c1c282becadd1ef459f524da9a3e46df4cec93db5dfec1b78`)
+- **Results:** `runs_v3/research_round222_part7_backup_incr/results.json` (`sha256=840425b00faf568be481e185c547a517a1ec823c6f82a17709b2b400a82c7166`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `ac100182891795f5c77a4ef4b15f2fd8ba9abe1e`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#19` Backup & restoration | **`PASS`** | Empty-destination restore + post-restore gen-2 write + post-restore winning-doc revocation all PASS with 5-way durable parity. |
+| `#38` Incremental vs full rebuild (`57,638 × 384`, full=`71.56 ms`) | **`PASS`** | `0.001%`: `4,125.9×`; `0.1%`: `4,463.0×`; `1%`: `398.7×`; `10%`: `61.5×`; `50%`: **`2.54×`**. |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **6** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **7** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`, `part7_backup_incr`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **8** extended investigations (`#17`, `#21`–`#26`, `#39`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **10** extended investigations (`#17`, `#19`, `#21`–`#26`, `#38`, `#39`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, `3e92ff3`, `041ebd2`, `4f8ebcd`, and the Part 6 commit).
+  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, `3e92ff3`, `041ebd2`, `4f8ebcd`, `ac10018`, and the Part 7 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
