@@ -53,12 +53,23 @@ Larger memory budgets (`16, 32, 64, 128 MiB`) × slice admission thresholds `M i
 - **FiQA-57k:** `B - A = +0.001613` (**`5/5` > 0**), `D - C = -0.001043` (**`C > D: 4/5`**), `D - E = +0.002704`
 - Combined with SciFact (`20/20` `B > A`), the active-first presentation-order artifact replicates on **`30/30` seeds across all three domains**, while fixed `7+3` score-merged wins `5/5` (NFCorpus) and `4/5` (FiQA-57k).
 
+## Phase 2 Follow-Up — `#5` Untouched 4th Corpus Confirmation (`research_round184_part6.py`, TREC-COVID)
+Full **171,332-document** BEIR `trec-covid` corpus (`n_queries=50`, `5` fresh partition seeds at `frac_active=0.65`):
+- `p=0`: `lost=1.40/45.80` (`3.06%`), `ub95=0.1117`, `dor=0.7760`, `nDCG@10=0.4538`
+- `p=5`: `lost=1.40/45.80` (`3.06%`), `ub95=0.1117`, `dor=0.7760`, **`nDCG@10=0.4545`** (matches/edges `global_top10`)
+- `p=7`: `lost=1.20/45.80` (`2.62%`), `ub95=0.1043`, `dor=0.7400`, `nDCG@10=0.4510`
+- **`p=8`**: `lost=0.80/45.80` (**`1.75%`**), `ub95=0.0911`, **`dor=0.6960`**, `nDCG@10=0.4516`
+- `p=9`: `lost=0.20/45.80` (**`0.44%`**), `ub95=0.0705`, `dor=0.5880`, `nDCG@10=0.4464`
+- `p=10`: `lost=0.00/45.80`, `ub95=0.0633`, `dor=0.0000`, `nDCG@10=0.4261`
+- **Statistical-power note:** because `trec-covid` only has `50` test queries, even `0/45.8` losses yields `ub95 = 0.0633 > 0.05`; a larger untouched query set (`>= 500` baseline-hit queries) is still required for formal `<5%` upper-bound adoption.
+
 ## Artifact Checksums
 - `runs_v3/research_round184_phase1/results.json`: `b4b6588a31212ecbc0010003cf5798075f5951aa76c8a14bf05462b85ea690b6`
 - `runs_v3/research_round184_phase2/results.json`: `416e627f3e26cbdf98bb4b065993ac4a432ca62e77434a5a72195b44652d9424`
 - `runs_v3/research_round184_phase3/results.json`: `f00e6986444ff8405de87b85db119a07e1f6f8a353a33556662a66dba8f97a25`
 - `runs_v3/research_round184_part4/results.json`: `972fb498a6eb18d28752305391aa5660d5065fa9a125b71718795178650103a8`
 - `runs_v3/research_round184_part5/results.json`: `138de966c6a1b704f6fd42e6d3168e7db7bef0338a46157f45c6678ece2387c6`
+- `runs_v3/research_round184_part6/results.json`: `cf79df8db191b844c9305a2398da36ae6b993517492148d5324f1fab42c639b3`
 
 ## Status
 All critical Phase 1 fixes (`#1`–`#3`, `#12`), exact crossings (`#7`), PGF formulation (`#8`), and larger-budget admission sweep (`#10`–`#11`) are complete and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 184.

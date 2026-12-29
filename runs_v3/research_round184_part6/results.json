@@ -1,0 +1,57 @@
+{
+  "round": "184_part6_trec_covid",
+  "commit": "9c06bf34c7c14ae729591bb977565f96f49eafb4",
+  "review_commit": "5049ac9",
+  "script_sha256": "5f1357c1b35525a4c8d153578b0397db974bcd9714d07bd738083cc8d56e51ee",
+  "elapsed_s": 137.55,
+  "dataset": "trec-covid",
+  "n_docs": 171332,
+  "n_queries": 50,
+  "n_seeds": 5,
+  "statistical_power_note": "n_queries=50; even 0/50 losses yields one-sided 95% Clopper-Pearson upper bound 0.0582",
+  "summary": {
+    "p0": {
+      "mean_lost": 1.4,
+      "mean_baseline": 45.8,
+      "ub95_mean": 0.1117,
+      "dor_hit_rate_mean": 0.776,
+      "nDCG_10_mean": 0.4538
+    },
+    "p5": {
+      "mean_lost": 1.4,
+      "mean_baseline": 45.8,
+      "ub95_mean": 0.1117,
+      "dor_hit_rate_mean": 0.776,
+      "nDCG_10_mean": 0.4545
+    },
+    "p7": {
+      "mean_lost": 1.2,
+      "mean_baseline": 45.8,
+      "ub95_mean": 0.1043,
+      "dor_hit_rate_mean": 0.74,
+      "nDCG_10_mean": 0.451
+    },
+    "p8": {
+      "mean_lost": 0.8,
+      "mean_baseline": 45.8,
+      "ub95_mean": 0.0911,
+      "dor_hit_rate_mean": 0.696,
+      "nDCG_10_mean": 0.4516
+    },
+    "p9": {
+      "mean_lost": 0.2,
+      "mean_baseline": 45.8,
+      "ub95_mean": 0.0705,
+      "dor_hit_rate_mean": 0.588,
+      "nDCG_10_mean": 0.4464
+    },
+    "p10": {
+      "mean_lost": 0.0,
+      "mean_baseline": 45.8,
+      "ub95_mean": 0.0633,
+      "dor_hit_rate_mean": 0.0,
+      "nDCG_10_mean": 0.4261
+    }
+  },
+  "all_ok": true
+}
