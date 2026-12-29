@@ -1,0 +1,42 @@
+{
+  "round": "188_part6_gates_13_14",
+  "commit": "ecafa9f7575cb7983dff0974dedf2fe01bd550f1",
+  "review_commit": "f229a5e",
+  "script_sha256": "e8984adefa51492d41b9a164ebe56978e787522b44078c710c782b26ebe9de4a",
+  "elapsed_s": 1.381,
+  "item13_breakeven": [
+    {
+      "density": 0.1,
+      "c_build_ms": 0.476,
+      "q_cache_ms": 0.075,
+      "q_avx_ms": 0.232,
+      "predicted_breakeven_queries_L_star": 3.04
+    },
+    {
+      "density": 0.25,
+      "c_build_ms": 3.339,
+      "q_cache_ms": 0.797,
+      "q_avx_ms": 1.482,
+      "predicted_breakeven_queries_L_star": 4.88
+    }
+  ],
+  "item14_churn_96mib": {
+    "totals_ms": {
+      "avx512": 313.05,
+      "persistent": 279.05,
+      "M6": 311.71
+    },
+    "winner": "persistent",
+    "m6_cache": {
+      "rebuilds": 18,
+      "hits": 0
+    },
+    "persist_cache": {
+      "rebuilds": 61,
+      "hits": 113
+    },
+    "verified": 348,
+    "mismatches": 0
+  },
+  "all_ok": true
+}

@@ -1,0 +1,98 @@
+{
+  "round": "188_part5_gates_8_12",
+  "commit": "ecafa9f7575cb7983dff0974dedf2fe01bd550f1",
+  "review_commit": "f229a5e",
+  "script_sha256": "e17fc2377b532263c7d45177676b20497bee13c42ce1fb5d0e8bbb42a24017cf",
+  "elapsed_s": 14.932,
+  "item8_matched_marginal_imperfect": {
+    "n_groups": 10000,
+    "g": 3,
+    "k": 3,
+    "lambda": 1.0,
+    "trials": 1500,
+    "exact_indep_survival": 0.9197,
+    "exact_triplet_survival": 0.7165,
+    "rows": [
+      {
+        "eta_corr": 0.0,
+        "survival_k3": 0.924,
+        "empirical_marginal_p": "3.31e-05",
+        "expected_marginal_p": "3.33e-05"
+      },
+      {
+        "eta_corr": 0.5,
+        "survival_k3": 0.9067,
+        "empirical_marginal_p": "3.42e-05",
+        "expected_marginal_p": "3.33e-05"
+      },
+      {
+        "eta_corr": 0.7,
+        "survival_k3": 0.902,
+        "empirical_marginal_p": "3.37e-05",
+        "expected_marginal_p": "3.33e-05"
+      },
+      {
+        "eta_corr": 0.85,
+        "survival_k3": 0.8827,
+        "empirical_marginal_p": "3.48e-05",
+        "expected_marginal_p": "3.33e-05"
+      },
+      {
+        "eta_corr": 0.95,
+        "survival_k3": 0.834,
+        "empirical_marginal_p": "3.34e-05",
+        "expected_marginal_p": "3.33e-05"
+      },
+      {
+        "eta_corr": 1.0,
+        "survival_k3": 0.714,
+        "empirical_marginal_p": "3.38e-05",
+        "expected_marginal_p": "3.33e-05"
+      }
+    ],
+    "ok": true
+  },
+  "item12_arguana_2x2": {
+    "dataset": "arguana",
+    "n_queries": 1406,
+    "n_seeds": 5,
+    "mean_B_minus_A": -0.010992,
+    "B_gt_A_count": "0/5",
+    "mean_D_minus_C": -0.012341,
+    "C_gt_D_count": "5/5",
+    "mean_D_minus_E": 0.011903,
+    "per_seed": [
+      {
+        "seed": 188500,
+        "B_minus_A": -0.00939,
+        "D_minus_C": -0.009936,
+        "D_minus_E": 0.00978
+      },
+      {
+        "seed": 188501,
+        "B_minus_A": -0.013833,
+        "D_minus_C": -0.015951,
+        "D_minus_E": 0.011478
+      },
+      {
+        "seed": 188502,
+        "B_minus_A": -0.004434,
+        "D_minus_C": -0.005683,
+        "D_minus_E": 0.018563
+      },
+      {
+        "seed": 188503,
+        "B_minus_A": -0.014462,
+        "D_minus_C": -0.016951,
+        "D_minus_E": 0.004956
+      },
+      {
+        "seed": 188504,
+        "B_minus_A": -0.012844,
+        "D_minus_C": -0.013184,
+        "D_minus_E": 0.014739
+      }
+    ]
+  },
+  "all_ok": true
+}
