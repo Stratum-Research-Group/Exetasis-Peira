@@ -1,0 +1,104 @@
+{
+  "round": "222_part8_ablation_spacing",
+  "commit": "b69325b53e2f8541467fd608842b901dc34523f6",
+  "review_commit": "8f564f7",
+  "script_sha256": "a87a79fd1788d0a08256ac09d57a7369940eb2a5e974d72f0e955e5f38b1a7f8",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 0.002,
+  "item27_spaced_reinforcement": {
+    "T": 200,
+    "lambda": 0.02,
+    "n_pulses": 4,
+    "schedules": {
+      "consecutive": {
+        "pulse_times": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "final_strength": 0.07704,
+        "mean_retention": 0.99097
+      },
+      "uniform_spaced": {
+        "pulse_times": [
+          0,
+          50,
+          100,
+          150
+        ],
+        "final_strength": 0.58286,
+        "mean_retention": 0.86577
+      },
+      "exponential_spaced": {
+        "pulse_times": [
+          0,
+          20,
+          60,
+          140
+        ],
+        "final_strength": 0.41588,
+        "mean_retention": 0.9071
+      },
+      "late_clustered": {
+        "pulse_times": [
+          160,
+          170,
+          180,
+          190
+        ],
+        "final_strength": 2.53744,
+        "mean_retention": 0.382
+      }
+    },
+    "ok": true
+  },
+  "item44_component_ablation": {
+    "source_dataset": "climate-fever_50k + miniLM_57k_100k",
+    "configs": {
+      "A_exact_only": {
+        "ndcg10": 0.27402,
+        "dormant_hit10": 0.0,
+        "active_ub95": 0.00359,
+        "auth": false
+      },
+      "B_plus_auth": {
+        "ndcg10": 0.27402,
+        "dormant_hit10": 0.0,
+        "auth_e2e_p50_ms": 0.834,
+        "auth": true
+      },
+      "C_plus_dormant_global": {
+        "ndcg10": 0.35506,
+        "dormant_hit10": 0.48903,
+        "active_ub95": 0.13638,
+        "pass_5pct": false
+      },
+      "D_plus_protected_p9": {
+        "ndcg10": 0.33255,
+        "dormant_hit10": 0.29102,
+        "active_ub95": 0.04859,
+        "pass_5pct": true
+      },
+      "E_plus_score_merging": {
+        "delta_u_w010": 0.0129,
+        "pass_5pct": true
+      },
+      "F_plus_persistent_cache": {
+        "lock_retained": 0,
+        "budget_1B_evictions": 12
+      },
+      "G_plus_selective_fp64": {
+        "p50_57k_ms": 3.553,
+        "p50_100k_ms": 6.324,
+        "mismatches": 0
+      },
+      "H_plus_incremental": {
+        "speedup_001pct_x": 7397.2,
+        "speedup_1pct_x": 398.74
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

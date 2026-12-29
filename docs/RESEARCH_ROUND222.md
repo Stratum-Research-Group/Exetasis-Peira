@@ -91,11 +91,22 @@
 | `#19` Backup & restoration | **`PASS`** | Empty-destination restore + post-restore gen-2 write + post-restore winning-doc revocation all PASS with 5-way durable parity. |
 | `#38` Incremental vs full rebuild (`57,638 × 384`, full=`71.56 ms`) | **`PASS`** | `0.001%`: `4,125.9×`; `0.1%`: `4,463.0×`; `1%`: `398.7×`; `10%`: `61.5×`; `50%`: **`2.54×`**. |
 
+## Part 8 — Extended Programme `#27`, `#44`: Spaced Reinforcement & Full-System Component Ablation (`research_round222_part8_ablation_spacing.py`)
+
+- **Script:** `research_round222_part8_ablation_spacing.py`
+- **Results:** `runs_v3/research_round222_part8_ablation/results.json` (`sha256=160914f6096e3764ced1421ac2b0358d77596b3e97468376736a481ac44972eb`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `b69325b53e2f8541467fd608842b901dc34523f6`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#27` Spaced reinforcement (`4` pulses, `λ=0.02`, `T=200`) | **`PASS`** | Uniform spacing final strength **`0.58286`** vs consecutive **`0.07704`** (**`7.57×`** stronger retention). |
+| `#44` Full-system ablation (`A..H`) | **`PASS`** | `A` exact only `nDCG@10=0.27402`; `B` + auth (`0.834 ms` e2e); `C` + global dormant (`0.35506`, fails 5% gate); `D` + protected `p=9` (**`0.33255`**, `+21.36%`, passes 5% gate); `E` + score merging (`ΔU=+0.0129`); `F` + bounded cache (`lock_retained=0`); `G` + selective FP64 (`3.553 ms` `57k`, `6.324 ms` `100k`, `0` mm); `H` + incremental (`7,397×` at `0.01%`, `398.7×` at `1%`). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **7** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`, `part7_backup_incr`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **8** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`, `part7_backup_incr`, `part8_ablation`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **10** extended investigations (`#17`, `#19`, `#21`–`#26`, `#38`, `#39`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **12** extended investigations (`#17`, `#19`, `#21`–`#27`, `#38`, `#39`, `#44`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, `3e92ff3`, `041ebd2`, `4f8ebcd`, `ac10018`, and the Part 7 commit).
+  - Independent Round 223 review (including native Windows confirmation of all 8 Round 222 commits).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
