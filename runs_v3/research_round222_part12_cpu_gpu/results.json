@@ -1,0 +1,125 @@
+{
+  "round": "222_part12_cpu_gpu_crossover",
+  "commit": "ee6def8b6fa36c9ab1a3dd2cf859886b254ca7f7",
+  "review_commit": "8f564f7",
+  "script_sha256": "cf916e9573f196ee28749a2355e3a28eb00e59cfa44c04940eb5a0760709c831",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 2.377,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+  "grid": {
+    "N1000_B1": {
+      "N": 1000,
+      "B": 1,
+      "cpu_fp32_ms": 0.0233,
+      "gpu_fp32_ms": 4.4822,
+      "gpu_speedup_x": 0.01
+    },
+    "N1000_B8": {
+      "N": 1000,
+      "B": 8,
+      "cpu_fp32_ms": 0.0985,
+      "gpu_fp32_ms": 4.4861,
+      "gpu_speedup_x": 0.02
+    },
+    "N1000_B32": {
+      "N": 1000,
+      "B": 32,
+      "cpu_fp32_ms": 0.2119,
+      "gpu_fp32_ms": 4.6995,
+      "gpu_speedup_x": 0.05
+    },
+    "N1000_B128": {
+      "N": 1000,
+      "B": 128,
+      "cpu_fp32_ms": 0.3975,
+      "gpu_fp32_ms": 2.3161,
+      "gpu_speedup_x": 0.17
+    },
+    "N10000_B1": {
+      "N": 10000,
+      "B": 1,
+      "cpu_fp32_ms": 0.0945,
+      "gpu_fp32_ms": 4.6018,
+      "gpu_speedup_x": 0.02
+    },
+    "N10000_B8": {
+      "N": 10000,
+      "B": 8,
+      "cpu_fp32_ms": 1.3124,
+      "gpu_fp32_ms": 4.5938,
+      "gpu_speedup_x": 0.29
+    },
+    "N10000_B32": {
+      "N": 10000,
+      "B": 32,
+      "cpu_fp32_ms": 1.813,
+      "gpu_fp32_ms": 4.6825,
+      "gpu_speedup_x": 0.39
+    },
+    "N10000_B128": {
+      "N": 10000,
+      "B": 128,
+      "cpu_fp32_ms": 4.4693,
+      "gpu_fp32_ms": 2.5504,
+      "gpu_speedup_x": 1.75
+    },
+    "N57638_B1": {
+      "N": 57638,
+      "B": 1,
+      "cpu_fp32_ms": 3.0874,
+      "gpu_fp32_ms": 4.9438,
+      "gpu_speedup_x": 0.62
+    },
+    "N57638_B8": {
+      "N": 57638,
+      "B": 8,
+      "cpu_fp32_ms": 8.69,
+      "gpu_fp32_ms": 4.9899,
+      "gpu_speedup_x": 1.74
+    },
+    "N57638_B32": {
+      "N": 57638,
+      "B": 32,
+      "cpu_fp32_ms": 11.013,
+      "gpu_fp32_ms": 5.3145,
+      "gpu_speedup_x": 2.07
+    },
+    "N57638_B128": {
+      "N": 57638,
+      "B": 128,
+      "cpu_fp32_ms": 26.8041,
+      "gpu_fp32_ms": 3.7645,
+      "gpu_speedup_x": 7.12
+    },
+    "N100000_B1": {
+      "N": 100000,
+      "B": 1,
+      "cpu_fp32_ms": 5.8038,
+      "gpu_fp32_ms": 4.8779,
+      "gpu_speedup_x": 1.19
+    },
+    "N100000_B8": {
+      "N": 100000,
+      "B": 8,
+      "cpu_fp32_ms": 17.4883,
+      "gpu_fp32_ms": 5.3203,
+      "gpu_speedup_x": 3.29
+    },
+    "N100000_B32": {
+      "N": 100000,
+      "B": 32,
+      "cpu_fp32_ms": 22.9228,
+      "gpu_fp32_ms": 5.8066,
+      "gpu_speedup_x": 3.95
+    },
+    "N100000_B128": {
+      "N": 100000,
+      "B": 128,
+      "cpu_fp32_ms": 48.8535,
+      "gpu_fp32_ms": 7.4058,
+      "gpu_speedup_x": 6.6
+    }
+  },
+  "all_ok": true
+}

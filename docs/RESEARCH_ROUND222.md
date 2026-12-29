@@ -127,11 +127,18 @@
 - **Base commit:** `067f54db9687c766cc50951c31097b4f565a453e`
 - **Summary:** `#18` simulated `ENOSPC` propagated cleanly with zero false acknowledgement, intact `COMMITTED_V1` predecessor, and clean replace after capacity restoration. `#29` doc `2` moved `active → dormant → active` (`mv 1 → 2 → 3`) with exact channel recall and 5-way durable parity.
 
+## Part 12 — Extended Programme `#37`: CPU vs GPU Crossover (`NVIDIA GeForce RTX 5060 Ti`, `research_round222_part12_cpu_gpu_crossover.py`)
+
+- **Script:** `research_round222_part12_cpu_gpu_crossover.py`
+- **Results:** `runs_v3/research_round222_part12_cpu_gpu/results.json` (`sha256=a6b161349e1f443ba0ad2077b2dc76f54bf6cfbd8e33f19acc884761bc652628`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `ee6def8b6fa36c9ab1a3dd2cf859886b254ca7f7`
+- **Key crossover (`100,000 × 384` MiniLM FP32, incl. H2D transfer & CUDA sync):** `B=1` → **`1.19×`** (near break-even); `B=128` → **`6.60×`**.
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **11** Round 222 manifests (`phaseA` through `part11_enospc_resurrect`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **12** Round 222 manifests (`phaseA` through `part12_cpu_gpu`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **17** extended investigations (`#16` [10k fast soak], `#17`–`#29`, `#38`, `#39`, `#44`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **18** extended investigations (`#16` [10k fast soak], `#17`–`#29`, `#37`–`#39`, `#44`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 11 Round 222 commits).
+  - Independent Round 223 review (including native Windows confirmation of all 12 Round 222 commits).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
