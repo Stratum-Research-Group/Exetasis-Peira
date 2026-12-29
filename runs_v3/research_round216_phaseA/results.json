@@ -1,0 +1,25 @@
+{
+  "round": "216_phaseA",
+  "commit": "199e8defd2191f46a7f9fc8d9ddf48ffbc8e9d39",
+  "review_commit": "146c86a",
+  "script_sha256": "13e2fff6af8d7ed394a3e78d00e6340af8fa408cc113209d7647e0fee6f9071e",
+  "worker_sha256": "23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869",
+  "elapsed_s": 0.045,
+  "event_hash_parity": {
+    "stored": "65ea47f616a3e69b022eaec5a6e55d48c4b7d04f4af6cf4ea7822abe59fece9f",
+    "rebuilt": "65ea47f616a3e69b022eaec5a6e55d48c4b7d04f4af6cf4ea7822abe59fece9f",
+    "ok": true
+  },
+  "mandatory_journal": {
+    "reason": "missing_authoritative_journal",
+    "mutated": false,
+    "ok": true
+  },
+  "zero_mutation_on_reject": {
+    "reason": "duplicate_journal_version",
+    "db_ver": 1,
+    "meta_ver": 1,
+    "ok": true
+  },
+  "all_ok": true
+}
