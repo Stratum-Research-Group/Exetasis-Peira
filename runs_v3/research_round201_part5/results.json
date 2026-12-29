@@ -1,0 +1,60 @@
+{
+  "round": "201_part5_interior_gap_trigger",
+  "commit": "d12fe671be535f66e09a8667a267979cd772d366",
+  "review_commit": "bbb41d9",
+  "script_sha256": "ec28b8c6610aa78eb916fa17545ed229c1857aabf0280b2f0dc788d41666d516",
+  "elapsed_s": 10.497,
+  "query_source": "beir/quora[9000:10000]",
+  "n_queries": 1000,
+  "qid_overlap_with_prior": 0,
+  "order_mismatches": 0,
+  "set_mismatches": 0,
+  "ub95_order_mismatch": 0.002991,
+  "ub95_set_mismatch": 0.002991,
+  "combined_5000q": {
+    "n_queries": 5000,
+    "order_mismatches": 1,
+    "set_mismatches": 0,
+    "ub95_order_mismatch": 0.000948,
+    "ub95_set_mismatch": 0.000599
+  },
+  "trigger_comparison": {
+    "1e-06": {
+      "cutoff_only": {
+        "pct_fp64": 0.1,
+        "caught": 0,
+        "residual": 0
+      },
+      "all_adjacent_10": {
+        "pct_fp64": 0.1,
+        "caught": 0,
+        "residual": 0
+      }
+    },
+    "1e-05": {
+      "cutoff_only": {
+        "pct_fp64": 0.4,
+        "caught": 0,
+        "residual": 0
+      },
+      "all_adjacent_10": {
+        "pct_fp64": 1.4,
+        "caught": 0,
+        "residual": 0
+      }
+    },
+    "1e-04": {
+      "cutoff_only": {
+        "pct_fp64": 2.8,
+        "caught": 0,
+        "residual": 0
+      },
+      "all_adjacent_10": {
+        "pct_fp64": 14.3,
+        "caught": 0,
+        "residual": 0
+      }
+    }
+  },
+  "all_ok": true
+}

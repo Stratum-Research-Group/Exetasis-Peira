@@ -39,3 +39,13 @@
   - **`order_mismatches = 1 / 3,000`** → **`ub95_ord = 0.001580`** (`0.158%`)
   - **Key `#11` insight:** The 1 order mismatch was **not** caught by the rank-10/11 boundary gap trigger (`residual_mismatches=1` even at `tau=1e-3`), proving selective FP64 reranking must check **all adjacent gaps `min_{j=1..10} (s_j - s_{j+1})`**, not only `s_10 - s_11`.
 
+## Part 5 — Remaining Quora Holdout `[9000:10000]` & Combined `5,000`-Query Bounds
+
+- **Artifact:** `runs_v3/research_round201_part5/results.json` (`sha256=0f1fc1d5d436f20571b9731fcbfa228dedd57efeac99b1f0f38f313e49bd5ca6`), verified via `MANIFEST.sha256`
+- **Script:** `research_round201_part5.py` (`quora[9000:10000]`, `1,000` remaining untouched queries, `qid_overlap=0`)
+- **Results:**
+  - `quora[9000:10000]`: **`0/1,000`** order mismatches, **`0/1,000`** set mismatches (`ub95=0.002991`).
+  - `all_adjacent_10` trigger overhead at `tau=1e-5`: only **`1.4%`** of queries routed to FP64 (vs `0.4%` cutoff-only).
+  - **Combined `5,000` real queries** (Phase 2 `1,000` + Part 4 `3,000` + Part 5 `1,000`): **`0/5,000`** set mismatches (**`ub95_set=0.000599`**), **`1/5,000`** order mismatches (**`ub95_ord=0.000949`** — **`<0.10%`!**).
+
+
