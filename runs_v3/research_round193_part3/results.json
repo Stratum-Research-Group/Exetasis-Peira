@@ -1,0 +1,56 @@
+{
+  "round": "193_part3_gen2_allowlist_and_interleaved_econ",
+  "commit": "2bb0fbcde449e6c69b82f0b1034d4dfdbe601462",
+  "review_commit": "46c427f",
+  "script_sha256": "a82181a2c48da25f2d6a2af960b1a9c8f3f24a1d88ae30cccb9c4570723b0caf",
+  "worker_sha256": "6c79a243f3cb4439394df604af10df811178c830f597e4d201fc31c314cb379b",
+  "elapsed_s": 82.544,
+  "item3_gen_mv_ar_allowlist": {
+    "total_scheduled": 64000,
+    "accounted": 64000,
+    "req_id_reconciled": true,
+    "served_ok": 63991,
+    "expected_refusals_ok": 0,
+    "unexpected_refusals": 9,
+    "oracle_errors": 0,
+    "disclosures": 0,
+    "integrity": 1.0,
+    "availability": 0.999859,
+    "refusal_accuracy": 1.0,
+    "passed": true,
+    "writer_done": true,
+    "writer_errors": [],
+    "mv2_ok": 63908,
+    "post_rev_ok": 63784,
+    "gen2_ok": 63652,
+    "ok": true
+  },
+  "item7_interleaved_economics": {
+    "monotonic_cold": true,
+    "monotonic_warm": true,
+    "benchmarks": {
+      "57638": {
+        "n_docs": 57638,
+        "cold_samples": 20,
+        "cold_p50_ms": 454.9,
+        "warm_p50_ms": 4.099,
+        "warm_p99_ms": 5.309,
+        "speedup": 110.99,
+        "owning_mib": 254.17,
+        "ok": true
+      },
+      "100000": {
+        "n_docs": 100000,
+        "cold_samples": 20,
+        "cold_p50_ms": 1381.25,
+        "warm_p50_ms": 7.553,
+        "warm_p99_ms": 9.801,
+        "speedup": 182.88,
+        "owning_mib": 440.98,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

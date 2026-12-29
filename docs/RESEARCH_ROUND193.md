@@ -29,3 +29,19 @@
 | `p7_merged` | 0.8724 | 0.9720 | 0.9406 | 0.0148 | 5/5 | 0/5 |
 | `p8_merged` | 0.8680 | 0.9745 | 0.9150 | 0.0095 | 5/5 | 5/5 |
 | `p9_merged` | 0.8508 | 0.9775 | 0.8352 | 0.0065 | 5/5 | 5/5 |
+
+## Part 3 — Live `gen=1→2` Independent Allowlist & Interleaved Cold/Warm Economics
+
+- **Artifact:** `runs_v3/research_round193_part3/results.json` (`sha256=3c574cd449f9eee09a22b4f3e4ae1ca0d8da3716e442ee433d8be56a19b492c5`), verified via `MANIFEST.sha256`
+- **Script:** `research_round193_part3.py`
+- **Unit tests:** `60/60 OK`
+
+### `#3` Live `gen=1→2` + `mv=1→2` + Revocation Against Independent Writer Allowlist
+- `64,000` scheduled reads reconciled (`req_id=True`): **`63,991` served** + **`9` empty fail-closed `generation_mismatch` transient refusals** during the atomic `gen=1→2` swap (`availability=0.999859`).
+- Every served response validated strictly against the independent writer-recorded `{(gen, mv, ar): oracle}` allowlist (never using returned `gar`/`gmv`/`gg` as their own expected values): `mv2=63,908`, `post_rev=63,784`, **`gen2=63,652`**, **`err=0`**, **`disc=0`**.
+
+### `#7` Interleaved Randomized Cold vs Warm Economics (`20` cold / `200` warm per scale)
+- `57,638` docs: cold **`454.9 ms`** vs warm **`4.099 ms`** (**`110.99×`** speedup, `254.17 MiB`).
+- `100,000` docs: cold **`1,381.25 ms`** vs warm **`7.553 ms`** (**`182.88×`** speedup, `440.98 MiB`).
+- **`monotonic_cold=True`**, **`monotonic_warm=True`**.
+
