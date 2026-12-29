@@ -1,0 +1,36 @@
+{
+  "round": "184_phase1",
+  "commit": "33b2d6b710a02112c6c74bd19f0e52c7a38aeecc",
+  "review_commit": "5049ac9",
+  "script_sha256": "8892313842e67655089ab8aab93e05dc6c63256cff00aaa3f7d5abdfe89f3919",
+  "worker_sha256": "f1e62d99ed47d188ca7ad87d170859b71c874e195ee537d6ddc82469be3b8962",
+  "elapsed_s": 0.055,
+  "item1_normalized_refusal": {
+    "refusal_tuple_sentinels": [
+      -1,
+      -1,
+      -1
+    ],
+    "refusal_reason": "membership_ver_mismatch",
+    "validator_passed": true,
+    "ok": true
+  },
+  "item2_availability_gate": {
+    "all_refused_rejected": true,
+    "good_accepted": true,
+    "ok": true
+  },
+  "item3_bounded_aux_metadata": {
+    "store_id_map_len": 2,
+    "slice_cache_len": 2,
+    "y_cache_len": 1,
+    "ok": true
+  },
+  "item12_memoized_y_merge": {
+    "y_cache_loads": 1,
+    "y_cache_hits": 19,
+    "max_bytes_1_total_bytes": 0,
+    "ok": true
+  },
+  "all_ok": true
+}
