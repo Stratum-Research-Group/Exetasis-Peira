@@ -58,12 +58,23 @@
 | `#23` Numerical drift (`N=100k`, `step=1e-4`, ref=`10.0`) | **`PASS`** | FP16 `0.25` (`err=9.75`), FP32 `10.00631` (`err=6.31e-3`), FP64 `9.99999999999` (`err=9.97e-12`), **Kahan FP32 `10.0` (`err=0.0`)**. |
 | `#25` Effective dimensionality (`d=384` MiniLM) | **`PASS`** | **`57,638` docs:** `d_eff = 93.297` (`24.30%` of `384`, top-64 var `61.37%`); **`100,000` docs:** `d_eff = 95.699` (`24.92%` of `384`, top-64 var `57.94%`). |
 
+## Part 5 — Extended Programme `#24`, `#26`: Interference Critical Density & Controlled Forgetting Curves (`research_round222_part5_interference_forgetting.py`, `13.551s`)
+
+- **Script:** `research_round222_part5_interference_forgetting.py` (`sha256=d0c8e9bf19d082da39ad10e48d5cbf072e6cb7a78fb53a0ba4e954446fca73f2`)
+- **Results:** `runs_v3/research_round222_part5_interf_forget/results.json` (`sha256=0a3e639a3c4f7c9bb4acc8ba0000b59c270b626f4002ff71876008e4946fbe97`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `041ebd2be52251e8233c4c42d54bf8a06652697c`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#24` Critical density (`ρ=0.40`, `k=10`, `30` trials) | **`PASS`** | At `d=32`: `Hit@10` drops from `0.9333` (`N=500`) to **`0.0`** (`N ≥ 2,000`). Across `d ∈ {64, 128, 256, 384, 768, 1536}`: **`1.0`** through `N=10,000`. |
+| `#26` Forgetting curves (`t=0..1000`) | **`PASS`** | At `t=1,000`: exponential `5e-5`, power-law `0.04762`, fixed lifetime `0.0`, evidence-dependent (`e=3`) **`0.08208`**. |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **4** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **5** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **4** extended mathematical foundations (`#21`, `#22`, `#23`, `#25`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **6** extended investigations (`#21`–`#26`) completed and verified on Linux.
 - **Open gates:**
-  - Remaining extended programme items (`#16`–`#20`, `#24`, `#26`–`#45`).
-  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, `3e92ff3`, and the Part 4 commit).
+  - Remaining extended programme items (`#16`–`#20`, `#27`–`#45`).
+  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, `3e92ff3`, `041ebd2`, and the Part 5 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
