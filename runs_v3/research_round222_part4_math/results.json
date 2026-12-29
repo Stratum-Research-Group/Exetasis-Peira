@@ -1,0 +1,129 @@
+{
+  "round": "222_part4_math_foundations",
+  "commit": "3e92ff3f4f4e5123ef6c2748ecb27eaaec4e8180",
+  "review_commit": "8f564f7",
+  "script_sha256": "3b29ce0315591e3b5581bfa5c51a7ac4e6d8794e02f0e96dbf15ecbbefde4362",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 1.444,
+  "item21_convergence": {
+    "T": 200,
+    "alphas": {
+      "0.001": {
+        "m_T": 0.18135117,
+        "analytic_T": 0.18135117,
+        "max_abs_err": 1.388e-16
+      },
+      "0.01": {
+        "m_T": 0.86602033,
+        "analytic_T": 0.86602033,
+        "max_abs_err": 2.22e-16
+      },
+      "0.05": {
+        "m_T": 0.99996495,
+        "analytic_T": 0.99996495,
+        "max_abs_err": 5.551e-16
+      },
+      "0.1": {
+        "m_T": 1.0,
+        "analytic_T": 1.0,
+        "max_abs_err": 2.22e-16
+      },
+      "0.25": {
+        "m_T": 1.0,
+        "analytic_T": 1.0,
+        "max_abs_err": 2.22e-16
+      },
+      "0.5": {
+        "m_T": 1.0,
+        "analytic_T": 1.0,
+        "max_abs_err": 0.0
+      },
+      "1.0": {
+        "m_T": 1.0,
+        "analytic_T": 1.0,
+        "max_abs_err": 0.0
+      }
+    },
+    "ok": true
+  },
+  "item22_oscillation": {
+    "T": 500,
+    "stability": {
+      "0.01": {
+        "final_abs_m": 0.004992,
+        "theory_amp": 0.005025,
+        "err": 3.302e-05
+      },
+      "0.05": {
+        "final_abs_m": 0.025641,
+        "theory_amp": 0.025641,
+        "err": 1.865e-13
+      },
+      "0.1": {
+        "final_abs_m": 0.052632,
+        "theory_amp": 0.052632,
+        "err": 0.0
+      },
+      "0.25": {
+        "final_abs_m": 0.142857,
+        "theory_amp": 0.142857,
+        "err": 0.0
+      },
+      "0.5": {
+        "final_abs_m": 0.333333,
+        "theory_amp": 0.333333,
+        "err": 0.0
+      },
+      "1.0": {
+        "final_abs_m": 1.0,
+        "theory_amp": 1.0,
+        "err": 0.0
+      }
+    },
+    "ok": true
+  },
+  "item23_numerical_drift": {
+    "N": 100000,
+    "step": 0.0001,
+    "exact_ref": 10.0,
+    "fp16": {
+      "value": 0.25,
+      "abs_err": 9.75
+    },
+    "fp32": {
+      "value": 10.00631,
+      "abs_err": 0.00631
+    },
+    "fp64": {
+      "value": 9.99999999999,
+      "abs_err": 9.967e-12
+    },
+    "kahan_fp32": {
+      "value": 10.0,
+      "abs_err": 0.0
+    },
+    "ok": true
+  },
+  "item25_effective_dimensionality": {
+    "corpora": {
+      "57638": {
+        "nominal_dim": 384,
+        "effective_dim": 93.297,
+        "ratio_deff_over_d": 0.243,
+        "top1_var_frac": 0.04595,
+        "top16_var_frac": 0.32492,
+        "top64_var_frac": 0.61365
+      },
+      "100000": {
+        "nominal_dim": 384,
+        "effective_dim": 95.699,
+        "ratio_deff_over_d": 0.2492,
+        "top1_var_frac": 0.05843,
+        "top16_var_frac": 0.29877,
+        "top64_var_frac": 0.57944
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

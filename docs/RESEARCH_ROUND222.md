@@ -45,12 +45,25 @@
 | `#14` | **`PASS`** | `57,638` docs (`1,000/1,000`, `0` mm): `p50=3.553ms`, `p95=4.517ms`, `p99=7.482ms`; `100,000` docs (`1,000/1,000`, `0` mm): `p50=6.324ms`, `p95=7.664ms`, `p99=8.462ms`; e2e `query_atomic_coherent_snapshot_v222` (`1,000`, `0` errors): `p50=0.834ms`, `p95=0.987ms`, `p99=1.126ms`. |
 | `#15` | **`PASS`** | 4-dataset utility frontier with explicit abstention `ΔU*(w) = max(0, max_p ΔU(p, w))`: **`6 / 6`** previously negative-utility cases (`scidocs` & `climate-fever` at `w ∈ {0.01, 0.025, 0.05}`) converted to `abstain` (`ΔU* = 0.0`). |
 
+## Part 4 — Extended Programme `#21`, `#22`, `#23`, `#25`: Mathematical Foundations (`research_round222_part4_math_foundations.py`, `1.444s`)
+
+- **Script:** `research_round222_part4_math_foundations.py` (`sha256=3b29ce0315591e3b5581bfa5c51a7ac4e6d8794e02f0e96dbf15ecbbefde4362`)
+- **Results:** `runs_v3/research_round222_part4_math/results.json` (`sha256=bc31f77796264912879035773a424bea9166837bfb7f586d215d84a468260832`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `3e92ff3f4f4e5123ef6c2748ecb27eaaec4e8180`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#21` Convergence | **`PASS`** | `m_{t+1} = (1-α)m_t + α x_t` matches analytic `1-(1-α)^t` across `α ∈ {0.001..1.0}` (`max_abs_err ≤ 5.55e-16`). |
+| `#22` Oscillation | **`PASS`** | Alternating `±v` matches theoretical asymptotic amplitude `α/(2-α)` (`err = 0.0` for `α ≥ 0.1`). |
+| `#23` Numerical drift (`N=100k`, `step=1e-4`, ref=`10.0`) | **`PASS`** | FP16 `0.25` (`err=9.75`), FP32 `10.00631` (`err=6.31e-3`), FP64 `9.99999999999` (`err=9.97e-12`), **Kahan FP32 `10.0` (`err=0.0`)**. |
+| `#25` Effective dimensionality (`d=384` MiniLM) | **`PASS`** | **`57,638` docs:** `d_eff = 93.297` (`24.30%` of `384`, top-64 var `61.37%`); **`100,000` docs:** `d_eff = 95.699` (`24.92%` of `384`, top-64 var `57.94%`). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **3** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **4** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 core completion:** **15 / 15** Round 222 core directions completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **4** extended mathematical foundations (`#21`, `#22`, `#23`, `#25`) completed and verified on Linux.
 - **Open gates:**
-  - Extended research programme items **`#16`–`#45`** remain open proposals (not yet executed).
-  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, and the Part 3 commit).
+  - Remaining extended programme items (`#16`–`#20`, `#24`, `#26`–`#45`).
+  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, `3e92ff3`, and the Part 4 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
