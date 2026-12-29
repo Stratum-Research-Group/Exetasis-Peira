@@ -1,0 +1,43 @@
+{
+  "round": "192_part3_auth_serving_57k_100k",
+  "commit": "e9cd0f89aee1177607f42b6e0fe2975ab996834f",
+  "review_commit": "9062384",
+  "script_sha256": "0b6595468f478aa5a2b4e732cfbcbc505daa311d999558fe5586f2c0f85be75c",
+  "worker_sha256": "6fe6edefaaa0617e7d75692b700b601a323d4a6e2b86e6de9301013319ee33c7",
+  "elapsed_s": 5.197,
+  "benchmarks": {
+    "57638": {
+      "n_docs": 57638,
+      "dim": 384,
+      "n_queries": 200,
+      "ok_responses": 200,
+      "wall_s": 0.84,
+      "throughput_qps": 238.1,
+      "p50_ms": 4.121,
+      "p95_ms": 4.856,
+      "p99_ms": 5.241,
+      "y_cache_loads": 1,
+      "y_cache_hits": 200,
+      "unique_backing_bytes_v192": 266518112,
+      "owning_mib": 254.17,
+      "ok": true
+    },
+    "100000": {
+      "n_docs": 100000,
+      "dim": 384,
+      "n_queries": 200,
+      "ok_responses": 200,
+      "wall_s": 1.441,
+      "throughput_qps": 138.7,
+      "p50_ms": 7.114,
+      "p95_ms": 8.007,
+      "p99_ms": 8.371,
+      "y_cache_loads": 1,
+      "y_cache_hits": 200,
+      "unique_backing_bytes_v192": 462400000,
+      "owning_mib": 440.98,
+      "ok": true
+    }
+  },
+  "all_ok": true
+}

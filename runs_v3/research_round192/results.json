@@ -1,0 +1,92 @@
+{
+  "round": "192_part1",
+  "commit": "e9cd0f89aee1177607f42b6e0fe2975ab996834f",
+  "review_commit": "9062384",
+  "script_sha256": "c11e067b0c44ab2f35b7ef13bab551b4272d48b94adf0f06ab74bc9167e7973d",
+  "worker_sha256": "6fe6edefaaa0617e7d75692b700b601a323d4a6e2b86e6de9301013319ee33c7",
+  "elapsed_s": 54.902,
+  "item1_availability_gate": {
+    "all_refused_rejected": true,
+    "partial_refused_rejected": true,
+    "unaccounted_rejected": true,
+    "clean_accepted": true,
+    "ok": true
+  },
+  "item2_raw_validator": {
+    "raw_clean_accepted": true,
+    "swapped_channels_rejected": true,
+    "fractional_gen_rejected": true,
+    "bool_gen_rejected": true,
+    "float_comb_rejected": true,
+    "ok": true
+  },
+  "item3_concurrent_live_mutations": {
+    "total_scheduled": 64000,
+    "accounted": 64000,
+    "served_ok": 64000,
+    "expected_refusals_ok": 0,
+    "unexpected_refusals": 0,
+    "oracle_errors": 0,
+    "disclosures": 0,
+    "integrity": 1.0,
+    "availability": 1.0,
+    "refusal_accuracy": 1.0,
+    "passed": true,
+    "writer_done": true,
+    "writer_errors": [],
+    "post_revocation_served_ok": 63735,
+    "ok": true
+  },
+  "item4_complete_ownership": {
+    "ndarray_4views": [
+      1024,
+      1024,
+      1024,
+      1024
+    ],
+    "bytearray_frombuffer_1024": 1024,
+    "memoryview_frombuffer_512": 512,
+    "holder_192": 192,
+    "max_bytes_1_0": 0,
+    "ok": true
+  },
+  "item5_paired_rotations_gpu": {
+    "trials_per_gamma": 2000,
+    "paired_householder_rotations": true,
+    "constant_pgf_pred": 0.5,
+    "mae": 0.003,
+    "emp_spread": 0.008,
+    "rows": [
+      {
+        "alpha": -0.9,
+        "gamma_c1_c2": -0.176182,
+        "pred_surv": 0.5,
+        "gpu_emp": 0.497,
+        "abs_err": 0.003
+      },
+      {
+        "alpha": 0.0,
+        "gamma_c1_c2": 0.380945,
+        "pred_surv": 0.5,
+        "gpu_emp": 0.499,
+        "abs_err": 0.001
+      },
+      {
+        "alpha": 0.5,
+        "gamma_c1_c2": 0.69046,
+        "pred_surv": 0.5,
+        "gpu_emp": 0.5025,
+        "abs_err": 0.0025
+      },
+      {
+        "alpha": 0.95,
+        "gamma_c1_c2": 0.969023,
+        "pred_surv": 0.5,
+        "gpu_emp": 0.4945,
+        "abs_err": 0.0055
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true
+}
