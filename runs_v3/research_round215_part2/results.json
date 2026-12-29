@@ -1,0 +1,17 @@
+{
+  "round": "215_part2_climate_fever_query_level_invariance",
+  "commit": "9d568514287cb55871b0f6fa61c16de23d54da1d",
+  "review_commit": "156722e",
+  "script_sha256": "82b83ec91a5258a7c980b9b5bfd7fe2bc08a71db643b5b24fd00651e661e9c82",
+  "worker_sha256": "327e9541854ab189bc07b8cb6fa2279da23d111082180677536777ce22c26c0a",
+  "encode_s": 55.05,
+  "elapsed_s": 79.853,
+  "seed": 103,
+  "n_queries": 1535,
+  "ao_hit_flips": 0,
+  "p9_hit_flips": 0,
+  "loss_only_in_fp32": [],
+  "loss_only_in_fp64": [],
+  "strict_query_level_invariant": true,
+  "all_ok": true
+}
