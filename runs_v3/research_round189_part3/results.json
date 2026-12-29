@@ -1,0 +1,25 @@
+{
+  "round": "189_part3_fullsort_and_2000q",
+  "commit": "fc8357ea9e4c7bfdf7c0bf25933eace23d7650f2",
+  "review_commit": "94e25b4",
+  "script_sha256": "290a22845f5939ca57db68983f7e808402b628a6692e30b1220151c488084a71",
+  "worker_sha256": "957b79d7c2285de68eaadac501c7d0cfb08cec8efa7b55e1040bd1e7f7958305",
+  "elapsed_s": 18.168,
+  "arguana_full_sort_ties": {
+    "n_queries": 1406,
+    "boundary_ties": 22,
+    "full_vs_fast_mismatches": 0,
+    "ok": true
+  },
+  "live_2000q_validated": {
+    "n_queries": 2000,
+    "validated_passed": 2000,
+    "p50_ms": 0.469,
+    "p95_ms": 0.658,
+    "p99_ms": 0.728,
+    "y_cache_loads": 1,
+    "y_cache_hits": 1999,
+    "ok": true
+  },
+  "all_ok": true
+}

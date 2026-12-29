@@ -31,9 +31,14 @@ Three genuinely distinct unit centroids `c_1, c_2, c_3` in `R^384` (`(30k, 15k, 
 
 Even modest angular separation (`γ <= 0.95`) completely isolates the target topic from cross-cluster interference, confirming the single-axis PGF formula as a conservative worst-case lower bound.
 
+## Phase 3 — ArguAna Full-Sort Tie Verification & 2,000-Query Live Serving (`research_round189_part3.py`)
+- **ArguAna full-vector exact sort vs pre-filtered (`1,406` queries, `22` rank-10 boundary ties):** **`full_vs_fast_mismatches = 0`**, `ok=True`.
+- **2,000 live authenticated `score_merged=True` queries checked by `validate_live_response_v189`:** **`2,000/2,000` passed**, **`p50=0.469 ms`**, **`p95=0.658 ms`**, **`p99=0.728 ms`**, **`y_cache_loads=1`**, **`y_cache_hits=1,999`**.
+
 ## Artifact Checksums
 - `runs_v3/research_round189_phase1/results.json`: `ef7b9a839aaec41c7b6856623860df75260c3de4a9069733a078df3465335e48`
 - `runs_v3/research_round189_phase2/results.json`: `119edc14ff21053f980761dd2b76a948d74378797c0054e6b8dfc8bb775423e1`
+- `runs_v3/research_round189_part3/results.json`: `e8724d9bff2c46e99c4762f35f28c8cd16c2424f3e2d8186ed71854c378c7516`
 
 ## Status
 Critical findings `#1` (duplicate ID / missing revs validation) and `#2` (sparse authorization padding) are fixed and verified, alongside genuine distinct multi-centroid geometry. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 189.
