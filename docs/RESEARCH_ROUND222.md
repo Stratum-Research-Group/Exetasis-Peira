@@ -32,11 +32,25 @@
 | `#9`/`#10` | **`PASS`** | 64,000-request dual-store lifecycle with **NO request-index exclusion**: **`63,995`** served, **`5`** legal transient, **`0`** errors, **`0`** disclosures (`99.9922%`), `7/7` transition combos confirmed. |
 | `#11` | **`8 / 8 PASS`** | Complete independent response oracle controls. |
 
+## Part 3 — `#12`–`#15` FP64 Audit, Memory Pressure, Serving Economics & Utility Frontier with Abstention (`research_round222_part3_final.py`, `17.752s`)
+
+- **Script:** `research_round222_part3_final.py` (`sha256=49a10ed195609e6be91e7472a7f5b931446a1486c6f5f9b711c47da1adb2fa95`)
+- **Results:** `runs_v3/research_round222_part3_final/results.json` (`sha256=3978af38b1e89648fdf848ad0effdcee14015d9b600de81648895928c1c8f502`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `14f867bd44a3716ca121a77dc963b8d0da559b57`
+
+| Item | Result | Summary |
+| --- | --- | --- |
+| `#12` | **`PASS`** | Climate-FEVER ordered-ID audit (`0/7,675`, `max |ΔnDCG@10|=0.0`, `sha256=508263e6...`) + independent `np.lexsort` `57,638`-doc check (`0` mm). |
+| `#13` | **`PASS`** | 4 hard memory budgets: `1 B` (`retained=0`, `evictions=12`), `32 MiB`/`96 MiB`/`256 MiB` (`retained=24 MiB`, `hits=6`, `evictions=0`), `lock_retained=0`, `rss_delta_kb=516`. |
+| `#14` | **`PASS`** | `57,638` docs (`1,000/1,000`, `0` mm): `p50=3.553ms`, `p95=4.517ms`, `p99=7.482ms`; `100,000` docs (`1,000/1,000`, `0` mm): `p50=6.324ms`, `p95=7.664ms`, `p99=8.462ms`; e2e `query_atomic_coherent_snapshot_v222` (`1,000`, `0` errors): `p50=0.834ms`, `p95=0.987ms`, `p99=1.126ms`. |
+| `#15` | **`PASS`** | 4-dataset utility frontier with explicit abstention `ΔU*(w) = max(0, max_p ΔU(p, w))`: **`6 / 6`** previously negative-utility cases (`scidocs` & `climate-fever` at `w ∈ {0.01, 0.025, 0.05}`) converted to `abstain` (`ΔU* = 0.0`). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 222 manifests (`phaseA`, `part2_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **3** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
+- **Round 222 core completion:** **15 / 15** Round 222 core directions completed and verified on Linux.
 - **Open gates:**
-  - Remaining Round 222 core items: **`#12`–`#15`** (plus extended research programme `#16`–`#45`).
-  - Independent Round 223 review (including native Windows confirmation of `3bcd654` and the Part 2 commit).
+  - Extended research programme items **`#16`–`#45`** remain open proposals (not yet executed).
+  - Independent Round 223 review (including native Windows confirmation of `3bcd654`, `14f867b`, and the Part 3 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
