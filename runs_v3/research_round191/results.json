@@ -1,0 +1,113 @@
+{
+  "round": "191",
+  "commit": "919b5f814968fb8ba6d960ba836178784bf36ac8",
+  "review_commit": "80efbdb",
+  "script_sha256": "89d6c858e4b27cbb29c91210381af5b0136557a71690c2f10079e9b8a1a37472",
+  "worker_sha256": "393ec440fd3226ee6e751fa3f851c09bc44940a780e83e28e3cd941cf8677c96",
+  "elapsed_s": 41.695,
+  "item1_ownership_accounting": {
+    "first_byte_only": 1024,
+    "even_and_odd_slices": 1024,
+    "orig_and_reversed": 1024,
+    "broadcast_view": 1024,
+    "holder_expected_192_got": 192,
+    "max_bytes_1_backing_bytes": 0,
+    "ok": true
+  },
+  "item2_strict_metadata_types": {
+    "n_cases": 16,
+    "n_passed": 16,
+    "results": {
+      "clean": true,
+      "gen_bool": true,
+      "gen_float": true,
+      "ar_bool": true,
+      "ar_float": true,
+      "mv_bool": true,
+      "mv_float": true,
+      "comb_elem_bool": true,
+      "comb_elem_float": true,
+      "revs_elem_bool": true,
+      "revs_elem_float": true,
+      "store_id_bytes": true,
+      "store_id_int": true,
+      "comb_tuple": true,
+      "revs_tuple": true,
+      "np_bool_gen": true
+    },
+    "ok": true
+  },
+  "item3_concurrent_64k": {
+    "n_requests": 64000,
+    "n_threads": 4,
+    "stores": [
+      "store-A",
+      "store-B"
+    ],
+    "served": 64000,
+    "validated_passed": 64000,
+    "refused": 0,
+    "oracle_errors": 0,
+    "disclosures": 0,
+    "ok": true
+  },
+  "item4_overlap_vs_projection": {
+    "fixed_q_dot_c1": 0.62,
+    "fixed_q_dot_c2_c3": 0.6144273334141004,
+    "constant_pgf_pred": 0.5,
+    "trials_per_gamma": 400,
+    "mae": 0.0256,
+    "emp_spread": 0.075,
+    "rows": [
+      {
+        "alpha": -0.9,
+        "gamma_c1_c2": -0.176182,
+        "q_dot_c2": 0.614427,
+        "pred_surv": 0.5,
+        "gpu_emp": 0.47,
+        "abs_err": 0.03
+      },
+      {
+        "alpha": 0.0,
+        "gamma_c1_c2": 0.380945,
+        "q_dot_c2": 0.614427,
+        "pred_surv": 0.5,
+        "gpu_emp": 0.5075,
+        "abs_err": 0.0075
+      },
+      {
+        "alpha": 0.5,
+        "gamma_c1_c2": 0.69046,
+        "q_dot_c2": 0.614427,
+        "pred_surv": 0.5,
+        "gpu_emp": 0.52,
+        "abs_err": 0.02
+      },
+      {
+        "alpha": 0.95,
+        "gamma_c1_c2": 0.969023,
+        "q_dot_c2": 0.614427,
+        "pred_surv": 0.5,
+        "gpu_emp": 0.545,
+        "abs_err": 0.045
+      }
+    ],
+    "ok": true
+  },
+  "item6_serving_economics": {
+    "n_requests": 64000,
+    "wall_s": 29.814,
+    "throughput_qps": 2146.7,
+    "sample_count": 8000,
+    "p50_ms": 1.7871,
+    "p95_ms": 2.5193,
+    "p99_ms": 3.0842,
+    "y_cache_loads": 2,
+    "y_cache_hits": 63998,
+    "slice_cache_len": 2,
+    "store_id_map_len": 2,
+    "unique_backing_bytes_v191": 32768,
+    "ok": true
+  },
+  "all_ok": true
+}
