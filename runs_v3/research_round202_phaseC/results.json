@@ -1,0 +1,38 @@
+{
+  "round": "202_phaseC",
+  "commit": "530626077c34ae4a24d8688c6eec8d23031202d5",
+  "review_commit": "df9f26c",
+  "script_sha256": "09c0906f975d9168bbc498082ef0b31eb41947025274922278e39b5a49a1abdb",
+  "worker_sha256": "40d034e8d5cb205cf4b2bedae065aedda3f11c8b009adf794f2663c4ad1941ad",
+  "elapsed_s": 2.788,
+  "item14_quora_reduced_vs_full": {
+    "reduced_50k": {
+      "ndcg10": 0.94287,
+      "dor_hit10": 0.95643,
+      "max_ub95": 0.00205
+    },
+    "full_522931": {
+      "ndcg10": 0.83277,
+      "dor_hit10": 0.82033,
+      "max_ub95": 0.00918
+    },
+    "ok": true
+  },
+  "item15_matched_dual_channel": {
+    "57638": {
+      "mismatches": 0,
+      "sel_p50_ms": 4.254,
+      "argpart_fp64_p50_ms": 5.578,
+      "speedup_vs_matched_argpart_fp64": 1.31,
+      "ok": true
+    },
+    "100000": {
+      "mismatches": 0,
+      "sel_p50_ms": 6.94,
+      "argpart_fp64_p50_ms": 9.133,
+      "speedup_vs_matched_argpart_fp64": 1.32,
+      "ok": true
+    }
+  },
+  "all_ok": true
+}

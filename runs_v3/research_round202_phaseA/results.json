@@ -1,0 +1,30 @@
+{
+  "round": "202_phaseA",
+  "commit": "530626077c34ae4a24d8688c6eec8d23031202d5",
+  "review_commit": "df9f26c",
+  "script_sha256": "343e846acfab9f4bff047c51c56bef6d4fcfb0ad6352e4f9237cea4ff9bb1d30",
+  "worker_sha256": "40d034e8d5cb205cf4b2bedae065aedda3f11c8b009adf794f2663c4ad1941ad",
+  "elapsed_s": 33.756,
+  "items_1_2_unified_lock": {
+    "blocked_while_lock_held": true,
+    "wait_ms": 276.7,
+    "completed_after_release": true,
+    "final_ver": 1,
+    "stale_rollback_blocked": true,
+    "ok": true
+  },
+  "items_3_6_eng": {
+    "item3_ok": true,
+    "item4_ok": true,
+    "item5_ok": true,
+    "item6_ok": true,
+    "ok": true
+  },
+  "item7_dynamic_64k": {
+    "served_ok": 64000,
+    "post_rev_ok": 63907,
+    "errors": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

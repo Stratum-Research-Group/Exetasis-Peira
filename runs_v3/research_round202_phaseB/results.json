@@ -1,0 +1,41 @@
+{
+  "round": "202_phaseB",
+  "commit": "530626077c34ae4a24d8688c6eec8d23031202d5",
+  "review_commit": "df9f26c",
+  "script_sha256": "cfdebce987e30ee53be26ced46b9fad393706e3f2f705c0d7b16ead468fc51c2",
+  "worker_sha256": "40d034e8d5cb205cf4b2bedae065aedda3f11c8b009adf794f2663c4ad1941ad",
+  "elapsed_s": 3.717,
+  "item8_wrapper_dedup": {
+    "rep": {
+      "exact_unique_touched_bytes": 32,
+      "naive_nbytes_sum": 48
+    },
+    "ok": true
+  },
+  "item9_weak_lock_reclamation": {
+    "lifetimes": 10000,
+    "retained_lock_entries": 0,
+    "ok": true
+  },
+  "item10_ties_and_sparse": {
+    "tie_k3_k7_k10_ok": true,
+    "sparse_0_1_3_7_10_ok": true,
+    "ok": true
+  },
+  "item12_matched_selection_decomp": {
+    "n_docs": 57638,
+    "n_queries": 150,
+    "mismatches_vs_full_fp64": 0,
+    "median_ms": {
+      "fullsort_fp64": 9.209,
+      "argpart_fp64": 5.606,
+      "argpart_fp32": 4.196,
+      "selective_fp64_v202": 4.143
+    },
+    "partial_sort_speedup_within_fp64": 1.64,
+    "precision_speedup_matched_argpart": 1.34,
+    "selective_vs_argpart_fp64": 1.35,
+    "ok": true
+  },
+  "all_ok": true
+}
