@@ -1,0 +1,62 @@
+{
+  "round": "189_phase2_distinct_centroids",
+  "commit": "b80e3c891ff18db645228252f24d659d209c895d",
+  "review_commit": "94e25b4",
+  "script_sha256": "43dfc7ad8672028f93b787ef848734f2b9968999d218dbc747be8206bedc8efc",
+  "elapsed_s": 3.489,
+  "spec": [
+    [
+      30000,
+      0.72
+    ],
+    [
+      15000,
+      0.84
+    ],
+    [
+      5000,
+      0.9
+    ]
+  ],
+  "s": 0.62,
+  "k": 3,
+  "trials": 250,
+  "rows": [
+    {
+      "centroid_cosine_gamma": 0.0,
+      "gpu_distinct_survival": 1.0,
+      "single_axis_pgf": 0.9338,
+      "c1_only_pgf": 1.0,
+      "gap_vs_single_axis": 0.0662
+    },
+    {
+      "centroid_cosine_gamma": 0.5,
+      "gpu_distinct_survival": 1.0,
+      "single_axis_pgf": 0.9338,
+      "c1_only_pgf": 1.0,
+      "gap_vs_single_axis": 0.0662
+    },
+    {
+      "centroid_cosine_gamma": 0.8,
+      "gpu_distinct_survival": 1.0,
+      "single_axis_pgf": 0.9338,
+      "c1_only_pgf": 1.0,
+      "gap_vs_single_axis": 0.0662
+    },
+    {
+      "centroid_cosine_gamma": 0.95,
+      "gpu_distinct_survival": 1.0,
+      "single_axis_pgf": 0.9338,
+      "c1_only_pgf": 1.0,
+      "gap_vs_single_axis": 0.0662
+    },
+    {
+      "centroid_cosine_gamma": 1.0,
+      "gpu_distinct_survival": 0.952,
+      "single_axis_pgf": 0.9338,
+      "c1_only_pgf": 1.0,
+      "gap_vs_single_axis": 0.0182
+    }
+  ],
+  "all_ok": true
+}

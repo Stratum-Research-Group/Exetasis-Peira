@@ -1,0 +1,39 @@
+# Research Round 189 — Complete Response Validator, Sparse Authorization Fix, and Distinct Multi-Centroid Geometry
+
+**Review baseline:** `94e25b4`  
+**Parent repo commit:** `b80e3c891ff18db645228252f24d659d209c895d`  
+**Worker:** `round189_worker.py` (`validate_live_response_v189`, `select_protected_score_merged_v189`)
+
+> Note: Round 188 Parts 5–6 (`b80e3c8`, covering `#8` matched-marginal imperfect duplicates, `#12` ArguAna 2×2 interaction, `#13` break-even `L*`, and `#14` combined density + `L_auth` churn) landed right after the `94e25b4` review snapshot and are already pushed on `main`.
+
+## Phase 1 — Critical Engineering (`#1`–`#2`, `research_round189_phase1.py`)
+- **`#1` Complete live response validator (`validate_live_response_v189`):** catches duplicate IDs in `got_comb`, missing/wrong-length `got_revs`, wrong `store_id`/`gen`/`mv`/stale `auth_rev`, disclosed revoked IDs, and wrong winning ID.
+  - Exact reviewer attack (duplicate winning ID at final position + empty `got_revs=[]`): **`clean = 800/800 accepted`**, **`corrupt = 800/800 rejected`**.
+- **`#2` Sparse-authorization-safe selector (`select_protected_score_merged_v189`):** accepts explicit `eligible_mask` and **never** pads with ineligible IDs when `n_eligible < k`:
+
+| Eligible Docs | Requested `k` | Returned IDs | Ineligible Returned | Status |
+| ---: | ---: | ---: | ---: | --- |
+| `0` | `10` | `0` | **`0`** | `OK` |
+| `3` | `10` | `3` | **`0`** | `OK` |
+| `9` | `10` | `9` | **`0`** | `OK` |
+| `10` | `10` | `10` | **`0`** | `OK` |
+
+## Phase 2 — Genuine Distinct Multi-Centroid Interference (`research_round189_phase2.py`)
+Three genuinely distinct unit centroids `c_1, c_2, c_3` in `R^384` (`(30k, 15k, 5k)` distractors at `rho=(0.72, 0.84, 0.90)`, `s=0.62`, `k=3`, `250` GPU trials):
+
+| Centroid Cosine `γ` | GPU Distinct Survival | Single-Axis PGF | Gap vs Single-Axis |
+| ---: | ---: | ---: | ---: |
+| `0.00` | **`1.0000`** | `0.9338` | `+0.0662` |
+| `0.50` | **`1.0000`** | `0.9338` | `+0.0662` |
+| `0.80` | **`1.0000`** | `0.9338` | `+0.0662` |
+| `0.95` | **`1.0000`** | `0.9338` | `+0.0662` |
+| `1.00` | `0.9520` | `0.9338` | `+0.0182` |
+
+Even modest angular separation (`γ <= 0.95`) completely isolates the target topic from cross-cluster interference, confirming the single-axis PGF formula as a conservative worst-case lower bound.
+
+## Artifact Checksums
+- `runs_v3/research_round189_phase1/results.json`: `ef7b9a839aaec41c7b6856623860df75260c3de4a9069733a078df3465335e48`
+- `runs_v3/research_round189_phase2/results.json`: `119edc14ff21053f980761dd2b76a948d74378797c0054e6b8dfc8bb775423e1`
+
+## Status
+Critical findings `#1` (duplicate ID / missing revs validation) and `#2` (sparse authorization padding) are fixed and verified, alongside genuine distinct multi-centroid geometry. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 189.
