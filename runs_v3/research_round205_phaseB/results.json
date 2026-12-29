@@ -1,0 +1,44 @@
+{
+  "round": "205_phaseB",
+  "commit": "2a80ceb0da4c98e48feeed30aa7156f910b3afe0",
+  "review_commit": "cb82d7b",
+  "script_sha256": "af57bbb5438ce64f6dfd6ad4103cdf11b73fe99307b6549fefe7fecc1ebc9a5d",
+  "worker_sha256": "3dfbe76f46c69bddde86d7dfae8b5b3f7feba35b75d574d9f8debf78e3c3c9ee",
+  "elapsed_s": 1.1,
+  "deadline_storm": {
+    "timed_out": "12/12",
+    "min_ms": 50.13,
+    "max_ms": 50.19,
+    "ok": true
+  },
+  "concurrent_advance": {
+    "final_version": 26,
+    "corrupt": 0,
+    "errors": 0,
+    "retained": 0,
+    "ok": true
+  },
+  "strict_elig_gids": {
+    "clean_ids": [
+      10,
+      20,
+      30
+    ],
+    "ok": true
+  },
+  "selective_fallback": {
+    "clear_mode": "fp32",
+    "near_mode": "fp64_full",
+    "tie_mode": "fp64_full",
+    "ok": true
+  },
+  "randomized_bench_57638": {
+    "n_queries": 30,
+    "mismatches": 0,
+    "v203_ms": 4.26,
+    "ap64_ms": 21.223,
+    "speedup": 4.98,
+    "ok": true
+  },
+  "all_ok": true
+}
