@@ -1,0 +1,44 @@
+{
+  "round": "217_part4_500_exits",
+  "commit": "9fa30bedf601a45035d0793701a862ca40d9d593",
+  "review_commit": "f914b75",
+  "script_sha256": "ab91134f4c8f869ed6fd6e1c460bd355eeec2c16e5b226f6e5e4dc6d19340591",
+  "worker_sha256": "1037702a2d5964e538adb425ef891e22e0ca7b49c66654f7ea1cbc22002ac189",
+  "elapsed_s": 9.673,
+  "total_trials": 500,
+  "total_exit137": 500,
+  "total_passed": 500,
+  "competing_recovery_processes": {
+    "total": 25,
+    "ok": 25
+  },
+  "per_boundary": {
+    "after_mem_replace": {
+      "trials": 100,
+      "exit137": 100,
+      "passed": 100
+    },
+    "before_ckpt_replace": {
+      "trials": 100,
+      "exit137": 100,
+      "passed": 100
+    },
+    "before_ckpt_meta": {
+      "trials": 100,
+      "exit137": 100,
+      "passed": 100
+    },
+    "after_idx_save": {
+      "trials": 100,
+      "exit137": 100,
+      "passed": 100
+    },
+    "after_journal": {
+      "trials": 100,
+      "exit137": 100,
+      "passed": 100
+    }
+  },
+  "failures": [],
+  "all_ok": true
+}

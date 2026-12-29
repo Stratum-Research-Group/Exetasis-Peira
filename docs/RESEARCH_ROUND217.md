@@ -48,11 +48,28 @@
 | `#14` | **`PASS`** | `57,638` docs (`1,000/1,000`, `0` mm): `p50=3.724ms`, `p95=4.465ms`, `p99=4.795ms`; `100,000` docs (`1,000/1,000`, `0` mm): `p50=7.996ms`, `p95=8.902ms`, `p99=9.657ms`; e2e `query_coherent_snapshot_v217` (`1,000`, `0` errors): `p50=0.930ms`, `p95=1.333ms`, `p99=1.451ms`. |
 | `#15` | **`PASS`** | 4-dataset protected-memory utility frontier (`quora_523k_0_2000`, `quora_523k_2000_4000`, `scidocs_25k`, `climate_fever_50k`) across `w in {0.01..2.0}` (`max_ub95 <= 0.05`, `mean_dormant_hit10 >= 0.20`). |
 
+## Part 4 — `#7` 500 Genuine OS Child-Process Exits (`os._exit(137)`) + Competing Recovery (`research_round217_part4_500_exits.py`, `9.673s`)
+
+- **Script:** `research_round217_part4_500_exits.py` (`sha256=ab91134f4c8f869ed6fd6e1c460bd355eeec2c16e5b226f6e5e4dc6d19340591`)
+- **Results:** `runs_v3/research_round217_part4_500_exits/results.json` (`sha256=63a46087125a034da80a2564dd496f263e2950aaab41d3aad17822fdc367057e`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `9fa30bedf601a45035d0793701a862ca40d9d593`
+
+| Boundary | Trials | `exitcode == 137` | Passed |
+| --- | --- | --- | --- |
+| `after_mem_replace` | `100` | `100` | **`100`** |
+| `before_ckpt_replace` | `100` | `100` | **`100`** |
+| `before_ckpt_meta` | `100` | `100` | **`100`** |
+| `after_idx_save` | `100` | `100` | **`100`** |
+| `after_journal` | `100` | `100` | **`100`** |
+| **Total** | **`500`** | **`500 / 500`** | **`500 / 500`** |
+
+- **Competing recovery processes:** **`25 / 25`** (5 per boundary) exited cleanly with `0` rollbacks, contiguous `[1, 2]` journal, SQL/JSON parity, and valid post-recovery coherent reads.
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **3** Round 217 manifests (`phaseA`, `part2_lifecycle`, `part3_econ_oracle`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=1037702a2d5964e538adb425ef891e22e0ca7b49c66654f7ea1cbc22002ac189`.
+- **Manifests & frozen worker:** All **4** Round 217 manifests (`phaseA`, `part2_lifecycle`, `part3_econ_oracle`, `part4_500_exits`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=1037702a2d5964e538adb425ef891e22e0ca7b49c66654f7ea1cbc22002ac189`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.521s`, verified in Phase A on the unchanged frozen worker).
+- **Round 217 completion:** **15 / 15** Round 217 directions are now completed and verified on Linux.
 - **Open gates:**
-  - Remaining Round 217 item: `#7` (500 genuine OS process exits with competing writers — note: requires dedicated subprocess stress harness).
-  - Independent Round 218 review (including native Windows confirmation of `12c2eff`, `38fb535`, and the Part 3 commit).
+  - Independent Round 218 review (including native Windows confirmation of `12c2eff`, `38fb535`, `9fa30be`, and the Part 4 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
