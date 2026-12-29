@@ -1,0 +1,29 @@
+{
+  "round": "187_phase1",
+  "commit": "e846b7399d650ca219dc85acceb10f680cff745c",
+  "review_commit": "3fe574e",
+  "script_sha256": "f80b8a36e62c47eebacfcfe103b07511cadeb1069cdf4dc4fb3436c34d279da6",
+  "worker_sha256": "b7b415150f20bab2796eaa72e2cb0088190911d29547488e24efa814e18ce681",
+  "elapsed_s": 0.198,
+  "scheduled_concurrency": {
+    "scheduled": 400,
+    "total_accounted": 400,
+    "n_ok": 400,
+    "n_expected_refused": 0,
+    "n_unexpected_refused": 0,
+    "disclosures": 0,
+    "availability": 1.0,
+    "count_ok": true,
+    "availability_ok": true,
+    "safety_ok": true,
+    "passed": true
+  },
+  "external_byte_audit": {
+    "normal_reported_bytes": 1280,
+    "normal_external_walk_bytes": 1280,
+    "max_bytes_1_reported_bytes": 0,
+    "max_bytes_1_external_walk_bytes": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

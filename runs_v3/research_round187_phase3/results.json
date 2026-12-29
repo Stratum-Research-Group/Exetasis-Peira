@@ -1,0 +1,28 @@
+{
+  "round": "187_phase3_m4_vs_m6_88mib",
+  "commit": "e846b7399d650ca219dc85acceb10f680cff745c",
+  "review_commit": "3fe574e",
+  "script_sha256": "ad9a6a5731ee5a2ebf655fcc600baeebb9a4b9adc1e49bdbb762b0f8d7372f77",
+  "elapsed_s": 1.773,
+  "budget_mib": 88,
+  "totals_ms": {
+    "avx512": 428.78,
+    "M4": 597.8,
+    "M6": 439.05
+  },
+  "m4_counts": {
+    "avx": 22,
+    "build": 94,
+    "hit": 84
+  },
+  "m6_counts": {
+    "avx": 200,
+    "build": 0,
+    "hit": 0
+  },
+  "decisions_separated": true,
+  "verified_checks": 400,
+  "mismatches": 0,
+  "winner": "avx512",
+  "all_ok": true
+}
