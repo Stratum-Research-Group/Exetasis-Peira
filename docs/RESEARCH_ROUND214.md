@@ -20,9 +20,18 @@
 | Synthetic `op_sha` causing `idempotency_conflict` on retry | `unified_staged_worker_v214` persists exact original `_op_digest` in `store_meta.pending_op_digests_json` **before** calling `v186`; recovery promotes that exact digest into `op_ledger_json` | All 3 boundaries: **`retry_idempotent_replay=true`**, `mutated=false` |
 | Incomplete `pending_apply` proposal reconciliation without `last_op_id` | Queries `proposals WHERE status IN ('pending', 'pending_apply')` directly when `pending_ckpt_intents` is empty | All 3 boundaries: `pstat="committed"`, `served=true`, `ok=true` |
 
+## Part 2 — Climate-FEVER Seed `103` FP32 vs FP64 Boundary Audit (`research_round214_part2.py`, `79.752s`)
+
+- **Script:** `research_round214_part2.py` (`sha256=d5b0e2e9d5b6208b4ba994354fd790ff74b5aee29b49f5036d3466c9bf4ec686`)
+- **Results:** `runs_v3/research_round214_part2/results.json` (`sha256=0a987331636f49b0edd96cca5037a831130a3c8dda403e8c082c774107734af6`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **FP32:** `base_ok=832`, **`losses=30`**, **`ub95=0.048591`**, `pass_5pct=true`.
+- **FP64:** `base_ok=832`, **`losses=30`**, **`ub95=0.048591`**, `pass_5pct=true`.
+- **`loss_delta_fp64_minus_fp32=0`**, **`precision_invariant=true`** — exact FP64 scoring confirms zero boundary flips toward the `32`-loss (`5.1319%`) reversal threshold.
+
 ## Verification & Open Gates
 
+- **Shared worker consistency:** Both Round 214 manifests (`phaseA`, `part2`) report exact `worker_sha256=edd9c63c8f09a513bcd3537db83586e2bc92f491e9a75fe65305e4f5bbb085a2`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.563s`).
 - **Open gates:**
-  - Native Windows confirmation of `round214_worker.py` (including real `pub.db` recovery and seed-103 `climate-fever` boundary audit) remains open for independent Round 215 review.
+  - Native Windows confirmation of `round214_worker.py` (`3155104`, `part2`) remains open for independent Round 215 review.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

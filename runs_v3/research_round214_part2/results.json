@@ -1,0 +1,25 @@
+{
+  "round": "214_part2_seed103_boundary_audit",
+  "commit": "31551043cf30a648f93fd4d0cd21108d1ae8acf1",
+  "review_commit": "538eff3",
+  "script_sha256": "d5b0e2e9d5b6208b4ba994354fd790ff74b5aee29b49f5036d3466c9bf4ec686",
+  "worker_sha256": "edd9c63c8f09a513bcd3537db83586e2bc92f491e9a75fe65305e4f5bbb085a2",
+  "encode_s": 55.26,
+  "elapsed_s": 79.752,
+  "seed": 103,
+  "fp32": {
+    "base_ok": 832,
+    "losses": 30,
+    "ub95": 0.048591,
+    "pass_5pct": true
+  },
+  "fp64": {
+    "base_ok": 832,
+    "losses": 30,
+    "ub95": 0.048591,
+    "pass_5pct": true
+  },
+  "loss_delta_fp64_minus_fp32": 0,
+  "precision_invariant": true,
+  "all_ok": true
+}
