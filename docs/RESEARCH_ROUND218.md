@@ -33,11 +33,24 @@
 | `#8` | **`500 / 500 PASS`** | 500 genuine OS child exits (`exitcode == 137`) across 5 boundaries with alternating facts (`p_f3` rev `0→1`, `p_f2` rev `1→2`) + exact `verify_proposal_journal_value_v218` + **`25 / 25`** competing recovery processes. |
 | `#10` | **`PASS`** | Continuous authorization & disclosure monitoring across 64,000 requests with **NO request-index exclusion**: **`63,997`** served, **`3`** legal transient, **`0`** errors, **`0`** disclosures (`99.9953%`), `7/7` transition combos confirmed, injected revoked-doc control caught (`revoked_document_disclosed`). |
 
+## Part 3 — `#12`–`#15` Dual-Channel FP64, 4-Budget Cache, Serving Economics & Utility Frontier (`research_round218_part3_num_econ.py`, `33.754s`)
+
+- **Script:** `research_round218_part3_num_econ.py` (`sha256=43e7621ee0e3f5155f84230ecd19733cad8d1a8601054278ad4cc4c1ec754fa0`)
+- **Results:** `runs_v3/research_round218_part3_num_econ/results.json` (`sha256=c2f424b3289c5d4bd5c4328636b8958eab8fb20c0e7a4942a96a91c64a389b97`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `eb86c43f05b1d9a04bc86c90a49b1dce67d7b8dd`
+
+| Item | Result | Summary |
+| --- | --- | --- |
+| `#12` | **`PASS`** | Dual-channel FP64 verification (`ties_ok`, `near_ok`, `empty_ok`, `injected_caught`). |
+| `#13` | **`PASS`** | 4 hard memory budgets: `1 B` (`retained=0`, `evictions=12`), `32 MiB`/`96 MiB`/`256 MiB` (`retained=24 MiB`, `hits=6`, `evictions=0`), `lock_retained=0`, `rss_delta_kb=640`. |
+| `#14` | **`PASS`** | `57,638` docs (`1,000/1,000`, `0` mm): `p50=3.698ms`, `p95=4.435ms`, `p99=4.847ms`; `100,000` docs (`1,000/1,000`, `0` mm): `p50=6.581ms`, `p95=7.822ms`, `p99=8.528ms`; e2e `query_atomic_coherent_snapshot_v218` (`1,000`, `0` errors): `p50=0.795ms`, `p95=0.977ms`, `p99=1.083ms`. |
+| `#15` | **`PASS`** | 4-dataset protected-memory utility frontier (`quora_523k_0_2000`, `quora_523k_2000_4000`, `scidocs_25k`, `climate_fever_50k`) across `w in {0.01..2.0}`. |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 218 manifests (`phaseA`, `part2_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=152165e5fd7e7fbd008d948fbae72056110cdaf52479fb0e8070c200e9b432b8`.
+- **Manifests & frozen worker:** All **3** Round 218 manifests (`phaseA`, `part2_durability`, `part3_num_econ`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=152165e5fd7e7fbd008d948fbae72056110cdaf52479fb0e8070c200e9b432b8`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.524s`, verified in Phase A on the unchanged frozen worker).
+- **Round 218 completion:** **15 / 15** Round 218 directions completed and verified on Linux.
 - **Open gates:**
-  - Remaining Round 218 items: `#12` (dual-channel FP64 ranking verification), `#13`–`#14` (4-budget cache & serving economics), `#15` (complete utility frontier `p=0..10`).
-  - Independent Round 219 review (including native Windows confirmation of `291c99e` and the Part 2 commit).
+  - Independent Round 219 review (including native Windows confirmation of `291c99e`, `eb86c43`, and the Part 3 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
