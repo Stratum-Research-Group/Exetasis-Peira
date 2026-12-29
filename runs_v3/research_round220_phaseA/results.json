@@ -1,0 +1,47 @@
+{
+  "round": "220_phaseA",
+  "commit": "1c517a3591928caf52eed0b6722c394438fea4fe",
+  "review_commit": "a0c1202",
+  "script_sha256": "bc0b47e16a400f086b631a3e0ef9d08d34875902b6b77a577d29dffb0d3a7570",
+  "worker_sha256": "e54e318cf1d27a6ecf67f772b5bdb73bf34988a7ee96845387c642a5a95bd3d6",
+  "elapsed_s": 0.509,
+  "item1_2_missing_journal_gens": {
+    "ok": true,
+    "gens": {
+      "gen_1": {
+        "ok": true,
+        "reason": "missing_predecessor_journal",
+        "stolen": false
+      },
+      "gen_2": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner",
+        "stolen": false
+      },
+      "gen_5": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner",
+        "stolen": false
+      },
+      "gen_20": {
+        "ok": true,
+        "reason": "missing_journal_generation_owner",
+        "stolen": false
+      }
+    }
+  },
+  "item3_atomic_read": {
+    "ok": true
+  },
+  "item4_winerror5_retry": {
+    "ok": true,
+    "attempts": 3
+  },
+  "item5_5way_durable_parity": {
+    "ok": true,
+    "stale_mem_f3": "persisted_memory_value_mismatch",
+    "stale_mem_f2": "persisted_memory_value_mismatch",
+    "stale_ck": "actual_checkpoint_value_mismatch"
+  },
+  "all_ok": true
+}
