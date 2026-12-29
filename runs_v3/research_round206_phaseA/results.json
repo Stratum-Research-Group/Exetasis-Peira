@@ -1,0 +1,50 @@
+{
+  "round": "206_phaseA",
+  "commit": "5aedf274373f61a1c54c14a151dc4a242b5fb096",
+  "review_commit": "c5b2c7d",
+  "script_sha256": "9299e610b4c587d9b84872e001485d81c3c78d98a56cf49e0e507b8c6a30b08e",
+  "worker_sha256": "29bc31ba34956eec6a5ece2c3713bd47a12bb5fb3eb3ee240a723a056d0b4672",
+  "elapsed_s": 0.065,
+  "item1_inner_provenance": {
+    "eight_tuple_reason": "missing_inner_store_provenance",
+    "spoof_b_reason": "inner_store_provenance_mismatch",
+    "good_reason": "ok",
+    "ok": true
+  },
+  "item3_retry_deadline": {
+    "timed_out": true,
+    "elapsed_ms": 50.12,
+    "timeout_ms": 50.0,
+    "ok": true
+  },
+  "item5_schedule_validation": {
+    "clean_ok": true,
+    "extra_phase_rej": true,
+    "bool_id_rej": true,
+    "nan_floor_rej": true,
+    "empty_rej": true,
+    "ok": true
+  },
+  "item6_checkpoint_digest": {
+    "non_hex_reason": "invalid_meta_schema",
+    "wrong_digest_reason": "ckpt_digest_mismatch",
+    "good_ok": true,
+    "ok": true
+  },
+  "tiesafe_fp64_ref": {
+    "top10": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "ok": true
+  },
+  "all_ok": true
+}
