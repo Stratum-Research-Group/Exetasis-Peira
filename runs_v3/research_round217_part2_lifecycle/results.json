@@ -1,0 +1,40 @@
+{
+  "round": "217_part2_lifecycle",
+  "commit": "12c2effcbd06562da13d35c395c95d429117284c",
+  "review_commit": "f914b75",
+  "script_sha256": "afe611839e42667b1a1022cca34f923f65cee24a08871929d2389f6329d24a0c",
+  "worker_sha256": "1037702a2d5964e538adb425ef891e22e0ca7b49c66654f7ea1cbc22002ac189",
+  "elapsed_s": 58.828,
+  "item5_multi_pending": {
+    "ok": true,
+    "rec1_ver": 2,
+    "rec2_pending_op": "p_v3",
+    "st_v2": "committed",
+    "st_v3": "pending_apply"
+  },
+  "item6_crash_during_recovery": {
+    "ok": true,
+    "journal": [
+      1,
+      2
+    ],
+    "rec2_noop": true
+  },
+  "item10_lifecycle_64k": {
+    "scheduled": 64000,
+    "served": 63998,
+    "transient_refusals": 2,
+    "errors": 0,
+    "disclosures": 0,
+    "gen_attempted": 4,
+    "gen_succeeded": 4,
+    "gen_failures": [],
+    "error_reasons": [],
+    "availability_check": {
+      "ok": true,
+      "availability": 0.999969
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
