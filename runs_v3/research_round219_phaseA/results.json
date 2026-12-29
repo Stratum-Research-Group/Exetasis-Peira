@@ -1,0 +1,29 @@
+{
+  "round": "219_phaseA",
+  "commit": "6f9f0be5a2516929cfed45a0a9475f4e6fbf7083",
+  "review_commit": "0034986",
+  "script_sha256": "05fc35dead357dd21e8e8b64d21f7d48bbb90993efcc3acaf0f5d68ef0fec9d6",
+  "worker_sha256": "72e752a64054d1b932324f673e3ef327019522a4a9a3182bc5b20085e4ee90a9",
+  "elapsed_s": 0.114,
+  "item1_2_missing_predecessor": {
+    "ok": true,
+    "reason": "missing_predecessor_journal",
+    "journal_after": [],
+    "prop_status": "pending_apply"
+  },
+  "item3_atomic_read": {
+    "ok": true,
+    "blocked_reason": "incomplete_publication_pending_intent"
+  },
+  "item4_replace_contention": {
+    "ok": true,
+    "flaky_attempts": 3,
+    "timeout_reason": "checkpoint_replace_permission_timeout"
+  },
+  "item5_actual_ckpt_value": {
+    "ok": true,
+    "stale_0_reason": "actual_checkpoint_value_mismatch",
+    "stale_35_reason": "actual_checkpoint_value_mismatch"
+  },
+  "all_ok": true
+}
