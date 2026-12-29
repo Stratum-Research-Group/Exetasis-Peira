@@ -1,0 +1,49 @@
+{
+  "round": "210_phaseB",
+  "commit": "e55261dd804e38722d6debfb4675bc7e1a301fd7",
+  "review_commit": "6941869",
+  "script_sha256": "d4d742059e09e606a6a17cc928d73108b08fbe1ede7c2e7229291e3a6e99c2d0",
+  "worker_sha256": "247bfc67e8f531b2b4b3b6f8ebc1bc97d25c4096de01618d6ae47288fbc166cb",
+  "elapsed_s": 34.562,
+  "item5_journal_reconstruct": {
+    "journal": [
+      1,
+      2
+    ],
+    "conflict_reason": "idempotency_conflict",
+    "ok": true
+  },
+  "item6_500_matrix": {
+    "recovered": "500/500",
+    "ok": true
+  },
+  "item8_64k_lifecycle": {
+    "served": 64000,
+    "errors": 0,
+    "ok": true
+  },
+  "item9_8proc_race": {
+    "processes": 8,
+    "winners": 1,
+    "db_ver": 1,
+    "meta_ver": 2,
+    "ok": false
+  },
+  "items_10_11": {
+    "item10_mem": {
+      "lifetimes": 1000,
+      "retained": 0,
+      "rss_delta_kb": 256,
+      "ok": true
+    },
+    "item11_cached_norms": {
+      "n_queries": 30,
+      "mismatches": 0,
+      "median_ms": 4.489,
+      "mean_rows_converted": 0.4,
+      "ok": true
+    },
+    "ok": true
+  },
+  "all_ok": false
+}
