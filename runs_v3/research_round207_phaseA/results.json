@@ -1,0 +1,56 @@
+{
+  "round": "207_phaseA",
+  "commit": "d8629f095c0d67b98fbfc404ec8f9d3d34ec38d7",
+  "review_commit": "e653920",
+  "script_sha256": "97f91635176661539b9aeec151da250e90661747a804d27466b28a6130e17e37",
+  "worker_sha256": "cf111cf30e462fe57611b7d269bcb52824ecfd5471da83566f4e5ed924ba4dca",
+  "elapsed_s": 0.177,
+  "default_9tuple_stores": {
+    "served_ok": "4/4",
+    "stores": {
+      "store-0": {
+        "reason": null,
+        "inner_store_id": "store-0",
+        "oracle_passed": true,
+        "ok": true
+      },
+      "store-1": {
+        "reason": null,
+        "inner_store_id": "store-1",
+        "oracle_passed": true,
+        "ok": true
+      },
+      "store-2": {
+        "reason": null,
+        "inner_store_id": "store-2",
+        "oracle_passed": true,
+        "ok": true
+      },
+      "store-3": {
+        "reason": null,
+        "inner_store_id": "store-3",
+        "oracle_passed": true,
+        "ok": true
+      }
+    },
+    "spoof_reason": "inner_store_provenance_mismatch",
+    "eight_tuple_reason": "missing_inner_store_provenance",
+    "ok": true
+  },
+  "toctou_digest_race": {
+    "writer_b_result": {
+      "ok": false,
+      "reason": "ckpt_digest_mismatch",
+      "mutated": false
+    },
+    "final_version": 2,
+    "ok": true
+  },
+  "retry_deadline": {
+    "timed_out": true,
+    "elapsed_ms": 50.17,
+    "timeout_ms": 50.0,
+    "ok": true
+  },
+  "all_ok": true
+}
