@@ -1,0 +1,18 @@
+{
+  "round": "197_part2_atomic_sidecar_hardening",
+  "commit": "3a838feeda3c7b79040853090475b274c71bc77f",
+  "review_commit": "2f22889",
+  "script_sha256": "580e867c567d4af78153251a0d76218616770e487b20756e3957d6ff161a0e7d",
+  "elapsed_s": 2.429,
+  "writer_atomic_rewrites": 200,
+  "concurrent_reads": 5000,
+  "stats": {
+    "served": 5000,
+    "refused_norm": 0,
+    "unhandled_exc": 0,
+    "bad_refusal": 0
+  },
+  "truncated_sidecar_fail_closed_ok": true,
+  "governance_mode": "shadow",
+  "all_ok": true
+}
