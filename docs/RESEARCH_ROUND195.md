@@ -18,3 +18,19 @@
 | 5 | Numerical ranking boundaries | **Verified** | Query-preserving orthogonal reflection (`4,096` vectors): **`fp64_max_diff=1.11e-16`**, **`fp32_max_diff=4.47e-08`**, `top10_exact_match=True`. |
 | 6 | Simultaneous 20-comparison Bonferroni | **Verified** | Exact match to review `68ba461`: `p=8` → `0.01321` (fails `<1%`), **`p=9`** → **`0.00967`** (**passes `<1%` simultaneously across all 20 comparisons**). |
 | 7 | Isolated Y-cache memoization performance | **Verified** | 3-arm decomposition (`warm_both` / `y_only` via `_channel_slice_cache.clear()` / `cold_none`): `57,638` docs → **`4.335 ms`** / **`26.71 ms`** / **`245.34 ms`** (**`9.19×`** Y-memo × **`6.16×`** slice = **`56.6×`**); `100,000` docs → **`7.842 ms`** / **`48.542 ms`** / **`622.35 ms`** (**`12.82×`** Y-memo × **`6.19×`** slice = **`79.4×`**). |
+
+## Part 2 — `#6` 7th Untouched BEIR Dataset: SciDocs (`25,657` docs, `1,000` queries, `0` overlap)
+
+- **Artifact:** `runs_v3/research_round195_part2/results.json` (`sha256=aab085a35fbe239f2a18450aecebfa51a8d3010b5bdc124dab5c0a9d84dc94e2`), verified via `MANIFEST.sha256`
+- **Script:** `research_round195_part2.py` (`enc=49.96s`, `frac=0.35`, `5` seeds `301..305`, `overlap=0` against all 6 prior BEIR datasets)
+
+| Policy | Mean `nDCG@10` | Active Hit@10 | Dormant Hit@10 | Max `ub95` | Max `bonf20` | `<5%` seeds |
+|---|---:|---:|---:|---:|---:|---:|
+| `active_only_10_0` | 0.1762 | 0.5745 | 0.0000 | 0.0000 | 0.0000 | 5/5 |
+| `global_p0` | 0.2164 | 0.4972 | 0.3784 | 0.1718 | 0.1907 | 0/5 |
+| `p7_merged` | 0.2161 | 0.5249 | 0.3401 | 0.1153 | 0.1316 | 0/5 |
+| `p8_merged` | 0.2127 | 0.5418 | 0.2933 | 0.0911 | 0.1060 | 0/5 |
+| `p9_merged` | 0.2027 | 0.5581 | 0.2022 | **0.0461** | 0.0576 | **5/5** |
+
+`p=9` is the only tested policy that clears `<5%` active-loss (`5/5` seeds) on untouched SciDocs while delivering `+0.0265` nDCG@10 (`+15.0%` relative) over active-only. Under the stricter 20-comparison Bonferroni adjustment (`0.0576`), SciDocs transparently demonstrates that `<=1%` universal loss cannot be assumed across low-signal scientific tasks.
+
