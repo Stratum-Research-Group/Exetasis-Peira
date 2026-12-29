@@ -1,0 +1,34 @@
+{
+  "round": 212,
+  "dataset": "climate-fever",
+  "source_url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/climate-fever.zip",
+  "exhausted_prior_datasets": [
+    "fiqa",
+    "nfcorpus",
+    "scifact",
+    "trec-covid",
+    "arguana",
+    "scidocs",
+    "quora",
+    "webis-touche2020"
+  ],
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "target_corpus_docs": 50000,
+  "bg_seed": 21213,
+  "archive_frac": 0.35,
+  "archive_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "frozen_policy": "p9_merged",
+  "baseline": "active_only_10_0",
+  "w_adopt_vd_over_va": 0.1,
+  "max_active_loss_ub95": 0.05,
+  "strict_1pct_ub95": 0.01,
+  "min_dormant_hit10": 0.2,
+  "confidence_level": 0.95,
+  "stopping_rule": "single-shot fixed evaluation of all valid qrel queries; report pass or fail honestly"
+}

@@ -1,0 +1,71 @@
+{
+  "round": "212_part3_untouched_climate_fever",
+  "commit": "fe54c5a4cfc32b5d481c6cf3bd39ff603e5af94a",
+  "script_sha256": "45523fa3fee5a9b0770577000f7ac26a688c846dc118fe0715007023a928f635",
+  "worker_sha256": "885aafe56246ea46619440b60490e04af51a6be996f8ddbf130d8d243c2f5e12",
+  "prereg_sha256": "dff46b8e65eb05e891b8818b2d749df425726d285cac5dd98f535249de364127",
+  "encode_s": 54.42,
+  "elapsed_s": 87.081,
+  "dataset": "climate-fever",
+  "n_docs": 50000,
+  "n_queries": 1535,
+  "query_overlap_audit": {
+    "overlaps": {
+      "fiqa": 0,
+      "nfcorpus": 0,
+      "scifact": 0,
+      "trec-covid": 0,
+      "arguana": 0,
+      "scidocs": 0,
+      "quora": 0,
+      "webis-touche2020": 0
+    },
+    "total_overlap": 0
+  },
+  "policies": {
+    "active_only_10_0": {
+      "mean_active_hit10": 0.68498,
+      "mean_dormant_hit10": 0.0,
+      "mean_ndcg10": 0.27402,
+      "mean_base_ok": 974.0,
+      "max_losses": 0,
+      "max_ub95": 0.00359
+    },
+    "global_p0": {
+      "mean_active_hit10": 0.62421,
+      "mean_dormant_hit10": 0.48903,
+      "mean_ndcg10": 0.35506,
+      "mean_base_ok": 974.0,
+      "max_losses": 112,
+      "max_ub95": 0.13638
+    },
+    "p7_merged": {
+      "mean_active_hit10": 0.64142,
+      "mean_dormant_hit10": 0.45042,
+      "mean_ndcg10": 0.35141,
+      "mean_base_ok": 974.0,
+      "max_losses": 71,
+      "max_ub95": 0.09648
+    },
+    "p8_merged": {
+      "mean_active_hit10": 0.65565,
+      "mean_dormant_hit10": 0.39644,
+      "mean_ndcg10": 0.3456,
+      "mean_base_ok": 974.0,
+      "max_losses": 48,
+      "max_ub95": 0.0728
+    },
+    "p9_merged": {
+      "mean_active_hit10": 0.66878,
+      "mean_dormant_hit10": 0.29102,
+      "mean_ndcg10": 0.33255,
+      "mean_base_ok": 974.0,
+      "max_losses": 30,
+      "max_ub95": 0.04859
+    }
+  },
+  "p9_delta_u_w010": 0.0129,
+  "pass_5pct_gate": true,
+  "pass_1pct_gate": false,
+  "all_ok": true
+}
