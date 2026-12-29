@@ -134,11 +134,20 @@
 - **Base commit:** `ee6def8b6fa36c9ab1a3dd2cf859886b254ca7f7`
 - **Key crossover (`100,000 × 384` MiniLM FP32, incl. H2D transfer & CUDA sync):** `B=1` → **`1.19×`** (near break-even); `B=128` → **`6.60×`**.
 
+## Part 13 — Extended Programme `#30`, `#36`: Backward Transfer (`BWT`) & `100k→250k` GPU Scaling (`research_round222_part13_bwt_scale.py`)
+
+- **Script:** `research_round222_part13_bwt_scale.py`
+- **Results:** `runs_v3/research_round222_part13_bwt_scale/results.json` (`sha256=313422122c02805c7a4cdfc2e2a1b830faf86b892a91adfde9fba8d73396dde2`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `bf9833910a8492de2d58c19f4724411c9992a7c4`
+- **Summary:**
+  - **`#30` Catastrophic forgetting (`T=6` domains, `60,000` real MiniLM docs):** **`BWT_global = 0.0`** (zero self-retrieval forgetting under exact representation preservation).
+  - **`#36` GPU scaling (RTX 5060 Ti FP32):** `100k` real MiniLM **`2.7108 ms`** warm `p50`; `250k` (`100k` real + `150k` synthetic) **`3.2384 ms`** warm `p50` (`+19.5%` latency for `2.5×` corpus size).
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **12** Round 222 manifests (`phaseA` through `part12_cpu_gpu`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **13** Round 222 manifests (`phaseA` through `part13_bwt_scale`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **18** extended investigations (`#16` [10k fast soak], `#17`–`#29`, `#37`–`#39`, `#44`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **20** extended investigations (`#16` [10k fast soak], `#17`–`#30`, `#36`–`#39`, `#44`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 12 Round 222 commits).
+  - Independent Round 223 review (including native Windows confirmation of all 13 Round 222 commits).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

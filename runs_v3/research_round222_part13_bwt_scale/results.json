@@ -1,0 +1,51 @@
+{
+  "round": "222_part13_bwt_scale",
+  "commit": "bf9833910a8492de2d58c19f4724411c9992a7c4",
+  "review_commit": "8f564f7",
+  "script_sha256": "0c40018548a73cdcf853190aab90f25f706f290b7d1a7802694f56ce8fc4e257",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 2.018,
+  "item30_bwt": {
+    "T_domains": 6,
+    "docs_per_domain": 10000,
+    "queries_per_domain": 100,
+    "R_ii_global": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "R_Ti_global": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "BWT_global": 0.0,
+    "ok": true
+  },
+  "item36_scaling": {
+    "scales": {
+      "100k_real": {
+        "N": 100000,
+        "synthetic_added": 0,
+        "matrix_mib": 146.48,
+        "warm_p50_ms": 2.7108,
+        "cuda": true
+      },
+      "250k_mixed_150k_synth": {
+        "N": 250000,
+        "synthetic_added": 150000,
+        "matrix_mib": 366.21,
+        "warm_p50_ms": 3.2384,
+        "cuda": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
