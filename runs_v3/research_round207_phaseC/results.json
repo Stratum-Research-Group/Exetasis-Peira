@@ -1,0 +1,25 @@
+{
+  "round": "207_phaseC",
+  "commit": "0eaf49d5d7e744b496e1c19c7182d038e7ee02a7",
+  "review_commit": "e653920",
+  "script_sha256": "aa3c789c47c16fa7e2d9ee27633b236cdba3eae56f092a63fce57a02ab8c8758",
+  "worker_sha256": "cf111cf30e462fe57611b7d269bcb52824ecfd5471da83566f4e5ed924ba4dca",
+  "elapsed_s": 2.066,
+  "tiesafe_economics": {
+    "57638": {
+      "mismatches": 0,
+      "v203_ms": 3.99,
+      "ts64_ms": 20.37,
+      "speedup": 5.1,
+      "ok": true
+    },
+    "100000": {
+      "mismatches": 0,
+      "v203_ms": 7.206,
+      "ts64_ms": 33.791,
+      "speedup": 4.69,
+      "ok": true
+    }
+  },
+  "all_ok": true
+}

@@ -20,9 +20,25 @@
 | Concurrent checkpoint digest TOCTOU race | `write_sidecar_v207` moves `ck_path.exists()` and `_file_sha256(ck_path)` verification **strictly inside** `cross_process_and_local_lock_deadline_v206` | Waiting writer carrying stale v1 digest rejected with `ckpt_digest_mismatch` (`mutated=false`), leaving v2 intact (`final_version=2`) |
 | Bounded retry deadline regression check | Shared absolute `deadline` across lock acquisition + `write_sidecar_atomic_v206` retries | `timed_out=true`, `elapsed_ms=50.2` (`timeout_ms=50.0`) |
 
+## Phase B — LIVE 64k Default 9-Tuple Serving, In-Lock SHA-256 & `SIGKILL` (`research_round207_phaseB.py`, `45.788s`)
+
+- **Script:** `research_round207_phaseB.py` (`sha256=f8e40f494d070b5dcad60a77b54fa3395edc3be1a7e9c65aa068461fb0198773`)
+- **Results:** `runs_v3/research_round207_phaseB/results.json` (`sha256=de76174af477805c41fe08853c8985edf0d2bab60cea5b9393f4fd8cb2df8276`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **LIVE 64,000-request default 9-tuple serving (`store-A` + `store-B`, NO `inner_fn` override):** `served=64000`, `errors=0`, `ok=true`.
+- **Concurrent monotonic advance (`8 × 25`, in-lock SHA-256 check):** `final_version=26`, `corrupt=0`, `errors=0`, `retained=0`, `ok=true`.
+- **5-boundary Linux `SIGKILL` recovery (in-lock SHA-256 check):** `recovered_count="5/5"`, `dup_idempotent=true`, `ok=true`.
+
+## Phase C — Tie-Safe Dual-Channel Economics (`research_round207_phaseC.py`, `2.066s`)
+
+- **Script:** `research_round207_phaseC.py` (`sha256=aa3c789c47c16fa7e2d9ee27633b236cdba3eae56f092a63fce57a02ab8c8758`)
+- **Results:** `runs_v3/research_round207_phaseC/results.json` (`sha256=419067584d1b7aa3d6b7da9f3242c9fb37ec6a5427532079a4790556687bb620`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- `57,638` docs (`n_queries=30`): `0` mismatches, `3.990` vs `20.370 ms` (`5.10×`).
+- `100,000` docs (`n_queries=30`): `0` mismatches, `7.206` vs `33.791 ms` (`4.69×`).
+
 ## Verification & Open Gates
 
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.647s`).
+- **Shared worker consistency:** All **3** Round 207 manifests (`phaseA`, `phaseB`, `phaseC`) report exact `worker_sha256=cf111cf30e462fe57611b7d269bcb52824ecfd5471da83566f4e5ed924ba4dca`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.578s`).
 - **Open gates:**
   - Native Windows confirmation of default `4/4` legitimate reads and the concurrent checkpoint digest race fix remains open for independent Round 208 review.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

@@ -1,0 +1,62 @@
+{
+  "round": "207_phaseB",
+  "commit": "0eaf49d5d7e744b496e1c19c7182d038e7ee02a7",
+  "review_commit": "e653920",
+  "script_sha256": "f8e40f494d070b5dcad60a77b54fa3395edc3be1a7e9c65aa068461fb0198773",
+  "worker_sha256": "cf111cf30e462fe57611b7d269bcb52824ecfd5471da83566f4e5ed924ba4dca",
+  "elapsed_s": 45.788,
+  "live_64k_default_9tuple": {
+    "served": 64000,
+    "errors": 0,
+    "ok": true
+  },
+  "concurrent_advance_inlock_sha": {
+    "final_version": 26,
+    "corrupt": 0,
+    "errors": 0,
+    "retained": 0,
+    "ok": true
+  },
+  "sigkill_5_boundaries": {
+    "boundaries": {
+      "before_lock_acquire": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_lock_before_tmp_write": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_tmp_write_before_replace": {
+        "exitcode": -9,
+        "post_crash_version": 1,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_replace_before_unlock": {
+        "exitcode": -9,
+        "post_crash_version": 2,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      },
+      "after_unlock_before_return": {
+        "exitcode": -9,
+        "post_crash_version": 2,
+        "final_version": 2,
+        "dup_idempotent": true,
+        "ok": true
+      }
+    },
+    "recovered_count": "5/5",
+    "ok": true
+  },
+  "all_ok": true
+}
