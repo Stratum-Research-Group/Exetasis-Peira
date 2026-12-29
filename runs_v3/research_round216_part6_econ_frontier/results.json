@@ -1,0 +1,205 @@
+{
+  "round": "216_part6_econ_frontier",
+  "commit": "2871686996b3eda519f54d2ea85ee37f65335d8e",
+  "review_commit": "146c86a",
+  "script_sha256": "08d0dbaaa48d939d4b66de7e055560879fa4740185803ec90bca77590cad9c06",
+  "worker_sha256": "23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869",
+  "elapsed_s": 17.975,
+  "item13_economics": {
+    "bounded_cache": {
+      "lifetimes": 1000,
+      "retained": 0,
+      "rss_delta_kb": 784,
+      "ok": true
+    },
+    "scales": {
+      "57638": {
+        "requests": 1000,
+        "validated": 1000,
+        "mismatches": 0,
+        "p50_ms": 3.681,
+        "p95_ms": 4.322,
+        "p99_ms": 4.705,
+        "ok": true
+      },
+      "100000": {
+        "requests": 1000,
+        "validated": 1000,
+        "mismatches": 0,
+        "p50_ms": 7.292,
+        "p95_ms": 8.638,
+        "p99_ms": 9.122,
+        "ok": true
+      }
+    },
+    "e2e_authenticated_1000": {
+      "requests": 1000,
+      "errors": 0,
+      "p50_ms": 0.79,
+      "p95_ms": 0.931,
+      "p99_ms": 1.033,
+      "ok": true
+    },
+    "ok": true
+  },
+  "item15_utility_frontier": {
+    "w_grid": [
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "max_ub95": 0.05,
+    "min_dormant_hit10": 0.2,
+    "source_shas": {
+      "quora_523k_0_2000": "102abed90e32c87e16a5a407dbcbfb1faf506b6c126763c9ec652a09b490e092",
+      "quora_523k_2000_4000": "f7cfee926e5946cea673e063cbda708a7fa75c3d0b0c96bb74e981459ef11d1a",
+      "scidocs_25k": "aab085a35fbe239f2a18450aecebfa51a8d3010b5bdc124dab5c0a9d84dc94e2",
+      "climate_fever_50k": "fd11b887a917c4354dd2d9270e261762949a9c2b5bd981b63411dec3a5c76cc5"
+    },
+    "frontier_delta_u": {
+      "quora_523k_0_2000": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00532
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.01763
+        },
+        "0.05": {
+          "optimal_policy": "p8_merged",
+          "delta_u": 0.03975
+        },
+        "0.1": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.08512
+        },
+        "0.25": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.22433
+        },
+        "0.5": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.45916
+        },
+        "1.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.93013
+        },
+        "2.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 1.87206
+        }
+      },
+      "quora_523k_2000_4000": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00694
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.01947
+        },
+        "0.05": {
+          "optimal_policy": "p8_merged",
+          "delta_u": 0.04138
+        },
+        "0.1": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.08716
+        },
+        "0.25": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.22825
+        },
+        "0.5": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.46391
+        },
+        "1.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.93979
+        },
+        "2.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 1.89156
+        }
+      },
+      "scidocs_25k": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.01445
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.01141
+        },
+        "0.05": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.00636
+        },
+        "0.1": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00375
+        },
+        "0.25": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.03409
+        },
+        "0.5": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.08464
+        },
+        "1.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.18575
+        },
+        "2.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.38797
+        }
+      },
+      "climate_fever_50k": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.01329
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.00892
+        },
+        "0.05": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.00165
+        },
+        "0.1": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.0129
+        },
+        "0.25": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.05656
+        },
+        "0.5": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.12931
+        },
+        "1.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.27482
+        },
+        "2.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.56584
+        }
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

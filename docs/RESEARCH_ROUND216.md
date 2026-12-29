@@ -75,11 +75,35 @@
 | `#11` | **`9 / 9 PASS`** | `valid_baseline` accepted; `bool_gen`, `float_gen`, `bool_mv`, `float_mv` → `invalid_int:*`; `short_ckpt_sha256` → `invalid_ckpt_sha256_format`; `missing_actual_store_id` → `key_mismatch`; `blank_inner_store_id` → `blank_store_id`; `duplicate_comb_id` → `duplicate_ids`. |
 | `#12` | **`PASS`** | Two-store dynamic lifecycle exercising all 7 combinations (`G`, `M`, `A`, `G+M`, `G+A`, `M+A`, `G+M+A`): **`64,000`** scheduled, **`63,996`** served, **`4`** legal transient refusals, **`0`** errors, **`0`** disclosures (`99.9938%` availability). |
 
+## Part 6 — `#13` Bounded Cache & Authenticated Serving Economics + `#15` Complete Utility Frontier (`research_round216_part6_econ_frontier.py`, `17.975s`)
+
+- **Script:** `research_round216_part6_econ_frontier.py` (`sha256=08d0dbaaa48d939d4b66de7e055560879fa4740185803ec90bca77590cad9c06`)
+- **Results:** `runs_v3/research_round216_part6_econ_frontier/results.json` (`sha256=b57bcc7cb6824c3563bfc7c0ec418456cef25107f4c7a811f5af9cb902e95ef2`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `2871686996b3eda519f54d2ea85ee37f65335d8e`
+
+### `#13` Bounded Cache & Authenticated Serving Economics
+
+| Workload | Requests / Lifetimes | Errors / Mismatches | `p50` | `p95` | `p99` |
+| --- | --- | --- | --- | --- | --- |
+| Weak-ref lock table reclamation | `1,000` lifetimes | `retained=0` (`rss_delta_kb=784`) | — | — | — |
+| Real MiniLM `57,638` docs (FP64-validated) | `1,000` | `0` | `3.681 ms` | `4.322 ms` | `4.705 ms` |
+| Real MiniLM `100,000` docs (FP64-validated) | `1,000` | `0` | `7.292 ms` | `8.638 ms` | `9.122 ms` |
+| Authenticated `query_coherent_snapshot_v213` | `1,000` | `0` | `0.790 ms` | `0.931 ms` | `1.033 ms` |
+
+### `#15` Protected-Memory Utility Frontier (`max_ub95 ≤ 0.05`, `mean_dormant_hit10 ≥ 0.20`)
+
+| Dataset | `w=0.01` | `w=0.025` | `w=0.05` | `w=0.10` | `w=0.25` | `w=0.50` | `w=1.0` | `w=2.0` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `quora_523k_0_2000` | `p9` (`+0.00532`) | `p9` (`+0.01763`) | `p8` (`+0.03975`) | `p7` (`+0.08512`) | `p7` (`+0.22433`) | `global` (`+0.45916`) | `global` (`+0.93013`) | `global` (`+1.87206`) |
+| `quora_523k_2000_4000` | `p9` (`+0.00694`) | `p9` (`+0.01947`) | `p8` (`+0.04138`) | `p7` (`+0.08716`) | `p7` (`+0.22825`) | `global` (`+0.46391`) | `global` (`+0.93979`) | `global` (`+1.89156`) |
+| `scidocs_25k` | `p9` (`-0.01445`) | `p9` (`-0.01141`) | `p9` (`-0.00636`) | `p9` (`+0.00375`) | `p9` (`+0.03409`) | `p9` (`+0.08464`) | `p9` (`+0.18575`) | `p9` (`+0.38797`) |
+| `climate_fever_50k` | `p9` (`-0.01329`) | `p9` (`-0.00892`) | `p9` (`-0.00165`) | `p9` (`+0.01290`) | `p9` (`+0.05656`) | `p9` (`+0.12931`) | `p9` (`+0.27482`) | `p9` (`+0.56584`) |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **5** Round 216 manifests (`phaseA`, `part2_ordered_audit`, `part3_recovery`, `part4_500_crashes`, `part5_val64k`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
+- **Manifests & frozen worker:** All **6** Round 216 manifests (`phaseA`, `part2_ordered_audit`, `part3_recovery`, `part4_500_crashes`, `part5_val64k`, `part6_econ_frontier`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.683s`, verified in Phase A on the unchanged frozen worker).
+- **Round 216 completion:** **15 / 15** Round 216 directions are now completed and verified on Linux.
 - **Open gates:**
-  - Remaining Round 216 items: `#13` (bounded cache & authenticated serving economics), `#15` (complete utility frontier).
-  - Independent Round 217 review (including native Windows confirmation of `ca5bb94`, `a30f6fc`, `28f914c`, `56b8ef7`, and the Part 5 commit).
+  - Independent Round 217 review (including native Windows confirmation of `ca5bb94`, `a30f6fc`, `28f914c`, `56b8ef7`, `2871686`, and the Part 6 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
