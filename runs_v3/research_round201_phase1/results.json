@@ -1,0 +1,65 @@
+{
+  "round": "201_phase1",
+  "commit": "39c44fddd5b1c4f88f30a418bb0e057fa0abee74",
+  "review_commit": "bbb41d9",
+  "script_sha256": "24fa54f05b8b822aa8f3a2a0eb18fafcc2b2ccf73782197e3b614c4434145659",
+  "worker_sha256": "22a9139c65d007ad564f02d1c6476886c342255f004f58c18aba1a60991feadf",
+  "elapsed_s": 32.592,
+  "items_1_4": {
+    "item1_xproc_no_rollback": {
+      "ok": true,
+      "final_ver": 3,
+      "res_a": {
+        "ok": false,
+        "skipped_stale": true,
+        "reason": "stale_version_rollback_blocked",
+        "disk_version": 3,
+        "attempted_version": 2,
+        "mutated": false
+      },
+      "res_b": {
+        "ok": true,
+        "skipped_stale": false,
+        "disk_version": 3,
+        "attempts": 1,
+        "mutated": true
+      }
+    },
+    "item2_unreadable_no_mutate": {
+      "ok": true,
+      "res": {
+        "ok": false,
+        "reason": "unreadable_existing_meta",
+        "mutated": false
+      }
+    },
+    "item3_equal_ver_and_invalid": {
+      "ok": true
+    },
+    "item4_interrupted_recovery": {
+      "ok": true
+    },
+    "ok": true
+  },
+  "item5_store_provenance": {
+    "clean_ok": true,
+    "cross_store_rejected": true,
+    "ok": true
+  },
+  "item6_frozen_schedule": {
+    "empty_rejected": true,
+    "incomplete_rejected": true,
+    "good_accepted": true,
+    "ok": true
+  },
+  "item7_lifecycle_64k": {
+    "total_scheduled": 64000,
+    "must_serve_availability": 1.0,
+    "transition_availability": 1.0,
+    "must_refuse_accuracy": 1.0,
+    "errors": 0,
+    "passed": true,
+    "ok": true
+  },
+  "all_ok": true
+}

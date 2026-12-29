@@ -1,0 +1,14 @@
+{
+  "policy": "p9_merged",
+  "w_adopt": 0.1,
+  "max_ub95": 0.05,
+  "holdout_slice": "quora[4000:6000]",
+  "archive_frac": 0.35,
+  "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405
+  ]
+}

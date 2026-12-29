@@ -1,0 +1,31 @@
+# Research Round 201 — 15-Item Programme (`bbb41d9` Response)
+
+- **Review baseline:** `bbb41d9` (`Round 200 independently reviewed`)
+- **Code baseline commit:** `39c44fddd5b1c4f88f30a418bb0e057fa0abee74`
+- **Artifacts:**
+  - `runs_v3/research_round201_phase1/results.json` (`sha256=7015bcc153b36b4ac0124a4a61837e0e69b44593ec05153c9793f3fe7486a260`) — `#1–#7`, `all_ok=True`
+  - `runs_v3/research_round201_phase2/results.json` (`sha256=d1c47397f7cbfe25deeb4061fbd38f8a275df7148ef034f0d8f532c7c26925bb`) — `#8–#11`, `all_ok=True`
+  - `runs_v3/research_round201_phase3/results.json` (`sha256=d24f2ccf38aea0b7f0866d2fccd3e01c2d189d1ae3c0dfabff22c4b7293a8ff4`) — `#12–#15`, `all_ok=True`
+- **Preregistration:** `runs_v3/research_round201_phase3/prereg_utility.json` (`sha256=5b6cacd1ad3a...`)
+- **Unit tests:** `60/60 OK`
+- **Deployment status:** Autonomous permanent writes and shared production serving remain in **shadow mode**.
+
+## Summary of All 15 Round 201 Investigations
+
+| # | Investigation | Phase | Status | Key Verified Evidence |
+|---|---|---|---|---|
+| 1 | Cross-process publication serialization | P1 | **Resolved** | `write_sidecar_xproc_v201` (`fcntl.flock` POSIX / `msvcrt.locking` Windows): real 2-process `multiprocessing` test blocks stale `gen=2` (`skipped_stale=True`), keeps disk at **`gen=3`**. |
+| 2 | Unreadable metadata recovery | P1 | **Resolved** | Corrupt `.meta.json` (`"{corrupt"`) returns `unreadable_existing_meta` with **`mutated=False`**. |
+| 3 | Equal-version publication integrity | P1 | **Resolved** | Same version + identical SHA → `idempotent_noop=True`; conflicting SHA → `equal_version_conflict`; `bool`/`float`/`-1` → `invalid_ckpt_version`. |
+| 4 | Interrupted publication recovery | P1 | **Resolved** | Simulated crash + single retry recovers cleanly at `gen=2`; duplicate retry is idempotent noop. |
+| 5 | Independent store provenance | P1 | **Verified** | Cross-store `store-A` → `store-B` substitution rejected. |
+| 6 | Frozen availability schedules | P1 | **Resolved** | `evaluate_frozen_schedule_v201` rejects empty & incomplete schedules; enforces 100% stable, ≥90% transition. |
+| 7 | Integrated concurrent lifecycle | P1 | **Verified** | **`64,000/64,000`** requests served, **`avail=1.0`**, **`err=0`**. |
+| 8 | Exact overlapping touched-byte accounting | P2 | **Resolved** | `unique_touched_bytes_2d_v201`: `a[::2]+a[1::2]` → **`1,024 B`**; `a[::2]+a[::4]` → **`512 B`** (vs naive `768 B`). |
+| 9 | Memory retention under 10,000 lifetimes | P2 | **Verified** | `retained_entries_samples=[0, 0, 0, 0]`. |
+| 10 | Numerical rank-boundary risk | P2 | **Verified** | **`0/1,000`** order & set mismatches on all available unique queries in `real_100k_fiqa_tcov_minilm.npz`, **`ub95=0.002991`** (0.299%). |
+| 11 | Selective FP64 precision fallback | P2 | **Verified** | `tau=1e-5` triggers FP64 on only **`0.2%`** of queries; `tau=1e-4` on **`3.5%`** (0 residual mismatches). |
+| 12 | Preregistered utility policy | P3 | **Frozen** | `prereg_utility.json` frozen before eval (`p=9`, `w_adopt=0.10`, `max_ub95=0.05`). |
+| 13 | Untouched Quora `[4000:6000]` holdout | P3 | **Verified** | `2,000` disjoint queries (`overlap=0`, `50k` docs): **`ΔU=+0.09604`**, **`max_ub95=0.00345`** (passes prereg!). |
+| 14 | Complete timed-response validation | P3 | **Resolved** | Rejects wrong `revs`, swapped channels, AND bad `auth_rev` even with identical doc IDs. |
+| 15 | Isolated retained-`Y` economics | P3 | **Verified** | Full oracle-validated 3-arm: `57,638` → `423.96 / 24.91 / 4.336 ms` (**`17.02×`** Y × **`5.74×`** slice); `100,000` → `720.96 / 47.47 / 7.532 ms` (**`15.19×`** Y × **`6.30×`** slice). |
