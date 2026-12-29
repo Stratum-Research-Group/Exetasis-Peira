@@ -33,10 +33,25 @@ Larger memory budgets (`16, 32, 64, 128 MiB`) × slice admission thresholds `M i
 
 **`M=6` wins at every single budget** (`28.1%` faster than `avx512`, `60.0%` faster than `persistent`).
 
+## Phase 2 Follow-Up — Mid-Survival PGF & Correlated Departure (`research_round184_part4.py`)
+- **`#8` Heterogeneous multi-topic truncated PGF convolution (`400` GPU trials/mixture, right in `[0.38, 0.80]`):** **`MAE = 0.01240`**, `max_abs_err = 0.03635`:
+  - `two_cluster_mid` (`s=0.585`): `pred=0.7661`, `emp=0.8025` (`err=0.0364`)
+  - `three_cluster_mid` (`s=0.605`): **`pred=0.7331`, `emp=0.7375` (`err=0.0044`)**
+  - `near_dup_pressure` (`s=0.595`): **`pred=0.3851`, `emp=0.3875` (`err=0.0024`)**
+  - `tight_spike_mix` (`s=0.625`): **`pred=0.6861`, `emp=0.6925` (`err=0.0064`)**
+- **`#9` Correlated/clustered departure (`s=0.50`, `rho=0.87`, `N=15k`, `k=3`, `400` trials, `iid_pred=0.0000`):**
+  - `alpha=0.00`: `0.0000` (`gap=0.0000`)
+  - `alpha=0.25`: `0.0425` (`gap=+0.0425`)
+  - `alpha=0.50`: `0.4475` (`gap=+0.4475`)
+  - `alpha=0.75`: `0.7875` (`gap=+0.7875`)
+  - `alpha=0.90`: `0.9500` (`gap=+0.9500`)
+  - Clustering reduces effective independent competitor count `N_eff`, making the i.i.d. Beta/PGF law a strictly conservative lower bound on survival.
+
 ## Artifact Checksums
 - `runs_v3/research_round184_phase1/results.json`: `b4b6588a31212ecbc0010003cf5798075f5951aa76c8a14bf05462b85ea690b6`
 - `runs_v3/research_round184_phase2/results.json`: `416e627f3e26cbdf98bb4b065993ac4a432ca62e77434a5a72195b44652d9424`
 - `runs_v3/research_round184_phase3/results.json`: `f00e6986444ff8405de87b85db119a07e1f6f8a353a33556662a66dba8f97a25`
+- `runs_v3/research_round184_part4/results.json`: `972fb498a6eb18d28752305391aa5660d5065fa9a125b71718795178650103a8`
 
 ## Status
 All critical Phase 1 fixes (`#1`–`#3`, `#12`), exact crossings (`#7`), PGF formulation (`#8`), and larger-budget admission sweep (`#10`–`#11`) are complete and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review of Round 184.

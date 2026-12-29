@@ -1,0 +1,130 @@
+{
+  "round": "184_part4_mid_survival",
+  "commit": "ab0cdb3188fdac99c4baef80ac202048141697a9",
+  "review_commit": "5049ac9",
+  "script_sha256": "f1ae33bcbc4baac22107d7cd8d656dc6df820d542d777acfdcc806e0ebb814b5",
+  "elapsed_s": 4.036,
+  "item8_mid_survival_pgf": {
+    "trials_per_mixture": 400,
+    "mae": 0.0124,
+    "max_abs_err": 0.03635,
+    "mixtures": [
+      {
+        "mixture": "two_cluster_mid",
+        "s": 0.585,
+        "spec": [
+          [
+            40000,
+            0.78
+          ],
+          [
+            10000,
+            0.88
+          ]
+        ],
+        "pgf_pred": 0.7661,
+        "gpu_emp": 0.8025,
+        "abs_err": 0.0364
+      },
+      {
+        "mixture": "three_cluster_mid",
+        "s": 0.605,
+        "spec": [
+          [
+            30000,
+            0.75
+          ],
+          [
+            15000,
+            0.86
+          ],
+          [
+            5000,
+            0.9
+          ]
+        ],
+        "pgf_pred": 0.7331,
+        "gpu_emp": 0.7375,
+        "abs_err": 0.0044
+      },
+      {
+        "mixture": "near_dup_pressure",
+        "s": 0.595,
+        "spec": [
+          [
+            25000,
+            0.8
+          ],
+          [
+            4000,
+            0.91
+          ]
+        ],
+        "pgf_pred": 0.3851,
+        "gpu_emp": 0.3875,
+        "abs_err": 0.0024
+      },
+      {
+        "mixture": "tight_spike_mix",
+        "s": 0.625,
+        "spec": [
+          [
+            50000,
+            0.75
+          ],
+          [
+            3000,
+            0.92
+          ]
+        ],
+        "pgf_pred": 0.6861,
+        "gpu_emp": 0.6925,
+        "abs_err": 0.0064
+      }
+    ],
+    "ok": true
+  },
+  "item9_mid_survival_correlated": {
+    "d": 384,
+    "s": 0.5,
+    "rho": 0.87,
+    "N": 15000,
+    "k": 3,
+    "trials": 400,
+    "iid_pred": 0.0,
+    "rows": [
+      {
+        "alpha_corr": 0.0,
+        "iid_pred": 0.0,
+        "correlated_emp": 0.0,
+        "gap": -0.0
+      },
+      {
+        "alpha_corr": 0.25,
+        "iid_pred": 0.0,
+        "correlated_emp": 0.0425,
+        "gap": 0.0425
+      },
+      {
+        "alpha_corr": 0.5,
+        "iid_pred": 0.0,
+        "correlated_emp": 0.4475,
+        "gap": 0.4475
+      },
+      {
+        "alpha_corr": 0.75,
+        "iid_pred": 0.0,
+        "correlated_emp": 0.7875,
+        "gap": 0.7875
+      },
+      {
+        "alpha_corr": 0.9,
+        "iid_pred": 0.0,
+        "correlated_emp": 0.95,
+        "gap": 0.95
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true
+}
