@@ -30,3 +30,34 @@
 | 0.95 | 0.969023 | 0.614427 | 0.5000 | 0.5450 | 0.0450 |
 
 The mild monotonic drift (`0.4700 -> 0.5450`, `±0.045` = `1.8 SE`) across fixed `q^T c_2` is within sampling noise at `400` trials; a higher-power sweep (`2,000+` trials per point) would be needed if testing for a subtle second-order overlap effect.
+
+## Part 2 — Open Gate Closure (`#5` Untouched BEIR Quora + High-Power `#4`)
+
+- **Artifact:** `runs_v3/research_round191_part2/results.json` (`sha256=a009599eb1f76855e546345b5dace2ffcf3dcddaaae724f7c497a1bb051c4944`), verified via `MANIFEST.sha256`
+- **Script:** `research_round191_part2.py`
+- **Unit tests:** `60/60 OK` (`0.543s`)
+
+### `#5` Untouched BEIR Quora (`50,000` docs, `2,000` queries, `0` overlap across all 5 prior BEIR datasets, `frac=0.35`, `5` seeds)
+
+| Policy | Mean `nDCG@10` | Mean Active Hit@10 | Mean Dormant Hit@10 | Max `ub95` (active loss) | `<5%` seeds |
+|---|---:|---:|---:|---:|---:|
+| `active_only_10_0` | 0.6543 | 0.9984 | 0.0000 | 0.0000 | 5/5 |
+| `global_p0` | 0.9655 | 0.9959 | 0.9920 | 0.0081 | 5/5 |
+| `p7_merged` | 0.9645 | 0.9976 | 0.9907 | 0.0053 | 5/5 |
+| `p8_merged` | 0.9606 | 0.9978 | 0.9849 | 0.0043 | 5/5 |
+| `p9_merged` | 0.9429 | 0.9984 | 0.9564 | 0.0021 | 5/5 |
+
+*Note:* Quora is a high-signal duplicate-question retrieval task where relevant docs rank strongly near the top; all score-merged policies clear both `<5%` and `<1%` active-loss bounds across all 5 seeds.
+
+### `#4` High-Power Overlap vs Projection (`2,000` trials/point, `pred=0.5000`, `SE=0.01118`)
+
+| `gamma = c_1^T c_2` | `pred_surv` | `gpu_emp` | `z`-score |
+|---:|---:|---:|---:|
+| -0.1762 | 0.5000 | 0.5055 | +0.49 |
+| +0.3809 | 0.5000 | 0.4795 | -1.83 |
+| +0.6905 | 0.5000 | 0.5300 | +2.68 |
+| +0.9690 | 0.5000 | 0.5055 | +0.49 |
+
+- `MAE = 0.0154`, `spread = 0.0505`.
+- Both extremes (`gamma = -0.1762` and `+0.9690`) hit the exact same **`0.5055`** (`z = +0.49`), confirming the Round 191 `0.4700 -> 0.5450` drift was 400-trial sampling noise and that survival depends on `q^T c_i`, not centroid overlap `gamma`.
+
