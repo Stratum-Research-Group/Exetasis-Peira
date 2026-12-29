@@ -1,0 +1,46 @@
+{
+  "round": "213_phaseA",
+  "commit": "e8991d068acb9ce534d0c1f0c57ef7ebe70ef543",
+  "review_commit": "7fc0924",
+  "script_sha256": "92e2c1ce886cbbedecd62f4e0844966c40322fcb4e6bfba1d4d8944bebba1e69",
+  "worker_sha256": "ca336f845d37eab1d9ca4ed69852d64c1c0b0327a7f477b501ff4b83ab4917d5",
+  "elapsed_s": 0.077,
+  "item8_missing_db_sha": {
+    "good_reason": null,
+    "missing_reason": "missing_or_mismatched_db_ckpt_sha256",
+    "ok": true
+  },
+  "recovery_3_boundaries": {
+    "before_ckpt_meta": {
+      "pstat": "committed",
+      "ledger_has_op": true,
+      "journal": [
+        1,
+        2
+      ],
+      "served": true,
+      "ok": true
+    },
+    "after_idx_save": {
+      "pstat": "committed",
+      "ledger_has_op": true,
+      "journal": [
+        1,
+        2
+      ],
+      "served": true,
+      "ok": true
+    },
+    "after_journal": {
+      "pstat": "committed",
+      "ledger_has_op": true,
+      "journal": [
+        1,
+        2
+      ],
+      "served": true,
+      "ok": true
+    }
+  },
+  "all_ok": true
+}
