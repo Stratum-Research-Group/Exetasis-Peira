@@ -1,0 +1,93 @@
+{
+  "round": "222_part14_semantic_entropy",
+  "commit": "5be09d4ce8f9f545c0a349c75748505ec025731c",
+  "review_commit": "8f564f7",
+  "script_sha256": "d9e26a65274796733eb050c18e012a7cff90ed1194eaddfcaba272e18438f026",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 0.979,
+  "item31_anisotropy_cos": {
+    "N_docs": 100000,
+    "dim": 384,
+    "n_queries_used": 500,
+    "mean_embedding_norm_anisotropy": 0.21182,
+    "doc_doc_pairs": 50000,
+    "doc_doc_cos_mean": 0.04436,
+    "doc_doc_cos_std": 0.10327,
+    "doc_doc_cos_p05": -0.08892,
+    "doc_doc_cos_p50": 0.0257,
+    "doc_doc_cos_p95": 0.24469,
+    "doc_doc_cos_p99": 0.37085,
+    "ok": true,
+    "q_doc_cos_mean": 0.04288,
+    "q_doc_cos_std": 0.09418
+  },
+  "item32_score_decay": {
+    "mean_s1": 0.65713,
+    "mean_s5": 0.57358,
+    "mean_s10": 0.54305,
+    "mean_s50": 0.47231,
+    "mean_s100": 0.44043,
+    "mean_drop_s1_s10": 0.11408,
+    "mean_drop_s10_s100": 0.10262,
+    "margin_10_11_mean": 0.004189,
+    "margin_10_11_p10": 0.000456,
+    "margin_10_11_p50": 0.002717,
+    "margin_10_11_p90": 0.010004,
+    "ok": true
+  },
+  "item33_query_entropy": {
+    "temperatures": {
+      "tau_0.05": {
+        "entropy_mean_nats": 3.60504,
+        "entropy_std_nats": 0.81466,
+        "entropy_p10": 2.42486,
+        "entropy_p90": 4.32939,
+        "max_possible_nats": 4.60517,
+        "pearson_H_vs_margin_1_2": -0.64808,
+        "pearson_H_vs_margin_10_11": -0.1495
+      },
+      "tau_0.1": {
+        "entropy_mean_nats": 4.42063,
+        "entropy_std_nats": 0.17401,
+        "entropy_p10": 4.22364,
+        "entropy_p90": 4.55031,
+        "max_possible_nats": 4.60517,
+        "pearson_H_vs_margin_1_2": -0.39938,
+        "pearson_H_vs_margin_10_11": -0.16313
+      },
+      "tau_0.2": {
+        "entropy_mean_nats": 4.57214,
+        "entropy_std_nats": 0.02387,
+        "entropy_p10": 4.54335,
+        "entropy_p90": 4.59306,
+        "max_possible_nats": 4.60517,
+        "pearson_H_vs_margin_1_2": -0.2629,
+        "pearson_H_vs_margin_10_11": -0.21683
+      }
+    },
+    "ok": true
+  },
+  "item34_hubness": {
+    "total_top10_slots": 5000,
+    "docs_with_hits": 4385,
+    "frac_docs_never_hit": 0.95615,
+    "mean_hits_per_doc": 0.05,
+    "std_hits_per_doc": 0.24783,
+    "max_hits_single_doc": 4,
+    "skewness": 5.7695,
+    "gini": 0.96095,
+    "ok": true
+  },
+  "item35_lid": {
+    "k": 20,
+    "n_valid_queries": 500,
+    "lid_median": 22.562,
+    "lid_mean": 24.443,
+    "lid_p10": 13.64,
+    "lid_p90": 37.483,
+    "s1_over_s10_median": 1.181,
+    "s10_over_s50_median": 1.1429,
+    "ok": true
+  },
+  "all_ok": true
+}

@@ -143,11 +143,27 @@
   - **`#30` Catastrophic forgetting (`T=6` domains, `60,000` real MiniLM docs):** **`BWT_global = 0.0`** (zero self-retrieval forgetting under exact representation preservation).
   - **`#36` GPU scaling (RTX 5060 Ti FP32):** `100k` real MiniLM **`2.7108 ms`** warm `p50`; `250k` (`100k` real + `150k` synthetic) **`3.2384 ms`** warm `p50` (`+19.5%` latency for `2.5×` corpus size).
 
+## Part 14 — Extended Programme `#31`–`#35`: Semantic Geometry, Entropy & Hubness (`research_round222_part14_semantic_entropy.py`, `0.979s`)
+
+- **Script:** `research_round222_part14_semantic_entropy.py` (`sha256=d9e26a65274796733eb050c18e012a7cff90ed1194eaddfcaba272e18438f026`)
+- **Results:** `runs_v3/research_round222_part14_semantic_entropy/results.json` (`sha256=c22c3dc7d47d1b00a9d0081b420b114497fd566703be7b5761e00771dee0e451`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `5be09d4ce8f9f545c0a349c75748505ec025731c`
+- **Dataset:** Real MiniLM `100,000 × 384` docs, `500` queries (`real_100k_fiqa_tcov_minilm.npz`).
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#31` Anisotropy & cosine dist. | **`PASS`** | Mean embedding norm `0.21182`; `50,000` random doc–doc pairs mean `0.04436` (std `0.10327`, p99 `0.37085`); q–doc mean `0.04288` (std `0.09418`). |
+| `#32` Top-k decay & margin | **`PASS`** | `s1=0.65713`, `s5=0.57358`, `s10=0.54305`, `s50=0.47231`, `s100=0.44043` (`drop s1→s10=0.11408`); rank-10 margin `s10-s11` mean `0.004189` (p10 `0.000456`, p50 `0.002717`, p90 `0.010004`). |
+| `#33` Query score entropy `H(q)` | **`PASS`** | Max `4.60517` nats: `τ=0.05` `H=3.60504` (`r(H, s1-s2)=-0.64808`, `r(H, s10-s11)=-0.1495`); `τ=0.10` `H=4.42063`; `τ=0.20` `H=4.57214` (`r(H, s10-s11)=-0.21683`). |
+| `#34` Hubness (reverse top-10) | **`PASS`** | `4,385/100,000` docs hit across `5,000` slots (`95.615%` never hit), max single-doc hits `4`, skewness `5.7695`, Gini `0.96095`. |
+| `#35` Local Intrinsic Dim. (`k=20`) | **`PASS`** | Levina–Bickel MLE chord-distance LID median **`22.562`** (mean `24.443`, p10 `13.64`, p90 `37.483`) vs global `d_eff=95.699` (`#25`); median `s1/s10=1.181`, `s10/s50=1.1429`. |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **13** Round 222 manifests (`phaseA` through `part13_bwt_scale`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **14** Round 222 manifests (`phaseA` through `part14_semantic_entropy`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **20** extended investigations (`#16` [10k fast soak], `#17`–`#30`, `#36`–`#39`, `#44`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **25** extended investigations (`#16` [10k fast soak], `#17`–`#39`, `#44`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 13 Round 222 commits).
+  - Independent Round 223 review (including native Windows confirmation of all 14 Round 222 commits).
+  - Remaining extended items: `#16` full 1M overnight soak, `#40` energy/efficiency, `#41` baseline comparison, `#42` embedding-model independence, `#43` preregistered 10th external collection, `#45` integrated shadow-mode simulation.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
