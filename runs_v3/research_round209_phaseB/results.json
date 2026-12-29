@@ -1,0 +1,25 @@
+{
+  "round": "209_phaseB",
+  "commit": "80b27ffa5530db95673dd84de6dcb3cd235166b7",
+  "review_commit": "3b1b4c6",
+  "script_sha256": "de55e0bc872fa5365eed3d59a4a9b6af3d831e6812943d1d55e5ceb4c3dc7e85",
+  "worker_sha256": "a1d581b3e7e09e7be06aea10c4dbe13d5e85015d282b98d9819e01650c22da11",
+  "elapsed_s": 0.473,
+  "competing_version_2_race": {
+    "winners": 1,
+    "db_ver": 2,
+    "meta_ver": 2,
+    "proposals_total": 2,
+    "ok": true
+  },
+  "live_mid_run_revocation_1000": {
+    "disclosures": 0,
+    "schema_errors": 0,
+    "ok": true
+  },
+  "sigkill_5_boundaries": {
+    "recovered": "5/5",
+    "ok": true
+  },
+  "all_ok": true
+}

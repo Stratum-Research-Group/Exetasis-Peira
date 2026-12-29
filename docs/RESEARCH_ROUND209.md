@@ -20,9 +20,18 @@
 | Revoked knowledge resurfaced (stale caller `elig_set`) | `AuthBoundCompactCacheV209.query_authoritative_snapshot_v209` reads `row_eligibility` (`status != 'revoked'` AND `eligible == 1`), `channel_membership`, and committed `proposals` revisions straight from ONE SQLite `BEGIN`/`COMMIT` snapshot | `doc2_present_before=true` → **`doc2_present_after=false`**, `schema_ok_after=true` |
 | Nonexistent `gen`/`mv` & cross-store checkpoint binding | Strictly validates `expected_gen == db_gen == meta_ver`, `expected_mv` exists in `channel_membership`, `expected_store_id == db_store_id`, and `ckpt_sha256 == sidecar == expected` | `bad_gen="generation_mismatch"`, `bad_mv="membership_version_mismatch"`, `bad_store="ranking_store_provenance_mismatch"`, `bad_ckpt="ckpt_digest_mismatch"` |
 
+## Phase B — Competing Writers, Live Mid-Run Revocation & `SIGKILL` (`research_round209_phaseB.py`, `0.473s`)
+
+- **Script:** `research_round209_phaseB.py` (`sha256=de55e0bc872fa5365eed3d59a4a9b6af3d831e6812943d1d55e5ceb4c3dc7e85`)
+- **Results:** `runs_v3/research_round209_phaseB/results.json` (`sha256=e1904af044226a48ea787bb42eff23db9ed0d047d921703ed6bfad6946739cce`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **8-way competing version-2 race:** `winners=1`, `7` rejected, `db_ver=2`, `meta_ver=2`, **`proposals_total=2`** (zero leaked proposals from rejected writers).
+- **Live mid-run revocation (`1,000` queries, doc `2` revoked at query `200`):** **`disclosures=0`**, **`schema_errors=0`**.
+- **5-boundary Linux `SIGKILL` recovery:** `recovered="5/5"`, `dup_idempotent=true`.
+
 ## Verification & Open Gates
 
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.603s`).
+- **Shared worker consistency:** Both Round 209 manifests (`phaseA`, `phaseB`) report exact `worker_sha256=a1d581b3e7e09e7be06aea10c4dbe13d5e85015d282b98d9819e01650c22da11`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.541s`).
 - **Open gates:**
   - Native Windows confirmation of `unified_staged_worker_v209` rejected-write immutability and `query_authoritative_snapshot_v209` live revocation/binding remains open for independent Round 210 review.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
