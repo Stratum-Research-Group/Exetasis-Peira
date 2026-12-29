@@ -1,0 +1,41 @@
+{
+  "round": "188_phase1",
+  "commit": "13689016208afcd7127eb9d8f37d2177e8f2e422",
+  "review_commit": "f229a5e",
+  "script_sha256": "374e867aee42d77f30fa6af48c5aaca2917ac68d7b3cf327eb5503a09750ec7f",
+  "worker_sha256": "b7b415150f20bab2796eaa72e2cb0088190911d29547488e24efa814e18ce681",
+  "elapsed_s": 40.998,
+  "item1_corrupted_responses": {
+    "clean_passed": true,
+    "corrupt_id_rejected": true,
+    "corrupt_gen_rejected": true,
+    "corrupt_rev_rejected": true,
+    "ok": true
+  },
+  "items2_3_concurrent_64k_live_revoke": {
+    "elapsed_s": 40.951,
+    "oracle_errors": 0,
+    "scheduled": 64000,
+    "total_accounted": 64000,
+    "n_ok": 64000,
+    "n_expected_refused": 0,
+    "n_unexpected_refused": 0,
+    "disclosures": 0,
+    "availability": 1.0,
+    "count_ok": true,
+    "availability_ok": true,
+    "safety_ok": true,
+    "passed": true
+  },
+  "item4_backing_alloc_audit": {
+    "backing_bytes": 256,
+    "naive_view_sum": 128,
+    "ok": true
+  },
+  "item5_selector_auth_masking": {
+    "checks": 200,
+    "mismatches": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

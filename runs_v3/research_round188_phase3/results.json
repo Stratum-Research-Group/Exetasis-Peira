@@ -1,0 +1,26 @@
+{
+  "round": "188_phase3_live_y_serving",
+  "commit": "13689016208afcd7127eb9d8f37d2177e8f2e422",
+  "review_commit": "f229a5e",
+  "script_sha256": "b20a71438fdea07d7874ff1edc146a2f5585914ae3a8d857e371f8f21745dcc4",
+  "worker_sha256": "b7b415150f20bab2796eaa72e2cb0088190911d29547488e24efa814e18ce681",
+  "elapsed_s": 0.804,
+  "n_queries": 500,
+  "mismatches": 0,
+  "memoized_v186": {
+    "total_ms": 324.71,
+    "p50_ms": 0.643,
+    "p95_ms": 0.744,
+    "p99_ms": 0.783
+  },
+  "unmemoized_v183": {
+    "total_ms": 437.09,
+    "p50_ms": 0.861,
+    "p95_ms": 1.003,
+    "p99_ms": 1.123
+  },
+  "speedup_total": 1.346,
+  "y_cache_loads": 1,
+  "y_cache_hits": 499,
+  "all_ok": true
+}
