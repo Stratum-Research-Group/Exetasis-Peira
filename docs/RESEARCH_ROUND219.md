@@ -34,11 +34,25 @@
 | `#8` | **`500 / 500 PASS`** | 500 genuine OS child exits (`exitcode == 137`) across 5 boundaries with alternating facts (`p_f3=0.55`, `p_f2=0.80`) + **actual on-disk `idx.npz` `Y[fact_id]` verification** (`verify_actual_checkpoint_value_v219`) + **`25 / 25`** competing recovery processes. |
 | `#9`/`#10` | **`PASS`** | 64,000-request two-store lifecycle with **NO request-index exclusion**: **`63,997`** served, **`3`** legal transient, **`0`** errors, **`0`** disclosures (`99.9953%`), `7/7` transition combos confirmed, injected revoked-doc control caught. |
 
+## Part 3 — `#11`–`#15` Controls, 7,675-Pair FP64 Audit, Memory Pressure, Serving Economics & Utility Frontier (`research_round219_part3_final.py`, `18.502s`)
+
+- **Script:** `research_round219_part3_final.py` (`sha256=7aec31cfbd88b8b030be2ecc2cecb829c3ac6c75f4c9504ec1653c4625254559`)
+- **Results:** `runs_v3/research_round219_part3_final/results.json` (`sha256=057dc120aadc31aa070721079da7df5d9da686685f76ee5cf02a420d4ff060ae`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `436e8f8a9359a5d47b831b479142164fd2e61110`
+
+| Item | Result | Summary |
+| --- | --- | --- |
+| `#11` | **`8 / 8 PASS`** | Independent revision & digest controls (`valid`, `wrong_store`, `wrong_gen`, `wrong_mv`, `bad_sha`, `reordered`, `revoked_leak`, `nonempty_refusal`). |
+| `#12` | **`PASS`** | Climate-FEVER ordered-ID audit (`0/7,675`, `max |ΔnDCG@10|=0.0`, `sha256=508263e6...`) + independent `np.lexsort` `57,638`-doc check (`0` mm). |
+| `#13` | **`PASS`** | 4 hard memory budgets: `1 B` (`retained=0`, `evictions=12`), `32 MiB`/`96 MiB`/`256 MiB` (`retained=24 MiB`, `hits=6`, `evictions=0`), `lock_retained=0`, `rss_delta_kb=384`. |
+| `#14` | **`PASS`** | `57,638` docs (`1,000/1,000`, `0` mm): `p50=3.765ms`, `p95=4.580ms`, `p99=4.848ms`; `100,000` docs (`1,000/1,000`, `0` mm): `p50=6.708ms`, `p95=7.862ms`, `p99=8.255ms`; e2e `query_atomic_coherent_snapshot_v219` (`1,000`, `0` errors): `p50=0.785ms`. |
+| `#15` | **`PASS`** | 4-dataset protected-memory utility frontier (`quora_523k_0_2000`, `quora_523k_2000_4000`, `scidocs_25k`, `climate_fever_50k`) across `w in {0.01..2.0}`. |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 219 manifests (`phaseA`, `part2_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=72e752a64054d1b932324f673e3ef327019522a4a9a3182bc5b20085e4ee90a9`.
+- **Manifests & frozen worker:** All **3** Round 219 manifests (`phaseA`, `part2_durability`, `part3_final`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=72e752a64054d1b932324f673e3ef327019522a4a9a3182bc5b20085e4ee90a9`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.532s`, verified in Phase A on the unchanged frozen worker).
+- **Round 219 completion:** **15 / 15** Round 219 directions completed and verified on Linux.
 - **Open gates:**
-  - Remaining Round 219 items: **`#11`–`#15`** (revision/digest verification, 7,675-pair FP64 comparison, worker-cache memory pressure, serving economics, utility frontier).
-  - Independent Round 220 review (including native Windows confirmation of `ed17f33` and the Part 2 commit).
+  - Independent Round 220 review (including native Windows confirmation of `ed17f33`, `436e8f8`, and the Part 3 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
