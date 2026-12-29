@@ -21,10 +21,24 @@
 | `#4` Windows checkpoint replacement (`WinError 5`) | `replace_checkpoint_atomic_v219` bounded exponential backoff retry on `PermissionError` | 2 transient `PermissionError`s → succeeded (`attempts=3`) |
 | `#5` Stale persisted `mem.json` (`0.00` vs `0.55`, `0.35` vs `0.80`) | `verify_all_durable_parity_v220` verifies **all 5** representations: proposal, journal, on-disk `idx.npz`, persisted `mem.json`, and expected value | Real `f3=0.55`, `f2=0.80` PASS; stale `mem.json` → `persisted_memory_value_mismatch` (`2/2`); stale `idx.npz` → `actual_checkpoint_value_mismatch` |
 
+## Part 2 — `#6`–`#10` Multi-Pending, Recovery Exit, 500 5-Way Verified OS Exits & Continuous Disclosure (`research_round220_part2_durability.py`, `64.305s`)
+
+- **Script:** `research_round220_part2_durability.py` (`sha256=ca47b94f536ef6eba8a4071b628fc0f5eceb13346120dc6bd45867b403a9dc7a`)
+- **Results:** `runs_v3/research_round220_part2_durability/results.json` (`sha256=eee4da9a6361d3abbd6ec784d2db6a466bb2c5cab6cf8c7f33bec9daeb53b30e`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `9fd67e08de6b82c5bacf4537763b9307d8731bf0`
+
+| Item | Result | Summary |
+| --- | --- | --- |
+| `#6` | **`PASS`** | Multi-pending reconciliation (`2`, `4`, `8`, `16` pending ops): `predecessor_intact=true, requires_retry=true, mutated=false` across all 4 counts. |
+| `#7` | **`PASS`** | Genuine recovery exit (`exitcode == 137` after canonical `v2` journal row, before sidecar/SQLite commit/intent clear): converges to `[1, 2]`, `rec2_noop=true`, `parity_5way_ok=true`. |
+| `#8` | **`500 / 500 PASS`** | 500 genuine OS child exits (`exitcode == 137`) across 5 boundaries with alternating facts (`p_f3=0.55`, `p_f2=0.80`) + **full 5-way durable parity** (`mem.json` + `idx.npz` + journal + proposal + expected value) + **`25 / 25`** competing recovery processes. *(Unowned `after_journal` control verified `0/100` refused before adding durable `op_ledger_json` ownership.)* |
+| `#9`/`#10` | **`PASS`** | 64,000-request two-store lifecycle with **NO request-index exclusion**: **`63,997`** served, **`3`** legal transient, **`0`** errors, **`0`** disclosures (`99.9953%`), `7/7` transition combos confirmed, injected revoked-doc control caught. |
+
 ## Verification & Open Gates
 
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.534s`).
+- **Manifests & frozen worker:** Both Round 220 manifests (`phaseA`, `part2_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=e54e318cf1d27a6ecf67f772b5bdb73bf34988a7ee96845387c642a5a95bd3d6`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.534s`, verified in Phase A on the unchanged frozen worker).
 - **Open gates:**
-  - Remaining Round 220 items: **`#6`–`#15`**.
-  - Independent Round 221 review (including native Windows confirmation of `round220_worker.py`).
+  - Remaining Round 220 items: **`#11`–`#15`**.
+  - Independent Round 221 review (including native Windows confirmation of `9fd67e0` and the Part 2 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
