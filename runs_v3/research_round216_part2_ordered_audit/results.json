@@ -1,0 +1,48 @@
+{
+  "round": "216_part2_climate_fever_ordered_audit",
+  "commit": "ca5bb9440f6c670b9a904f78aff523f08e0e7f4b",
+  "review_commit": "146c86a",
+  "script_sha256": "356ff3c4c0431e9ad6970524e38777a164ef484a022cd2af7377e7c55181bb32",
+  "worker_sha256": "23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869",
+  "encode_s": 54.07,
+  "elapsed_s": 105.952,
+  "n_queries": 1535,
+  "total_query_seed_pairs": 7675,
+  "total_ordered_id_mm": 0,
+  "total_set_id_mm": 0,
+  "total_dormant_hit_mm": 0,
+  "max_ndcg10_abs_diff": 0.0,
+  "per_seed": {
+    "101": {
+      "ordered_id_mm": 0,
+      "set_id_mm": 0,
+      "dor_hit_mm": 0,
+      "max_ndcg10_abs_diff": 0.0
+    },
+    "102": {
+      "ordered_id_mm": 0,
+      "set_id_mm": 0,
+      "dor_hit_mm": 0,
+      "max_ndcg10_abs_diff": 0.0
+    },
+    "103": {
+      "ordered_id_mm": 0,
+      "set_id_mm": 0,
+      "dor_hit_mm": 0,
+      "max_ndcg10_abs_diff": 0.0
+    },
+    "104": {
+      "ordered_id_mm": 0,
+      "set_id_mm": 0,
+      "dor_hit_mm": 0,
+      "max_ndcg10_abs_diff": 0.0
+    },
+    "105": {
+      "ordered_id_mm": 0,
+      "set_id_mm": 0,
+      "dor_hit_mm": 0,
+      "max_ndcg10_abs_diff": 0.0
+    }
+  },
+  "all_ok": true
+}

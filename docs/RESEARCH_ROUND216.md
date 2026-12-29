@@ -20,9 +20,24 @@
 | `#5` Recovery without journal arg | `recover_and_reconcile_v216` fails closed when `journal_p is None` or not a valid SQLite file | `reason="missing_authoritative_journal"`, `mutated=false` |
 | `#6` Mutation during rejected recovery (`db=2, meta=3`) | `_validate_journal_before_mutate` runs **strictly before** any sidecar or SQLite mutation | Duplicate version rejected: `db_ver=1`, **`meta_ver=1`**, `mutated=false` |
 
+## Part 2 — `#14` Climate-FEVER Exact Ordered-ID, Dormant-Hit & nDCG@10 Precision Audit (`research_round216_part2_ordered_audit.py`, `105.952s`)
+
+- **Script:** `research_round216_part2_ordered_audit.py` (`sha256=356ff3c4c0431e9ad6970524e38777a164ef484a022cd2af7377e7c55181bb32`)
+- **Results:** `runs_v3/research_round216_part2_ordered_audit/results.json` (`sha256=508263e66edcf05a206607bad01924e396fc57ed216aac6301b1dc3c991a5760`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `ca5bb9440f6c670b9a904f78aff523f08e0e7f4b` (`encode_s=54.07s`, `elapsed_s=105.952s`)
+
+| Metric (FP32 vs exact FP64 across `5` seeds `101..105`, `1,535` queries) | Result |
+| --- | --- |
+| Total query–seed pairs | `7,675` |
+| Exact ordered-ID mismatches | **`0 / 7,675`** (`0` per seed) |
+| Set-ID mismatches | **`0 / 7,675`** (`0` per seed) |
+| Dormant-hit mismatches | **`0 / 7,675`** (`0` per seed) |
+| Max `|ΔnDCG@10|` | **`0.0`** (`0.0` per seed) |
+
 ## Verification & Open Gates
 
+- **Manifests & frozen worker:** Both Round 216 manifests (`phaseA`, `part2_ordered_audit`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=23cf91aba447c6301f3d07f394041df5288927dc7fc02036d8fd8b4abdcd5869`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.683s`).
 - **Open gates:**
-  - `#14` `climate-fever` exact ordered-ID / dormant-hit / nDCG FP32 vs FP64 precision audit and native Windows confirmation of `round216_worker.py` remain open for independent Round 217 review.
+  - Independent Round 217 review (including native Windows confirmation of `ca5bb94` and the Part 2 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
