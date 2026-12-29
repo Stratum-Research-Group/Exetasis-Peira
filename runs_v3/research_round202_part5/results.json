@@ -1,0 +1,56 @@
+{
+  "round": "202_part5_replay_known_mismatch",
+  "commit": "8be7a227343c2c9487ae3ea201cb086919d384d7",
+  "review_commit": "df9f26c",
+  "script_sha256": "264890c638cf17be2fd0e13a9db1bd1d86f0041974fb7ef0d7dfdeda8ddd4314",
+  "worker_sha256": "40d034e8d5cb205cf4b2bedae065aedda3f11c8b009adf794f2663c4ad1941ad",
+  "elapsed_s": 29.08,
+  "n_queries_scanned": 3000,
+  "n_mismatches_found": 1,
+  "replays": [
+    {
+      "query_index": 1845,
+      "query_id": "478824",
+      "min_interior_gap_fp32": 3e-08,
+      "fp32_top10": [
+        17099,
+        40244,
+        49409,
+        10593,
+        32546,
+        57084,
+        51279,
+        24812,
+        20091,
+        12481
+      ],
+      "fp64_top10": [
+        17099,
+        40244,
+        10593,
+        49409,
+        32546,
+        57084,
+        51279,
+        24812,
+        20091,
+        12481
+      ],
+      "v202_mode": "fp64_cand",
+      "v202_top10": [
+        17099,
+        40244,
+        10593,
+        49409,
+        32546,
+        57084,
+        51279,
+        24812,
+        20091,
+        12481
+      ],
+      "repaired_exact_match": true
+    }
+  ],
+  "all_ok": true
+}

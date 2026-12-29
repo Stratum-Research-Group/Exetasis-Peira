@@ -30,3 +30,11 @@
 - **Artifact:** `runs_v3/research_round202_part4/results.json` (`sha256=d6339c0563e41bb861b61ed92d68d4620496f276cbd942a0563a9f3ac5021414`), verified via `MANIFEST.sha256`
 - **Summary:** **`5/5` pass `≤5%` prereg**, **`4/5` pass strict `≤1%`** (all 4 Quora slices pass `≤1%`; SciDocs passes `≤5%` with `ΔU=+0.00375`, `dor=0.2022`, `ub95=0.04615`).
 
+## Part 5 — `#11` Exact Replay of Real-World Interior Order Mismatch
+
+- **Artifact:** `runs_v3/research_round202_part5/results.json` (`sha256=1a34dee4e41f8302f90c9619738d0701cda2e52fc27aafdb3508d33c1b11b6ce`), verified via `MANIFEST.sha256`
+- **Script:** `research_round202_part5.py`
+- **Replayed query:** `query_index=1845` (`query_id='478824'`, `min_interior_gap_fp32=3e-08` between docs `49409` and `10593` at ranks 3/4).
+- **Result:** `rerank_selective_fp64_v202` triggered **`fp64_cand`** and repaired `[..., 49409, 10593, ...]` → **`[..., 10593, 49409, ...]`** (`repaired_exact_match=True`).
+
+
