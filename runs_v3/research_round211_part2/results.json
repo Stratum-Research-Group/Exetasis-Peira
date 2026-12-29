@@ -1,0 +1,70 @@
+{
+  "round": "211_part2_untouched_webis_touche2020",
+  "commit": "7a41a80775e1b86c523583e6f815ec8a22b1d23a",
+  "script_sha256": "7dd8e418bea7777f58eb0fae60231c4844018cc67ec1caaa42ad7337985b4c66",
+  "worker_sha256": "3c515b421ddc8cee6a88d4e9a17f3f5f4e85b45607f0c666351517c8a111e5ab",
+  "prereg_sha256": "cfe19812236dbcd0e8bb254d051391b9cee628de2ff55e923df0157a191cfc9e",
+  "encode_s": 75.04,
+  "elapsed_s": 78.33,
+  "dataset": "webis-touche2020",
+  "n_docs": 50000,
+  "n_queries": 49,
+  "query_overlap_audit": {
+    "overlaps": {
+      "fiqa": 0,
+      "nfcorpus": 0,
+      "scifact": 0,
+      "trec-covid": 0,
+      "arguana": 0,
+      "scidocs": 0,
+      "quora": 1
+    },
+    "total_overlap": 1
+  },
+  "policies": {
+    "active_only_10_0": {
+      "mean_active_hit10": 0.93469,
+      "mean_dormant_hit10": 0.0,
+      "mean_ndcg10": 0.42402,
+      "mean_base_ok": 45.8,
+      "max_losses": 0,
+      "max_ub95": 0.06582
+    },
+    "global_p0": {
+      "mean_active_hit10": 0.90612,
+      "mean_dormant_hit10": 0.74286,
+      "mean_ndcg10": 0.4787,
+      "mean_base_ok": 45.8,
+      "max_losses": 2,
+      "max_ub95": 0.13061
+    },
+    "p7_merged": {
+      "mean_active_hit10": 0.92245,
+      "mean_dormant_hit10": 0.70612,
+      "mean_ndcg10": 0.46969,
+      "mean_base_ok": 45.8,
+      "max_losses": 1,
+      "max_ub95": 0.10334
+    },
+    "p8_merged": {
+      "mean_active_hit10": 0.92245,
+      "mean_dormant_hit10": 0.66122,
+      "mean_ndcg10": 0.46271,
+      "mean_base_ok": 45.8,
+      "max_losses": 1,
+      "max_ub95": 0.10334
+    },
+    "p9_merged": {
+      "mean_active_hit10": 0.93061,
+      "mean_dormant_hit10": 0.45306,
+      "mean_ndcg10": 0.44381,
+      "mean_base_ok": 45.8,
+      "max_losses": 1,
+      "max_ub95": 0.10334
+    }
+  },
+  "p9_delta_u_w010": 0.04123,
+  "pass_5pct_gate": false,
+  "pass_1pct_gate": false,
+  "all_ok": true
+}
