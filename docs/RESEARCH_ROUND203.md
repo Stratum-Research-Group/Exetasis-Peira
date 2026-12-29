@@ -23,3 +23,10 @@
 | 12 | Randomized matched selection benchmark | **Verified** | `v203 = 4.603 ms` vs `ap64 = 6.230 ms` (**`1.35×`**). |
 | 14 | Paired reduced vs full Quora delta (`p=9`) | **Verified** | `ΔnDCG=0.1101`, `Δdor=0.1361`, `Δub95=0.00713` (`50k → 523k`). |
 | 15 | Dual-channel `v203` vs tie-safe `argpart-FP64` | **Verified** | `57,638`: **`0` mm**, `4.176 ms` vs `5.867 ms` (**`1.40×`**); `100,000`: **`0` mm**, `6.764 ms` vs `9.344 ms` (**`1.38×`**). |
+
+## Part 4 — `#6` Linux 5-Boundary `SIGKILL` Hard-Crash Recovery
+
+- **Artifact:** `runs_v3/research_round203_part4/results.json` (`sha256=72c082b281d77c160a8fcd0ce3c50de5393e019588c61249b3ae526d5e103a74`), verified via `MANIFEST.sha256`
+- **Script:** `research_round203_part4.py`
+- **Result:** **`5/5`** real `SIGKILL` boundaries (`ec=-9`) left strictly valid JSON (`ver=1` pre-replace, `ver=2` post-replace), recovered cleanly to `ver=2`, and confirmed duplicate recovery is an idempotent noop (`dup_noop=True`).
+

@@ -1,0 +1,47 @@
+{
+  "round": "203_part4_linux_sigkill_5_boundaries",
+  "commit": "520cb7d7e270d422c79873f7c6a7061a2e41ee3d",
+  "review_commit": "f566da9",
+  "script_sha256": "a6dc0bd68b97349a0f57f687e670b551a8d030e339ee3fc3207d59ee1913390d",
+  "worker_sha256": "b8f0deefba5783d7864fbbae37e23aa615cbc04fb01ad46ea2121cf3d129bf0f",
+  "elapsed_s": 0.02,
+  "boundaries": {
+    "before_lock_acquire": {
+      "exitcode": -9,
+      "post_crash_version": 1,
+      "final_version": 2,
+      "dup_idempotent": true,
+      "ok": true
+    },
+    "after_lock_before_tmp_write": {
+      "exitcode": -9,
+      "post_crash_version": 1,
+      "final_version": 2,
+      "dup_idempotent": true,
+      "ok": true
+    },
+    "after_tmp_write_before_replace": {
+      "exitcode": -9,
+      "post_crash_version": 1,
+      "final_version": 2,
+      "dup_idempotent": true,
+      "ok": true
+    },
+    "after_replace_before_unlock": {
+      "exitcode": -9,
+      "post_crash_version": 2,
+      "final_version": 2,
+      "dup_idempotent": true,
+      "ok": true
+    },
+    "after_unlock_before_return": {
+      "exitcode": -9,
+      "post_crash_version": 2,
+      "final_version": 2,
+      "dup_idempotent": true,
+      "ok": true
+    }
+  },
+  "recovered_count": "5/5",
+  "all_ok": true
+}
