@@ -29,3 +29,13 @@
 | 13 | Untouched Quora `[4000:6000]` holdout | P3 | **Verified** | `2,000` disjoint queries (`overlap=0`, `50k` docs): **`ΔU=+0.09604`**, **`max_ub95=0.00345`** (passes prereg!). |
 | 14 | Complete timed-response validation | P3 | **Resolved** | Rejects wrong `revs`, swapped channels, AND bad `auth_rev` even with identical doc IDs. |
 | 15 | Isolated retained-`Y` economics | P3 | **Verified** | Full oracle-validated 3-arm: `57,638` → `423.96 / 24.91 / 4.336 ms` (**`17.02×`** Y × **`5.74×`** slice); `100,000` → `720.96 / 47.47 / 7.532 ms` (**`15.19×`** Y × **`6.30×`** slice). |
+
+## Part 4 — High-Power 3,000-Query `#10/#11` Expansion (`quora[6000:9000]`)
+
+- **Artifact:** `runs_v3/research_round201_part4/results.json` (`sha256=1279a818fbeb6a84609b08532673b386963a69e7ba906a39a4ce0f9eb1459b76`), verified via `MANIFEST.sha256`
+- **Script:** `research_round201_part4.py` (`3,000` disjoint Quora queries `[6000:9000]` × `57,638` real MiniLM docs, `qid_overlap=0`)
+- **Results:**
+  - **`set_mismatches = 0 / 3,000`** → **`ub95_set = 0.000998`** (**`0.0998%`**)
+  - **`order_mismatches = 1 / 3,000`** → **`ub95_ord = 0.001580`** (`0.158%`)
+  - **Key `#11` insight:** The 1 order mismatch was **not** caught by the rank-10/11 boundary gap trigger (`residual_mismatches=1` even at `tau=1e-3`), proving selective FP64 reranking must check **all adjacent gaps `min_{j=1..10} (s_j - s_{j+1})`**, not only `s_10 - s_11`.
+

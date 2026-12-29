@@ -1,0 +1,39 @@
+{
+  "round": "201_part4_3000q_rank_risk",
+  "commit": "066adfaa3cd8407294a418d3bdce962023dfa8c8",
+  "review_commit": "bbb41d9",
+  "script_sha256": "103c3d9d1f0d58f3b6d7e0c14c67902a91ca78bb4d86a152379612a2a378092c",
+  "elapsed_s": 29.018,
+  "query_source": "beir/quora[6000:9000]",
+  "corpus_source": "real_100k_fiqa_tcov_minilm.npz[:57638]",
+  "n_queries": 3000,
+  "qid_overlap_with_prior": 0,
+  "order_mismatches": 1,
+  "set_mismatches": 0,
+  "min_margin_fp32": 0.0,
+  "ub95_order_mismatch": 0.00158,
+  "ub95_set_mismatch": 0.000998,
+  "selective_fp64_frontier": {
+    "1e-06": {
+      "pct_queries_fp64": 0.067,
+      "mismatches_caught": 0,
+      "residual_mismatches": 1
+    },
+    "1e-05": {
+      "pct_queries_fp64": 0.167,
+      "mismatches_caught": 0,
+      "residual_mismatches": 1
+    },
+    "1e-04": {
+      "pct_queries_fp64": 2.367,
+      "mismatches_caught": 0,
+      "residual_mismatches": 1
+    },
+    "1e-03": {
+      "pct_queries_fp64": 22.6,
+      "mismatches_caught": 0,
+      "residual_mismatches": 1
+    }
+  },
+  "all_ok": true
+}
