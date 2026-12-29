@@ -1,0 +1,36 @@
+{
+  "round": "217_phaseA",
+  "commit": "30d70ddc19fb096c5dc11d7a51f4752951516279",
+  "review_commit": "f914b75",
+  "script_sha256": "9de39f7628d8f44f8bf2a13bf6afd48d2b5b90294ec73aab7d16abc8cf98fc8b",
+  "worker_sha256": "1037702a2d5964e538adb425ef891e22e0ca7b49c66654f7ea1cbc22002ac189",
+  "elapsed_s": 0.1,
+  "item1_pre_recovery_proposal_gate": {
+    "ok": true,
+    "reason": "incomplete_publication_pending_proposal"
+  },
+  "item2_missing_journal_prefix": {
+    "ok": true,
+    "reason": "missing_journal_prefix",
+    "db_ver": 2,
+    "meta_ver": 2
+  },
+  "item3_sql_json_and_chain": {
+    "sql_json_ok": true,
+    "sql_json_reason": "sql_json_mismatch",
+    "chain_ok": true,
+    "chain_reason": "journal_chain_corrupt"
+  },
+  "item4_strict_predecessor": {
+    "ok": true,
+    "predecessor_intact": true,
+    "requires_retry": true
+  },
+  "item8_9_availability_and_gen_advance": {
+    "ok": true,
+    "zero_served": "zero_served",
+    "failed_gen": "failed_generation_advance",
+    "healthy_ok": true
+  },
+  "all_ok": true
+}
