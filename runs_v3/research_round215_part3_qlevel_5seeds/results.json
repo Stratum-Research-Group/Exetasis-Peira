@@ -1,0 +1,46 @@
+{
+  "round": "215_part3_climate_fever_qlevel_5seeds",
+  "commit": "2bf108e55e4df8311a02b95aa0c52e5c1d88d0fa",
+  "review_commit": "156722e",
+  "script_sha256": "68dfd56913a3930b16ab0d498c3f769daf3b60b3054bad246f06afa0c54339c7",
+  "worker_sha256": "327e9541854ab189bc07b8cb6fa2279da23d111082180677536777ce22c26c0a",
+  "encode_s": 55.64,
+  "elapsed_s": 91.895,
+  "n_queries": 1535,
+  "total_query_seed_pairs": 7675,
+  "per_seed": {
+    "101": {
+      "ao_flips": 0,
+      "p9_flips": 0,
+      "loss_32only": 0,
+      "loss_64only": 0
+    },
+    "102": {
+      "ao_flips": 0,
+      "p9_flips": 0,
+      "loss_32only": 0,
+      "loss_64only": 0
+    },
+    "103": {
+      "ao_flips": 0,
+      "p9_flips": 0,
+      "loss_32only": 0,
+      "loss_64only": 0
+    },
+    "104": {
+      "ao_flips": 0,
+      "p9_flips": 0,
+      "loss_32only": 0,
+      "loss_64only": 0
+    },
+    "105": {
+      "ao_flips": 0,
+      "p9_flips": 0,
+      "loss_32only": 0,
+      "loss_64only": 0
+    }
+  },
+  "total_flips": 0,
+  "all_seeds_strict_invariant": true,
+  "all_ok": true
+}

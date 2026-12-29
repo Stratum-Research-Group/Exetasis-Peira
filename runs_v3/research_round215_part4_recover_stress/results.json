@@ -1,0 +1,29 @@
+{
+  "round": "215_part4_8proc_recover_stress",
+  "commit": "2bf108e55e4df8311a02b95aa0c52e5c1d88d0fa",
+  "review_commit": "156722e",
+  "script_sha256": "5f962143e40c5fc7b09ae6629b057f76de575c7c51c6e46df08a00fcec9e447a",
+  "worker_sha256": "327e9541854ab189bc07b8cb6fa2279da23d111082180677536777ce22c26c0a",
+  "elapsed_s": 0.138,
+  "after_idx_save_8proc": {
+    "recovered": 1,
+    "noop": 7,
+    "journal": [
+      1,
+      2
+    ],
+    "ok": true
+  },
+  "duplicate_version_8proc": {
+    "rejected": "8/8",
+    "ok": true
+  },
+  "predecessor_intact_8proc": {
+    "safe": "8/8",
+    "journal": [
+      1
+    ],
+    "ok": true
+  },
+  "all_ok": true
+}
