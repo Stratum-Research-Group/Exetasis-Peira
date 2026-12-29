@@ -158,12 +158,24 @@
 | `#34` Hubness (reverse top-10) | **`PASS`** | `4,385/100,000` docs hit across `5,000` slots (`95.615%` never hit), max single-doc hits `4`, skewness `5.7695`, Gini `0.96095`. |
 | `#35` Local Intrinsic Dim. (`k=20`) | **`PASS`** | Levina–Bickel MLE chord-distance LID median **`22.562`** (mean `24.443`, p10 `13.64`, p90 `37.483`) vs global `d_eff=95.699` (`#25`); median `s1/s10=1.181`, `s10/s50=1.1429`. |
 
+## Part 15 — Extended Programme `#40`, `#41`, `#45`: Efficiency, Baselines & Dual-Store Shadow Simulation (`research_round222_part15_eff_base_shadow.py`, `5.488s`)
+
+- **Script:** `research_round222_part15_eff_base_shadow.py` (`sha256=e80fbd206c945f12f5e51521b9ac479668140e2207238b90eba3e1a89a8ca249`)
+- **Results:** `runs_v3/research_round222_part15_eff_base_shadow/results.json` (`sha256=3dfa9b08008fd52745245cd943dcbb5a6818aec0c7c2d3f74904dfcef65241fb`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `3d9d1fcc6c4f68540972245e44fb5dc5fff1c2cd`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#40` Compute & energy efficiency (`100k × 384`, RTX 5060 Ti) | **`PASS`** | CPU FP32 `174.28 QPS` (`5.7378 ms/q`); GPU FP32 batched **`23,515.6 QPS`** (`single p50=2.658 ms`, peak allocated VRAM `255.09 MiB`); whole-board `nvidia-smi` power `159.83 W` idle / `149.16 W` load (includes concurrent host load) → upper-bound **`6.343 J / 1k batched queries`**. |
+| `#41` Baseline comparison (`200` real queries vs FP64 oracle) | **`PASS`** | `numpy_fp32`: **`100%`** ordered, `max_err=6e-7`, `p50=5.7378 ms`; `torch_cuda_fp32`: **`100%`** ordered, `max_err=6e-7`, `p50=2.658 ms`; `torch_cuda_fp16`: `86.5%` ordered (`Recall@10=0.9975`, `max_err=2.964e-4`, `p50=2.4558 ms`, `73.24 MiB`). |
+| `#45` Dual-store shadow-mode sim (`2,000` ops, `shadow-A`/`B`) | **`PASS`** | `1,800` oracle-verified reads, `66` writes, `63` idempotent retries, `16` revocations, `16` reinstatements, `28` migrations, `11` recoveries, **`0` disclosures**, **`0` errors**. |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **14** Round 222 manifests (`phaseA` through `part14_semantic_entropy`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **15** Round 222 manifests (`phaseA` through `part15_eff_base_shadow`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **25** extended investigations (`#16` [10k fast soak], `#17`–`#39`, `#44`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **28** extended investigations (`#16` [10k fast soak], `#17`–`#41`, `#44`, `#45`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 14 Round 222 commits).
-  - Remaining extended items: `#16` full 1M overnight soak, `#40` energy/efficiency, `#41` baseline comparison, `#42` embedding-model independence, `#43` preregistered 10th external collection, `#45` integrated shadow-mode simulation.
+  - Independent Round 223 review (including native Windows confirmation of all 15 Round 222 commits).
+  - Remaining extended items: `#16` full 1M overnight soak, `#42` embedding-model independence (second encoder not cached locally), `#43` preregistered 10th external collection.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

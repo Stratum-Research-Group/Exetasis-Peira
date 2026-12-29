@@ -1,0 +1,78 @@
+{
+  "round": "222_part15_eff_base_shadow",
+  "commit": "3d9d1fcc6c4f68540972245e44fb5dc5fff1c2cd",
+  "review_commit": "8f564f7",
+  "script_sha256": "e80fbd206c945f12f5e51521b9ac479668140e2207238b90eba3e1a89a8ca249",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 5.488,
+  "item40_efficiency": {
+    "N_docs": 100000,
+    "dim": 384,
+    "n_queries_bench": 200,
+    "cpu_fp32_qps": 174.28,
+    "cpu_fp32_ms_per_q": 5.7378,
+    "cuda_available": true,
+    "power_note": "nvidia-smi reports whole-board power draw including any concurrent host GPU load.",
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_power_idle_w": 159.83,
+    "gpu_power_load_w": 149.16,
+    "gpu_fp32_batched_qps": 23515.6,
+    "gpu_fp32_single_p50_ms": 2.658,
+    "gpu_fp32_peak_allocated_vram_mib": 255.09,
+    "est_board_joules_per_1k_q_batched": 6.343,
+    "ok": true
+  },
+  "item41_baselines": {
+    "baselines": {
+      "numpy_fp64_oracle": {
+        "n_queries": 200,
+        "batch_total_ms": 436.26,
+        "exact_ordered_top10_rate": 1.0,
+        "recall_at_10": 1.0,
+        "max_abs_top10_score_err": 0.0
+      },
+      "numpy_fp32": {
+        "single_q_p50_ms": 5.7378,
+        "single_q_p95_ms": 6.0548,
+        "matrix_mib": 146.48,
+        "exact_ordered_top10_rate": 1.0,
+        "recall_at_10": 1.0,
+        "max_abs_top10_score_err": 6e-07
+      },
+      "torch_cuda_fp32": {
+        "single_q_p50_ms": 2.658,
+        "single_q_p95_ms": 2.8901,
+        "batched_qps": 23515.6,
+        "peak_allocated_vram_mib": 255.09,
+        "exact_ordered_top10_rate": 1.0,
+        "recall_at_10": 1.0,
+        "max_abs_top10_score_err": 6e-07
+      },
+      "torch_cuda_fp16": {
+        "single_q_p50_ms": 2.4558,
+        "single_q_p95_ms": 2.8366,
+        "matrix_mib": 73.24,
+        "exact_ordered_top10_rate": 0.865,
+        "recall_at_10": 0.9975,
+        "max_abs_top10_score_err": 0.0002964
+      }
+    },
+    "ok": true
+  },
+  "item45_shadow_simulation": {
+    "n_ops": 2000,
+    "stats": {
+      "reads_served": 1800,
+      "writes_ok": 66,
+      "retries_ok": 63,
+      "revocations": 16,
+      "reinstatements": 16,
+      "migrations": 28,
+      "recoveries_ok": 11,
+      "disclosures": 0,
+      "errors": 0
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
