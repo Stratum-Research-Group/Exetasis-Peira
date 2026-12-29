@@ -1,0 +1,28 @@
+{
+  "round": "204_lock_deadline_stress",
+  "commit": "c4883d7b61cc5ec23cb32b74693c25d33860cf7f",
+  "review_commit": "ccfb892",
+  "script_sha256": "c888a210415025e391678591165b20d304f6bb2ad66dac82191bd268c1e61c2a",
+  "worker_sha256": "7029a2dc921ea7bbe68cbcda12c7338967c592d9aa3c6a15b9d085469b3b0067",
+  "elapsed_s": 0.295,
+  "deadline_storm": {
+    "contenders": 12,
+    "timeout_ms": 50.0,
+    "timed_out_count": 12,
+    "min_elapsed_ms": 51.6,
+    "max_elapsed_ms": 51.71,
+    "ok": true
+  },
+  "concurrent_monotonic_advance": {
+    "processes": 8,
+    "iters_per_process": 25,
+    "final_version": 26,
+    "total_ok_or_idempotent": 33,
+    "total_stale_blocked": 167,
+    "total_corrupt_seen": 0,
+    "total_errors": 0,
+    "retained_lock_entries": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

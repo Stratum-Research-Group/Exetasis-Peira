@@ -13,8 +13,10 @@
 | Phase B | `research_round204_phaseB.py` | `63f6780e74d02825778f0aab1d391da5742d442ed53de3abbd2c050653ce5988` | `runs_v3/research_round204_phaseB/results.json` | `c186385ac0b1e2980029174ca0634067b81d15c86dfadcdfa4b5e6b19b89b0af` | `OK` | `true` |
 | Phase C | `research_round204_phaseC.py` | `346445f784570c6217ee612e038f25083bb09bfe0d7d24397806c717596e3ab1` | `runs_v3/research_round204_phaseC/results.json` | `953427bab5fc1f2de4c6809b761958af21a10d5e094fec0e5f3485f1ac69de8a` | `OK` | `true` |
 | Part 4 | `research_round204_part4.py` | `7e17f2fb63d4ed28d09f891c208fc25240a679b0c6268f14aa19cc66c25563a5` | `runs_v3/research_round204_part4/results.json` | `e4535358e817f8d7dbe97223ccf19452cd697f0b171b6cd875c92c554bdd89ac` | `OK` | `true` |
+| Follow-up 1 (Paired Quora) | `research_round204_paired_quora.py` | `fded6c142e289328fcddd512518da497d2cbad0000676eae302d91a1ec8d28a8` | `runs_v3/research_round204_paired_quora/results.json` | `9644354570e6e0fffd402d03d05271f34ce4790113d53836574d6ea1cf7438c2` | `OK` | `true` |
+| Follow-up 2 (Lock Stress) | `research_round204_lock_stress.py` | `c888a210415025e391678591165b20d304f6bb2ad66dac82191bd268c1e61c2a` | `runs_v3/research_round204_lock_stress/results.json` | `b89736e709b473e80cf2a8c5f14191d66ab607d0d14b074cd2665367cf6b45bf` | `OK` | `true` |
 
-All four result manifests report `worker_sha256: 7029a2dc921ea7bbe68cbcda12c7338967c592d9aa3c6a15b9d085469b3b0067`.
+All six result manifests report `worker_sha256: 7029a2dc921ea7bbe68cbcda12c7338967c592d9aa3c6a15b9d085469b3b0067`.
 
 ## Phase A — Critical Engineering (`research_round204_phaseA.py`, `36.186s`)
 
@@ -72,10 +74,28 @@ All four result manifests report `worker_sha256: 7029a2dc921ea7bbe68cbcda12c7338
   - Compared committed Round 191 (`50k`) vs Round 192 (`523k`) aggregate policy metrics (`global_p0`, `p7_merged`, `p8_merged`, `p9_merged`); unpaired Wilson SEs reported explicitly because per-query vectors were not stored in the committed Round 191/192 JSONs.
   - `p9_merged`: `reduced_50k_dormant_hit10=0.95643`, `full_523k_dormant_hit10=0.82033` (`Δ=-0.13610`, `SE=0.00973`), `max_ub95: 0.00205 → 0.00918` (`Δ=+0.00713`), `ndcg10: 0.94287 → 0.83277` (`Δ=-0.11010`).
 
+## Follow-ups — True Paired Quora & Multi-Process Lock Stress
+
+- **Follow-up 1 (`research_round204_paired_quora.py`, `encode_s=272.48s`, `elapsed_s=278.974s`):**
+  - Single GPU encoding pass of full Quora (`522,931` docs) and exact `50,000`-doc subset (`rng=19105`) on `2,000` queries `[0:2000]` across seeds `101..105` (`frac=0.35`, `1,839` dormant-eligible queries).
+  - Replaces the aggregate unpaired Wilson SEs in Part 4 `#14` with exact query-level paired deltas (`full - reduced`), paired SE, 95% t-intervals, and 10,000-resample bootstrap 95% CIs (`seed=20414`).
+
+| Policy | Paired ΔnDCG@10 (95% Boot CI) | Paired ΔDormant Hit@10 (95% Boot CI) | Lost in 523k | Gained in 523k |
+| --- | --- | --- | ---: | ---: |
+| `global_p0` | `-0.10559` (`[-0.11408, -0.09717]`) | `-0.04246` (`[-0.05119, -0.03419]`) | 227 | 0 |
+| `p7_merged` | `-0.10581` (`[-0.11429, -0.09749]`) | `-0.05122` (`[-0.06019, -0.04270]`) | 275 | 0 |
+| `p8_merged` | `-0.10695` (`[-0.11534, -0.09841]`) | `-0.06854` (`[-0.07869, -0.05905]`) | 363 | 0 |
+| `p9_merged` | `-0.10857` (`[-0.11762, -0.09969]`) | `-0.11769` (`[-0.13015, -0.10559]`) | 602 | 0 |
+
+  - Zero queries gained a dormant hit when expanding from `50k` to `523k` (`gained=0` across all four policies), confirming monotonic distractor displacement.
+
+- **Follow-up 2 (`research_round204_lock_stress.py`, `0.295s`):**
+  - **Deadline storm:** `12/12` concurrent Linux contenders raised `TimeoutError` in **`[51.6, 51.71] ms`** against a `50.0 ms` deadline.
+  - **Contended monotonic advance (`8 processes × 25 iterations`):** `final_version=26`, `total_ok_or_idempotent=33`, `total_stale_blocked=167`, `total_corrupt_seen=0`, `total_errors=0`, `retained_lock_entries=0`.
+
 ## Verification & Open Gates
 
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.608s`).
 - **Open items / limitations:**
   - Native Windows confirmation of `msvcrt.LK_NBLCK` deadline behavior and `store_b_into_a` provenance rejection remains pending independent Round 205 review.
-  - Item `#14` reports aggregate unpaired Wilson SEs because per-query vectors were not stored in the committed Round 191/192 artifacts.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
