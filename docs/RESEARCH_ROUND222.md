@@ -177,12 +177,32 @@
 - **Base commit:** `0d3f16990c28a1df39e4f9da9a0223304a350df8`
 - **Summary:** **`100,000`** mixed operations (`10×` Part 10's 10k soak) in `117.675s`: `485` writes (`486` contiguous journal generations, `journal_ok=true`), `1,024` idempotent retries, `240` revocations, `240` reinstatements, `494` membership migrations, `97,517` oracle-verified authenticated reads, `20` periodic recoveries, **`0` disclosures**, **`0` errors**. *(Scaled 100k soak; full 1M overnight soak remains an open gate.)*
 
+## Part 17 — Extended Programme `#43`: Preregistered 10th External BEIR Collection (`nq`, `research_round222_part17_nq_prereg.py`, `107.032s`)
+
+- **Script:** `research_round222_part17_nq_prereg.py` (`sha256=43367090624c94cc15930edf59a50352a35bd899529886369c0e43c15855c362`)
+- **Results:** `runs_v3/research_round222_part17_nq_prereg/results.json` (`sha256=76e2cb911a737c2ae87abe34744f81bc15c53e34e9bc147af8ae838abd536888`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `97b86cf2c723f9abc42db17aae9faec51bf00ed3`
+- **Protocol:** Untouched official BEIR `nq` (Natural Questions), `50,000`-doc corpus (`4,201` judged positive docs + uniform reservoir sample seed `22243`), local MiniLM `all-MiniLM-L6-v2` (`batch_size=64`), partition seeds `101..105`, exact Clopper–Pearson 95% one-sided upper bound, plus full query-level FP32 vs FP64 outcome audit.
+- **Aggregate Results (`3,452` valid queries, mean baseline active hits `1,855.8`):**
+  - **Max Clopper–Pearson 95% upper bound:** **`0.5662%`** (**`PASS` on both `5%` gate and strict `1%` gate**)
+  - **Dormant Hit@10 (`p=9`):** **`46.582%`** (`mean_active_loss_rate=0.1720%`, `ΔU(w=0.05)≈+0.02157`)
+  - **`nDCG@10`:** active-only **`0.46624`** → protected `p=9` **`0.84087`** (**`+80.35%`** relative)
+  - **FP32 vs FP64 query-level mismatches:** **`0 / 17,260`** (`5 × 3,452` query–seed pairs)
+
+| Seed | Baseline Hits | Active Losses (`p=9`) | Loss Rate | CP 95% Upper | Dormant Hit@10 | `nDCG@10` AO → `p=9` | FP32/FP64 MM |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 101 | 1,887 | 4 | 0.2120% | 0.4844% | 45.973% | 0.47283 → 0.84062 | 0 |
+| 102 | 1,854 | 5 | 0.2697% | 0.5662% | 46.958% | 0.46251 → 0.84178 | 0 |
+| 103 | 1,801 | 2 | 0.1110% | 0.3492% | 48.175% | 0.45091 → 0.84011 | 0 |
+| 104 | 1,871 | 3 | 0.1603% | 0.4139% | 46.089% | 0.47282 → 0.84174 | 0 |
+| 105 | 1,866 | 2 | 0.1072% | 0.3370% | 45.713% | 0.47213 → 0.84008 | 0 |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **16** Round 222 manifests (`phaseA` through `part16_soak100k`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **28** extended investigations (`#16` [10k & 100k soaks], `#17`–`#41`, `#44`, `#45`) completed and verified on Linux.
+- **Manifests & frozen worker:** All **17** Round 222 manifests (`phaseA` through `part17_nq_prereg`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.545s`, verified on the unchanged frozen worker).
+- **Round 222 completion:** **15 / 15** core directions + **29** extended investigations (`#16` [10k & 100k soaks], `#17`–`#41`, `#43`, `#44`, `#45`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 16 Round 222 commits).
-  - Remaining extended items: `#16` full 1M overnight soak, `#42` embedding-model independence (no second encoder cached locally), `#43` preregistered 10th external collection (only 9 BEIR collections cached locally).
+  - Independent Round 223 review (including native Windows confirmation of all 17 Round 222 commits).
+  - Remaining extended items: `#16` full 1M overnight soak, `#42` embedding-model independence (no second encoder cached locally).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
