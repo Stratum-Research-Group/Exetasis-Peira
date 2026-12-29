@@ -1,0 +1,28 @@
+{
+  "round": "206_part4_9tuple_sqlite_snapshot",
+  "commit": "6394011ad9b60296813c636b28490a4eb80621f6",
+  "review_commit": "c5b2c7d",
+  "script_sha256": "0a275aab2c5768f0f88f56184e815afd93af5d6dbbc00f87bb107e11022fa2a9",
+  "worker_sha256": "29bc31ba34956eec6a5ece2c3713bd47a12bb5fb3eb3ee240a723a056d0b4672",
+  "elapsed_s": 0.015,
+  "store_a_legit": {
+    "reason": "ok",
+    "comb": [
+      2
+    ],
+    "inner_store_id": "store-A"
+  },
+  "store_b_into_a": {
+    "reason": "inner_store_provenance_mismatch",
+    "comb": []
+  },
+  "store_c_into_a": {
+    "reason": "inner_store_provenance_mismatch",
+    "comb": []
+  },
+  "legacy_8tuple_into_a": {
+    "reason": "missing_inner_store_provenance",
+    "comb": []
+  },
+  "all_ok": true
+}

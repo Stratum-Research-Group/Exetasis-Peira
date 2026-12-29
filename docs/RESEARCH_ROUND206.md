@@ -39,11 +39,21 @@
 - **Dual-channel tie-safe economics (`n_queries=30`):** `57,638` docs: `0` mismatches, `4.414` vs `21.477 ms` (`4.87×`); `100,000` docs: `0` mismatches, `7.735` vs `35.675 ms` (`4.61×`).
 - **64,000-request strict schedule + 6 negative controls:** `stable_gen1` (`30,000/30,000`), `transition_1_to_2` (`3,900/4,000`, `100` refused), `stable_gen2` (`30,000/30,000`), `ok=true`.
 
+## Part 4 — 9-Tuple SQLite-Snapshot Reader (`research_round206_part4.py`, `0.015s`)
+
+- **Script:** `research_round206_part4.py` (`sha256=0a275aab2c5768f0f88f56184e815afd93af5d6dbbc00f87bb107e11022fa2a9`)
+- **Results:** `runs_v3/research_round206_part4/results.json` (`sha256=6fea4f2d47aef0e9fd1f16ff6147df4f4d8ed2b5bb1d644ab34e770e6709aa5b`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Three genuine populated SQLite stores (`store#A`, `store#B`, `store#C`), reading `store_id`, `auth_rev`, and `winner` inside ONE `BEGIN`/`COMMIT` read-only SQLite snapshot:
+  - `store-A` legitimate → `reason="ok"`, `comb=[2]`, `inner_store_id="store-A"`.
+  - `store-B` substituted into `store-A` → `reason="inner_store_provenance_mismatch"`, `comb=[]`.
+  - `store-C` substituted into `store-A` → `reason="inner_store_provenance_mismatch"`, `comb=[]`.
+  - Legacy 8-tuple reader → `reason="missing_inner_store_provenance"`, `comb=[]`.
+
 ## Verification & Open Gates
 
-- **Shared worker consistency:** All **3** Round 206 manifests (`phaseA`, `phaseB`, `phaseC`) report exact `worker_sha256=29bc31ba34956eec6a5ece2c3713bd47a12bb5fb3eb3ee240a723a056d0b4672`.
+- **Shared worker consistency:** All **4** Round 206 manifests (`phaseA`, `phaseB`, `phaseC`, `part4`) report exact `worker_sha256=29bc31ba34956eec6a5ece2c3713bd47a12bb5fb3eb3ee240a723a056d0b4672`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.550s`).
 - **Open gates:**
-  - Native Windows confirmation of `#1`, `#3`, `#5`, `#6`, and the tie-safe FP64 reference remains open for independent Round 207 review.
-  - Note: `query_with_provenance_v206` now strictly requires an explicit 9th provenance element from any underlying reader; wiring a production 9-tuple SQLite-snapshot reader into the legacy `AuthBoundCompactCacheV199.query_dual_channel_authoritative` method remains an explicit integration step before leaving shadow mode.
+  - Native Windows confirmation of `#1`, `#3`, `#5`, `#6`, the tie-safe FP64 reference, and the 9-tuple SQLite-snapshot reader remains open for independent Round 207 review.
+  - Note: wiring the 9-tuple SQLite-snapshot reader directly into the legacy `AuthBoundCompactCacheV199.query_dual_channel_authoritative` method remains an explicit integration step before leaving shadow mode.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
