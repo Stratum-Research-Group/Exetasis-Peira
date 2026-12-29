@@ -1,0 +1,16 @@
+{
+  "policy": "p9_merged",
+  "baseline": "active_only_10_0",
+  "w_grid": [
+    0.01,
+    0.025,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "max_active_loss_ub95": 0.05,
+  "min_dormant_hit10": 0.2
+}

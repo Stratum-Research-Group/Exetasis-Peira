@@ -1,0 +1,89 @@
+{
+  "round": "208_phaseB",
+  "commit": "1f183af52683533953e10d7f0617197b4220188b",
+  "review_commit": "717aa13",
+  "script_sha256": "931af9b1bc13f682343ad67a4c2f80a015099770cbe9e752765457b8f01bed76",
+  "worker_sha256": "bbb3fef8c5ef17ff991d8a6d3cc581edb671809cc02e2fd38250a4701c7010be",
+  "elapsed_s": 7.344,
+  "item8_memory_stability": {
+    "lifetimes": 10000,
+    "retained_lock_entries": 0,
+    "rss_start_kb": 36864,
+    "rss_end_kb": 41500,
+    "rss_delta_kb": 4636,
+    "ok": true
+  },
+  "item9_precision_policies": {
+    "synthetic_10k_near_ties": {
+      "n_cases": 10000,
+      "mm_1e5": 0,
+      "mm_1e4": 0,
+      "mm_higham": 0,
+      "higham_fallback_count": 10000
+    },
+    "real_57638_policies": {
+      "fixed_1e-5": {
+        "mismatches": 0,
+        "median_ms": 4.421,
+        "mean_rows_converted": 0.0
+      },
+      "fixed_1e-4": {
+        "mismatches": 0,
+        "median_ms": 4.667,
+        "mean_rows_converted": 0.0
+      },
+      "higham_bound": {
+        "mismatches": 0,
+        "median_ms": 42.389,
+        "mean_rows_converted": 0.4
+      },
+      "fp64_ref": {
+        "mismatches": 0,
+        "median_ms": 20.193,
+        "mean_rows_converted": 57638.0
+      }
+    },
+    "ok": true
+  },
+  "item10_sparse_densities": {
+    "densities": {
+      "0.0": {
+        "eligible": 0,
+        "returned": 0,
+        "ok": true
+      },
+      "1e-05": {
+        "eligible": 0,
+        "returned": 0,
+        "ok": true
+      },
+      "0.0001": {
+        "eligible": 9,
+        "returned": 9,
+        "ok": true
+      },
+      "0.001": {
+        "eligible": 101,
+        "returned": 10,
+        "ok": true
+      },
+      "0.01": {
+        "eligible": 1015,
+        "returned": 10,
+        "ok": true
+      },
+      "0.1": {
+        "eligible": 10043,
+        "returned": 10,
+        "ok": true
+      },
+      "1.0": {
+        "eligible": 100000,
+        "returned": 10,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,140 @@
+{
+  "round": "208_phaseC",
+  "commit": "1f183af52683533953e10d7f0617197b4220188b",
+  "review_commit": "717aa13",
+  "script_sha256": "722fecfcb8f149fd79296dc186a5318951b488996117b3a2aaa0070a7efd8b54",
+  "worker_sha256": "bbb3fef8c5ef17ff991d8a6d3cc581edb671809cc02e2fd38250a4701c7010be",
+  "elapsed_s": 13.101,
+  "items_12_13_utility_frontier": {
+    "prereg_sha256": "682504125d38dd5bd7fa447bb1a8119a1523f177863fb2d5da0a83afb848a60e",
+    "utility_frontier": {
+      "quora_523k_0_2000": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.98092
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.99323
+        },
+        "0.05": {
+          "optimal_policy": "p8_merged",
+          "utility": 1.01535
+        },
+        "0.1": {
+          "optimal_policy": "p7_merged",
+          "utility": 1.06072
+        },
+        "0.25": {
+          "optimal_policy": "p7_merged",
+          "utility": 1.19993
+        },
+        "0.5": {
+          "optimal_policy": "global_p0",
+          "utility": 1.43477
+        },
+        "1.0": {
+          "optimal_policy": "global_p0",
+          "utility": 1.90573
+        },
+        "2.0": {
+          "optimal_policy": "global_p0",
+          "utility": 2.84766
+        }
+      },
+      "quora_523k_2000_4000": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.98581
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.99834
+        },
+        "0.05": {
+          "optimal_policy": "p8_merged",
+          "utility": 1.02025
+        },
+        "0.1": {
+          "optimal_policy": "p7_merged",
+          "utility": 1.06603
+        },
+        "0.25": {
+          "optimal_policy": "p7_merged",
+          "utility": 1.20712
+        },
+        "0.5": {
+          "optimal_policy": "global_p0",
+          "utility": 1.44278
+        },
+        "1.0": {
+          "optimal_policy": "global_p0",
+          "utility": 1.91866
+        },
+        "2.0": {
+          "optimal_policy": "global_p0",
+          "utility": 2.87043
+        }
+      },
+      "scidocs_25k": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.56007
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.56311
+        },
+        "0.05": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.56816
+        },
+        "0.1": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.57827
+        },
+        "0.25": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.60861
+        },
+        "0.5": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.65916
+        },
+        "1.0": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.76027
+        },
+        "2.0": {
+          "optimal_policy": "p9_merged",
+          "utility": 0.96249
+        }
+      }
+    },
+    "ok": true
+  },
+  "item15_warm_1000": {
+    "scales": {
+      "57638": {
+        "requests": 1000,
+        "validated_samples": 20,
+        "mismatches": 0,
+        "p50_ms": 4.036,
+        "p95_ms": 4.901,
+        "p99_ms": 5.261,
+        "ok": true
+      },
+      "100000": {
+        "requests": 1000,
+        "validated_samples": 20,
+        "mismatches": 0,
+        "p50_ms": 7.459,
+        "p95_ms": 8.939,
+        "p99_ms": 10.727,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

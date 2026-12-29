@@ -1,0 +1,32 @@
+{
+  "round": "208_phaseA",
+  "commit": "1f183af52683533953e10d7f0617197b4220188b",
+  "review_commit": "717aa13",
+  "script_sha256": "61109bba39f29a71f6f156eccba813ef1d2fb460b5538e478e510d515340a4f4",
+  "worker_sha256": "bbb3fef8c5ef17ff991d8a6d3cc581edb671809cc02e2fd38250a4701c7010be",
+  "elapsed_s": 26.166,
+  "items_1_2_3_unified_lock": {
+    "schedules": 1000,
+    "inconsistencies": 0,
+    "conflict_accepted": 1,
+    "conflict_rejected": 7,
+    "durable_sha_match": true,
+    "ok": true
+  },
+  "item4_500_sigkill": {
+    "recovered": "500/500",
+    "ok": true
+  },
+  "items_5_6_7": {
+    "item5_provenance_ok": true,
+    "item6_schema_ok": true,
+    "item7_lifecycle_64k": {
+      "served": 64000,
+      "errors": 0,
+      "combos": 7,
+      "ok": true
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
