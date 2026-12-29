@@ -1,0 +1,28 @@
+{
+  "round": "212_phaseB",
+  "commit": "3aa4b4097ffbb9737a98fe6e74c2b97968df3cf7",
+  "review_commit": "e4f1405",
+  "script_sha256": "a4ac5a180835a34d063feaaf7d739436ba36feb0f16966337251688986d07dd2",
+  "worker_sha256": "885aafe56246ea46619440b60490e04af51a6be996f8ddbf130d8d243c2f5e12",
+  "elapsed_s": 46.584,
+  "item10_dynamic_64k": {
+    "served_or_transient": 64000,
+    "errors": 0,
+    "disclosures": 0,
+    "ok": true
+  },
+  "item12_interior_safe_57638": {
+    "n_queries": 30,
+    "mismatches": 0,
+    "median_ms": 4.773,
+    "mean_rows_converted": 0.4,
+    "ok": true
+  },
+  "item11_mem": {
+    "lifetimes": 1000,
+    "retained": 0,
+    "rss_delta_kb": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

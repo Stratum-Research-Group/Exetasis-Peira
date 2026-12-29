@@ -20,9 +20,18 @@
 | `#9` Response schema gaps | `validate_response_schema_v212` enforces `^[0-9a-f]{64}$` `ckpt_sha256`, non-blank `store_id`, `reason is None` on served, strict non-bool ints, exact keys | All 5 negative controls rejected, valid response accepted (`ok=true`) |
 | `#12` Cached-norm FP32 interior ordering swap (`[0,1,2,3,...]` vs `[0,1,3,2,...]`) | `rerank_cached_norms_v212` checks **both** boundary membership (`min_top_lo > max_other_hi`) **and** every interior adjacent pair (`s32[a] - s32[b] > E[a] + E[b]`) | `mode="fp64_cand"`, `converted_rows=10`, **`top10=[0, 1, 3, 2, 4, 5, 6, 7, 8, 9]`**, `match_fp64=true` |
 
+## Phase B — Dynamic 64k Lifecycle, Interior-Safe Higham & Memory (`research_round212_phaseB.py`, `46.584s`)
+
+- **Script:** `research_round212_phaseB.py` (`sha256=a4ac5a180835a34d063feaaf7d739436ba36feb0f16966337251688986d07dd2`)
+- **Results:** `runs_v3/research_round212_phaseB/results.json` (`sha256=32867e967f516c29861e19f0c7ace283b84f13721fd9e49229b5ab65f5298ba3`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **`#10` Genuine dynamic 64,000-request lifecycle (`mv 1→2` rotation + mid-run doc `2` revocation):** **`served_or_transient=64000`**, **`errors=0`**, **`disclosures=0`**, `ok=true`.
+- **`#12` Interior-safe cached-norm Higham bound (`57,638` docs, `n_queries=30`):** **`mismatches=0`**, **`median_ms=4.773`**, `mean_rows_converted=0.4`, `ok=true`.
+- **`#11` Lock lifetime reclamation (`1,000` lifetimes):** **`retained=0`**, **`rss_delta_kb=0`**, `ok=true`.
+
 ## Verification & Open Gates
 
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.571s`).
+- **Shared worker consistency:** Both Round 212 manifests (`phaseA`, `phaseB`) report exact `worker_sha256=885aafe56246ea46619440b60490e04af51a6be996f8ddbf130d8d243c2f5e12`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.538s`).
 - **Open gates:**
   - Full 500-trial crash matrix exercising the *actual* staged worker end-to-end (`#7`), higher-powered untouched external confirmation (`n >= 500`, `#13`), and native Windows confirmation of `round212_worker.py` remain open for independent Round 213 review.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
