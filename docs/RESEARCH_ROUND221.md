@@ -20,10 +20,25 @@
 | `#1`/`#2` Cross-gen theft regression guard | Unowned `p_stolen` (in neither ledger nor `pending_op_digests_json`) still fails closed | **`4 / 4` refused** (`gen_1`: `missing_predecessor_journal`; `gen_2, 5, 20`: `missing_journal_generation_owner`; `mutated=false`) |
 | `#5` Recovery acknowledged stale `mem.json` (`0.00` vs ckpt `0.40`) | `_check_disk_and_mem_before_commit` runs **strictly before** any journal, sidecar, ledger, proposal, or intent mutation | **`reason="durable_parity_mismatch_before_commit"`**, `detail="persisted_memory_mismatch"`, `mutated=false`, `prop_status="pending_apply"`, `intents_left=1` |
 
+## Part 2 — `#3`, `#4`, `#6`–`#10` Atomic Read, `WinError 5` Retry, 500 Real-`after_idx_save` Exits & Continuous Disclosure (`research_round221_part2_durability.py`, `69.109s`)
+
+- **Script:** `research_round221_part2_durability.py` (`sha256=edea79e6e126884803f19c4091180c4757bfc7fc6c4a41324360a326a94f9772`)
+- **Results:** `runs_v3/research_round221_part2_durability/results.json` (`sha256=03f64f61648dadca87bbc8f5d6f53165e820ba61fcb5b01104ca5167557d37ce`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `63a9a31a12eecef5c60b0afaf3213ee4a33bcd73`
+
+| Item | Result | Summary |
+| --- | --- | --- |
+| `#3`/`#4` | **`PASS`** | Single-lock `query_atomic_coherent_snapshot_v221` clean/blocked OK; bounded `PermissionError` (`WinError 5`) retry succeeded (`attempts=3`). |
+| `#6` | **`PASS`** | Multi-pending reconciliation (`2`, `4`, `8`, `16` pending ops): `predecessor_intact=true, requires_retry=true, mutated=false` across all 4 counts. |
+| `#7` | **`PASS`** | Genuine recovery exit (`exitcode == 137` after canonical `v2` journal row): converges to `[1, 2]`, `rec2_noop=true`, `parity_5way_ok=true`. |
+| `#8` | **`500 / 500 PASS`** | 500 genuine OS child exits (`exitcode == 137`) with **real intent-cleared `after_idx_save` state** (`op_ledger_json` unwritten, `pending_op_digests_json` present) + full 5-way durable parity + **`25 / 25`** competing recovery processes. |
+| `#9`/`#10` | **`PASS`** | 64,000-request two-store lifecycle with **NO request-index exclusion**: **`63,997`** served, **`3`** legal transient, **`0`** errors, **`0`** disclosures (`99.9953%`), `7/7` transition combos confirmed, injected revoked-doc control caught. |
+
 ## Verification & Open Gates
 
-- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.570s`).
+- **Manifests & frozen worker:** Both Round 221 manifests (`phaseA`, `part2_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=931d1ad6ff1242147a1e72ed256c3b77bedb9c41cc45c6073030e070e6813ce9`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.570s`, verified in Phase A on the unchanged frozen worker).
 - **Open gates:**
-  - Remaining Round 221 items: **`#3`–`#4`**, **`#6`–`#15`**.
-  - Independent Round 222 review (including native Windows confirmation of `round221_worker.py`).
+  - Remaining Round 221 items: **`#11`–`#15`**.
+  - Independent Round 222 review (including native Windows confirmation of `63a9a31` and the Part 2 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
