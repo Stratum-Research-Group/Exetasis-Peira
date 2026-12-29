@@ -19,9 +19,16 @@
 | `#8` Missing SQLite `ckpt_sha256` skipped validation | `query_coherent_snapshot_v213` mandates non-empty 64-hex `store_meta.ckpt_sha256 == ck_sha` | `good_reason=null`; deleted `ckpt_sha256` → **`missing_or_mismatched_db_ckpt_sha256`** (`comb=[]`) |
 | `#2–#4` Missing replay-ledger entry & journal `[2]` across `before_ckpt_meta`, `after_idx_save`, `after_journal` | `recover_and_reconcile_v213` writes sidecar, updates `store_meta`, commits `proposals`, **populates `op_ledger_json`**, and **reconstructs sorted unique `journal`** | All 3 boundaries: `pstat="committed"`, `ledger_has_op=true`, **`journal=[1, 2]`**, `rec2_noop=true`, `served=true` (`ok=true`) |
 
+## Part 2 — Climate-FEVER Complete Per-Seed Counts (`research_round213_part2.py`, `83.751s`)
+
+- **Script:** `research_round213_part2.py` (`sha256=c611853bfc6b514811a6d03ce3b44d7aeef1da8a9ed4b6a3a60a13a7fd8a9ae8`)
+- **Results:** `runs_v3/research_round213_part2/results.json` (`sha256=560379bbef0473a9d1332300cba88233c88f26c49cf51e5ef8a4af9c55f4d54a`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Saves full per-seed `(seed, n_act_elig, n_dor_elig, base_ok, act_hits, dor_hits, losses, ub95, act_hit10, dor_hit10, ndcg10)` for all 5 policies across seeds `101..105` — reproducing Round 212's `p9_max_ub95=0.048591` verbatim.
+
 ## Verification & Open Gates
 
+- **Shared worker consistency:** Both Round 213 manifests (`phaseA`, `part2`) report exact `worker_sha256=ca336f845d37eab1d9ca4ed69852d64c1c0b0327a7f477b501ff4b83ab4917d5`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.644s`).
 - **Open gates:**
-  - Native Windows confirmation of `round213_worker.py` and saving per-seed `climate-fever` counts (`#13`) remain open for independent Round 214 review.
+  - Native Windows confirmation of `round213_worker.py` (`7cdd40b`, `part2`) remains open for independent Round 214 review.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
