@@ -1,0 +1,30 @@
+{
+  "round": "215_phaseA",
+  "commit": "295ed23bb03ab20a7e736d173538b88f1b10f945",
+  "review_commit": "156722e",
+  "script_sha256": "bec52aaed66539f9032de2958107aa6bc694c1e6d95ad0c127c8f7750552f002",
+  "worker_sha256": "327e9541854ab189bc07b8cb6fa2279da23d111082180677536777ce22c26c0a",
+  "elapsed_s": 0.063,
+  "value_sha256_parity": {
+    "writer_sha": "24ceb6d107d61e871b85baee2121a7a430da45eada0d1cb93350949fd569c5ee",
+    "helper_sha": "24ceb6d107d61e871b85baee2121a7a430da45eada0d1cb93350949fd569c5ee",
+    "ok": true
+  },
+  "after_mem_replace_guard": {
+    "predecessor_intact": true,
+    "requires_retry": true,
+    "journal": [
+      1
+    ],
+    "ok": true
+  },
+  "reconstructed_digest_and_dup_detect": {
+    "journal": [
+      1,
+      2
+    ],
+    "dup_reason": "duplicate_journal_version",
+    "ok": true
+  },
+  "all_ok": true
+}
