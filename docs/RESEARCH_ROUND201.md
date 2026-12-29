@@ -48,4 +48,15 @@
   - `all_adjacent_10` trigger overhead at `tau=1e-5`: only **`1.4%`** of queries routed to FP64 (vs `0.4%` cutoff-only).
   - **Combined `5,000` real queries** (Phase 2 `1,000` + Part 4 `3,000` + Part 5 `1,000`): **`0/5,000`** set mismatches (**`ub95_set=0.000599`**), **`1/5,000`** order mismatches (**`ub95_ord=0.000949`** — **`<0.10%`!**).
 
+## Part 6 — Implemented Selective FP64 Reranker (`rerank_selective_fp64_v201`)
+
+- **Artifact:** `runs_v3/research_round201_part6/results.json` (`sha256=6a44a51d8f862c5458eb84f52a21b523c30b8382f61842452d82705ffd9bc758`), verified via `MANIFEST.sha256`
+- **Script:** `research_round201_part6.py`
+- **Interior rank 2/3 near-tie control (`delta=1e-7`):** Triggered `fp64_cand` and returned exact `[0, 1, 2]` (`ok=True`).
+- **Real `57,638`-doc benchmark (`200` queries, `tau=1e-5`):**
+  - `modes = {'fp32': 198, 'fp64_cand': 2, 'fp64_full': 0}` (**1.0%** FP64 fallback rate)
+  - **`mismatches_vs_fp64 = 0 / 200`**
+  - Median latency: **`selective_fp64 = 4.025 ms`** (uses `np.argpartition` top-11) vs `fp32` full sort `7.657 ms` vs `full_fp64` **`9.173 ms`** (**`2.28×`** faster than full FP64).
+
+
 

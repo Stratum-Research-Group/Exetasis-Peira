@@ -1,0 +1,30 @@
+{
+  "round": "201_part6_selective_fp64_reranker",
+  "commit": "b3c2789b02041aeaf90a1b00389e168535f216c7",
+  "review_commit": "bbb41d9",
+  "script_sha256": "06e960ed1d94a6851ddddf5a30676fd8006aa2921c146c0d9d7e7d515860657e",
+  "elapsed_s": 4.357,
+  "interior_near_tie_control": {
+    "mode": "fp64_cand",
+    "top3": [
+      0,
+      1,
+      2
+    ],
+    "ok": true
+  },
+  "n_bench_queries": 200,
+  "modes": {
+    "fp32": 198,
+    "fp64_cand": 2,
+    "fp64_full": 0
+  },
+  "mismatches_vs_fp64": 0,
+  "median_ms": {
+    "fp32": 7.657,
+    "selective_fp64": 4.025,
+    "full_fp64": 9.173
+  },
+  "speedup_selective_vs_full_fp64": 2.28,
+  "all_ok": true
+}
