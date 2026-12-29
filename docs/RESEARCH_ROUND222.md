@@ -102,11 +102,22 @@
 | `#27` Spaced reinforcement (`4` pulses, `λ=0.02`, `T=200`) | **`PASS`** | Uniform spacing final strength **`0.58286`** vs consecutive **`0.07704`** (**`7.57×`** stronger retention). |
 | `#44` Full-system ablation (`A..H`) | **`PASS`** | `A` exact only `nDCG@10=0.27402`; `B` + auth (`0.834 ms` e2e); `C` + global dormant (`0.35506`, fails 5% gate); `D` + protected `p=9` (**`0.33255`**, `+21.36%`, passes 5% gate); `E` + score merging (`ΔU=+0.0129`); `F` + bounded cache (`lock_retained=0`); `G` + selective FP64 (`3.553 ms` `57k`, `6.324 ms` `100k`, `0` mm); `H` + incremental (`7,397×` at `0.01%`, `398.7×` at `1%`). |
 
+## Part 9 — Extended Programme `#20`, `#28`: Reader Fairness & Clustering Consolidation (`research_round222_part9_fairness_cluster.py`, `6.444s`)
+
+- **Script:** `research_round222_part9_fairness_cluster.py` (`sha256=44b9697a2a0714f697ddb4cbd981d74b53556339d222f3a4f6ad3b5d0a83087e`)
+- **Results:** `runs_v3/research_round222_part9_fairness_cluster/results.json` (`sha256=d8d3260692333d1d70bd2b6c5b9919fcfe7e438be22da404fdbe04a196836e51`, `MANIFEST.sha256: OK`, `item20_ok=true`, `item28_medoid_below_0.40`)
+- **Base commit:** `17c64bef543c914eddf368cf14a7417b7ffcfdf9`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#20` Reader fairness (`1..32` threads, `6,100` reads, `0` errors) | **`PASS`** | Linear lock scaling: `1r` `p50=0.788ms`, `4r` `3.894ms`, `8r` `7.457ms`, `16r` `15.820ms`, `32r` `31.166ms` (`p95=35.133ms`, `max=38.452ms`). |
+| `#28` Clustering consolidation (`k=64`, `2,000 × 384` MiniLM) | **Honest partial** | **`30.03×`** compression: **centroid mean cosine `0.53940`** vs **medoid `0.38919`** (`-0.0108` below the `0.40` exploratory bar; `+0.1502` advantage for centroids over medoids). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **8** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`, `part7_backup_incr`, `part8_ablation`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **9** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`, `part7_backup_incr`, `part8_ablation`, `part9_fairness_cluster`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **12** extended investigations (`#17`, `#19`, `#21`–`#27`, `#38`, `#39`, `#44`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **14** extended investigations (`#17`, `#19`, `#20`–`#28`, `#38`, `#39`, `#44`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 8 Round 222 commits).
+  - Independent Round 223 review (including native Windows confirmation of all 9 Round 222 commits).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

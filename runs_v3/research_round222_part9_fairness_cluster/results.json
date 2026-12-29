@@ -1,0 +1,63 @@
+{
+  "round": "222_part9_fairness_cluster",
+  "commit": "17c64bef543c914eddf368cf14a7417b7ffcfdf9",
+  "review_commit": "8f564f7",
+  "script_sha256": "44b9697a2a0714f697ddb4cbd981d74b53556339d222f3a4f6ad3b5d0a83087e",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 6.444,
+  "item20_reader_fairness": {
+    "readers": {
+      "1": {
+        "total_reqs": 100,
+        "errors": 0,
+        "p50_ms": 0.788,
+        "p95_ms": 0.985,
+        "max_ms": 1.092,
+        "ok": true
+      },
+      "4": {
+        "total_reqs": 400,
+        "errors": 0,
+        "p50_ms": 3.894,
+        "p95_ms": 6.559,
+        "max_ms": 7.09,
+        "ok": true
+      },
+      "8": {
+        "total_reqs": 800,
+        "errors": 0,
+        "p50_ms": 7.457,
+        "p95_ms": 8.189,
+        "max_ms": 8.923,
+        "ok": true
+      },
+      "16": {
+        "total_reqs": 1600,
+        "errors": 0,
+        "p50_ms": 15.82,
+        "p95_ms": 22.096,
+        "max_ms": 30.879,
+        "ok": true
+      },
+      "32": {
+        "total_reqs": 3200,
+        "errors": 0,
+        "p50_ms": 31.166,
+        "p95_ms": 35.133,
+        "max_ms": 38.452,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "item28_consolidation": {
+    "n_docs": 2000,
+    "dim": 384,
+    "k_clusters": 64,
+    "compression_ratio": 30.03,
+    "centroid_mean_cosine": 0.5394,
+    "medoid_mean_cosine": 0.38919,
+    "ok": false
+  },
+  "all_ok": false
+}
