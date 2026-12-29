@@ -113,11 +113,19 @@
 | `#20` Reader fairness (`1..32` threads, `6,100` reads, `0` errors) | **`PASS`** | Linear lock scaling: `1r` `p50=0.788ms`, `4r` `3.894ms`, `8r` `7.457ms`, `16r` `15.820ms`, `32r` `31.166ms` (`p95=35.133ms`, `max=38.452ms`). |
 | `#28` Clustering consolidation (`k=64`, `2,000 × 384` MiniLM) | **Honest partial** | **`30.03×`** compression: **centroid mean cosine `0.53940`** vs **medoid `0.38919`** (`-0.0108` below the `0.40` exploratory bar; `+0.1502` advantage for centroids over medoids). |
 
+## Part 10 — Extended Programme `#16` (Fast 10k Soak): Persistent Mixed-Operation Soak (`research_round222_part10_soak10k.py`, `12.846s`)
+
+- **Script:** `research_round222_part10_soak10k.py` (`sha256=28cbc26fa8c4391e81bcc9956a64d27d03b61791dae68fdf4e0688c6f668ef59`)
+- **Results:** `runs_v3/research_round222_part10_soak10k/results.json` (`sha256=9c8e929705ef097d03ba58a8b86b541e207a74960559f0c73df094d7094384ac`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `c8c3fe12a84a2a4a518d1cee4598277b1f1fb793`
+- **Summary:** **`10,000`** mixed operations in `12.846s`: `211` writes (`212` contiguous journal generations, `journal_ok=true`), `290` idempotent retries, `104` revocations, `103` reinstatements, `101` membership migrations, `9,191` oracle-verified authenticated reads, `10` periodic recoveries, **`0` errors**. *(Scaled 10k fast soak; full 1M overnight soak remains an open gate.)*
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **9** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`, `part7_backup_incr`, `part8_ablation`, `part9_fairness_cluster`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **10** Round 222 manifests (`phaseA`, `part2_durability`, `part3_final`, `part4_math`, `part5_interf_forget`, `part6_cascade_cache`, `part7_backup_incr`, `part8_ablation`, `part9_fairness_cluster`, `part10_soak10k`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **14** extended investigations (`#17`, `#19`, `#20`–`#28`, `#38`, `#39`, `#44`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **15** extended investigations (`#16` [10k fast soak], `#17`, `#19`, `#20`–`#28`, `#38`, `#39`, `#44`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 9 Round 222 commits).
+  - Independent Round 223 review (including native Windows confirmation of all 10 Round 222 commits).
+  - Full 1M-op overnight soak and remaining long-horizon extended items (`#18`, `#29`–`#37`, `#40`–`#43`, `#45`).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

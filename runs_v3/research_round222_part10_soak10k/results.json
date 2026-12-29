@@ -1,0 +1,23 @@
+{
+  "round": "222_part10_soak10k",
+  "commit": "c8c3fe12a84a2a4a518d1cee4598277b1f1fb793",
+  "review_commit": "8f564f7",
+  "script_sha256": "28cbc26fa8c4391e81bcc9956a64d27d03b61791dae68fdf4e0688c6f668ef59",
+  "worker_sha256": "5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a",
+  "elapsed_s": 12.846,
+  "n_ops": 10000,
+  "final_gen": 212,
+  "journal_len": 212,
+  "journal_ok": true,
+  "counts": {
+    "writes_ok": 211,
+    "retries_ok": 290,
+    "revocations": 104,
+    "reinstatements": 103,
+    "migrations": 101,
+    "reads_ok": 9191,
+    "recoveries_ok": 10,
+    "errors": 0
+  },
+  "all_ok": true
+}
