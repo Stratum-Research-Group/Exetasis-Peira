@@ -1,0 +1,70 @@
+{
+  "round": "185_arguana_gate",
+  "commit": "57b54c835f40a452ee3cad687f2b657edc90fb9b",
+  "review_commit": "1473bf9",
+  "script_sha256": "33cad2b75f76a531e87e5b29663159af18cf1a32d0a20de070c7900706dbdfef",
+  "worker_sha256": "2975ee710f2882629be90b8ada510386c969ec489abe2527984fec1db2f76334",
+  "elapsed_s": 12.881,
+  "dataset": "arguana",
+  "n_docs": 8674,
+  "n_queries": 1406,
+  "n_seeds": 5,
+  "p8_gate_passed": false,
+  "summary": {
+    "p0": {
+      "mean_lost": 86.6,
+      "mean_baseline": 789.2,
+      "ub95_mean": 0.12941,
+      "ub95_max": 0.15067,
+      "pass_lt_5pct": "0/5",
+      "dor_hit_rate_mean": 0.75552,
+      "nDCG_10_mean": 0.36983
+    },
+    "p5": {
+      "mean_lost": 83.0,
+      "mean_baseline": 789.2,
+      "ub95_mean": 0.12451,
+      "ub95_max": 0.14673,
+      "pass_lt_5pct": "0/5",
+      "dor_hit_rate_mean": 0.74301,
+      "nDCG_10_mean": 0.36929
+    },
+    "p7": {
+      "mean_lost": 58.6,
+      "mean_baseline": 789.2,
+      "ub95_mean": 0.09122,
+      "ub95_max": 0.10442,
+      "pass_lt_5pct": "0/5",
+      "dor_hit_rate_mean": 0.66343,
+      "nDCG_10_mean": 0.36569
+    },
+    "p8": {
+      "mean_lost": 39.6,
+      "mean_baseline": 789.2,
+      "ub95_mean": 0.06472,
+      "ub95_max": 0.07302,
+      "pass_lt_5pct": "0/5",
+      "dor_hit_rate_mean": 0.54415,
+      "nDCG_10_mean": 0.35533
+    },
+    "p9": {
+      "mean_lost": 18.8,
+      "mean_baseline": 789.2,
+      "ub95_mean": 0.0346,
+      "ub95_max": 0.04214,
+      "pass_lt_5pct": "5/5",
+      "dor_hit_rate_mean": 0.27949,
+      "nDCG_10_mean": 0.32023
+    },
+    "p10": {
+      "mean_lost": 0.0,
+      "mean_baseline": 789.2,
+      "ub95_mean": 0.00379,
+      "ub95_max": 0.00391,
+      "pass_lt_5pct": "5/5",
+      "dor_hit_rate_mean": 0.0,
+      "nDCG_10_mean": 0.31346
+    }
+  },
+  "all_ok": true
+}

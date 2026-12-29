@@ -32,10 +32,25 @@ Randomized execution order (`rng.permutation`) on EVERY session across `32 / 64 
 
 **Confound confirmed:** the apparent Round 184 `M=6` win at `32 / 64 MiB` was execution-order bias (both arms ran AVX-512). Once randomized, `same_kernel` deltas collapse to `+3.35..+5.52 ms` of dispatch overhead, and genuine cache speedup only appears at `128 MiB` (`-13.75 ms` on `176` cache-hit sessions).
 
+## Formal Untouched Confirmation Gate — BEIR `arguana` (`research_round185_arguana_gate.py`)
+Completely untouched 5th BEIR corpus (`8,674` docs, **`1,406` test queries**, **`mean_baseline = 789.20 >= 500`**), evaluated using the actual worker selector `select_protected_score_merged_v185` (`5` fresh partition seeds at `frac_active=0.65`):
+
+| `p` | Mean Lost / Baseline | `ub95` mean | `ub95` max | `< 5%` | Dormant `Hit@10` | `nDCG@10` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0` | `86.60 / 789.20` | `0.1294` | `0.1507` | `0/5` | `0.7555` | **`0.3698`** |
+| `5` | `83.00 / 789.20` | `0.1245` | `0.1467` | `0/5` | `0.7430` | `0.3693` |
+| `7` | `58.60 / 789.20` | `0.0912` | `0.1044` | `0/5` | `0.6634` | `0.3657` |
+| **`8`** | **`39.60 / 789.20`** | **`0.0647`** | **`0.0730`** | **`0/5` (FAIL)** | `0.5442` | `0.3553` |
+| **`9`** | **`18.80 / 789.20`** | **`0.0346`** | **`0.0421`** | **`5/5` (PASS)** | `0.2795` | `0.3202` |
+| `10` | `0.00 / 789.20` | `0.0038` | `0.0039` | `5/5` | `0.0000` | `0.3135` |
+
+- **Gate verdict: `p8_gate_passed = False`.** On untouched `arguana` (where relevant counter-arguments sit closely in similarity), **`p=8` fails `0/5` seeds (`ub95=6.47%`)**, whereas **`p=9` passes `5/5` seeds (`ub95_max=4.21%`)** at the cost of lower dormant recall (`27.95%`). Do **not** adopt `p=8` as a universal `<5%` default.
+
 ## Artifact Checksums
 - `runs_v3/research_round185_phase1/results.json`: `9d2b31bc9b78dc6e5f990f7c4629884b26e7a5e42a75e447e4379b71f56b78ab`
 - `runs_v3/research_round185_phase2/results.json`: `91c5611a3a12beade4a3c8f3208ae97c367d0c8f536562c37f57f2574867878c`
 - `runs_v3/research_round185_phase3/results.json`: `fed061041cc21f223b0060b1fbdf392acf5ffba62e3a1352f1e253b182d55f8d`
+- `runs_v3/research_round185_arguana_gate/results.json`: `9a10fee99bb93a3fce2d8a405f4059f68f4cf79b482f06bb9fa56bde73872d7b`
 
 ## Status
 Round 185 Phases 1–3 complete and manifest-verified. Keep autonomous permanent writes and shared production serving in shadow mode pending independent review.
