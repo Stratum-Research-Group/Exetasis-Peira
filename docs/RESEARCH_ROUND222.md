@@ -170,12 +170,19 @@
 | `#41` Baseline comparison (`200` real queries vs FP64 oracle) | **`PASS`** | `numpy_fp32`: **`100%`** ordered, `max_err=6e-7`, `p50=5.7378 ms`; `torch_cuda_fp32`: **`100%`** ordered, `max_err=6e-7`, `p50=2.658 ms`; `torch_cuda_fp16`: `86.5%` ordered (`Recall@10=0.9975`, `max_err=2.964e-4`, `p50=2.4558 ms`, `73.24 MiB`). |
 | `#45` Dual-store shadow-mode sim (`2,000` ops, `shadow-A`/`B`) | **`PASS`** | `1,800` oracle-verified reads, `66` writes, `63` idempotent retries, `16` revocations, `16` reinstatements, `28` migrations, `11` recoveries, **`0` disclosures**, **`0` errors**. |
 
+## Part 16 — Extended Programme `#16` (Scaled 100k-op Soak): Persistent Mixed-Operation Soak (`research_round222_part16_soak100k.py`, `117.675s`)
+
+- **Script:** `research_round222_part16_soak100k.py` (`sha256=669081e098d826a757bb65d93649c716ba7ccb572347f9f9f6e8ec4c055d773e`)
+- **Results:** `runs_v3/research_round222_part16_soak100k/results.json` (`sha256=c781a2cd27d61759fe05704f986a70d205dec6514728307e43f87ad23db4d141`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `0d3f16990c28a1df39e4f9da9a0223304a350df8`
+- **Summary:** **`100,000`** mixed operations (`10×` Part 10's 10k soak) in `117.675s`: `485` writes (`486` contiguous journal generations, `journal_ok=true`), `1,024` idempotent retries, `240` revocations, `240` reinstatements, `494` membership migrations, `97,517` oracle-verified authenticated reads, `20` periodic recoveries, **`0` disclosures**, **`0` errors**. *(Scaled 100k soak; full 1M overnight soak remains an open gate.)*
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **15** Round 222 manifests (`phaseA` through `part15_eff_base_shadow`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
+- **Manifests & frozen worker:** All **16** Round 222 manifests (`phaseA` through `part16_soak100k`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=5abe71efd023287eec09ff968ed810adfb0841807e4de374828637fbfd398b4a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.781s`, verified in Phase A on the unchanged frozen worker).
-- **Round 222 completion:** **15 / 15** core directions + **28** extended investigations (`#16` [10k fast soak], `#17`–`#41`, `#44`, `#45`) completed and verified on Linux.
+- **Round 222 completion:** **15 / 15** core directions + **28** extended investigations (`#16` [10k & 100k soaks], `#17`–`#41`, `#44`, `#45`) completed and verified on Linux.
 - **Open gates:**
-  - Independent Round 223 review (including native Windows confirmation of all 15 Round 222 commits).
-  - Remaining extended items: `#16` full 1M overnight soak, `#42` embedding-model independence (second encoder not cached locally), `#43` preregistered 10th external collection.
+  - Independent Round 223 review (including native Windows confirmation of all 16 Round 222 commits).
+  - Remaining extended items: `#16` full 1M overnight soak, `#42` embedding-model independence (no second encoder cached locally), `#43` preregistered 10th external collection (only 9 BEIR collections cached locally).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
