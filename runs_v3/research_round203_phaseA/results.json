@@ -1,0 +1,22 @@
+{
+  "round": "203_phaseA",
+  "commit": "5357a1bd4ebeacfc33f216124dc741dd52f59ff5",
+  "review_commit": "f566da9",
+  "script_sha256": "2774b188598fa4d1c6a5c070c35445c0cfc6b6ac2410935933129eec964454d4",
+  "worker_sha256": "b6e4ff43fd15c1e9d970a089eb4b94b118abbd9a960c35dc019cae268d4ba5ad",
+  "elapsed_s": 32.851,
+  "items_1_4_independent_ar_64k": {
+    "spoof_plus_1000_rejected": true,
+    "cross_store_rejected": true,
+    "served_64k": 64000,
+    "post_rev": 63791,
+    "errors": 0,
+    "ok": true
+  },
+  "items_5_7_init_and_lock": {
+    "item5_ok": true,
+    "item7_lock_waited_ok": true,
+    "ok": true
+  },
+  "all_ok": true
+}
