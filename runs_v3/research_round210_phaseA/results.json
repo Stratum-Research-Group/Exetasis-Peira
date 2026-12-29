@@ -1,0 +1,30 @@
+{
+  "round": "210_phaseA",
+  "commit": "f824cf3919f8d69b73066e5d1b4991379e1c2256",
+  "review_commit": "6941869",
+  "script_sha256": "4f4da4e8df07c8047eefd2408c71b04d69ab1d063b7166160d871d0b97b840db",
+  "worker_sha256": "247bfc67e8f531b2b4b3b6f8ebc1bc97d25c4096de01618d6ae47288fbc166cb",
+  "elapsed_s": 0.075,
+  "item1_atomic_snapshot": {
+    "mixed_gen_responses": 0,
+    "ok": true
+  },
+  "item2_cross_store_binding": {
+    "ok": true
+  },
+  "item3_idempotent_publication": {
+    "ok": true
+  },
+  "item4_pending_intent_recovery": {
+    "rec1_recovered": true,
+    "rec2_noop": true,
+    "bad_reason": "unrelated_checkpoint_corruption",
+    "ok": true
+  },
+  "item7_strict_schema_and_mode": {
+    "obs_cur_reason": "obsolete_membership_version",
+    "hist_reason": null,
+    "ok": true
+  },
+  "all_ok": true
+}
