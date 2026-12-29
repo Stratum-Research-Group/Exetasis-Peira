@@ -1,0 +1,69 @@
+{
+  "round": "223_phaseA",
+  "commit": "2b070774276fa0f8f353346da76b779be64cc449",
+  "review_commit": "3fd01b6",
+  "script_sha256": "9233201c3acea2aa0b5b26df7d0ca759a79de30ec54749e9ccb9769dac580125",
+  "worker_sha256": "aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918",
+  "elapsed_s": 2.186,
+  "item1_integrated_binding": {
+    "ok": true,
+    "cases": {
+      "gen_2": {
+        "ok": true,
+        "rec1": true,
+        "rec2_noop": true,
+        "j_len": 2
+      },
+      "gen_5": {
+        "ok": true,
+        "rec1": true,
+        "rec2_noop": true,
+        "j_len": 5
+      },
+      "gen_20": {
+        "ok": true,
+        "rec1": true,
+        "rec2_noop": true,
+        "j_len": 20
+      },
+      "gen_100": {
+        "ok": true,
+        "rec1": true,
+        "rec2_noop": true,
+        "j_len": 100
+      }
+    }
+  },
+  "item2_immutable_binding": {
+    "ok": true,
+    "bad_pred_reason": "non_contiguous_pred_gen",
+    "diff_sha_reason": "immutable_generation_binding_conflict",
+    "diff_ckpt_reason": "immutable_generation_binding_conflict",
+    "rebind_gen_reason": "op_already_bound_to_other_generation",
+    "idem_noop": true
+  },
+  "item3_stale_pre_recovery": {
+    "ok": true,
+    "blocked_reason": "incomplete_publication_pending_proposal",
+    "clean_oracle_ok": true
+  },
+  "item4_integrated_replace_retry": {
+    "ok": true,
+    "attempts": 3,
+    "ckpt_version": 2
+  },
+  "item5_reader_lock_timeout": {
+    "ok": true,
+    "reason": "lock_timeout",
+    "ids": []
+  },
+  "item6_oracle_v223": {
+    "ok": true,
+    "bool_gen": "invalid_gen_type",
+    "float_mv": "invalid_mv_type",
+    "dup": "duplicate_ids_in_response",
+    "bad_sha": "invalid_ckpt_sha256_format",
+    "nonempty_ref": "nonempty_refusal"
+  },
+  "all_ok": true
+}
