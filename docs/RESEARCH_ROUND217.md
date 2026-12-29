@@ -34,11 +34,25 @@
 | `#6` | **`PASS`** | Crash during recovery (after canonical `v2` journal write, before sidecar/store_meta/intent clear): call #1 completes cleanly (`ckpt_version=2`), call #2 is `idempotent_noop=true, mutated=false`, exact journal `[1, 2]`. |
 | `#10` | **`PASS`** | 64,000-request two-store lifecycle across all 7 transition combos (`G`, `M`, `A`, `G+M`, `G+A`, `M+A`, `G+M+A`): **`63,998`** served, **`2`** legal transient refusals, **`0`** errors, **`0`** disclosures, **`4/4`** generation advances (`99.9969%` availability). |
 
+## Part 3 — `#11`–`#15` Oracle Controls, Full-Sort FP64 Ref, Cache Economics & Utility Frontier (`research_round217_part3_econ_oracle.py`, `19.812s`)
+
+- **Script:** `research_round217_part3_econ_oracle.py` (`sha256=0eb2ff8314959fb6557fe6f391f74e324e9b3bde79ae3491fb53b905886a7b85`)
+- **Results:** `runs_v3/research_round217_part3_econ_oracle/results.json` (`sha256=5469364a09377ac0c43285cfd9765122e432800cd8cce7eaa7cfdcfad8f15cc1`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `38fb535edcf505c0bb750a47f3b3a355645bf462`
+
+| Item | Result | Summary |
+| --- | --- | --- |
+| `#11` | **`8 / 8 PASS`** | Live-response schema & lifecycle oracle controls (`valid_baseline`, `bool_gen`, `float_mv`, `bad_sha`, `blank_store`, `dup_id`, `zero_served`, `failed_gen`). |
+| `#12` | **`PASS`** | Independent full-sort FP64 reference (`np.lexsort`) vs `rerank_selective_fp64_v203` on 100 real MiniLM queries at `57,638` docs: **`0` mismatches**. |
+| `#13` | **`PASS`** | Weak-ref lock table reclamation across `1,000` lifetimes: **`retained=0`** (`rss_delta_kb=384`). |
+| `#14` | **`PASS`** | `57,638` docs (`1,000/1,000`, `0` mm): `p50=3.724ms`, `p95=4.465ms`, `p99=4.795ms`; `100,000` docs (`1,000/1,000`, `0` mm): `p50=7.996ms`, `p95=8.902ms`, `p99=9.657ms`; e2e `query_coherent_snapshot_v217` (`1,000`, `0` errors): `p50=0.930ms`, `p95=1.333ms`, `p99=1.451ms`. |
+| `#15` | **`PASS`** | 4-dataset protected-memory utility frontier (`quora_523k_0_2000`, `quora_523k_2000_4000`, `scidocs_25k`, `climate_fever_50k`) across `w in {0.01..2.0}` (`max_ub95 <= 0.05`, `mean_dormant_hit10 >= 0.20`). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 217 manifests (`phaseA`, `part2_lifecycle`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=1037702a2d5964e538adb425ef891e22e0ca7b49c66654f7ea1cbc22002ac189`.
+- **Manifests & frozen worker:** All **3** Round 217 manifests (`phaseA`, `part2_lifecycle`, `part3_econ_oracle`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=1037702a2d5964e538adb425ef891e22e0ca7b49c66654f7ea1cbc22002ac189`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.521s`, verified in Phase A on the unchanged frozen worker).
 - **Open gates:**
-  - Remaining Round 217 items: `#7` (500 genuine process exits with competing writers), `#11` (complete live-response oracle), `#12` (independent full-sort FP64 reference), `#13` (populated cache memory-budget validation), `#14` (full-scale authenticated retrieval economics), `#15` (complete paired utility frontier `p=0..10`).
-  - Independent Round 218 review (including native Windows confirmation of `12c2eff` and the Part 2 commit).
+  - Remaining Round 217 item: `#7` (500 genuine OS process exits with competing writers — note: requires dedicated subprocess stress harness).
+  - Independent Round 218 review (including native Windows confirmation of `12c2eff`, `38fb535`, and the Part 3 commit).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

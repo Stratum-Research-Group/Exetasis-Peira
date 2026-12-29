@@ -1,0 +1,210 @@
+{
+  "round": "217_part3_econ_oracle",
+  "commit": "38fb535edcf505c0bb750a47f3b3a355645bf462",
+  "review_commit": "f914b75",
+  "script_sha256": "0eb2ff8314959fb6557fe6f391f74e324e9b3bde79ae3491fb53b905886a7b85",
+  "worker_sha256": "1037702a2d5964e538adb425ef891e22e0ca7b49c66654f7ea1cbc22002ac189",
+  "elapsed_s": 19.812,
+  "item11_oracle_controls": {
+    "passed": 8,
+    "total": 8,
+    "ok": true
+  },
+  "item12_full_sort_fp64_ref": {
+    "reference": "independent_full_sort_fp64_lexsort",
+    "n_queries": 100,
+    "mismatches_57638": 0,
+    "ok": true
+  },
+  "item13_bounded_cache": {
+    "lifetimes": 1000,
+    "retained": 0,
+    "rss_delta_kb": 384,
+    "ok": true
+  },
+  "item14_authenticated_economics": {
+    "scales": {
+      "57638": {
+        "requests": 1000,
+        "validated": 1000,
+        "mismatches": 0,
+        "p50_ms": 3.724,
+        "p95_ms": 4.465,
+        "p99_ms": 4.795,
+        "ok": true
+      },
+      "100000": {
+        "requests": 1000,
+        "validated": 1000,
+        "mismatches": 0,
+        "p50_ms": 7.996,
+        "p95_ms": 8.902,
+        "p99_ms": 9.657,
+        "ok": true
+      }
+    },
+    "e2e_authenticated_1000": {
+      "requests": 1000,
+      "errors": 0,
+      "p50_ms": 0.93,
+      "p95_ms": 1.333,
+      "p99_ms": 1.451,
+      "ok": true
+    },
+    "ok": true
+  },
+  "item15_utility_frontier": {
+    "w_grid": [
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "max_ub95": 0.05,
+    "min_dormant_hit10": 0.2,
+    "frontier_delta_u": {
+      "quora_523k_0_2000": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00532
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.01763
+        },
+        "0.05": {
+          "optimal_policy": "p8_merged",
+          "delta_u": 0.03975
+        },
+        "0.1": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.08512
+        },
+        "0.25": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.22433
+        },
+        "0.5": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.45916
+        },
+        "1.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.93013
+        },
+        "2.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 1.87206
+        }
+      },
+      "quora_523k_2000_4000": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00694
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.01947
+        },
+        "0.05": {
+          "optimal_policy": "p8_merged",
+          "delta_u": 0.04138
+        },
+        "0.1": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.08716
+        },
+        "0.25": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.22825
+        },
+        "0.5": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.46391
+        },
+        "1.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.93979
+        },
+        "2.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 1.89156
+        }
+      },
+      "scidocs_25k": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.01445
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.01141
+        },
+        "0.05": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.00636
+        },
+        "0.1": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00375
+        },
+        "0.25": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.03409
+        },
+        "0.5": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.08464
+        },
+        "1.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.18575
+        },
+        "2.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.38797
+        }
+      },
+      "climate_fever_50k": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.01329
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.00892
+        },
+        "0.05": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.00165
+        },
+        "0.1": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.0129
+        },
+        "0.25": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.05656
+        },
+        "0.5": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.12931
+        },
+        "1.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.27482
+        },
+        "2.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.56584
+        }
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
