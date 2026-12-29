@@ -1,0 +1,165 @@
+{
+  "round": "210_phaseC",
+  "commit": "41a83b1738be76e01c2c588048a6dd9c71050b9d",
+  "review_commit": "6941869",
+  "script_sha256": "b342501ad8e51cdb3e0ba24d88ce92353aadecd288d95256fba529171e9ccb85",
+  "worker_sha256": "247bfc67e8f531b2b4b3b6f8ebc1bc97d25c4096de01618d6ae47288fbc166cb",
+  "elapsed_s": 16.428,
+  "items_12_13": {
+    "prereg_sha256": "d88e1a1a65b52b37466cd37c0a70050ac2a72689ac27bd45002c5ce747f7f104",
+    "exhausted_count": 7,
+    "frontier_delta_u": {
+      "quora_523k_0_2000": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00532
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.01763
+        },
+        "0.05": {
+          "optimal_policy": "p8_merged",
+          "delta_u": 0.03975
+        },
+        "0.1": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.08512
+        },
+        "0.25": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.22433
+        },
+        "0.5": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.45916
+        },
+        "1.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.93013
+        },
+        "2.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 1.87206
+        }
+      },
+      "quora_523k_2000_4000": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00694
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.01947
+        },
+        "0.05": {
+          "optimal_policy": "p8_merged",
+          "delta_u": 0.04138
+        },
+        "0.1": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.08716
+        },
+        "0.25": {
+          "optimal_policy": "p7_merged",
+          "delta_u": 0.22825
+        },
+        "0.5": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.46391
+        },
+        "1.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 0.93979
+        },
+        "2.0": {
+          "optimal_policy": "global_p0",
+          "delta_u": 1.89156
+        }
+      },
+      "scidocs_25k": {
+        "0.01": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.01445
+        },
+        "0.025": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.01141
+        },
+        "0.05": {
+          "optimal_policy": "p9_merged",
+          "delta_u": -0.00636
+        },
+        "0.1": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.00375
+        },
+        "0.25": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.03409
+        },
+        "0.5": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.08464
+        },
+        "1.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.18575
+        },
+        "2.0": {
+          "optimal_policy": "p9_merged",
+          "delta_u": 0.38797
+        }
+      }
+    },
+    "ok": true
+  },
+  "item14_synthesis": {
+    "r204_paired_quora_sha256": "9644354570e6e0fffd402d03d05271f34ce4790113d53836574d6ea1cf7438c2",
+    "r208_natural_expansion_sha256": "0012ff65157851a52ece28432cf330f4eaa7fcb9c7e73735b8c343808091659f",
+    "structural_zero_gain_condition": "Reduced corpus already contains every judged positive under fixed ranking order -> gained=0 identically.",
+    "natural_expansion_net_global_250k_to_523k": {
+      "gained": 2049,
+      "displaced": 73,
+      "net": 1976
+    },
+    "natural_expansion_net_p9_250k_to_523k": {
+      "gained": 1851,
+      "displaced": 146,
+      "net": 1705
+    },
+    "ok": true
+  },
+  "item15_serving": {
+    "scales": {
+      "57638": {
+        "requests": 1000,
+        "validated": 1000,
+        "mismatches": 0,
+        "p50_ms": 3.669,
+        "p95_ms": 4.371,
+        "p99_ms": 4.778,
+        "ok": true
+      },
+      "100000": {
+        "requests": 1000,
+        "validated": 1000,
+        "mismatches": 0,
+        "p50_ms": 6.474,
+        "p95_ms": 7.562,
+        "p99_ms": 8.646,
+        "ok": true
+      }
+    },
+    "e2e_atomic_1000": {
+      "requests": 1000,
+      "errors": 0,
+      "p50_ms": 0.416,
+      "p95_ms": 0.48,
+      "p99_ms": 0.561,
+      "ok": true
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
