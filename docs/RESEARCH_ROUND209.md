@@ -1,0 +1,28 @@
+# Round 209 Research Results (Review Baseline `3b1b4c6`)
+
+- **Base commit:** `057f5be48c603a83c3a057a8b36b2c856c0a715f`
+- **Review baseline:** `3b1b4c6` (Round 208 independently reviewed + 15 Round 209 research directions)
+- **Status:** **Shadow mode maintained** for autonomous permanent writes and shared production serving pending independent Round 210 review.
+- **Frozen shared worker:** `round209_worker.py` (`sha256=a1d581b3e7e09e7be06aea10c4dbe13d5e85015d282b98d9819e01650c22da11`) — frozen before Phase A execution.
+
+## Acknowledged Native Windows Review `3b1b4c6` Results
+
+- Confirmed **4/4** Round 208 manifests & frozen worker SHA, **60/60** native Windows unit tests, unified publication locking resolved, **64,000/64,000** replay, **10,000/10,000** numerical near-ties, sparse retrieval passed, and historical utility frontier reproduced.
+
+## Phase A — Priority Engineering Fixes `#1–#6` (`research_round209_phaseA.py`, `0.072s`)
+
+- **Script:** `research_round209_phaseA.py` (`sha256=2060cc63743785c0007ed8e147eef65fb4f5abb6502cb4e0e556a63357386676`)
+- **Results:** `runs_v3/research_round209_phaseA/results.json` (`sha256=5f8340ed9fd403b7e3ef67be8d828f8d0fc0e9c160c93083811448244a10d5d9`, `MANIFEST.sha256: OK`, `all_ok=true`)
+
+| Finding (`3b1b4c6`) | Fix in `round209_worker.py` | Verified Phase A Result |
+| --- | --- | --- |
+| Rejected writes still mutated SQLite/sidecar/journal | `unified_staged_worker_v209` reads authoritative SQLite `store_meta.ckpt_version` + sidecar version inside the lock and validates **strictly before** calling `unified_staged_worker_v186` | `v0`, `v1`, `gap=5`, `bool=True`, and conflicting `v2` all rejected with **ZERO mutation** (`unchanged=true`); `auto` advanced cleanly to `db_ver=2`, `meta_ver=2` |
+| Revoked knowledge resurfaced (stale caller `elig_set`) | `AuthBoundCompactCacheV209.query_authoritative_snapshot_v209` reads `row_eligibility` (`status != 'revoked'` AND `eligible == 1`), `channel_membership`, and committed `proposals` revisions straight from ONE SQLite `BEGIN`/`COMMIT` snapshot | `doc2_present_before=true` → **`doc2_present_after=false`**, `schema_ok_after=true` |
+| Nonexistent `gen`/`mv` & cross-store checkpoint binding | Strictly validates `expected_gen == db_gen == meta_ver`, `expected_mv` exists in `channel_membership`, `expected_store_id == db_store_id`, and `ckpt_sha256 == sidecar == expected` | `bad_gen="generation_mismatch"`, `bad_mv="membership_version_mismatch"`, `bad_store="ranking_store_provenance_mismatch"`, `bad_ckpt="ckpt_digest_mismatch"` |
+
+## Verification & Open Gates
+
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → `60/60 OK` (`0.603s`).
+- **Open gates:**
+  - Native Windows confirmation of `unified_staged_worker_v209` rejected-write immutability and `query_authoritative_snapshot_v209` live revocation/binding remains open for independent Round 210 review.
+  - Autonomous permanent writes and shared production serving remain in **shadow mode**.

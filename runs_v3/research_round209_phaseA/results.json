@@ -1,0 +1,34 @@
+{
+  "round": "209_phaseA",
+  "commit": "057f5be48c603a83c3a057a8b36b2c856c0a715f",
+  "review_commit": "3b1b4c6",
+  "script_sha256": "2060cc63743785c0007ed8e147eef65fb4f5abb6502cb4e0e556a63357386676",
+  "worker_sha256": "a1d581b3e7e09e7be06aea10c4dbe13d5e85015d282b98d9819e01650c22da11",
+  "elapsed_s": 0.072,
+  "rejected_write_immutability": {
+    "v0_reason": "stale_version_rollback_blocked",
+    "v0_unchanged": true,
+    "v1_reason": "equal_version_conflict",
+    "v1_unchanged": true,
+    "gap_reason": "non_monotonic_version_gap",
+    "gap_unchanged": true,
+    "bool_reason": "invalid_ckpt_version",
+    "bool_unchanged": true,
+    "auto_ver": 2,
+    "auto_meta_ver": 2,
+    "v2_conflict_reason": "equal_version_conflict",
+    "v2_unchanged": true,
+    "ok": true
+  },
+  "authoritative_live_revocation": {
+    "doc2_present_before": true,
+    "doc2_present_after": false,
+    "schema_ok_after": true,
+    "bad_gen_reason": "generation_mismatch",
+    "bad_mv_reason": "membership_version_mismatch",
+    "bad_store_reason": "ranking_store_provenance_mismatch",
+    "bad_ckpt_reason": "ckpt_digest_mismatch",
+    "ok": true
+  },
+  "all_ok": true
+}
