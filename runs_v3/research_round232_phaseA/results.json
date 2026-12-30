@@ -1,0 +1,127 @@
+{
+  "round": "232_phaseA",
+  "commit": "9abd9e868006e77fae2517ef51f0f35da67da79b",
+  "review_commit": "c23b277",
+  "script_sha256": "0488668b61303d6833c119eb200f6f8dc0572d52c3bfcf6fec63a798aaae868b",
+  "worker_sha256": "009c4ec1f26ce3c9703de468f84099a3841a8d497ebb198b45ed1633b799ccce",
+  "elapsed_s": 0.0022,
+  "positive_control": {
+    "ok": true
+  },
+  "scalar_expected_controls": {
+    "expected_gen": {
+      "bool_true": {
+        "ok": false,
+        "reason": "invalid_expected_gen"
+      },
+      "float_1_5": {
+        "ok": false,
+        "reason": "invalid_expected_gen"
+      },
+      "str_1": {
+        "ok": false,
+        "reason": "invalid_expected_gen"
+      },
+      "neg_1": {
+        "ok": false,
+        "reason": "invalid_expected_gen"
+      },
+      "none": {
+        "ok": false,
+        "reason": "invalid_expected_gen"
+      }
+    },
+    "expected_mv": {
+      "bool_true": {
+        "ok": false,
+        "reason": "invalid_expected_mv"
+      },
+      "float_1_5": {
+        "ok": false,
+        "reason": "invalid_expected_mv"
+      },
+      "str_1": {
+        "ok": false,
+        "reason": "invalid_expected_mv"
+      },
+      "neg_1": {
+        "ok": false,
+        "reason": "invalid_expected_mv"
+      },
+      "none": {
+        "ok": false,
+        "reason": "invalid_expected_mv"
+      }
+    },
+    "expected_auth_rev": {
+      "bool_true": {
+        "ok": false,
+        "reason": "invalid_expected_auth_rev"
+      },
+      "float_1_5": {
+        "ok": false,
+        "reason": "invalid_expected_auth_rev"
+      },
+      "str_1": {
+        "ok": false,
+        "reason": "invalid_expected_auth_rev"
+      },
+      "neg_1": {
+        "ok": false,
+        "reason": "invalid_expected_auth_rev"
+      },
+      "none": {
+        "ok": false,
+        "reason": "invalid_expected_auth_rev"
+      }
+    }
+  },
+  "prior_and_extra_controls": {
+    "missing_exp_act": {
+      "ok": false,
+      "reason": "missing_or_invalid_expected_act"
+    },
+    "missing_exp_dor": {
+      "ok": false,
+      "reason": "missing_or_invalid_expected_dor"
+    },
+    "swapped_channels": {
+      "ok": false,
+      "reason": "expected_act_mismatch"
+    },
+    "overlap_channels": {
+      "ok": false,
+      "reason": "overlapping_channels"
+    },
+    "float_ids": {
+      "ok": false,
+      "reason": "invalid_act_id_type"
+    },
+    "bool_revs": {
+      "ok": false,
+      "reason": "invalid_rev_type"
+    },
+    "bad_auth_rev": {
+      "ok": false,
+      "reason": "expected_auth_rev_mismatch"
+    },
+    "bad_sha": {
+      "ok": false,
+      "reason": "expected_ckpt_sha256_mismatch"
+    },
+    "empty_exp_store": {
+      "ok": false,
+      "reason": "invalid_expected_store_id"
+    },
+    "bad_exp_sha": {
+      "ok": false,
+      "reason": "invalid_expected_ckpt_sha256"
+    },
+    "bad_revoked_ids": {
+      "ok": false,
+      "reason": "invalid_revoked_ids"
+    }
+  },
+  "negative_controls_rejected": "26/26",
+  "all_ok": true
+}
