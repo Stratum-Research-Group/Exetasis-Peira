@@ -60,8 +60,17 @@
   - `bge_base`: `2.671 MB` / `99.53%` vs `99.70%` (`-0.16 pp`).
 - **Takeaway:** At exact 0.00% byte gap on `scidocs`, adaptive and interpolated fixed probing lie within `±0.4 pp` across all 4 encoders (`2/4` wins).
 
+## Part 6 — Unseen-Seed Fallback Stability (`#12`, `research_round251_part6_unseen_seed_fallback.py`)
+
+- **Script:** `research_round251_part6_unseen_seed_fallback.py`
+- **Results:** `runs_v3/research_round251_part6_unseen_seed_fallback/results.json` (`sha256=e40fc1d640c79f3d413a5d76ff11afec335fc339d274c73564590088a102941b`, `MANIFEST.sha256: OK`, `all_ok=false` — honest negative preserved)
+- 5 **unseen** clustering seeds (`[404, 505, 606, 707, 808]`, disjoint from R250p5) × 4 encoders × 2 corpora (`nfcorpus`, `scifact`), preregistered worst-case floor **`97.0%`**:
+  - `p_fb=48`: `0.783±0.0037 MB`, `ret=98.80±0.18%`, `worst_mean=96.61%`, `worst_min=95.99%` (`floor=False`).
+  - `p_fb=56`: `0.842±0.0039 MB`, `ret=99.18±0.15%`, `worst_mean=97.44%`, `worst_min=96.43%` (`floor=False`).
+- **Takeaway:** Mean retention remains strong (`98.80–99.18%`), but worst-case retention on an unlucky unseen seed drops slightly below `97.0%`.
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers on Windows (`DELETE`/`WAL` deadline distributions & exact post-commit interruption).
-- Items `#12–#13`: Unseen-seed fallback stability and causal pre-retrieval routing-loss predictor.
+- Item `#13`: Causal pre-retrieval routing-loss predictor with clustered CIs.
 - Distinct 1M real-doc corpus remains uncached locally.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

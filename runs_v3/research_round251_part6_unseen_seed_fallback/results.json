@@ -1,0 +1,39 @@
+{
+  "round": "251_part6_unseen_seed_fallback",
+  "commit": "76d8716aabdd3dda9543f4d8f89beb4f6bee6ff8",
+  "review_commit": "9295f1f",
+  "script_sha256": "447200a294732dc58bf155aaa89b1623e468e8086b6c47e6132730f348dcb7df",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 165.375,
+  "unseen_seeds": [
+    404,
+    505,
+    606,
+    707,
+    808
+  ],
+  "prereg_min_ret_pct": 97.0,
+  "summary": [
+    {
+      "p_fallback": 48,
+      "mb_mean": 0.783,
+      "mb_std": 0.0037,
+      "ret_mean_pct": 98.8,
+      "ret_std_pct": 0.18,
+      "worst_pair_ret_mean_pct": 96.61,
+      "worst_pair_ret_min_pct": 95.99,
+      "meets_97pct_floor": false
+    },
+    {
+      "p_fallback": 56,
+      "mb_mean": 0.842,
+      "mb_std": 0.0039,
+      "ret_mean_pct": 99.18,
+      "ret_std_pct": 0.15,
+      "worst_pair_ret_mean_pct": 97.44,
+      "worst_pair_ret_min_pct": 96.43,
+      "meets_97pct_floor": false
+    }
+  ],
+  "all_ok": false
+}
