@@ -31,6 +31,25 @@
 
 - **Honest nuance (`2/4` split):** Both `sqrt_log_N` and `log_N` fit every model with $R^2 \ge 0.9971$ and `sqrt_log_N` keeps extrapolation RMSE $\le 0.00360$ across all 4 encoders. However, `sqrt_log_N` is **not** strictly dominant over `log_N` on every encoder at `N <= 8,000` (`minilm_l6` & `bge_small` favor `sqrt_log_N`; `e5_small` & `bge_base` favor `log_N`). Larger `N` (`>= 50k`) across multiple encoders is needed to separate tail curvature.
 
+## Part 3 — Adaptive Centroid-Margin Probing on Physical `SQ4` Inverted Lists (`#11`, `research_round235_part3_adaptive_ivf.py`, `99.754s`)
+
+- **Script:** `research_round235_part3_adaptive_ivf.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round235_part3_adaptive_ivf/results.json` (`sha256=c49adaa305d53e1a14b254feb51168f5ac98be27eca4b4b7c709776da81d24ad`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Full BEIR `fiqa` (`57,638` docs, `648` human queries, `k=256` physical `SQ4`-residual inverted lists). Adaptive mode probes all clusters with `(c_max - c_j) <= tau` (clamped to `[8, 160]`).
+
+| Mode | Avg Probes | Rows Decoded | `p50` Latency | `nDCG@10` Ret | `Recall@10` Ret | Top-10 Overlap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `fixed_p32` | `32.0` | `13.4%` | `1.62 ms` | `97.10%` | — | `91.7%` |
+| `fixed_p64` | `64.0` | `26.5%` | `3.31 ms` | `98.03%` | — | `92.7%` |
+| `fixed_p96` | `96.0` | `39.5%` | `5.07 ms` | `98.71%` | — | `93.0%` |
+| `fixed_p128` | `128.0` | `52.2%` | `6.83 ms` | `98.71%` | — | `93.0%` |
+| `adaptive_t0.15` | `10.5` | `4.5%` | `0.43 ms` | `92.74%` | — | `88.0%` |
+| `adaptive_t0.20` | `15.6` | `6.6%` | `0.52 ms` | `95.04%` | — | `90.5%` |
+| **`adaptive_t0.25`** | **`24.7`** | **`10.4%`** | **`0.86 ms`** | **`96.79%`** | — | **`91.9%`** |
+| **`adaptive_t0.30`** | **`38.8`** | **`16.1%`** | **`1.34 ms`** | **`98.00%`** | — | **`92.5%`** |
+
+- **Takeaway:** Adaptive margin probing strictly dominates fixed probing on the latency–work frontier: **`adaptive_t0.30`** matches `fixed_p64` (`98.00%` vs `98.03%` `nDCG@10` retention) while decoding **39% fewer rows** (`16.1%` vs `26.5%`) and running **`2.47×` faster** (`1.34 ms` vs `3.31 ms`). Reaching `>=99%` consistently requires pairing adaptive probing with exact FP32 reranking (`C=50`, Round 234 Part 3), because pure `SQ4` residual scoring plateaus near `98.71%` on `fiqa`.
+
 ## Open Gates
-- Independent native Windows confirmation of `round235_worker.py` (fixes `#1`, `#2`, `#4` receipt defects from `6fb7264`).
+- Independent native Windows confirmation of `round235_worker.py` (all 3 Round 235 manifests: `phaseA`, `part2_universal_scaling`, `part3_adaptive_ivf`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

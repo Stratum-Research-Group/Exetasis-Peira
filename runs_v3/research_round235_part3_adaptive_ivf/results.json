@@ -1,0 +1,91 @@
+{
+  "round": "235_part3_adaptive_ivf",
+  "commit": "ce981ea3a22ad1683e46f72e21ae95a3096356ac",
+  "review_commit": "6fb7264",
+  "script_sha256": "103b27637cd12b8f05bc70dfd7afb5f5a4a24fe70ea168d7d86181818aaf146c",
+  "worker_sha256": "f65810c980939405a735b40d740ceb71de12a63cf780a0c83803df7ecba21ad0",
+  "elapsed_s": 99.754,
+  "dataset": "beir_fiqa_full",
+  "n_docs": 57638,
+  "n_queries": 648,
+  "k_clusters": 256,
+  "exact_baseline": {
+    "ndcg_at_10": 0.36867,
+    "recall_at_10": 0.44131
+  },
+  "results": [
+    {
+      "mode": "fixed_p32",
+      "avg_probes": 32.0,
+      "avg_rows_decoded_pct": 13.39,
+      "p50_ms": 1.62,
+      "ndcg_retention_pct": 97.1,
+      "recall_retention_pct": 97.43,
+      "top10_overlap_pct": 91.73
+    },
+    {
+      "mode": "fixed_p64",
+      "avg_probes": 64.0,
+      "avg_rows_decoded_pct": 26.54,
+      "p50_ms": 3.308,
+      "ndcg_retention_pct": 98.03,
+      "recall_retention_pct": 98.66,
+      "top10_overlap_pct": 92.69
+    },
+    {
+      "mode": "fixed_p96",
+      "avg_probes": 96.0,
+      "avg_rows_decoded_pct": 39.51,
+      "p50_ms": 5.068,
+      "ndcg_retention_pct": 98.71,
+      "recall_retention_pct": 99.44,
+      "top10_overlap_pct": 92.98
+    },
+    {
+      "mode": "fixed_p128",
+      "avg_probes": 128.0,
+      "avg_rows_decoded_pct": 52.24,
+      "p50_ms": 6.826,
+      "ndcg_retention_pct": 98.71,
+      "recall_retention_pct": 99.44,
+      "top10_overlap_pct": 93.04
+    },
+    {
+      "mode": "adaptive_t0.15",
+      "avg_probes": 10.5,
+      "avg_rows_decoded_pct": 4.46,
+      "p50_ms": 0.432,
+      "ndcg_retention_pct": 92.74,
+      "recall_retention_pct": 92.1,
+      "top10_overlap_pct": 88.04
+    },
+    {
+      "mode": "adaptive_t0.20",
+      "avg_probes": 15.6,
+      "avg_rows_decoded_pct": 6.61,
+      "p50_ms": 0.516,
+      "ndcg_retention_pct": 95.04,
+      "recall_retention_pct": 95.66,
+      "top10_overlap_pct": 90.51
+    },
+    {
+      "mode": "adaptive_t0.25",
+      "avg_probes": 24.7,
+      "avg_rows_decoded_pct": 10.36,
+      "p50_ms": 0.862,
+      "ndcg_retention_pct": 96.79,
+      "recall_retention_pct": 97.17,
+      "top10_overlap_pct": 91.88
+    },
+    {
+      "mode": "adaptive_t0.30",
+      "avg_probes": 38.8,
+      "avg_rows_decoded_pct": 16.09,
+      "p50_ms": 1.34,
+      "ndcg_retention_pct": 98.0,
+      "recall_retention_pct": 98.27,
+      "top10_overlap_pct": 92.55
+    }
+  ],
+  "all_ok": true
+}
