@@ -34,6 +34,16 @@
   - `adaptive_cap64`: `2.029 MB` (`-15.1%`), `p50=1.705 ms`, `p99=4.947 ms`, `99.27%` `nDCG@10` ret.
   - `adaptive_cap48`: `1.869 MB` (`-21.8%`), `p50=1.753 ms`, `p99=3.921 ms` (vs `fixed_p40`'s `3.475 ms`), `98.92%` `nDCG@10` ret (matches `fixed_p40`).
 
+## Part 4 — Timeout Distributions & Dirty-Transaction Crash Recovery (`#3`, `#6`, `research_round241_part4_timeouts_dirty_crash.py`)
+
+- **Script:** `research_round241_part4_timeouts_dirty_crash.py`
+- **Results:** `runs_v3/research_round241_part4_timeouts_dirty_crash/results.json` (`sha256=8ae74ba1a025bffe0b5aff975d30e83dd4c32002b9bf0e4c5ef7c44f5b32cb1d`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **`#3` Timeout distributions (`20` trials each, `120` total vs `BEGIN EXCLUSIVE` lock):**
+  - `stg.db`: `25ms` → `p95=24.73ms` (`-0.27ms`); `50ms` → `p95=49.78ms` (`-0.22ms`); `100ms` → `p95=99.86ms` (`-0.14ms`).
+  - `pub.db`: `25ms` → `p95=25.08ms` (`+0.08ms`); `50ms` → `p95=50.24ms` (`+0.24ms`); `100ms` → `p95=100.21ms` (`+0.21ms`).
+  - `120/120` structured `sqlite_lock_timeout` with `mutated=False` (max overshoot `+0.43 ms`).
+- **`#6` Dirty-transaction crash recovery:** Child executed genuine uncommitted receipt-ledger writes and called `os._exit(77)` in `_before_commit_hook` → atomic rollback (`op_ledger_json == []`), followed by clean recovery (`rec1_mutated=True`, `rec2_noop=True`, `final=['p0']`, `ledgers_equal=True`).
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 3 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`).
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 4 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

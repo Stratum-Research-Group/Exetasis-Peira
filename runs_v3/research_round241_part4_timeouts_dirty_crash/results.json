@@ -1,0 +1,88 @@
+{
+  "round": "241_part4_timeouts_dirty_crash",
+  "commit": "94e46dbcef9baeaf474f1c000023a6de2828a185",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "c72ed9a7dc4787ffec62a1317431cd354976e50ef6b1bf7cdd946ff0e0c7636d",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 7.18,
+  "item3_timeout_distributions": [
+    {
+      "target": "stg.db",
+      "budget_ms": 25,
+      "trials": 20,
+      "structured_timeouts": 20,
+      "p50_ms": 24.67,
+      "p95_ms": 24.73,
+      "max_ms": 24.86,
+      "p95_overshoot_ms": -0.27,
+      "ok": true
+    },
+    {
+      "target": "pub.db",
+      "budget_ms": 25,
+      "trials": 20,
+      "structured_timeouts": 20,
+      "p50_ms": 24.9,
+      "p95_ms": 25.08,
+      "max_ms": 25.43,
+      "p95_overshoot_ms": 0.08,
+      "ok": true
+    },
+    {
+      "target": "stg.db",
+      "budget_ms": 50,
+      "trials": 20,
+      "structured_timeouts": 20,
+      "p50_ms": 49.7,
+      "p95_ms": 49.78,
+      "max_ms": 49.83,
+      "p95_overshoot_ms": -0.22,
+      "ok": true
+    },
+    {
+      "target": "pub.db",
+      "budget_ms": 50,
+      "trials": 20,
+      "structured_timeouts": 20,
+      "p50_ms": 49.99,
+      "p95_ms": 50.24,
+      "max_ms": 50.33,
+      "p95_overshoot_ms": 0.24,
+      "ok": true
+    },
+    {
+      "target": "stg.db",
+      "budget_ms": 100,
+      "trials": 20,
+      "structured_timeouts": 20,
+      "p50_ms": 99.78,
+      "p95_ms": 99.86,
+      "max_ms": 99.87,
+      "p95_overshoot_ms": -0.14,
+      "ok": true
+    },
+    {
+      "target": "pub.db",
+      "budget_ms": 100,
+      "trials": 20,
+      "structured_timeouts": 20,
+      "p50_ms": 100.08,
+      "p95_ms": 100.21,
+      "max_ms": 100.25,
+      "p95_overshoot_ms": 0.21,
+      "ok": true
+    }
+  ],
+  "item6_dirty_txn_crash_recovery": {
+    "kill_rc": 77,
+    "ledger_keys_after_crash_rollback": [],
+    "rec1_mutated": true,
+    "rec2_noop": true,
+    "final_ledger_keys": [
+      "p0"
+    ],
+    "ledgers_equal": true,
+    "ok": true
+  },
+  "all_ok": true
+}
