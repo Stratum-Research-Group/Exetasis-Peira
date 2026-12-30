@@ -68,7 +68,17 @@
 - **Result:** **`49/49` negative controls rejected** (`12/12` metadata + `37/37` storage), `positive=True`, `repeated_fact_positive=True`.
 - **Item `#1` closed:** Both validation fixtures now derive `exp_payload_hashes[op]` **strictly before calling the worker** via `_derive_policy_hash_prewrite(...)` — zero reads from `proposals` to construct any expected hash, digest, vector, revision, or charge.
 
+## Part 8 — Linux 48-Trial SQLite Deadline Matrix (`#7`, `research_round253_part8_linux_deadline_matrix.py`)
+
+- **Script:** `research_round253_part8_linux_deadline_matrix.py`
+- **Results:** `runs_v3/research_round253_part8_linux_deadline_matrix/results.json` (`sha256=aba3c2cf6e5867e28cffdf26a4cd2535f268a170c5ddc24a0f854d9a23126c49`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **48/48 timely** (`sqlite=3.55.0`, `{25, 50, 100, 200} ms × {DELETE, WAL} × {reader, writer} × 3`, NO injected delays) using `timeout=0.0`, `PRAGMA busy_timeout=0`, and a single monotonic remaining-time retry loop across `BEGIN IMMEDIATE` and `COMMIT`:
+  - `timely_commit`: **`12/48`** (all `WAL | reader`: **`0.09–0.15 ms`**).
+  - `timely_timeout`: **`36/48`** (max overshoot **`+0.13 ms`**).
+  - `late_commit`: **`0/48`**, `late_timeout`: **`0/48`**.
+- **Next engineering step:** Promote this exact bounded retry pattern into a versioned worker (`round254_worker.py`) for independent native Windows verification.
+
 ## Open Gates
-- Independent native Windows review of Round 253 (`f52a862..` — `#1–#5`, `#10`, `#12–#15`).
-- Items `#6–#9`: Bounded SQLite transactions in a versioned worker (`DELETE`/`WAL` 48-trial deadline matrix, repeated post-`COMMIT` interruption).
+- Independent native Windows review of Round 253 (`f52a862..` — `#1–#5`, `#7` Linux ref, `#10`, `#12–#15`).
+- Items `#6`, `#8–#9`: Integrate the `busy_timeout=0` monotonic retry pattern into a versioned worker and re-verify the 48-trial matrix on native Windows alongside repeated post-`COMMIT` interruption.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

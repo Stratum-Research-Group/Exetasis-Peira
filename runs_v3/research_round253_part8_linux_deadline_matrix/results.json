@@ -1,0 +1,259 @@
+{
+  "round": "253_part8_linux_deadline_matrix",
+  "commit": "d49536ef8acecc42b539426926120e3eb57fa33a",
+  "review_commit": "2844ff1",
+  "script_sha256": "14e55240780008f84aaa43687744590ed0741fdb4ce5ccd249c32bf098890c9e",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "sqlite_version": "3.55.0",
+  "elapsed_s": 6.951,
+  "total_trials": 48,
+  "counts": {
+    "timely_commit": 12,
+    "late_commit": 0,
+    "timely_timeout": 36,
+    "late_timeout": 0
+  },
+  "cells": [
+    {
+      "budget_ms": 25,
+      "mode": "DELETE",
+      "blocker": "reader",
+      "elapsed_ms": [
+        25.12,
+        25.13,
+        25.13
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 25,
+      "mode": "DELETE",
+      "blocker": "writer",
+      "elapsed_ms": [
+        25.06,
+        25.06,
+        25.0
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 25,
+      "mode": "WAL",
+      "blocker": "reader",
+      "elapsed_ms": [
+        0.15,
+        0.14,
+        0.11
+      ],
+      "outcomes": [
+        "timely_commit",
+        "timely_commit",
+        "timely_commit"
+      ]
+    },
+    {
+      "budget_ms": 25,
+      "mode": "WAL",
+      "blocker": "writer",
+      "elapsed_ms": [
+        25.06,
+        25.06,
+        25.06
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 50,
+      "mode": "DELETE",
+      "blocker": "reader",
+      "elapsed_ms": [
+        50.12,
+        50.11,
+        50.13
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 50,
+      "mode": "DELETE",
+      "blocker": "writer",
+      "elapsed_ms": [
+        50.06,
+        50.06,
+        50.05
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 50,
+      "mode": "WAL",
+      "blocker": "reader",
+      "elapsed_ms": [
+        0.12,
+        0.09,
+        0.12
+      ],
+      "outcomes": [
+        "timely_commit",
+        "timely_commit",
+        "timely_commit"
+      ]
+    },
+    {
+      "budget_ms": 50,
+      "mode": "WAL",
+      "blocker": "writer",
+      "elapsed_ms": [
+        50.06,
+        50.06,
+        50.06
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 100,
+      "mode": "DELETE",
+      "blocker": "reader",
+      "elapsed_ms": [
+        100.12,
+        100.13,
+        100.12
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 100,
+      "mode": "DELETE",
+      "blocker": "writer",
+      "elapsed_ms": [
+        100.04,
+        100.05,
+        100.06
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 100,
+      "mode": "WAL",
+      "blocker": "reader",
+      "elapsed_ms": [
+        0.12,
+        0.15,
+        0.12
+      ],
+      "outcomes": [
+        "timely_commit",
+        "timely_commit",
+        "timely_commit"
+      ]
+    },
+    {
+      "budget_ms": 100,
+      "mode": "WAL",
+      "blocker": "writer",
+      "elapsed_ms": [
+        100.05,
+        100.06,
+        100.06
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 200,
+      "mode": "DELETE",
+      "blocker": "reader",
+      "elapsed_ms": [
+        200.12,
+        200.13,
+        200.12
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 200,
+      "mode": "DELETE",
+      "blocker": "writer",
+      "elapsed_ms": [
+        200.06,
+        200.06,
+        200.06
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    },
+    {
+      "budget_ms": 200,
+      "mode": "WAL",
+      "blocker": "reader",
+      "elapsed_ms": [
+        0.12,
+        0.13,
+        0.11
+      ],
+      "outcomes": [
+        "timely_commit",
+        "timely_commit",
+        "timely_commit"
+      ]
+    },
+    {
+      "budget_ms": 200,
+      "mode": "WAL",
+      "blocker": "writer",
+      "elapsed_ms": [
+        200.01,
+        200.06,
+        200.06
+      ],
+      "outcomes": [
+        "timely_timeout",
+        "timely_timeout",
+        "timely_timeout"
+      ]
+    }
+  ],
+  "all_ok": true
+}
