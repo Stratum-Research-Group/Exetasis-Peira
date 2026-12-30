@@ -50,7 +50,25 @@
 
 - **Cumulative result across all 4 BEIR corpora (`scifact` + `nfcorpus` + `fiqa` + `scidocs`):** **`2,271 / 2,271` (`100.00%`)** exact top-10 matches at frozen `C = 50`.
 
+## Part 4 — Genuine Physical Inverted Lists with Packed `SQ4` Residuals (`#11`, `research_round234_part4_physical_ivf.py`, `105.087s`)
+
+- **Script:** `research_round234_part4_physical_ivf.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round234_part4_physical_ivf/results.json` (`sha256=367bc842284add549b12d60f9e23bd6890de0e24a1b57fe2c5e7026d7f8ad851`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Each cluster `c` owns a contiguous physical slice `(doc_ids_c, packed_sq4_c, fp16_scales_c)`. Each query decodes and dot-products **only** the `n_probe` selected inverted lists (zero full-matrix masking).
+
+| Corpus (`k`) | `n_probe` | Rows Decoded | `p50` Latency | Speedup vs Full `SQ4` | `nDCG@10` Ret | Top-10 Overlap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `scifact` (`k=80`) | `4` | `5.9%` | `0.086 ms` | **`5.98×`** | `85.1%` | `75.5%` |
+| `scifact` (`k=80`) | `8` | `11.4%` | `0.159 ms` | **`3.22×`** | `93.0%` | `84.3%` |
+| `scifact` (`k=80`) | `16` | `22.3%` | `0.317 ms` | **`1.62×`** | **`97.2%`** | `88.7%` |
+| `scifact` (`k=80`) | `32` | `44.2%` | `0.610 ms` | `0.84×` | **`100.1%`** | `92.0%` |
+| `fiqa` (`k=256`) | `8` | `3.6%` | `0.439 ms` | **`51.97×`** | `89.8%` | `84.8%` |
+| `fiqa` (`k=256`) | `16` | `7.0%` | `0.948 ms` | **`24.03×`** | `94.1%` | `89.5%` |
+| `fiqa` (`k=256`) | `32` | `13.8%` | `1.693 ms` | **`13.46×`** | **`96.9%`** | `91.9%` |
+| `fiqa` (`k=256`) | `64` | `27.2%` | `3.564 ms` | **`6.39×`** | **`98.6%`** | `92.8%` |
+
+- **Takeaway:** On `fiqa` (`57,638` docs, `648` human queries), genuine physical inverted lists deliver **`13.46×`** faster CPU query latency at **`96.9%`** `nDCG@10` retention (`13.8%` decoded rows) and **`6.39×`** faster at **`98.6%`** retention (`27.2%` decoded rows).
+
 ## Open Gates
-- Independent native Windows confirmation of `round234_worker.py` (all 3 Round 234 manifests).
-- Remaining Round 234 research items: `#11` (physical inverted lists), `#15` (disjoint human-query GPU benchmark with isolated peak VRAM accounting).
+- Independent native Windows confirmation of `round234_worker.py` (all 4 Round 234 manifests: `phaseA`, `part2_evt_repaired`, `part3_sq4_c50_untouched`, `part4_physical_ivf`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
