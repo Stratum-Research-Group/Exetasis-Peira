@@ -35,6 +35,16 @@
   - `fixed_p40`: `2.380 MB`/q, `16.74%` decoded, `p50=2.581 ms`, **`p99=3.707 ms`**, `99.09%` `nDCG@10` ret, `98.49%` overlap.
   - Paired $\Delta\text{nDCG@10}$ (`adaptive - fixed_p40`): **`+0.000666`**, **`CI95=[-0.003180, +0.005638]`** (includes zero — honest qualification of Round 239's in-sample `fixed_p39` gap). Adaptive delivers fewer bytes and faster median latency at matched quality, with higher tail latency (`p99`) on hard queries.
 
+## Part 4 — Unseen-Corpus Zero-Parameter EVT Model Selection (`#14`, `research_round240_part4_unseen_evt.py`)
+
+- **Script:** `research_round240_part4_unseen_evt.py`
+- **Results:** `runs_v3/research_round240_part4_unseen_evt/results.json` (`sha256=4e77b8b2a6108374a8c2031c038f0b8d84a8b8316e1cdffe0bdc97d7c8d76ec5`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Honest unseen-corpus evaluation on full BEIR `nfcorpus` (`3,633` biomedical docs × 4 encoders, disjoint 128-query draws at $N\in\{250,500,1000,2000\}$):
+  - Mean RMSE: **`gaussian=0.027279`** (best), `cf_raw=0.030907`, `cf_clipped=0.030886`, `cf_monotone_bounded=0.030886` (`0` tail violations), `skew_gated=0.031567`.
+  - MB-CF wins **`2/4`** encoders on `nfcorpus` (`bge_small`: `0.03286→0.02900`, `bge_base`: `0.03687→0.03140`), bringing the 3-corpus total to **`7/12`**.
+  - Paired $\Delta|\text{err}|$ (`MB-CF - Gaussian`): **`+0.004566`**, **`CI95=[-0.001353, +0.012025]`** (includes zero; point estimate favors plain finite-$N$ Gaussian).
+  - **Scientific conclusion:** Confirms review `9652adc`'s caution — Cornish–Fisher is **not** a universal replacement for finite-$N$ Gaussian on unseen domains; the skewness-gated rule (`|g1| > 0.25`) also fails to generalize on `nfcorpus`.
+
 ## Open Gates
-- Independent native Windows confirmation of `round240_worker.py` (`b0de191a0dfb...`) across all 3 Round 240 manifests (`phaseA`, `part2_scidocs_mbcf`, `part3_cal_byte_matched`).
+- Independent native Windows confirmation of `round240_worker.py` (`b0de191a0dfb...`) across all 4 Round 240 manifests (`phaseA`, `part2_scidocs_mbcf`, `part3_cal_byte_matched`, `part4_unseen_evt`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
