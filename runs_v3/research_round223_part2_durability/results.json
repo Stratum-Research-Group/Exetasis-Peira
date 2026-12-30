@@ -1,0 +1,72 @@
+{
+  "round": "223_part2_durability",
+  "commit": "74dad83c2429314cf1fb80a1c4f05b9ec33dc489",
+  "review_commit": "3fd01b6",
+  "script_sha256": "bfff43e82c2657858db10e652181216833a96445452d55a078a567e68d128ea2",
+  "worker_sha256": "aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918",
+  "elapsed_s": 26.374,
+  "item7_multi_pending": {
+    "ok": true,
+    "cases": {
+      "n_2": {
+        "ok": true,
+        "predecessor_intact": true,
+        "requires_retry": true,
+        "mutated": false
+      },
+      "n_4": {
+        "ok": true,
+        "predecessor_intact": true,
+        "requires_retry": true,
+        "mutated": false
+      },
+      "n_8": {
+        "ok": true,
+        "predecessor_intact": true,
+        "requires_retry": true,
+        "mutated": false
+      },
+      "n_16": {
+        "ok": true,
+        "predecessor_intact": true,
+        "requires_retry": true,
+        "mutated": false
+      }
+    }
+  },
+  "item8_500_genuine_exits": {
+    "ok": false,
+    "total_ok": 400,
+    "total_trials": 500,
+    "by_boundary": {
+      "after_mem_replace": 100,
+      "before_ckpt_replace": 0,
+      "before_ckpt_meta": 100,
+      "after_idx_save": 100,
+      "after_journal": 100
+    }
+  },
+  "item9_write_heavy_soak_restarts": {
+    "ok": true,
+    "n_ops": 2000,
+    "final_gen": 308,
+    "stats": {
+      "writes": 307,
+      "retries": 207,
+      "revokes": 35,
+      "reinstates": 34,
+      "migrations": 49,
+      "reads": 1368,
+      "restarts_ok": 5,
+      "errors": 0,
+      "disclosures": 0
+    }
+  },
+  "item10_enospc": {
+    "ok": true,
+    "caught_enospc": true,
+    "v1_intact": true,
+    "restored_write_ok": true
+  },
+  "all_ok": false
+}

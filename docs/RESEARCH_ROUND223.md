@@ -20,7 +20,27 @@
 | `#5` Unhandled reader mutex deadline | Catches `TimeoutError` from `cross_process_and_local_lock_deadline_v206` and returns normalized empty refusal | **`PASS`** (`ok=false`, `reason="lock_timeout"`, `ids=[]`) |
 | `#6` Incomplete response oracle | `validate_response_oracle_v223` enforces strict non-bool/non-float ints, 64-hex `ckpt_sha256`, no duplicate IDs, empty refusals | **`PASS`** (`5 / 5` malformed controls rejected) |
 
-## Next Steps / Open Gates
-- Round 223 Part 2 (`#7`–`#15`): multi-pending queue reconciliation, genuine 500 writer exits + cascading recovery on `unified_staged_worker_v223`, write-intensive soak with real restarts, consolidation fidelity frontier (preserving Part 9's honest negative result `medoid=0.38919 < 0.40`), and unrestricted eligible top-10 comparison on BEIR `nq`.
-- Independent native Windows confirmation of `round223_worker.py` (especially `#1`–`#5`).
-- Autonomous permanent writes and shared production serving remain in **shadow mode**.
+## Part 2 — `#7`–`#10` Multi-Pending, 500 Genuine Exits, Write-Heavy Restart Soak & `ENOSPC` (`research_round223_part2_durability.py`, `26.374s`)
+
+- **Script:** `research_round223_part2_durability.py` (`sha256=bfff43e82c2657858db10e652181216833a96445452d55a078a567e68d128ea2`)
+- **Results:** `runs_v3/research_round223_part2_durability/results.json` (`sha256=8d30daee2c4f84bb603c691a0f29ea9aa883ad1ab7240987998529605f3751d0`, `MANIFEST.sha256: OK`, `all_ok=false` — **honest finding preserved**)
+- **Base commit:** `74dad83c2429314cf1fb80a1c4f05b9ec33dc489`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#7` Multi-pending queue | **`PASS`** | `2`, `4`, `8`, `16` pending ops: all return `predecessor_intact=true, requires_retry=true, mutated=false`. |
+| `#8` 500 genuine OS writer exits *(ZERO manual binding injection!)* | **`400 / 500`** | `after_mem_replace`: **`100/100`**, `before_ckpt_meta`: **`100/100`**, **`after_idx_save`: `100/100`**, `after_journal`: **`100/100`**, **`before_ckpt_replace`: `0/100`**. |
+| `#9` Write-heavy 2k soak + 5 real subprocess restarts | **`PASS`** | `2,000` ops (`307` writes → **`308` contiguous gens**, `207` retries, `35` revokes, `34` reinstates, `49` migrations, `1,368` oracle-verified reads), **`5/5` real OS process restarts**, **`0` disclosures**, **`0` errors**. |
+| `#10` `ENOSPC` fault injection | **`PASS`** | `caught_enospc=true`, `v1_intact=true`, `restored_write_ok=true`. |
+
+> **Honest self-caught finding (`#8` `before_ckpt_replace`, `0/100`):** At `before_ckpt_replace`, `pending_ckpt_intents` is already inserted for gen `2` while `idx.npz` still holds the intact predecessor gen `1`. `recover_and_reconcile_v223` checks `next_sha == actual_sha` and falls through to `unrelated_checkpoint_corruption` instead of recognizing intact predecessor `actual_sha == store_meta.ckpt_sha256` (so returning `predecessor_intact=true, requires_retry=true` without mutating). Because `round223_worker.py` (`aa4e4144873b...`) is frozen, this real finding is preserved verbatim (`all_ok=false`) for Round 224.
+
+## Verification & Open Gates
+
+- **Manifests & frozen worker:** Both Round 223 manifests (`phaseA`, `part2_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.657s`).
+- **Next steps / Open gates:**
+  - Fix `before_ckpt_replace` intact-predecessor classification in Round 224.
+  - Independent native Windows confirmation of `round223_worker.py` (`#1`–`#6` & `#7`–`#10`).
+  - Remaining Round 223 items: `#11`–`#15` (including unrestricted eligible top-10 comparison on BEIR `nq`).
+  - Autonomous permanent writes and shared production serving remain in **shadow mode**.
