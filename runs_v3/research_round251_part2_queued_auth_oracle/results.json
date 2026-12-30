@@ -1,0 +1,16 @@
+{
+  "round": "251_part2_queued_auth_oracle",
+  "commit": "fe9d9fe1edb1d4937088bb2d956e52710b29a033",
+  "review_commit": "9295f1f",
+  "script_sha256": "6bfadaf02525a4dadbf76aeb11df766f2656274b37bfcd860e6dd435851f00f5",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 27.022,
+  "n_requests": 1000,
+  "n_auth_epochs": 69,
+  "validated_ok": 1000,
+  "validation_failures": 0,
+  "empty_responses": 14,
+  "short_responses": 1,
+  "negative_control_caught": true,
+  "all_ok": true
+}

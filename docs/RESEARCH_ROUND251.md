@@ -19,7 +19,17 @@
   8. `neg_pub_doc_id_bad` — `publications.doc_id` verified against `f"f{fid}"`.
 - **Repeated-fact positive test (`#5`):** interleaved updates `r0(f0, +0.20)`, `r1(f1, +0.30)`, `r2(f0, +0.30 → cum=0.50)` pass full validation with separate `delta_vec` (for `op_sha`) and `cum_target_vec` (for `proposals.target_json` and `publications.record_json.committed_value`).
 
+## Part 2 — Independent Queued Authorization Oracle (`#14`, `research_round251_part2_queued_auth_oracle.py`)
+
+- **Script:** `research_round251_part2_queued_auth_oracle.py`
+- **Results:** `runs_v3/research_round251_part2_queued_auth_oracle/results.json` (`sha256=854709ad8487cbd984e3426d689f79c374c2210763caebb4b847a37fe721cb1b`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Result:** **`1,000/1,000`** queued concurrent (`concurrency=4`) SQ4 adaptive responses across **`69` authorization epochs** validated against independently recorded `auth_history[auth_rev]`:
+  - `empty_responses=14` (100% revoked epoch → returned `[]`)
+  - `short_responses=1` (4-doc authorized epoch → exact authorized subset)
+  - `validation_failures=0`
+  - `negative_control_caught=True` (injected revoked doc rejected as `revoked_disclosure`)
+
 ## Open Gates
-- Items `#7–#9`: Bounded SQLite transactions in a versioned worker (`round251_worker.py` or successor) against competing readers/writers on Windows (`DELETE`/`WAL` deadline distributions & exact post-commit interruption).
-- Items `#10–#15`: Paired `K=128,256` centroid-count scaling law on `fiqa`/`scidocs`, held-out interpolated equal-byte frontier, unseen-seed fallback stability, causal pre-retrieval routing-loss predictor, independent queued authorization history oracle, and `C=20`-gated 1M distinct real-doc mixed-precision benchmark.
+- Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers on Windows (`DELETE`/`WAL` deadline distributions & exact post-commit interruption).
+- Items `#10–#13` & `#15`: Paired `K=128,256` centroid-count scaling law on `fiqa`/`scidocs`, held-out interpolated equal-byte frontier, unseen-seed fallback stability, causal pre-retrieval routing-loss predictor, and `C=20`-gated 1M distinct real-doc mixed-precision benchmark.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
