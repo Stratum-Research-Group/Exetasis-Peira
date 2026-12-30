@@ -1,0 +1,63 @@
+{
+  "round": "263_part3_batchAB_races",
+  "commit": "55d88548c9007fc40f96c8b5a0a89f1ba0fe5778",
+  "review_commit": "2f25116",
+  "script_sha256": "5e78fe8d8db00514c20a43ba75475fb5c711c9c82d0c088ba606eb9538790982",
+  "worker_v263_sha256": "fc722ef6fd2f2853ee7cbe9c6f202ec62df3ac87c73b1d3a25dd821821e8fddc",
+  "elapsed_s": 0.167,
+  "three_way_races_10": [
+    {
+      "n_threads": 2,
+      "near_5e13_count": 1,
+      "near_5e13_all_rejected": true,
+      "orig_ok_count": 1,
+      "p2_ok_count": 0,
+      "stranded_check_consistent": true
+    },
+    {
+      "n_threads": 8,
+      "near_5e13_count": 3,
+      "near_5e13_all_rejected": true,
+      "orig_ok_count": 3,
+      "p2_ok_count": 2,
+      "stranded_check_consistent": true
+    },
+    {
+      "n_threads": 16,
+      "near_5e13_count": 5,
+      "near_5e13_all_rejected": true,
+      "orig_ok_count": 6,
+      "p2_ok_count": 5,
+      "stranded_check_consistent": true
+    }
+  ],
+  "lock_wait_all_apis_13": {
+    "conn_execute": {
+      "timed_out_immediately": true,
+      "wait_ms": 0.104,
+      "fast_fail_under_50ms": true
+    },
+    "conn_executescript": {
+      "timed_out_immediately": true,
+      "wait_ms": 0.118,
+      "fast_fail_under_50ms": true
+    },
+    "cur_execute": {
+      "timed_out_immediately": true,
+      "wait_ms": 0.094,
+      "fast_fail_under_50ms": true
+    },
+    "cur_executescript": {
+      "timed_out_immediately": true,
+      "wait_ms": 0.1,
+      "fast_fail_under_50ms": true
+    }
+  },
+  "path_alias_lock_reclaim_15": {
+    "aliases_tested": 3,
+    "all_acquired": true,
+    "retained_locks_after_release": 0,
+    "clean_reclaim": true
+  },
+  "all_ok": true
+}

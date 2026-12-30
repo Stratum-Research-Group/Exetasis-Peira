@@ -37,7 +37,19 @@
 - **Heterogeneous per-query masks (`#36`, `B=32`, `200` batches):** **`10,946.0 QPS`** sustained wall-clock (zero overhead vs `10,796.4 QPS` shared mask).
 - **Sparse `<10` / `0`-eligible GPU controls (`#37`):** **`7/7 OK`** (`0→0, 1→1, 4→4, 9→9, 10→10, 19→10, 20→10`), **`0` ineligible IDs returned**.
 
+## Part 3 — 3-Way Concurrent Races, All-API Lock Waits & Path-Alias Lock Reclaim (`#6, #10, #13, #15`, `research_round263_part3_batchAB_races.py`)
+
+- **Script:** `research_round263_part3_batchAB_races.py`
+- **Results:** `runs_v3/research_round263_part3_batchAB_races/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.167`)
+- **3-way concurrent races (`#10`, `2`, `8`, `16` threads):** `9/9` near-identical `+5e-13` perturbations rejected pre-entry (`immutable_conflict`), `stranded_check_consistent=True` at every thread count (`#6`).
+- **Actual lock-wait duration under real competing writer (`#13`):**
+  - `conn_execute`: **`0.104 ms`** (immediate `OperationalError`)
+  - `conn_executescript` (`PRAGMA busy_timeout=500`): **`0.118 ms`** (clamped)
+  - `cur_execute`: **`0.094 ms`** (immediate `OperationalError`)
+  - `cur_executescript` (`PRAGMA busy_timeout=500`): **`0.100 ms`** (clamped)
+- **Path-alias lock reclamation (`#15`, raw / symlink / resolved):** `3/3` acquired, **`retained_locks_after_release = 0`**.
+
 ## Open Gates
 - Independent native Windows verification of `round263_worker.py` (`ccd25cb`).
-- Remaining items in the 50-point Round 263 programme (`#6–#8, #10, #13–#15, #18–#30, #32–#33, #38–#50`).
+- Remaining items in the 50-point Round 263 programme (`#7–#8, #14, #18–#30, #32–#33, #38–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
