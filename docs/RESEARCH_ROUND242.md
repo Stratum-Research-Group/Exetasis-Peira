@@ -19,6 +19,15 @@
   - `loeo_ridge_minus_mbcf`: `-0.002354`, encoder-cluster `CI95=[-0.007216, +0.002143]` (includes zero).
 - Univariate correlations with `rmse_G - rmse_MB`: `|excess_kurtosis|` (`+0.20998`), `skewness` (`-0.15844`), `eff_dim_proxy` (`+0.14274`).
 
+## Part 2 — Zero-Shot `adaptive_cap80` Noninferiority Replication on `nfcorpus` & `scifact` (`research_round242_part2_cap80_replication.py`)
+
+- **Script:** `research_round242_part2_cap80_replication.py`
+- **Results:** `runs_v3/research_round242_part2_cap80_replication/results.json` (`sha256=d4040d5fde058ef538253aa19a6deef385ceb7a04a712512e42467a9e96a0d92`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Frozen `adaptive_cap80` (`τ=0.30, p_min=8, p_max=80, C=50`) vs `fixed_p40`, preregistered margin `Δ_NI = -0.005` (`k=128`):
+  - **`nfcorpus` (`3,633` docs, `323` q):** **`ni_pass=True`**, **`Δ=+0.014640, CI95=[+0.004795, +0.026237]`** (strictly superior to `fixed_p40`!), `99.13%` vs `94.52%` `nDCG@10` ret (`0.623 MB` vs `0.516 MB`, `0.944 ms` vs `0.513 ms`).
+  - **`scifact` (`5,183` docs, `300` q):** **`ni_pass=True`**, `Δ=+0.005569, CI95=[-0.002969, +0.015982]`, **`99.56%`** vs `98.70%` `nDCG@10` ret (`0.637 MB` vs `0.604 MB`, `0.607 ms` vs `0.598 ms`).
+- Combined with `fiqa` (`99.64%`) and `scidocs` (`99.16%`), frozen `adaptive_cap80` now holds **`>= 99.13%` `nDCG@10` retention on `4/4` BEIR corpora** (`3/3` zero-shot noninferiority passes).
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 11 Round 241 manifests + Round 242 Part 1.
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 11 Round 241 manifests + Round 242 Parts 1–2.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

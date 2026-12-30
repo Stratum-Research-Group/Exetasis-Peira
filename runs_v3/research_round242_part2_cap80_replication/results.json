@@ -1,0 +1,59 @@
+{
+  "round": "242_part2_cap80_replication",
+  "commit": "1d175c61f590101bb5d55aa49ef7bd8fee846bcc",
+  "script_sha256": "e76dc886c42f9fe610fe168977ba01183ec45951e454c3123498c5f21d9e2669",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 11.208,
+  "preregistered_ni_margin": -0.005,
+  "corpora": [
+    {
+      "corpus": "nfcorpus",
+      "n_docs": 3633,
+      "n_queries": 323,
+      "k": 128,
+      "adaptive_cap80": {
+        "mean_mb": 0.623,
+        "p50_ms": 0.944,
+        "p99_ms": 1.375,
+        "ndcg_ret_pct": 99.13
+      },
+      "fixed_p40": {
+        "mean_mb": 0.516,
+        "p50_ms": 0.513,
+        "p99_ms": 0.767,
+        "ndcg_ret_pct": 94.52
+      },
+      "delta_ndcg": 0.01464,
+      "ci95": [
+        0.004795,
+        0.026237
+      ],
+      "ni_pass": true
+    },
+    {
+      "corpus": "scifact",
+      "n_docs": 5183,
+      "n_queries": 300,
+      "k": 128,
+      "adaptive_cap80": {
+        "mean_mb": 0.637,
+        "p50_ms": 0.607,
+        "p99_ms": 1.705,
+        "ndcg_ret_pct": 99.56
+      },
+      "fixed_p40": {
+        "mean_mb": 0.604,
+        "p50_ms": 0.598,
+        "p99_ms": 0.943,
+        "ndcg_ret_pct": 98.7
+      },
+      "delta_ndcg": 0.005569,
+      "ci95": [
+        -0.002969,
+        0.015982
+      ],
+      "ni_pass": true
+    }
+  ],
+  "all_ok": true
+}
