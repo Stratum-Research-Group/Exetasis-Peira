@@ -31,7 +31,14 @@
   - **`d_proxy` (`1/(μ²+σ²)`):** **`+0.5890`** (`ex_minilm=-0.1161`).
 - **Definitive conclusion:** Centered covariance effective rank does **not** drive `MB-CF` advantage. All three uncentered anisotropy metrics track each other closely and collapse when `MiniLM-L6` is excluded, proving the strong positive slope is driven by the regime contrast between isotropic `MiniLM-L6` (`μ≈0.06–0.20`) and the three anisotropic encoders (`μ≈0.54–0.82`).
 
+## Part 4 — Strict Concurrent 64k Lifecycle & Duplicate-Tail Control (`#3`, `#4`, `#5`, `research_round244_part4_strict_64k_lifecycle.py`)
+
+- **Script:** `research_round244_part4_strict_64k_lifecycle.py`
+- **Results:** `runs_v3/research_round244_part4_strict_64k_lifecycle/results.json` (`sha256=4b4614182071894fd5062cdb15c672f3bab3e46b5d8c4748753719080d81c32f`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Concurrent dual-store (`st-A`, `st-B`, `64,000` total) validated against **independently precomputed** reference top-10 lists, strict `int` type + uniqueness, exact ordered match, snapshot provenance, and analytical α-spending charges (`α_j = 0.05 / (j(j+1))`): **`0`** validation errors, `charge_ok=True` on both stores.
+- **Negative control (review `bbf93ec` repro):** duplicate-tail injection (`tk[-1] = tk[0]`) **caught** (`['duplicate_doc_id', 'ordered_ids_mismatch']`).
+
 ## Open Gates
-- Independent native Windows confirmation of Round 244 Parts 1–3 and prior open Windows deadline/commit items.
+- Independent native Windows confirmation of Round 244 Parts 1–4 and prior open Windows deadline/commit items.
 - **Native Windows handle-reclamation gate CLOSED** in review `bbf93ec` (`167 → 170 → 167`, `44,520 KiB` flat across 100 cycles).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

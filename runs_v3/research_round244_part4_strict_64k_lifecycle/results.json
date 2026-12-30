@@ -1,0 +1,37 @@
+{
+  "round": "244_part4_strict_64k_lifecycle",
+  "commit": "7d9657611332edea07bd31e0019f4b973ea813c7",
+  "review_commit": "bbf93ec",
+  "script_sha256": "4f54a9b9c8cb036af5bb5f17e036630814216ddf868dae7a8cb283420b02eb2e",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 1.073,
+  "total_requests": 64000,
+  "stores": [
+    {
+      "store_id": "st-A",
+      "accounted": 32000,
+      "val_errors": 0,
+      "charge_ok": true,
+      "n_reservations": 4,
+      "durable_ver": 4,
+      "ok": true
+    },
+    {
+      "store_id": "st-B",
+      "accounted": 32000,
+      "val_errors": 0,
+      "charge_ok": true,
+      "n_reservations": 4,
+      "durable_ver": 4,
+      "ok": true
+    }
+  ],
+  "negative_duplicate_tail": {
+    "errors": [
+      "duplicate_doc_id",
+      "ordered_ids_mismatch"
+    ],
+    "caught": true
+  },
+  "all_ok": true
+}
