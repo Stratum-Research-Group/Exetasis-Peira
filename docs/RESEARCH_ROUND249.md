@@ -38,7 +38,22 @@
 - **Calibration `k_σ = 2.0`** (explicitly labeled calibration corpus from R248p1): `4/4` NI vs `p40`; equal-byte deltas: `minilm_l6` `+0.00187` vs `p35`, `bge_small` `+0.00333` vs `p60`, `e5_small` `0.00000` vs `p73`, `bge_base` `-0.00015` vs `p54`.
 - **Key finding:** At matched physical decoded bytes, adaptive probing gives a statistically significant gain on isotropic `minilm_l6` (`+0.01157`), while tracking `fixed_p_match` closely on anisotropic encoders (`bge_small`, `e5_small`, `bge_base`).
 
+## Part 4 — Causal Encoder-Aware Routing Fallback (`#14`, `research_round249_part4_encoder_aware_router.py`)
+
+- **Script:** `research_round249_part4_encoder_aware_router.py`
+- **Results:** `runs_v3/research_round249_part4_encoder_aware_router/results.json` (`sha256=54d6a5ccdd3d2fb18c4fd42c6d98d2ef88f17586466923267cb9213d9d4bc991`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Causal policy** (uses only index-time corpus sample `(μ_cos, σ_cos)`, zero query/qrel access):
+  - `μ_cos <= 0.25` (isotropic): `adaptive(τ = 1.75 · σ_cos, p_min=8, p_max=80)`
+  - `μ_cos > 0.25` (anisotropic cone): `fixed_p40`
+- **Clean geometry separation** across all 8 encoder–corpus pairs (`nfcorpus`, `scifact`):
+  - Isotropic (`μ_cos = 0.1326–0.2070`): both `minilm_l6` pairs route to `adaptive_1p75s`.
+  - Anisotropic (`μ_cos = 0.5795–0.8195`): all 6 `bge_small`, `e5_small`, `bge_base` pairs route to `fixed_p40` (saving `2.2%–27.0%` bytes vs adaptive).
+- **8-pair aggregate:**
+  - Mean bytes/query: **`0.721 MB`** (router) vs `0.851 MB` (adaptive, **`-15.2%`**) vs `0.732 MB` (`fixed_p40`).
+  - Mean `p99` latency: **`1.035 ms`** (router) vs `1.499 ms` (adaptive, **`-31.0%`**) vs `0.886 ms` (`fixed_p40`).
+- **Honest trade-off:** Falling back to `fixed_p40` reduces `nDCG@10` retention on `nfcorpus | e5_small` (`94.78%`) and `nfcorpus | bge_small` (`96.88%`) compared with `adaptive_1p75s` — suggesting `p_fallback` should be parameterized by the target retention floor (e.g. `p=48..50`).
+
 ## Open Gates
 - Independent native Windows confirmation of Round 249 Phase A (`31/31`) and items `#8–#9` (Windows SQLite deadline/commit & recovery convergence).
-- Items `#13–#15` (FiQA `2076`/`10812` trace, encoder-aware routing fallback, 1M-doc authenticated serving).
+- Items `#13` & `#15` (FiQA `2076`/`10812` trace, 1M-doc authenticated serving) and `p_fallback` sweep for the encoder-aware router.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
