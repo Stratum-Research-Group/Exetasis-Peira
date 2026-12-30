@@ -96,6 +96,13 @@
   - **`500,000`:** `FP32` `1.922 ms` (`p99=2.152`, `732 MB`) vs **`FP16`** **`0.985 ms` (`p99=1.201`, `366 MB`, `99.4%` overlap)**
   - **`1,000,000`:** `FP32` `3.872 ms` (`p99=6.233`, `1,465 MB`) vs **`FP16`** **`1.913 ms` (`p99=2.155`, `732 MB`, `99.8%` overlap)**
 
+## Part 11 — Resource Reclamation & Multi-Process Races on `round241_worker.py` (`#9` Linux baseline, `research_round241_part11_reclaim_mp.py`)
+
+- **Script:** `research_round241_part11_reclaim_mp.py`
+- **Results:** `runs_v3/research_round241_part11_reclaim_mp/results.json` (`sha256=3f007f36b3f53cdd667fcde2d6ffa185643aa6f09244dd060fc7ac6449eca4e9`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- `10,000` lock lifetimes (`5,000` successful + `5,000` timed-out) → **`fd_delta=0`**, **`rss_kb_delta=0`**.
+- `2`, `8`, and `32` independent OS processes racing generation 1 via `unified_staged_worker_v241` → **`1` winner each**, `op_ledger == op_receipt_ledger`, `pending_count=0`.
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 10 Round 241 manifests (`#9` Windows resource reclamation included).
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 11 Round 241 manifests (including native Windows `#9` handle/RSS confirmation).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
