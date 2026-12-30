@@ -1,0 +1,72 @@
+{
+  "round": "246_part3_fiqa_failure_decomp",
+  "commit": "06f87b13ecf98ec7939e6452d503ebe767912258",
+  "review_commit": "75ff9c0",
+  "script_sha256": "988eb5fd9626779f4136a014538db5aa9c552aa740573de90e500a8a1076b87f",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 43.581,
+  "n_eval_queries": 324,
+  "n_changed_queries": 6,
+  "stage_attribution": {
+    "routing": 4,
+    "sq4_or_cand": 0,
+    "rerank": 2
+  },
+  "changed_queries": [
+    {
+      "qid": "6554",
+      "delta_ndcg": -0.008851,
+      "winner": "fixed_p36",
+      "n_probes_adaptive": 54,
+      "n_probes_fixed": 36,
+      "attributed_stage": "rerank",
+      "n_diff_relevant_docs": 0
+    },
+    {
+      "qid": "8271",
+      "delta_ndcg": 0.613147,
+      "winner": "adaptive_cap80",
+      "n_probes_adaptive": 80,
+      "n_probes_fixed": 36,
+      "attributed_stage": "routing",
+      "n_diff_relevant_docs": 1
+    },
+    {
+      "qid": "7590",
+      "delta_ndcg": -0.2688,
+      "winner": "fixed_p36",
+      "n_probes_adaptive": 80,
+      "n_probes_fixed": 36,
+      "attributed_stage": "rerank",
+      "n_diff_relevant_docs": 0
+    },
+    {
+      "qid": "10812",
+      "delta_ndcg": -0.19519,
+      "winner": "fixed_p36",
+      "n_probes_adaptive": 21,
+      "n_probes_fixed": 36,
+      "attributed_stage": "routing",
+      "n_diff_relevant_docs": 1
+    },
+    {
+      "qid": "2076",
+      "delta_ndcg": -0.386853,
+      "winner": "fixed_p36",
+      "n_probes_adaptive": 24,
+      "n_probes_fixed": 36,
+      "attributed_stage": "routing",
+      "n_diff_relevant_docs": 1
+    },
+    {
+      "qid": "7178",
+      "delta_ndcg": 0.5,
+      "winner": "adaptive_cap80",
+      "n_probes_adaptive": 80,
+      "n_probes_fixed": 36,
+      "attributed_stage": "routing",
+      "n_diff_relevant_docs": 1
+    }
+  ],
+  "all_ok": true
+}

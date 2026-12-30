@@ -22,6 +22,16 @@
   - **`LOEO` (`2/4` inner ties):** 100% tie-invariant (**`0.031487`, `22/36`** under all 3 rules).
   - **`DHO` (`17/36` inner ties):** `forward=0.035379 (17/36)`, `reversed=0.035752 (16/36)`, `parsimony=0.035752 (16/36)`.
 
+## Part 3 — Per-Query Failure Decomposition on `fiqa` (`#10`, `research_round246_part3_fiqa_failure_decomp.py`)
+
+- **Script:** `research_round246_part3_fiqa_failure_decomp.py`
+- **Results:** `runs_v3/research_round246_part3_fiqa_failure_decomp/results.json` (`sha256=4f5e73810f6cafb30c3c96c50951b127ff11045325bcb430bbcf317e649591b4`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Decomposed all **`6/6`** changed held-out `fiqa` queries (`adaptive_cap80` vs `fixed_p36`):
+  - **`routing` (`4/6`):** `adaptive_cap80` won `qid=8271` (`+0.613147`, `80` vs `36`) and `qid=7178` (`+0.500000`, `80` vs `36`); `fixed_p36` won `qid=10812` (`-0.195190`, `21` vs `36`) and `qid=2076` (`-0.386853`, `24` vs `36`).
+  - **`sq4_or_cand` (`0/6`):** **zero** SQ4 quantization or `C=50` candidate losses.
+  - **`rerank` (`2/6`):** `qid=6554` (`-0.008851`, `54` vs `36`) and `qid=7590` (`-0.268800`, `80` vs `36`) — extra non-relevant docs displaced a relevant doc's rank.
+- **Actionable insight:** Raising `p_min` from `8` → `25` targets both routing regressions (`21`, `24` probes) while keeping both big adaptive wins (`80` probes).
+
 ## Open Gates
-- Independent native Windows confirmation of Round 246 Parts 1–2 + prior open Windows SQLite deadline/commit items.
+- Independent native Windows confirmation of Round 246 Parts 1–3 (`f1ecbd7`, `06f87b1`, and this commit) and prior open Windows SQLite deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
