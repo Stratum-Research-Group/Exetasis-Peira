@@ -70,6 +70,16 @@
 - **`#7` Independent parity oracle:** 3 serial ops (`p0`,`p1`,`p2`) + 3 identical retries → positive check passed (`ckpt_version=3`, physical SHA-256 match, `op_ledger == op_receipt_ledger`, journal `[1,2,3]`, `0` pending intents/digests, `0` duplicate charges). Negative control (synthetic `p0_dup` charge injection) **rejected** (`receipt_ledger_divergence`).
 - **`#10` Integrated hierarchical determinism:** 16-way tied centroids + 51-way tied residuals inside 4 shuffled physical SQ4-residual inverted lists → **`100/100`** exact ordered global-ID matches via tie-safe `lexsort`.
 
+## Part 8 — Dependency-Aware Hierarchical Cluster Bootstrap EVT Uncertainty (`#13`, `research_round241_part8_hierarchical_evt_ci.py`)
+
+- **Script:** `research_round241_part8_hierarchical_evt_ci.py`
+- **Results:** `runs_v3/research_round241_part8_hierarchical_evt_ci/results.json` (`sha256=d9a7cbc02cad9f9df1cfff5f55fd0efab26d2b964ad13d3702a80a1a97b62948`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- 10,000-resample cluster bootstrap (by corpus, `k=5`, and by encoder, `k=4`) on the 20-pair EVT dataset (`Δ RMSE`, negative = better):
+  - **`loco_ridge_minus_gaussian`:** **`-0.006166`**, corpus-cluster **`CI95=[-0.014460, -0.000642]`** (strictly negative — significant).
+  - **`loeo_ridge_minus_gaussian`:** **`-0.005644`**, encoder-cluster **`CI95=[-0.010053, -0.001372]`** (strictly negative — significant).
+  - `loco_ridge_minus_mbcf`: `-0.001707`, corpus-cluster `CI95=[-0.005530, +0.003129]` (includes zero).
+  - `loeo_ridge_minus_mbcf`: `-0.001185`, encoder-cluster `CI95=[-0.004606, +0.001356]` (includes zero).
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 7 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`, `part5_cap80_scidocs_ni`, `part6_evt_20pairs`, `part7_oracle_and_ties`).
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 8 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`, `part5_cap80_scidocs_ni`, `part6_evt_20pairs`, `part7_oracle_and_ties`, `part8_hierarchical_evt_ci`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

@@ -1,0 +1,86 @@
+{
+  "round": "241_part8_hierarchical_evt_ci",
+  "commit": "636970867c568d343a748b25583c0b8c7e3db8d7",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "39b800bb7a9f654f6e8fda1e8820252ed52d84634f195bc2ea4f0b3120eb351b",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "source_sha256": "f9dde19197e84b71a9786d626c8c98e209a3c5bf2055904210c6fba8c9e233ce",
+  "elapsed_s": 0.68,
+  "n_pairs": 20,
+  "n_boot": 10000,
+  "contrasts": {
+    "mbcf_minus_gaussian_by_corpus": {
+      "mean": -0.004459,
+      "naive_ci95": [
+        -0.012923,
+        0.003539
+      ],
+      "cluster_ci95": [
+        -0.017917,
+        0.004656
+      ],
+      "n_clusters": 5
+    },
+    "mbcf_minus_gaussian_by_encoder": {
+      "mean": -0.004459,
+      "naive_ci95": [
+        -0.01264,
+        0.003461
+      ],
+      "cluster_ci95": [
+        -0.009596,
+        -0.001404
+      ],
+      "n_clusters": 4
+    },
+    "loco_ridge_minus_gaussian": {
+      "mean": -0.006166,
+      "naive_ci95": [
+        -0.012382,
+        -0.001633
+      ],
+      "cluster_ci95": [
+        -0.01446,
+        -0.000642
+      ],
+      "n_clusters": 5
+    },
+    "loco_ridge_minus_mbcf": {
+      "mean": -0.001707,
+      "naive_ci95": [
+        -0.007283,
+        0.004276
+      ],
+      "cluster_ci95": [
+        -0.00553,
+        0.003129
+      ],
+      "n_clusters": 5
+    },
+    "loeo_ridge_minus_gaussian": {
+      "mean": -0.005644,
+      "naive_ci95": [
+        -0.01277,
+        0.000435
+      ],
+      "cluster_ci95": [
+        -0.010053,
+        -0.001372
+      ],
+      "n_clusters": 4
+    },
+    "loeo_ridge_minus_mbcf": {
+      "mean": -0.001185,
+      "naive_ci95": [
+        -0.005656,
+        0.003206
+      ],
+      "cluster_ci95": [
+        -0.004606,
+        0.001356
+      ],
+      "n_clusters": 4
+    }
+  },
+  "all_ok": true
+}
