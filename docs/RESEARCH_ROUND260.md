@@ -35,6 +35,16 @@
 - **Results:** `runs_v3/research_round260_part3_dual_store_oracle_256/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.29`)
 - **Verified across stores `A` and `B`:** `256` directed transitions each (`512` total), `4,096` requests/store (`8,192` total), `3,840` retries/store, **`100.0%` availability**, **`0` disclosures**, **`0/8,192` pure-Python oracle mismatches**.
 
+## Part 4 — Multi-Seed Online Routing Replication (`#12`, `research_round260_part4_multiseed_online_routing.py`)
+
+- **Script:** `research_round260_part4_multiseed_online_routing.py`
+- **Results:** `runs_v3/research_round260_part4_multiseed_online_routing/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=60.1`)
+- **Results (`scidocs`, `minilm_l6`, `3` randomized builds, online centroid scoring+ordering timed, `K256 - K128` `Δ p99` `CI95`):**
+  - `seed=2601`: `eq_byte=[-0.127, -0.417, +0.124]` | `eq_row=[+0.287, +0.143, +0.408]`.
+  - `seed=2602`: `eq_byte=[+0.132, +0.072, +0.236]` | `eq_row=[+0.488, +0.421, +0.622]`.
+  - `seed=2603`: `eq_byte=[+0.133, -0.001, +0.294]` | `eq_row=[+0.484, +0.298, +0.603]`.
+- **Conclusion:** At **`equal_row`**, `K=256` is robustly slower than `K=128` (`mean Δp99=+0.420 ms`, **`3/3` seeds `CI95 > 0`**). At **`equal_byte`**, Round 259's single-seed `-0.258 ms` `p99` win does **not** replicate (`mean Δp99=+0.046 ms` across 3 seeds).
+
 ## Open Gates
 - Independent native Windows release verification (`#15`) of `round260_worker.py`, Part 2 (`#7–#10`), and Part 3 (`#11`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
