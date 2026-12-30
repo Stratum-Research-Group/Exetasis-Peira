@@ -74,7 +74,14 @@
   - `minilm_l6` (`mix=10/11, w=0.22`): `adapt=0.728 MB / 98.73%` vs `mix=0.716 MB / 99.36%` (`drift=+1.66%`, `Δ=-0.00134, CI95=[-0.002801, -0.000097]`).
   - `bge_small` (`mix=26/27, w=0.27`): `adapt=1.453 MB / 99.88%` vs `mix=1.392 MB / 99.75%` (`drift=+4.37%`, `Δ=+0.00023, CI95=[-0.000055, +0.000761]`).
 
+## Part 8 — Frozen Worst-Case Retention Rescue Policy (`#12`, `research_round252_part8_worstcase_rescue.py`)
+
+- **Script:** `research_round252_part8_worstcase_rescue.py`
+- **Results:** `runs_v3/research_round252_part8_worstcase_rescue/results.json` (`sha256=3706c10cc9dcdc812f5c78719ee5fc80d54df6fb80991045e266186d0defc6fb`, `MANIFEST.sha256: OK`, `all_ok=false` — honest near-miss preserved)
+- Frozen rescue policy (`iso: k_σ=2.0, p_min=16`; `aniso: p_fb=64`) on 5 fresh clustering seeds (`[901..905]`):
+  - Mean bytes: `0.914 MB`, **mean retention: `99.49%`**, **worst-pair mean: `98.13%`**, worst-pair min: **`96.70%`** (`nfcorpus | e5_small` only; **`7/8` pairs hold `ret_min >= 98.44%`**).
+
 ## Open Gates
-- Independent native Windows review of Round 252 (`f8605f9..`) and Windows-only items `#7–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` deadline distributions, extended post-`COMMIT` recovery).
-- Remaining research item: `#12` (frozen worst-case rescue policy on fresh seeds); distinct 1M real-doc corpus remains uncached locally.
+- Independent native Windows review of Round 252 (`f8605f9..` — `#1–#6` `49/49` storage + `5/5` queued-auth controls & `#10–#15` research artifacts) and Windows-only items `#7–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` deadline distributions, extended post-`COMMIT` recovery).
+- Distinct 1M real-doc corpus remains uncached locally.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

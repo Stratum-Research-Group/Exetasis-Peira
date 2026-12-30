@@ -1,0 +1,94 @@
+{
+  "round": "252_part8_worstcase_rescue",
+  "commit": "abbfd06314e05fa90c54e2a7ab119a46dd05d102",
+  "review_commit": "e295e82",
+  "script_sha256": "f441ebcb1c956b9f5e0a536cbabea598dc0bee51d60b2a1e014f244785dc58bc",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 371.192,
+  "fresh_seeds": [
+    901,
+    902,
+    903,
+    904,
+    905
+  ],
+  "rescue_policy": {
+    "iso_k_sigma": 2.0,
+    "iso_p_min": 16,
+    "aniso_p_fallback": 64
+  },
+  "prereg_floor_pct": 97.0,
+  "mb_mean": 0.914,
+  "mb_std": 0.0047,
+  "ret_mean_pct": 99.49,
+  "worst_pair_ret_mean_pct": 98.13,
+  "worst_pair_ret_min_pct": 96.7,
+  "meets_97pct_floor": false,
+  "pairs": [
+    {
+      "corpus": "nfcorpus",
+      "encoder": "minilm_l6",
+      "is_isotropic": true,
+      "mb_mean": 0.589,
+      "ret_mean_pct": 98.97,
+      "ret_min_pct": 98.44
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "minilm_l6",
+      "is_isotropic": true,
+      "mb_mean": 0.58,
+      "ret_mean_pct": 99.64,
+      "ret_min_pct": 99.46
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "bge_small",
+      "is_isotropic": false,
+      "mb_mean": 0.695,
+      "ret_mean_pct": 99.7,
+      "ret_min_pct": 99.2
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "bge_small",
+      "is_isotropic": false,
+      "mb_mean": 0.83,
+      "ret_mean_pct": 99.8,
+      "ret_min_pct": 99.54
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "e5_small",
+      "is_isotropic": false,
+      "mb_mean": 0.693,
+      "ret_mean_pct": 98.13,
+      "ret_min_pct": 96.7
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "e5_small",
+      "is_isotropic": false,
+      "mb_mean": 0.844,
+      "ret_mean_pct": 99.87,
+      "ret_min_pct": 99.2
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "bge_base",
+      "is_isotropic": false,
+      "mb_mean": 1.436,
+      "ret_mean_pct": 99.93,
+      "ret_min_pct": 99.61
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "bge_base",
+      "is_isotropic": false,
+      "mb_mean": 1.642,
+      "ret_mean_pct": 99.87,
+      "ret_min_pct": 99.55
+    }
+  ],
+  "all_ok": false
+}
