@@ -20,7 +20,24 @@
   3. **Strict availability validator (`#16–#17`):**
      - `validate_availability_v263` passes **`9/9` controls**, rejecting `101/-1/100`, booleans, negative disclosures/mismatches, `NaN` threshold with zero service, `inf`, `101.0`, `0/0`, and accepting valid `99/100`.
 
+## Part 2 — Sustained 1,000-Batch Wall-Clock GPU Batching, Heterogeneous Masks & Sparse Controls (`#31, #34–#37`, `research_round263_part2_sustained_gpu_batching.py`)
+
+- **Script:** `research_round263_part2_sustained_gpu_batching.py`
+- **Results:** `runs_v3/research_round263_part2_sustained_gpu_batching/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=16.68`, `peak_vram_mb=240.04`)
+- **Sustained `1,000`-batch wall-clock throughput (`100k × 384` FP32 `real_100k_fiqa_tcov_minilm.npz`, independent CPU FP32 oracle validated):**
+
+| Batch | Timed batches | Total reqs | Wall (s) | Sustained QPS | Batch `p50` (ms) | Batch `p99` (ms) | CPU oracle |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| `1` | `1,000` | `1,000` | `2.620` | `381.7` | `2.696` | `3.020` | `1/1` |
+| `8` | `1,000` | `8,000` | `2.660` | `3,008.0` | `2.743` | `3.099` | `8/8` |
+| `16` | `1,000` | `16,000` | `2.867` | `5,581.2` | `2.973` | `3.313` | `16/16` |
+| `32` | `1,000` | `32,000` | `2.964` | `10,796.4` | `3.053` | `3.532` | `32/32` |
+| **`64`** | **`1,000`** | **`64,000`** | **`3.068`** | **`20,859.8`** | **`3.263`** | **`3.691`** | **`64/64`** |
+
+- **Heterogeneous per-query masks (`#36`, `B=32`, `200` batches):** **`10,946.0 QPS`** sustained wall-clock (zero overhead vs `10,796.4 QPS` shared mask).
+- **Sparse `<10` / `0`-eligible GPU controls (`#37`):** **`7/7 OK`** (`0→0, 1→1, 4→4, 9→9, 10→10, 19→10, 20→10`), **`0` ineligible IDs returned**.
+
 ## Open Gates
-- Independent native Windows verification of `round263_worker.py` (`Phase A`).
-- Remaining items in the 50-point Round 263 programme (`#6–#8, #10, #13–#15, #18–#50`).
+- Independent native Windows verification of `round263_worker.py` (`ccd25cb`).
+- Remaining items in the 50-point Round 263 programme (`#6–#8, #10, #13–#15, #18–#30, #32–#33, #38–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

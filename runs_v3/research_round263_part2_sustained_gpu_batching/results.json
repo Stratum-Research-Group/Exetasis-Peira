@@ -1,0 +1,130 @@
+{
+  "round": "263_part2_sustained_gpu_batching",
+  "commit": "ccd25cb93aac7cf987b8f1c2ebd1a98340043cb0",
+  "review_commit": "2f25116",
+  "script_sha256": "07401b72b7c7e2bd2c373ef85f1920731b361af90773904404bc531dc2b16bdf",
+  "worker_v263_sha256": "fc722ef6fd2f2853ee7cbe9c6f202ec62df3ac87c73b1d3a25dd821821e8fddc",
+  "corpus": "real_100k_fiqa_tcov_minilm",
+  "n_docs": 100000,
+  "dim": 384,
+  "peak_vram_mb": 240.04,
+  "elapsed_s": 16.68,
+  "sustained_1000_batch_31_34_35": [
+    {
+      "batch_size": 1,
+      "timed_batches": 1000,
+      "total_completed_reqs": 1000,
+      "wall_s": 2.62,
+      "sustained_wall_qps": 381.7,
+      "batch_p50_ms": 2.696,
+      "batch_p99_ms": 3.02,
+      "cpu_oracle_matches_b0": "1/1",
+      "cpu_oracle_ok": true
+    },
+    {
+      "batch_size": 8,
+      "timed_batches": 1000,
+      "total_completed_reqs": 8000,
+      "wall_s": 2.66,
+      "sustained_wall_qps": 3008.0,
+      "batch_p50_ms": 2.743,
+      "batch_p99_ms": 3.099,
+      "cpu_oracle_matches_b0": "8/8",
+      "cpu_oracle_ok": true
+    },
+    {
+      "batch_size": 16,
+      "timed_batches": 1000,
+      "total_completed_reqs": 16000,
+      "wall_s": 2.867,
+      "sustained_wall_qps": 5581.2,
+      "batch_p50_ms": 2.973,
+      "batch_p99_ms": 3.313,
+      "cpu_oracle_matches_b0": "16/16",
+      "cpu_oracle_ok": true
+    },
+    {
+      "batch_size": 32,
+      "timed_batches": 1000,
+      "total_completed_reqs": 32000,
+      "wall_s": 2.964,
+      "sustained_wall_qps": 10796.4,
+      "batch_p50_ms": 3.053,
+      "batch_p99_ms": 3.532,
+      "cpu_oracle_matches_b0": "32/32",
+      "cpu_oracle_ok": true
+    },
+    {
+      "batch_size": 64,
+      "timed_batches": 1000,
+      "total_completed_reqs": 64000,
+      "wall_s": 3.068,
+      "sustained_wall_qps": 20859.8,
+      "batch_p50_ms": 3.263,
+      "batch_p99_ms": 3.691,
+      "cpu_oracle_matches_b0": "64/64",
+      "cpu_oracle_ok": true
+    }
+  ],
+  "heterogeneous_mask_b32_36": {
+    "timed_batches": 200,
+    "batch_size": 32,
+    "wall_s": 0.585,
+    "sustained_wall_qps": 10946.0
+  },
+  "sparse_eligibility_gpu_37": {
+    "controls": [
+      {
+        "eligible_count": 0,
+        "returned_count": 0,
+        "expected_count": 0,
+        "ineligible_returned": 0,
+        "ok": true
+      },
+      {
+        "eligible_count": 1,
+        "returned_count": 1,
+        "expected_count": 1,
+        "ineligible_returned": 0,
+        "ok": true
+      },
+      {
+        "eligible_count": 4,
+        "returned_count": 4,
+        "expected_count": 4,
+        "ineligible_returned": 0,
+        "ok": true
+      },
+      {
+        "eligible_count": 9,
+        "returned_count": 9,
+        "expected_count": 9,
+        "ineligible_returned": 0,
+        "ok": true
+      },
+      {
+        "eligible_count": 10,
+        "returned_count": 10,
+        "expected_count": 10,
+        "ineligible_returned": 0,
+        "ok": true
+      },
+      {
+        "eligible_count": 19,
+        "returned_count": 10,
+        "expected_count": 10,
+        "ineligible_returned": 0,
+        "ok": true
+      },
+      {
+        "eligible_count": 20,
+        "returned_count": 10,
+        "expected_count": 10,
+        "ineligible_returned": 0,
+        "ok": true
+      }
+    ],
+    "all_7_ok": true
+  },
+  "all_ok": true
+}
