@@ -1,0 +1,26 @@
+{
+  "round": "237_part3_ties_and_nfcorpus",
+  "commit": "6112c74c9f0cefb25724f80b575cb153cb574c99",
+  "review_commit": "95da8ec",
+  "script_sha256": "27e1e7dff714785562285e319a976fa670cc0c235e922a3bb3c6129a32fa96d2",
+  "worker_sha256": "8a96ca69f3aac05c59611505a9a2a775237618227a610f6f23b1e24a3dc1c18b",
+  "elapsed_s": 8.744,
+  "item10_51way_tie": {
+    "trials": 100,
+    "lexsort_exact_pass": "100/100",
+    "naive_argsort_pass": "0/100",
+    "ok": true
+  },
+  "item11_frozen_nfcorpus": {
+    "n_docs": 3633,
+    "n_queries": 323,
+    "k_clusters": 80,
+    "avg_rows_decoded_pct": 52.18,
+    "p50_ms": 0.758,
+    "ndcg_retention_pct": 99.04,
+    "recall_retention_pct": 97.39,
+    "top10_overlap_pct": 97.8,
+    "exact_set_match": "269/323"
+  },
+  "all_ok": true
+}

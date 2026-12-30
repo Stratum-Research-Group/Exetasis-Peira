@@ -35,6 +35,17 @@
   - **`r(σ_cos, b_fitted) = +0.96184`**
 - **Interpretation:** Directly explains the `5.7×` slope spread across encoders via the Gaussian extreme-value law $E[M_N] \approx \mu_{\text{enc}} + \kappa\,\sigma_{\text{enc}}\sqrt{2\ln N}$ with heavy-tail factor $\kappa \in [1.13, 1.66]$. `bge_small` (`384-d`) and `bge_base` (`768-d`) share nearly identical slopes because they share nearly identical $\sigma_{\text{cos}}$ (`0.0695` vs `0.0716`).
 
+## Part 3 — 51-Way Tie Determinism (`#10`) & Fourth-Corpus Zero-Shot Validation (`#11`, `research_round237_part3_ties_and_nfcorpus.py`, `8.744s`)
+
+- **Script:** `research_round237_part3_ties_and_nfcorpus.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round237_part3_ties_and_nfcorpus/results.json` (`sha256=cd06d1e1fcd6483235fab6749ee7fe04671482e0d84c0f88db5c5a583abae383`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **`#10` 51-way exact score tie (100 random permutations of inverted-list order):**
+  - `np.lexsort((ids, -scores))` at both `C=50` and top-10: **`100/100 PASS`** (exact `[0..49]` and `[0..9]`).
+  - Naive `np.argsort(-scores, kind="stable")`: **`0/100`**.
+- **`#11` Fourth-corpus zero-shot validation (`nfcorpus`, 3,633 docs, 323 graded queries, frozen `tau=0.30, C=50`):**
+  - `decoded=52.2%`, `p50=0.76 ms`, **`nDCG@10` retention = `99.04%`**, `top10_overlap=97.80%`, `exact_set=269/323`.
+  - **4 / 4 BEIR corpora** (`fiqa`, `scidocs`, `scifact`, `nfcorpus`) now clear **`>= 99.0%` `nDCG@10` retention** zero-shot with frozen `tau=0.30, C=50`.
+
 ## Open Gates
-- Independent native Windows confirmation of `round237_worker.py` (fixes `#1`, `#2`, `#3` from `95da8ec`).
+- Independent native Windows confirmation of `round237_worker.py` (all 3 Round 237 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
