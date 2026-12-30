@@ -1,0 +1,61 @@
+{
+  "round": "228_phaseA",
+  "commit": "8b066960aaa0907fb4e39c1da5e52145895175a9",
+  "review_commit": "15621fa",
+  "script_sha256": "9ed661e54f149a60ffbbb2723652894d235a2a89dc6a5845ef1031b5e644b5c1",
+  "worker_sha256": "c6a5f9e0489be189b6dd7fc63c97fd6b489bf0fadc6aa9ef415d9aca6eed178a",
+  "elapsed_s": 0.106,
+  "item1_2_idempotency_and_outcome": {
+    "ok": true,
+    "conflict_ok": false,
+    "conflict_reason": "idempotency_conflict",
+    "conflict_mutated": false,
+    "conflict_outcome": "unchanged",
+    "replay_ok": true,
+    "fact3_untouched": true,
+    "timeout_outcome": "unchanged"
+  },
+  "item3_auth_rev_oracle": {
+    "ok": true,
+    "auth_999_reason": "expected_auth_rev_mismatch",
+    "auth_bool_reason": "invalid_int:auth_rev"
+  },
+  "item4_membership_integrity": {
+    "ok": true,
+    "cases": {
+      "empty": true,
+      "dup": {
+        "ok": true,
+        "reason": "duplicate_membership_id"
+      },
+      "overlap": {
+        "ok": true,
+        "reason": "overlapping_channel_membership"
+      },
+      "bool_id": {
+        "ok": true,
+        "reason": "invalid_membership_member_id"
+      },
+      "oob": {
+        "ok": true,
+        "reason": "membership_id_out_of_range"
+      }
+    }
+  },
+  "item5_fixed_vs_protected": {
+    "ok": true,
+    "fixed_quota": [
+      7,
+      8,
+      9,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "all_ok": true
+}
