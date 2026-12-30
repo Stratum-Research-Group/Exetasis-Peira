@@ -1,0 +1,33 @@
+{
+  "round": "252_part9_real_1m_nq",
+  "commit": "037f365c6bd35ecd7689291b37f9963c0a5dd487",
+  "review_commit": "e295e82",
+  "script_sha256": "cca7121d3e0c2638ca1f3c5dfee82e0d352a4516ed8a890d42e2657864501226",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": 497.59,
+  "corpus_meta": {
+    "corpus": "beir_nq_first_1m_distinct_passages",
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "n_docs": 1000000,
+    "distinct_ids": 1000000,
+    "dim": 384,
+    "dtype": "float16",
+    "encode_elapsed_s": 475.83,
+    "cache_path": "/home/akarta/.cache/exetasis_beir/real_1m_nq_minilm_fp16.npy",
+    "cache_bytes": 768000128
+  },
+  "gated_c": 20,
+  "boundary_tie_safe": true,
+  "n_queries": 128,
+  "resident_vram_mb": 732.42,
+  "peak_vram_mb": 769.19,
+  "p50_ms": 8.083,
+  "p95_ms": 9.505,
+  "p99_ms": 12.746,
+  "top10_set_pct": 100.0,
+  "exact_ordered_pct": 100.0,
+  "exact_matches": "128/128",
+  "disclosures": 0,
+  "all_ok": true
+}

@@ -81,7 +81,18 @@
 - Frozen rescue policy (`iso: k_σ=2.0, p_min=16`; `aniso: p_fb=64`) on 5 fresh clustering seeds (`[901..905]`):
   - Mean bytes: `0.914 MB`, **mean retention: `99.49%`**, **worst-pair mean: `98.13%`**, worst-pair min: **`96.70%`** (`nfcorpus | e5_small` only; **`7/8` pairs hold `ret_min >= 98.44%`**).
 
+## Part 9 — Genuine 1M Distinct Real-Doc (`BEIR NQ`) `C=20`-Gated GPU Benchmark (`#15`, `research_round252_part9_real_1m_nq.py`)
+
+- **Script:** `research_round252_part9_real_1m_nq.py`
+- **Results:** `runs_v3/research_round252_part9_real_1m_nq/results.json` (`sha256=3adc2b6c39e2defbad30a0a08a9ad7a462d24b17ac1355596a20f3d44f889466`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Corpus:** Encoded & cached the first **`1,000,000` distinct real BEIR `nq` Wikipedia passages** (`all-MiniLM-L6-v2` FP16, `2,143 docs/s`, `466.6s`, `~732 MB` at `~/.cache/exetasis_beir/real_1m_nq_minilm_fp16.npy`; zero synthetic augmentation).
+- **Queries & Auth Churn:** `128` real `nq` queries; `20%` initially revoked, `500` docs toggled per request with H2D mask transfer timed explicitly.
+- **Result (`GPU FP16 + tie-safe boundary expansion sc16 >= kth_val + CPU FP32 rerank`, `C=20`):**
+  - Exact ordered agreement vs independent deterministic CPU FP32 reference: **`128/128 (100.0%)`**.
+  - Revoked disclosures: **`0`**.
+  - Peak VRAM: **`769.19 MB`** (resident corpus: `732.42 MB`).
+  - Latency: **`p50=8.083 ms`, `p99=12.746 ms`** (note: includes the full 1M-element `torch.nonzero(sc16 >= kth_val)` scan for tie-safe boundary expansion).
+
 ## Open Gates
-- Independent native Windows review of Round 252 (`f8605f9..` — `#1–#6` `49/49` storage + `5/5` queued-auth controls & `#10–#15` research artifacts) and Windows-only items `#7–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` deadline distributions, extended post-`COMMIT` recovery).
-- Distinct 1M real-doc corpus remains uncached locally.
+- Independent native Windows review of Round 252 (`f8605f9..` — `#1–#6` `49/49` storage + `5/5` queued-auth controls & `#10–#15` research artifacts, now including **genuine 1M distinct real `nq` docs**!) and Windows-only items `#7–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` deadline distributions, extended post-`COMMIT` recovery).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
