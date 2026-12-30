@@ -1,0 +1,40 @@
+# Round 237 Research Results (Review Baseline `95da8ec`)
+
+- **Base commit:** `10e384d9bbb6b454f49c58127317aa4475fa4907`
+- **Review baseline:** `95da8ec` (Round 236 independently verified; all 5 manifests & exact order stats confirmed; 3 recovery synchronization defects flagged)
+- **Status:** **Shadow mode maintained** for autonomous permanent writes and shared production serving pending independent review.
+- **Frozen shared worker:** `round237_worker.py` (`sha256=8a96ca69f3aac05c59611505a9a2a775237618227a610f6f23b1e24a3dc1c18b`) — frozen before Phase A completion. **DO NOT edit** so all Round 237 manifests share one SHA-256.
+
+## Phase A — Recovery Argument Normalization, Lock Identity & Single Deadline (`#1`, `#2`, `#3`, `research_round237_phaseA.py`)
+
+- **Script:** `research_round237_phaseA.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round237_phaseA/results.json` (`sha256=2127dd61972c36ce0a47779c40fc85b6d678e622c547a668e366947ff4408332`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.612s`)
+
+| Finding (`95da8ec`) | Fix in `round237_worker.py` | Verified Phase A Result |
+| --- | --- | --- |
+| `#1` Keyword args silently skip sync | Binds args/kwargs via `inspect.signature(recover_and_reconcile_v225)` | **`PASS`** (positional, mixed, and keyword-only calls all execute `ledger_sync` and leave both ledgers identical). |
+| `#2` Wrong lock target (`args[2]` / `pub.db`) | Uses `bound.arguments["ck_p"]` (`idx.npz`) | **`PASS`** (`3/3` calls lock `ck_p` / `idx.npz`). |
+| `#3` False `ok=True` & multiplied deadline | Passes remaining budget `max(0.0, deadline - time.monotonic())` and propagates `ok=False, reason, mutated=True, outcome="pending"` | **`PASS`** (`100 ms` deadline → **`100.3 ms`** elapsed, `ok=False, reason="lock_timeout", outcome="pending"`). |
+
+## Part 2 — Unifying Cosine-Moment Scaling Law (`#14`, `research_round237_part2_sigma_slope_law.py`, `50.733s`)
+
+- **Script:** `research_round237_part2_sigma_slope_law.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round237_part2_sigma_slope_law/results.json` (`sha256=f18ea42ab26ab6a01f1ba17191c556ff78bb67cef1a985fa6cf43f80b07fbf34`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Measures exact off-diagonal pairwise cosine moments $(\mu_{\text{cos}}, \sigma_{\text{cos}})$ on an identical deterministic `2,000`-doc `scidocs` subsample across all 4 cached encoders (3 families, `384-d` & `768-d`), correlated against the fitted `sqrt_log_N` parameters from Round 236 Part 4.
+
+| Encoder (`dim`) | $\mu_{\text{cos}}$ | $\sigma_{\text{cos}}$ | $b_{\text{fitted}}$ | $\sqrt{2}\,\sigma_{\text{cos}}$ | Ratio $b / (\sqrt{2}\,\sigma)$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `minilm_l6` (`384`) | `0.0637` | `0.1152` | **`0.2701`** | `0.1629` | `1.658` |
+| `bge_small` (`384`) | `0.5720` | `0.0695` | **`0.1114`** | `0.0982` | `1.134` |
+| `e5_small` (`384`) | `0.7943` | `0.0246` | **`0.0471`** | `0.0348` | `1.354` |
+| `bge_base` (`768`) | `0.5363` | `0.0716` | **`0.1196`** | `0.1013` | `1.181` |
+
+- **Key correlations (4 encoders, 3 families, 2 dimensions):**
+  - **`r(μ_cos, a_fitted) = +0.99907`**
+  - **`r(σ_cos, b_fitted) = +0.96184`**
+- **Interpretation:** Directly explains the `5.7×` slope spread across encoders via the Gaussian extreme-value law $E[M_N] \approx \mu_{\text{enc}} + \kappa\,\sigma_{\text{enc}}\sqrt{2\ln N}$ with heavy-tail factor $\kappa \in [1.13, 1.66]$. `bge_small` (`384-d`) and `bge_base` (`768-d`) share nearly identical slopes because they share nearly identical $\sigma_{\text{cos}}$ (`0.0695` vs `0.0716`).
+
+## Open Gates
+- Independent native Windows confirmation of `round237_worker.py` (fixes `#1`, `#2`, `#3` from `95da8ec`).
+- Autonomous permanent writes and shared production serving remain in **shadow mode**.

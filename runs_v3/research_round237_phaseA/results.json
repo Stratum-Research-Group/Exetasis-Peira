@@ -1,0 +1,19 @@
+{
+  "round": "237_phaseA",
+  "commit": "10e384d9bbb6b454f49c58127317aa4475fa4907",
+  "review_commit": "95da8ec",
+  "script_sha256": "3320a00e608f596e590dca68764f1cec130a33cc462832a37fb8026de6498894",
+  "worker_sha256": "8a96ca69f3aac05c59611505a9a2a775237618227a610f6f23b1e24a3dc1c18b",
+  "elapsed_s": 0.138,
+  "fix1_arg_normalization_all_3_forms": true,
+  "fix2_true_ckpt_lock_identity": true,
+  "fix3_single_deadline_propagates_failure": true,
+  "timeout_elapsed_ms": 100.29,
+  "timeout_response": {
+    "ok": false,
+    "reason": "lock_timeout",
+    "outcome": "pending",
+    "mutated": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,54 @@
+{
+  "round": "237_part2_sigma_slope_law",
+  "commit": "10e384d9bbb6b454f49c58127317aa4475fa4907",
+  "review_commit": "95da8ec",
+  "script_sha256": "c6516521adc3f6595883cff8627fbdc3861d907567040f52b5c9e6a0a90e197a",
+  "worker_sha256": "8a96ca69f3aac05c59611505a9a2a775237618227a610f6f23b1e24a3dc1c18b",
+  "source_slope_sha256": "a01540fcc180494dfe2f2828176d0955a36dc3df0a2342df0132a2baa03ec2fd",
+  "elapsed_s": 50.733,
+  "pearson_sigma_cos_vs_b_fitted": 0.96184,
+  "pearson_mu_cos_vs_a_fitted": 0.99907,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "mu_cos": 0.063693,
+      "sigma_cos": 0.115184,
+      "b_fitted": 0.27012,
+      "b_gaussian_sqrt2_sigma": 0.162894,
+      "ratio_b_over_sqrt2_sigma": 1.6583,
+      "a_fitted": -0.17121
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "mu_cos": 0.57197,
+      "sigma_cos": 0.069469,
+      "b_fitted": 0.11143,
+      "b_gaussian_sqrt2_sigma": 0.098244,
+      "ratio_b_over_sqrt2_sigma": 1.1342,
+      "a_fitted": 0.49901
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "mu_cos": 0.794321,
+      "sigma_cos": 0.024592,
+      "b_fitted": 0.04708,
+      "b_gaussian_sqrt2_sigma": 0.034778,
+      "ratio_b_over_sqrt2_sigma": 1.3537,
+      "a_fitted": 0.74753
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "mu_cos": 0.536253,
+      "sigma_cos": 0.071633,
+      "b_fitted": 0.1196,
+      "b_gaussian_sqrt2_sigma": 0.101304,
+      "ratio_b_over_sqrt2_sigma": 1.1806,
+      "a_fitted": 0.45205
+    }
+  ],
+  "all_ok": true
+}
