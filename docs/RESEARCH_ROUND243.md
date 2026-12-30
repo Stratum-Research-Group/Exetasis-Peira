@@ -38,6 +38,13 @@
 - Two independent stores (`st-A`, `st-B`) executed **concurrently** (`Barrier(2)`, `ThreadPoolExecutor(2)`, `32,000` reqs/store = **`64,000`** total, `0.804 s`) with overlapping doc IDs `0..63` and distinct top-1 winners (`st-A`=`5`, `st-B`=`50`).
 - Every response carried `{store_id, ckpt_version, journal_len, auth_rev, ordered_doc_ids}`: **`0`** disclosures, **`0`** cross-store substitutions, **`0`** provenance errors; both stores ended at `ckpt_version=4`, `reservations=4`, `op_ledger == op_receipt_ledger`, `pending_digests=0`.
 
+## Part 4 — Two-Sided Dirty Transaction Crash Recovery (`#8`, `research_round243_part4_twosided_dirty_crash.py`)
+
+- **Script:** `research_round243_part4_twosided_dirty_crash.py`
+- **Results:** `runs_v3/research_round243_part4_twosided_dirty_crash/results.json` (`sha256=197f0607bf3bbc6f4b8df0f3356ce7119f063403d0a57df4c0206186ca4b4c61`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **`before_commit` (`os._exit(77)`):** uncommitted receipt-ledger writes rolled back atomically (`keys=[]`), then 2× recovery (`rec1_mutated=True`, `rec2_noop=True`) and 2× idempotent retry of `p0` → `op_ledger == op_receipt_ledger == ['p0']`, `reservations=1`.
+- **`after_commit` (`os._exit(78)`):** durable commit survived (`keys=['p0']`), then 2× recovery (`rec1_noop=True`, `rec2_noop=True`) and 2× idempotent retry of `p0` → `op_ledger == op_receipt_ledger == ['p0']`, `reservations=1`.
+
 ## Open Gates
-- Independent native Windows confirmation of Round 243 Parts 1–3 and prior open Windows deadline/commit items.
+- Independent native Windows confirmation of Round 243 Parts 1–4 and prior open Windows deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

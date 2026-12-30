@@ -1,0 +1,45 @@
+{
+  "round": "243_part4_twosided_dirty_crash",
+  "commit": "cc282feb2b99e5f0cc14a7d830c749d91e9dbf7d",
+  "review_commit": "44c4d5b",
+  "script_sha256": "6d4b1f846b7db05ecd8a99e7146595a53a19c4f4b5208699db417c81e50d4a65",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.204,
+  "before_commit": {
+    "mode": "before_commit",
+    "kill_rc": 77,
+    "ledger_keys_after_kill": [],
+    "rec1_mutated": true,
+    "rec1_noop": false,
+    "rec2_mutated": false,
+    "rec2_noop": true,
+    "retry1_ok": true,
+    "retry2_ok": true,
+    "final_ledger_keys": [
+      "p0"
+    ],
+    "ledgers_equal": true,
+    "reservation_count": 1,
+    "ok": true
+  },
+  "after_commit": {
+    "mode": "after_commit",
+    "kill_rc": 78,
+    "ledger_keys_after_kill": [
+      "p0"
+    ],
+    "rec1_mutated": false,
+    "rec1_noop": true,
+    "rec2_mutated": false,
+    "rec2_noop": true,
+    "retry1_ok": true,
+    "retry2_ok": true,
+    "final_ledger_keys": [
+      "p0"
+    ],
+    "ledgers_equal": true,
+    "reservation_count": 1,
+    "ok": true
+  },
+  "all_ok": true
+}
