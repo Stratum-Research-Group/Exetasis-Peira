@@ -1,0 +1,46 @@
+{
+  "round": "244_part1_equal_cost_cap80",
+  "commit": "8683449ae9d89f206a7b436744b175f43569f4d2",
+  "script_sha256": "72235fd6c21e16d0e3e9f343b56743d1f7f30ab03c9b32b5868089258b699580",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 46.293,
+  "cal_target_mb": 2.151,
+  "cal_selected_fixed_p": 36,
+  "cal_fixed_p_mb": 2.152,
+  "eval_adaptive_cap80": {
+    "mean_mb": 2.092,
+    "decoded_pct": 14.22,
+    "p50_ms": 1.566,
+    "p95_ms": 4.894,
+    "p99_ms": 5.415,
+    "ndcg_ret_pct": 98.87,
+    "overlap_pct": 98.89
+  },
+  "eval_fixed_matched": {
+    "mean_mb": 2.158,
+    "decoded_pct": 14.79,
+    "p50_ms": 2.07,
+    "p95_ms": 2.414,
+    "p99_ms": 2.562,
+    "ndcg_ret_pct": 98.65,
+    "overlap_pct": 98.58
+  },
+  "paired_delta_ndcg": {
+    "mean": 0.000782,
+    "ci95": [
+      -0.004444,
+      0.007062
+    ]
+  },
+  "per_query_delta_distribution": {
+    "n_improved": 2,
+    "n_tied": 318,
+    "n_regressed": 4,
+    "worst_loss": -0.386853,
+    "q05": 0.0,
+    "median": 0.0,
+    "q95": 0.0,
+    "best_gain": 0.613147
+  },
+  "all_ok": true
+}
