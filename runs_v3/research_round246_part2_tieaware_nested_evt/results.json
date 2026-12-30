@@ -1,0 +1,77 @@
+{
+  "round": "246_part2_tieaware_nested_evt",
+  "commit": "f1ecbd7f18619e44227b675a1169cbf1560a62ac",
+  "review_commit": "75ff9c0",
+  "script_sha256": "5d26c47d3ca5523ee31a0456035d26e16ca42c263d7f279076a76647b4e42d61",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "source_sha256": "88348ac149636712db285ce8a4a43ea9c8d2b5af13d2cac32726d112085b4121",
+  "elapsed_s": 0.235,
+  "baselines": {
+    "always_gaussian": 0.037484,
+    "always_mbcf": 0.034283,
+    "oracle": 0.028541
+  },
+  "results": {
+    "loco": {
+      "forward": {
+        "mean_rmse": 0.036408,
+        "accuracy": 0.4722,
+        "n_correct": "17/36",
+        "inner_ties": "2/9"
+      },
+      "reversed": {
+        "mean_rmse": 0.036408,
+        "accuracy": 0.4722,
+        "n_correct": "17/36",
+        "inner_ties": "2/9"
+      },
+      "parsimony": {
+        "mean_rmse": 0.036408,
+        "accuracy": 0.4722,
+        "n_correct": "17/36",
+        "inner_ties": "2/9"
+      }
+    },
+    "loeo": {
+      "forward": {
+        "mean_rmse": 0.031487,
+        "accuracy": 0.6111,
+        "n_correct": "22/36",
+        "inner_ties": "2/4"
+      },
+      "reversed": {
+        "mean_rmse": 0.031487,
+        "accuracy": 0.6111,
+        "n_correct": "22/36",
+        "inner_ties": "2/4"
+      },
+      "parsimony": {
+        "mean_rmse": 0.031487,
+        "accuracy": 0.6111,
+        "n_correct": "22/36",
+        "inner_ties": "2/4"
+      }
+    },
+    "dho": {
+      "forward": {
+        "mean_rmse": 0.035379,
+        "accuracy": 0.4722,
+        "n_correct": "17/36",
+        "inner_ties": "17/36"
+      },
+      "reversed": {
+        "mean_rmse": 0.035752,
+        "accuracy": 0.4444,
+        "n_correct": "16/36",
+        "inner_ties": "17/36"
+      },
+      "parsimony": {
+        "mean_rmse": 0.035752,
+        "accuracy": 0.4444,
+        "n_correct": "16/36",
+        "inner_ties": "17/36"
+      }
+    }
+  },
+  "all_ok": true
+}

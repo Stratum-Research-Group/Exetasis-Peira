@@ -13,6 +13,15 @@
   - Changed reservation `payload_hash` (`payload_hash_mismatch`)
   - Emptied both receipt ledgers (`op_ledger_keys_mismatch`, `receipt_ledger_keys_mismatch`)
 
+## Part 2 — Tie-Aware Nested EVT Model Selection (`#14`, `research_round246_part2_tieaware_nested_evt.py`)
+
+- **Script:** `research_round246_part2_tieaware_nested_evt.py`
+- **Results:** `runs_v3/research_round246_part2_tieaware_nested_evt/results.json` (`sha256=c782485ec8cb686b6492c5bc1229aa7f472f1c7e47c96626647002fb40b6c2c4`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Evaluates `forward`, `reversed`, and `parsimony` tie rules across `LOCO`, `LOEO`, and `DHO` (**exact reproduction of review `75ff9c0`**):
+  - **`LOCO` (`2/9` inner ties):** 100% tie-invariant (`0.036408`, `17/36` under all 3 rules).
+  - **`LOEO` (`2/4` inner ties):** 100% tie-invariant (**`0.031487`, `22/36`** under all 3 rules).
+  - **`DHO` (`17/36` inner ties):** `forward=0.035379 (17/36)`, `reversed=0.035752 (16/36)`, `parsimony=0.035752 (16/36)`.
+
 ## Open Gates
-- Independent native Windows confirmation of Round 246 Phase A + prior open Windows SQLite deadline/commit items.
+- Independent native Windows confirmation of Round 246 Parts 1–2 + prior open Windows SQLite deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
