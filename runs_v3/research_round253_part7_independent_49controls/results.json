@@ -1,0 +1,21 @@
+{
+  "round": "253_part7_independent_49controls",
+  "commit": "51d63fab06dcef04cc43a872339d93ce4c7b9dae",
+  "review_commit": "2844ff1",
+  "script_sha256": "b6337ddf8510106029f8533e463690f4fe436c88d373bd009d508ca671b73b2d",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.278,
+  "independent_prewrite_policy_hash": true,
+  "meta_controls_rejected": "12/12",
+  "storage_controls_rejected": "37/37",
+  "total_controls_rejected": "49/49",
+  "positive": {
+    "ok": true,
+    "reasons": []
+  },
+  "repeated_fact_positive": {
+    "ok": true,
+    "reasons": []
+  },
+  "all_ok": true
+}

@@ -61,7 +61,14 @@
   - `bge_small`: `K=64/p=16` `3.210±0.0685 MB` / `98.83±0.65%`; `K=128/p=32` `3.492±0.1444 MB` / **`99.13±0.17%`**; `K=256/p=64` `3.622±0.0680 MB` / `99.06±0.14%`.
 - **Combined (`scidocs` + `fiqa`):** **`4/4` `(corpus, encoder)` pairs peak at `K=128`** and stay invariant within `~0.3–0.4 pp` across a `4×` range of `K` when `probe_frac` is held constant.
 
+## Part 7 — Independent Pre-Write `policy_hash` Derivation & `49/49` Suite (`#1`, `research_round253_part7_independent_49controls.py`)
+
+- **Script:** `research_round253_part7_independent_49controls.py`
+- **Results:** `runs_v3/research_round253_part7_independent_49controls/results.json` (`sha256=f309114de7ea440e71742774471a5a0b49298d626e084c4007e7b88c000c7399`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Result:** **`49/49` negative controls rejected** (`12/12` metadata + `37/37` storage), `positive=True`, `repeated_fact_positive=True`.
+- **Item `#1` closed:** Both validation fixtures now derive `exp_payload_hashes[op]` **strictly before calling the worker** via `_derive_policy_hash_prewrite(...)` — zero reads from `proposals` to construct any expected hash, digest, vector, revision, or charge.
+
 ## Open Gates
-- Independent native Windows review of Round 253 (`f52a862..` — `#2–#5` queue batch + `9/9` sparse CUDA tie fix, `#10` `fiqa` `K`-invariance, `#12` `e5_small`/`nfcorpus` decomp, `#13` paired clustered entropy CIs, `#14` cost-neutral `F_eff` law, `#15` sparse-safe 1M real `nq`).
-- Engineering items `#1` (independent pre-write `policy_hash` derivation) and `#6–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` 48-trial deadline matrix, repeated post-`COMMIT` interruption).
+- Independent native Windows review of Round 253 (`f52a862..` — `#1–#5`, `#10`, `#12–#15`).
+- Items `#6–#9`: Bounded SQLite transactions in a versioned worker (`DELETE`/`WAL` 48-trial deadline matrix, repeated post-`COMMIT` interruption).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
