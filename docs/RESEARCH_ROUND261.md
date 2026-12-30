@@ -103,7 +103,23 @@
   - `c=4`: `P_emp=0.3655` (`iid=0.7296`), `N_eff=22.26`
   - `c=8`: `P_emp=0.2142` (`iid=0.6973`), `N_eff=12.91` (`monotonic_neff_decrease=True`)
 
+## Part 9 — Randomized Anisotropy Intervention, Q/D Geometry Split & List Imbalance (`#41–#43`, `research_round261_part9_anisotropy_imbalance.py`)
+
+- **Script:** `research_round261_part9_anisotropy_imbalance.py`
+- **Results:** `runs_v3/research_round261_part9_anisotropy_imbalance/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=7.95`)
+- **Randomized anisotropy intervention (`#41`, real `fiqa+tcov` MiniLM `20k` docs, `3` orthogonal dirs × `α ∈ {0, 1, 2}`):**
+  - Direction matters: shifting along the corpus **mean direction** lifts `list_cv_k128` (`0.3424 → 0.4969 → 0.4198`), while orthogonal random shifts leave `list_cv_k128` nearly flat (`0.3278–0.3548`) despite identical `mean_cos` increase (`0.07 → 0.53 → 0.81`).
+  - `K=128` beats `K=256` on `p50` in `7/9` randomized runs; `K=256` beats `K=128` on `recall@10` in **`9/9`** runs.
+- **Separate Q vs D geometry (`#42`, `α=1.5` mean dir):**
+  - `none`: `list_cv=0.3599`, `scanned=5,014.4`, `recall@10=98.55%`
+  - `query_only`: `list_cv=0.3599`, `scanned=5,773.1`, **`recall@10=95.90%` (`-2.65 pp`)**
+  - `doc_only`: **`list_cv=0.4357`**, `scanned=4,863.7`, `recall@10=98.45%`
+  - `joint`: `list_cv=0.4357`, `scanned=5,325.8`, `recall@10=98.10%`
+- **List-imbalance mechanism (`#43`):**
+  - `pearson(list_cv_k128, scanned_rows_cv) = +0.6160`
+  - `pearson(list_cv_k128, p50_ms) = +0.0504` (list skew drives scan variance, not median latency).
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Remaining items in the 50-point Round 261 research programme (`#29, #33–#34, #36–#45, #48–#50`).
+- Remaining items in the 50-point Round 261 research programme (`#29, #33–#34, #36–#40, #44–#45, #48–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
