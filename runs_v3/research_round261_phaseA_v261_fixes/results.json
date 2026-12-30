@@ -1,0 +1,43 @@
+{
+  "round": "261_phaseA_v261_fixes",
+  "commit": "949937200f0c117030da667c75f6d9fd79d3e3db",
+  "review_commit": "c1fd54b",
+  "script_sha256": "010a1a03d2b77628050ac00b478f18523ff58f15a507d20e5c77c9afbd9498dc",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "elapsed_s": 0.064,
+  "preentry_conflict_rejection": {
+    "ok": true,
+    "enospc_reason": "storage_exhausted",
+    "conflict_outcome": "conflict_rejected_before_inner_worker",
+    "conflict_repair_status": "not_needed",
+    "conflict_mutated": false,
+    "pending_digest_untouched": true,
+    "comp_p2_reason": "pending_recovery_required",
+    "recovery_ok": true
+  },
+  "sql_lexer_integrity": {
+    "ok": true,
+    "bt_script": 0,
+    "bt_paren": 0,
+    "bt_cursor": 0,
+    "multiline_literal_preserved": true,
+    "after_connect_identical": true,
+    "unrelated_bt": 3000
+  },
+  "min_availability_validator": {
+    "ok": true,
+    "pos_99_5": {
+      "ok": true,
+      "reason": "ok"
+    },
+    "neg_0_0": {
+      "ok": false,
+      "reason": "below_min_availability"
+    },
+    "neg_94_0": {
+      "ok": false,
+      "reason": "below_min_availability"
+    }
+  },
+  "all_ok": true
+}
