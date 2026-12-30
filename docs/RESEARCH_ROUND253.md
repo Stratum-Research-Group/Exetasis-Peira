@@ -52,8 +52,16 @@
   - **`p=80`:** **`mean=99.33%`, `min=98.77%` (`meets_97=True`)**.
   - `p=96`: `mean=100.17%`, `min=99.87%` (`meets_97=True`).
 
+## Part 6 — Constant-Probe-Fraction (`f=0.25`) `K`-Invariance on `fiqa` (`#10`, `research_round253_part6_fiqa_const_frac.py`)
+
+- **Script:** `research_round253_part6_fiqa_const_frac.py`
+- **Results:** `runs_v3/research_round253_part6_fiqa_const_frac/results.json` (`sha256=dec6a185cdebf67532ca7b6c511772c9e33103a84dec341c06f1ae9701a43ebb`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Replicates R252p6 (`scidocs`) on **`fiqa`** (`57,638` docs, `324` held-out q, 3 paired seeds `[11, 22, 33]`):
+  - `minilm_l6`: `K=64/p=16` `3.220±0.0944 MB` / `99.25±0.52%`; `K=128/p=32` `3.297±0.0315 MB` / **`99.55±0.38%`**; `K=256/p=64` `3.514±0.0351 MB` / `99.35±0.42%`.
+  - `bge_small`: `K=64/p=16` `3.210±0.0685 MB` / `98.83±0.65%`; `K=128/p=32` `3.492±0.1444 MB` / **`99.13±0.17%`**; `K=256/p=64` `3.622±0.0680 MB` / `99.06±0.14%`.
+- **Combined (`scidocs` + `fiqa`):** **`4/4` `(corpus, encoder)` pairs peak at `K=128`** and stay invariant within `~0.3–0.4 pp` across a `4×` range of `K` when `probe_frac` is held constant.
+
 ## Open Gates
-- Item `#1`: Independent pre-write `policy_hash` derivation for both storage validation fixtures.
-- Items `#6–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers (`DELETE`/`WAL` 48-trial deadline matrix & repeated post-`COMMIT` interruption).
-- Items `#10–#11`: Constant-fraction `K`-invariance on `fiqa` and executable equal-cost comparison with CIs.
+- Independent native Windows review of Round 253 (`f52a862..` — `#2–#5` queue batch + `9/9` sparse CUDA tie fix, `#10` `fiqa` `K`-invariance, `#12` `e5_small`/`nfcorpus` decomp, `#13` paired clustered entropy CIs, `#14` cost-neutral `F_eff` law, `#15` sparse-safe 1M real `nq`).
+- Engineering items `#1` (independent pre-write `policy_hash` derivation) and `#6–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` 48-trial deadline matrix, repeated post-`COMMIT` interruption).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

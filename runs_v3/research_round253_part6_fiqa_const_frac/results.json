@@ -1,0 +1,81 @@
+{
+  "round": "253_part6_fiqa_const_frac",
+  "commit": "0677af8cbdd55648c32e5679880640c5f08d998d",
+  "review_commit": "2844ff1",
+  "script_sha256": "fa97d38688962f39df391023b4d927eb91880feded02f130e37bfa4866d2fe5b",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 353.411,
+  "corpus": "fiqa",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "grid": [
+        {
+          "k": 64,
+          "p": 16,
+          "probe_frac": 0.25,
+          "mb_mean": 3.22,
+          "mb_std": 0.0944,
+          "ret_mean_pct": 99.25,
+          "ret_std_pct": 0.52
+        },
+        {
+          "k": 128,
+          "p": 32,
+          "probe_frac": 0.25,
+          "mb_mean": 3.297,
+          "mb_std": 0.0315,
+          "ret_mean_pct": 99.55,
+          "ret_std_pct": 0.38
+        },
+        {
+          "k": 256,
+          "p": 64,
+          "probe_frac": 0.25,
+          "mb_mean": 3.514,
+          "mb_std": 0.0351,
+          "ret_mean_pct": 99.35,
+          "ret_std_pct": 0.42
+        }
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "grid": [
+        {
+          "k": 64,
+          "p": 16,
+          "probe_frac": 0.25,
+          "mb_mean": 3.21,
+          "mb_std": 0.0685,
+          "ret_mean_pct": 98.83,
+          "ret_std_pct": 0.65
+        },
+        {
+          "k": 128,
+          "p": 32,
+          "probe_frac": 0.25,
+          "mb_mean": 3.492,
+          "mb_std": 0.1444,
+          "ret_mean_pct": 99.13,
+          "ret_std_pct": 0.17
+        },
+        {
+          "k": 256,
+          "p": 64,
+          "probe_frac": 0.25,
+          "mb_mean": 3.622,
+          "mb_std": 0.068,
+          "ret_mean_pct": 99.06,
+          "ret_std_pct": 0.14
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}
