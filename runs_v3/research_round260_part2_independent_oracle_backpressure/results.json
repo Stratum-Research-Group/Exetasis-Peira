@@ -1,0 +1,42 @@
+{
+  "round": "260_part2_independent_oracle_backpressure",
+  "commit": "f611b8b0536bd402bc32da5946630109854c2ed1",
+  "review_commit": "0753a84",
+  "script_sha256": "beb856d305b9714fd96241ccca6fc4beb2d566ca95fc7ab946d14b8218ac34cd",
+  "worker_v260_sha256": "938576166e91e3376d31a4498c0671fdc7d4cee488133069a01f37e0a698579c",
+  "elapsed_s": 0.151,
+  "positive_normal": {
+    "label": "normal_selector",
+    "valid": true,
+    "emitted": 1000,
+    "refused": 0,
+    "retries": 57,
+    "backpressure_blocks": 79,
+    "disclosures": 0,
+    "ranking_mismatches": 0,
+    "dup_qids": 0
+  },
+  "negative_reversed": {
+    "label": "neg_reversed_selector",
+    "valid": false,
+    "emitted": 1000,
+    "refused": 0,
+    "retries": 43,
+    "backpressure_blocks": 81,
+    "disclosures": 0,
+    "ranking_mismatches": 1000,
+    "dup_qids": 0
+  },
+  "negative_always_empty": {
+    "label": "neg_always_empty_selector",
+    "valid": false,
+    "emitted": 1000,
+    "refused": 0,
+    "retries": 0,
+    "backpressure_blocks": 15,
+    "disclosures": 0,
+    "ranking_mismatches": 1000,
+    "dup_qids": 0
+  },
+  "all_ok": true
+}

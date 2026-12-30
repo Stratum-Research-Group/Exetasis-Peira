@@ -1,0 +1,66 @@
+{
+  "round": "260_phaseA_v260_fixes",
+  "commit": "f611b8b0536bd402bc32da5946630109854c2ed1",
+  "review_commit": "0753a84",
+  "script_sha256": "d48157f45d6dd669f3b8fdd145f4498f0ed6d483cda90dfa978ee39ed6af31f7",
+  "worker_v260_sha256": "938576166e91e3376d31a4498c0671fdc7d4cee488133069a01f37e0a698579c",
+  "elapsed_s": 0.447,
+  "enospc_and_conflicting_retry": {
+    "ok": true,
+    "enospc_reason": "storage_exhausted",
+    "enospc_errno": 28,
+    "enospc_mutated": true,
+    "enospc_requires_recovery": true,
+    "p1_digest_preserved_after_conflict": true,
+    "conflict_reason": "immutable_conflict",
+    "conflict_restored_pending": [
+      "p1"
+    ],
+    "comp_p2_reason": "pending_recovery_required",
+    "comp_p2_pending_other": [
+      "p1"
+    ]
+  },
+  "sqlite_timeout_consistency": {
+    "ok": true,
+    "bt_direct": 0,
+    "bt_paren": 0,
+    "bt_cursor": 0,
+    "bt_script": 0,
+    "stored_msgs_exact": true,
+    "after_connect_identical": true,
+    "unrelated_bt": 3000
+  },
+  "store_lock_reclamation_10k": {
+    "ok": true,
+    "before": 0,
+    "after_10k_lifetimes": 0
+  },
+  "concurrent_races_2_8_32": {
+    "ok": true,
+    "races": {
+      "n2": {
+        "ok": true,
+        "winners": 1,
+        "losers": 1,
+        "false_mut": 0,
+        "false_rec": 0
+      },
+      "n8": {
+        "ok": true,
+        "winners": 1,
+        "losers": 7,
+        "false_mut": 0,
+        "false_rec": 0
+      },
+      "n32": {
+        "ok": true,
+        "winners": 1,
+        "losers": 31,
+        "false_mut": 0,
+        "false_rec": 0
+      }
+    }
+  },
+  "all_ok": true
+}
