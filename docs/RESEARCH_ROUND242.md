@@ -28,6 +28,25 @@
   - **`scifact` (`5,183` docs, `300` q):** **`ni_pass=True`**, `Δ=+0.005569, CI95=[-0.002969, +0.015982]`, **`99.56%`** vs `98.70%` `nDCG@10` ret (`0.637 MB` vs `0.604 MB`, `0.607 ms` vs `0.598 ms`).
 - Combined with `fiqa` (`99.64%`) and `scidocs` (`99.16%`), frozen `adaptive_cap80` now holds **`>= 99.13%` `nDCG@10` retention on `4/4` BEIR corpora** (`3/3` zero-shot noninferiority passes).
 
+## Part 3 — 9-Corpus, 36-Pair EVT Geometry Discovery (`research_round242_part3_evt_36pairs.py`)
+
+- **Script:** `research_round242_part3_evt_36pairs.py`
+- **Results:** `runs_v3/research_round242_part3_evt_36pairs/results.json` (`sha256=d7615520a163b934690fced33b12ef3c36fe58a7a4e39a0edfbdb90dd08ef2bd`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Expanded to **9 diverse BEIR corpora / 36 pairs** (added `climate-fever` & `nq` × 4 cached encoders). MB-CF wins **`19/36`** pairs.
+- **Key physical discovery (Pearson `r` with `rmse_G - rmse_MB` across 36 pairs):**
+  - **`eff_dim_proxy = 1/(μ²+σ²)`:** **`r=+0.49805`** (dominant predictor!)
+  - **`|excess_kurtosis|`:** **`r=+0.37616`**
+  - `excess_kurtosis`: `r=+0.28314`
+  - `skewness`: `r=+0.02443` (not the primary driver!)
+- **Mean RMSE (oracle lower bound `0.028541`):**
+  - `always_gaussian`: `0.037484`, `always_mbcf`: `0.034283`
+  - `loco_ridge_g1_g2_effd` (9 folds): `0.034041` (`58.3%` acc)
+  - **`loeo_ridge_g1_g2_effd` (4 folds):** **`0.031487`** (`61.1%` acc — closes **`67.1%`** of Gaussian→oracle gap!)
+- **Cluster bootstrap 95% CIs (`10,000` resamples):**
+  - **`loeo_ridge_minus_gaussian`:** **`-0.005997`**, **`CI95=[-0.009930, -0.002531]`** (significant).
+  - **`loeo_ridge_minus_mbcf`:** **`-0.002797`**, **`CI95=[-0.005922, 0.000000]`** (right at significance boundary).
+  - `loco_ridge_minus_gaussian`: `-0.003443`, `CI95=[-0.009852, +0.002459]`; `loco_ridge_minus_mbcf`: `-0.000242`, `CI95=[-0.003464, +0.003262]`.
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 11 Round 241 manifests + Round 242 Parts 1–2.
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 11 Round 241 manifests + Round 242 Parts 1–3.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
