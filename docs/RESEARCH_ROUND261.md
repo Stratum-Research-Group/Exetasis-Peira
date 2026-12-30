@@ -15,7 +15,16 @@
   2. **Byte-for-byte SQL lexer (`#8–#9`):** `_clamp_pragma_script_lexer` tracks single-quoted strings (`'...'` with `''`), double-quoted identifiers (`"..."` with `""`), `--` line comments, and `/* */` block comments, and preserves leading comments verbatim. `bt_script=0`, `bt_paren=0`, `bt_cursor=0`, `multiline_literal_preserved=True`, `unrelated_bt=3000`.
   3. **Minimum availability validator (`#11–#12`):** enforces preregistered `min_availability_pct=95.0`: `pos_99_5` accepted, **`neg_0_0` (`0/1,000`) and `neg_94_0` rejected** with `reason="below_min_availability"`.
 
+## Part 2 — Three-Way Race, Concurrent Lock Reclamation & Strict Provenance (`#5, #7, #10, #13–#15`, `research_round261_part2_batchAB_controls.py`)
+
+- **Script:** `research_round261_part2_batchAB_controls.py`
+- **Results:** `runs_v3/research_round261_part2_batchAB_controls/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.151`)
+- **Verified results:**
+  - `three_way_publication_race`: `orig_p1_ok=True`, `generations=[1, 2]`, `digest_invariant_ok=True`, `conflict_reason="immutable_conflict"`, `competing_reason="pending_recovery_required"`.
+  - `concurrent_lock_reclamation`: `16` concurrent waiters (`acquired=9`, `timed_out=7`), **`retained_locks=0`**.
+  - `strict_response_provenance`: `pos=True`, **`8/8` negative controls rejected** (`float_doc_id`, `bool_doc_id`, `dup_doc_id`, `oor_doc_id`, `wrong_mem_ver`, `wrong_fact_revs`, `wrong_store`, `bool_auth_rev`).
+
 ## Open Gates
-- Independent native Windows verification of `round261_worker.py`.
-- Remaining items in the 50-point Round 261 research programme (`#13–#50`).
+- Independent native Windows verification of `round261_worker.py` and Part 2.
+- Remaining items in the 50-point Round 261 research programme (`#16–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

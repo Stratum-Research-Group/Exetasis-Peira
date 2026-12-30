@@ -1,0 +1,33 @@
+{
+  "round": "261_part2_batchAB_controls",
+  "commit": "781afdeb4548c848727a0d889b22ccf448ca574b",
+  "review_commit": "c1fd54b",
+  "script_sha256": "248177087cbc875ef2bfa99bfcca7562fcd1a77f214f8d26cc4a57cc82b69a95",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "elapsed_s": 0.151,
+  "three_way_publication_race": {
+    "ok": true,
+    "orig_p1_ok": true,
+    "generations": [
+      1,
+      2
+    ],
+    "digest_invariant_ok": true,
+    "conflict_reason": "immutable_conflict",
+    "competing_reason": "pending_recovery_required",
+    "orig_reason": null
+  },
+  "concurrent_lock_reclamation": {
+    "ok": true,
+    "acquired": 9,
+    "timed_out": 7,
+    "retained_locks": 0
+  },
+  "strict_response_provenance": {
+    "ok": true,
+    "pos": true,
+    "neg_rejected": 8,
+    "neg_total": 8
+  },
+  "all_ok": true
+}
