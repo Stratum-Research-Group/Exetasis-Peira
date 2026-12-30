@@ -1,0 +1,74 @@
+{
+  "round": "234_part3_sq4_c50_untouched",
+  "commit": "3660820c4b5d0f3d24907c6806b688355ab4b800",
+  "review_commit": "e0b0ea9",
+  "script_sha256": "8c2cb5728fe845ca480c544439e299a23d247765c09fbc2cfbbc5412a4c86f70",
+  "worker_sha256": "1d1a425ad702e026820a3b6c7a6da0eac236e0783f60a7354bfa503378477425",
+  "elapsed_s": 135.75,
+  "frozen_C": 50,
+  "fiqa": {
+    "n_docs": 57638,
+    "n_queries": 648,
+    "frozen_C": 50,
+    "elapsed_s": 85.07,
+    "sq4_archive_bytes": 9202173,
+    "fp32_rerank_bytes": 88531968,
+    "sq4_plus_fp32_total_bytes": 97734141,
+    "exact_fp32": {
+      "ndcg_at_10": 0.36867,
+      "recall_at_10": 0.44131
+    },
+    "sq4_standalone": {
+      "ndcg_at_10": 0.36633,
+      "recall_at_10": 0.43808,
+      "ndcg_retention_pct": 99.36,
+      "top10_overlap_pct": 92.01
+    },
+    "sq4_rerank_C50": {
+      "ndcg_at_10": 0.36867,
+      "recall_at_10": 0.44131,
+      "ndcg_retention_pct": 100.0,
+      "recall_retention_pct": 100.0,
+      "top10_overlap_pct": 100.0,
+      "exact_set_match": "648/648",
+      "exact_set_match_pct": 100.0,
+      "exact_set_wilson_lb95_pct": 99.41,
+      "exact_ordered_match": "648/648",
+      "exact_ordered_match_pct": 100.0,
+      "exact_ordered_wilson_lb95_pct": 99.41
+    }
+  },
+  "scidocs": {
+    "n_docs": 25657,
+    "n_queries": 1000,
+    "frozen_C": 50,
+    "elapsed_s": 50.01,
+    "sq4_archive_bytes": 4112029,
+    "fp32_rerank_bytes": 39409152,
+    "sq4_plus_fp32_total_bytes": 43521181,
+    "exact_fp32": {
+      "ndcg_at_10": 0.21641,
+      "recall_at_10": 0.23087
+    },
+    "sq4_standalone": {
+      "ndcg_at_10": 0.21659,
+      "recall_at_10": 0.23092,
+      "ndcg_retention_pct": 100.09,
+      "top10_overlap_pct": 93.17
+    },
+    "sq4_rerank_C50": {
+      "ndcg_at_10": 0.21641,
+      "recall_at_10": 0.23087,
+      "ndcg_retention_pct": 100.0,
+      "recall_retention_pct": 100.0,
+      "top10_overlap_pct": 100.0,
+      "exact_set_match": "1000/1000",
+      "exact_set_match_pct": 100.0,
+      "exact_set_wilson_lb95_pct": 99.62,
+      "exact_ordered_match": "1000/1000",
+      "exact_ordered_match_pct": 100.0,
+      "exact_ordered_wilson_lb95_pct": 99.62
+    }
+  },
+  "all_ok": true
+}

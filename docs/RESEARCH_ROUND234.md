@@ -37,7 +37,20 @@
 
 - **Held-out RMSE (`5k–95k`):** Frozen R231 `sqrt_log_N` = **`0.003744`** vs repaired `emp_EVT` (`n_ref=10,000`) = **`0.050016`** (10× better than buggy `0.471369`, explicitly showing saturation at $s_{(n_{\text{ref}})}=0.59559$ once $N > n_{\text{ref}}$).
 
+## Part 3 — Frozen `SQ4` `C=50` Confirmation on Untouched Human-Query Corpora (`#10`, `research_round234_part3_sq4_c50_untouched.py`, `135.75s`)
+
+- **Script:** `research_round234_part3_sq4_c50_untouched.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round234_part3_sq4_c50_untouched/results.json` (`sha256=8785f8107c49b23b4d619626b4374d7d4a1a55e3c901dd6d660ce2ffdac38b9d`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Candidate depth **frozen at `C = 50`** (chosen on `scifact` & `nfcorpus` in Round 232), evaluated on **two untouched human-query BEIR corpora** (`fiqa` & `scidocs`). `SQ4` codes & `FP16` scales reloaded exclusively from serialized `.npz` bytes.
+
+| Untouched Corpus | Docs | Human Queries | Reloaded `SQ4` `nDCG` Ret | `C=50` `nDCG` Ret | Exact Set Match (Wilson LB95) | Exact Ordered Match |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| **`fiqa`** | `57,638` | `648` | `99.36%` | **`100.00%`** | **`648/648`** (`100.00%`, LB95 **`99.41%`**) | **`648/648`** (`100.00%`) |
+| **`scidocs`** | `25,657` | `1,000` | `100.09%` | **`100.00%`** | **`1000/1000`** (`100.00%`, LB95 **`99.62%`**) | **`1000/1000`** (`100.00%`) |
+
+- **Cumulative result across all 4 BEIR corpora (`scifact` + `nfcorpus` + `fiqa` + `scidocs`):** **`2,271 / 2,271` (`100.00%`)** exact top-10 matches at frozen `C = 50`.
+
 ## Open Gates
-- Independent native Windows confirmation of `round234_worker.py` (fixes `#1`, `#2`, `#4` from `df6b5aa`/`e0b0ea9`) and repaired `#13`.
-- Remaining Round 234 research items: `#10` (frozen `sq4` `C=50` on untouched queries), `#11` (physical inverted lists), `#15` (disjoint human-query GPU benchmark with full memory accounting).
+- Independent native Windows confirmation of `round234_worker.py` (all 3 Round 234 manifests).
+- Remaining Round 234 research items: `#11` (physical inverted lists), `#15` (disjoint human-query GPU benchmark with isolated peak VRAM accounting).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
