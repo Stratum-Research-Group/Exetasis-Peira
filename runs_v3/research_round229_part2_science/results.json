@@ -1,0 +1,177 @@
+{
+  "round": "229_part2_science",
+  "commit": "9410626a550e9cab5c889efc7fc7ccaa8cf6e869",
+  "review_commit": "cf36a5a",
+  "script_sha256": "d881ea3559f1607b9921fb00004d1751c6c9b2ef15b998c19d09f75342376c5a",
+  "worker_sha256": "8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7",
+  "elapsed_s": 4.431,
+  "item13_32_disjoint_pairs": {
+    "n_disjoint_pairs": 32,
+    "n_train": 16,
+    "n_heldout": 16,
+    "slice_size": 1500,
+    "models": {
+      "train_mean_baseline": {
+        "mae": 0.002484,
+        "oos_r2": 0.0
+      },
+      "lid_median": {
+        "mae": 0.002399,
+        "oos_r2": 0.07416,
+        "delta_mae_vs_base": -8.6e-05,
+        "ci95_delta_mae": [
+          -0.000207,
+          5.1e-05
+        ],
+        "beats_baseline": true,
+        "sig_beats_baseline": false
+      },
+      "nn_cos_mean": {
+        "mae": 0.00167,
+        "oos_r2": 0.54073,
+        "delta_mae_vs_base": -0.000815,
+        "ci95_delta_mae": [
+          -0.001895,
+          0.000261
+        ],
+        "beats_baseline": true,
+        "sig_beats_baseline": false
+      },
+      "hubness_skew": {
+        "mae": 0.002901,
+        "oos_r2": -0.40914,
+        "delta_mae_vs_base": 0.000417,
+        "ci95_delta_mae": [
+          -4.4e-05,
+          0.000855
+        ],
+        "beats_baseline": false,
+        "sig_beats_baseline": false
+      },
+      "d_eff": {
+        "mae": 0.002114,
+        "oos_r2": 0.30303,
+        "delta_mae_vs_base": -0.00037,
+        "ci95_delta_mae": [
+          -0.00136,
+          0.000492
+        ],
+        "beats_baseline": true,
+        "sig_beats_baseline": false
+      },
+      "spectral_entropy": {
+        "mae": 0.001984,
+        "oos_r2": 0.30669,
+        "delta_mae_vs_base": -0.0005,
+        "ci95_delta_mae": [
+          -0.001606,
+          0.000519
+        ],
+        "beats_baseline": true,
+        "sig_beats_baseline": false
+      },
+      "ridge_all_5_a10": {
+        "mae": 0.002044,
+        "oos_r2": 0.39716,
+        "delta_mae_vs_base": -0.000441,
+        "ci95_delta_mae": [
+          -0.001155,
+          0.000285
+        ],
+        "beats_baseline": true,
+        "sig_beats_baseline": false
+      }
+    },
+    "any_sig_beats_baseline": false,
+    "ok": true
+  },
+  "item12_10seed_consol": {
+    "n_docs": 2000,
+    "n_seeds": 10,
+    "frontier": [
+      {
+        "k": 64,
+        "vector_count_ratio": 31.25,
+        "true_byte_ratio": 25.12,
+        "centroid_mean_cos": 0.54246,
+        "medoid_mean_cos": 0.38924,
+        "medoid_std": 0.00128,
+        "medoid_ge_0_40": false
+      },
+      {
+        "k": 72,
+        "vector_count_ratio": 27.78,
+        "true_byte_ratio": 22.82,
+        "centroid_mean_cos": 0.54974,
+        "medoid_mean_cos": 0.39458,
+        "medoid_std": 0.00197,
+        "medoid_ge_0_40": false
+      },
+      {
+        "k": 76,
+        "vector_count_ratio": 26.32,
+        "true_byte_ratio": 21.83,
+        "centroid_mean_cos": 0.55291,
+        "medoid_mean_cos": 0.39915,
+        "medoid_std": 0.00271,
+        "medoid_ge_0_40": false
+      },
+      {
+        "k": 80,
+        "vector_count_ratio": 25.0,
+        "true_byte_ratio": 20.92,
+        "centroid_mean_cos": 0.55561,
+        "medoid_mean_cos": 0.40225,
+        "medoid_std": 0.0027,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 84,
+        "vector_count_ratio": 23.81,
+        "true_byte_ratio": 20.08,
+        "centroid_mean_cos": 0.5603,
+        "medoid_mean_cos": 0.40715,
+        "medoid_std": 0.00183,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 88,
+        "vector_count_ratio": 22.73,
+        "true_byte_ratio": 19.3,
+        "centroid_mean_cos": 0.56204,
+        "medoid_mean_cos": 0.41082,
+        "medoid_std": 0.00326,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 96,
+        "vector_count_ratio": 20.83,
+        "true_byte_ratio": 17.92,
+        "centroid_mean_cos": 0.56831,
+        "medoid_mean_cos": 0.41651,
+        "medoid_std": 0.00205,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 112,
+        "vector_count_ratio": 17.86,
+        "true_byte_ratio": 15.67,
+        "centroid_mean_cos": 0.57897,
+        "medoid_mean_cos": 0.4278,
+        "medoid_std": 0.0039,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 128,
+        "vector_count_ratio": 15.62,
+        "true_byte_ratio": 13.93,
+        "centroid_mean_cos": 0.58756,
+        "medoid_mean_cos": 0.4386,
+        "medoid_std": 0.0016,
+        "medoid_ge_0_40": true
+      }
+    ],
+    "ok": true
+  },
+  "all_ok": true
+}

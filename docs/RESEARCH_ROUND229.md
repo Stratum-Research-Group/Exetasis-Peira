@@ -19,7 +19,34 @@
 | `#4` Complete membership integrity | Malformed JSON, duplicate, overlapping, bool, and out-of-range IDs all refused with empty channels | **`PASS`** (`'not_json'` → `invalid_membership_schema, comb=[]`). |
 | `#5` Live protected global-fill truncation | Retains full `k_total = k_act + k_dor` candidates from both channels before applying exact `A_p + R` global fill | **`PASS`** — empty dormant (`12` active, `k_act=7, k_dor=3`): `fixed_7_3 → 7`, **`protected_p7 → 10`**, **`protected_p9 → 10`**; populated exact match; **`0 / 10,000`** randomized FP64 reference mismatches across `p=0..10`. |
 
-## Open Gates
-- Round 229 Phase C priority `#13` (expand LID/NN local-geometry interference prediction to **≥30 independent disjoint pairs**) and `#12` (10-seed consolidation frontier).
-- Independent native Windows confirmation of `round229_worker.py` (`#1`–`#5`).
-- Autonomous permanent writes and shared production serving remain in **shadow mode**.
+## Part 2 — `#13` 32-Pair Disjoint Interference Prediction & `#12` 10-Seed Consolidation (`research_round229_part2_science.py`, `4.431s`)
+
+- **Script:** `research_round229_part2_science.py` (`sha256=d881ea3559f1607b9921fb00004d1751c6c9b2ef15b998c19d09f75342376c5a`)
+- **Results:** `runs_v3/research_round229_part2_science/results.json` (`sha256=b9e131ff47dc5203c691f2b858d4e271cc524932111491f046448a79b5e04ea3`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `9410626a550e9cab5c889efc7fc7ccaa8cf6e869`
+
+### `#13` Disjoint-Pair Semantic-Interference Prediction (`32` globally shuffled disjoint pairs; `16` train / `16` held-out, `96,000` docs)
+
+| Model | Held-out MAE | OOS `R²` (vs train mean) | `ΔMAE` 95% Bootstrap CI | Beats Baseline |
+| --- | --- | --- | --- | --- |
+| `train_mean_baseline` | `0.002484` | `0.00000` | — | — |
+| **`nn_cos_mean` (local NN conc.)** | **`0.001670`** *(-32.8%)* | **`+0.54073`** | `[-0.001895, +0.000261]` | **`True`** |
+| `ridge_all_5_a10` | `0.002044` | **`+0.39716`** | `[-0.001155, +0.000285]` | **`True`** |
+| `spectral_entropy` | `0.001984` | **`+0.30669`** | `[-0.001606, +0.000519]` | **`True`** |
+| `d_eff` | `0.002114` | **`+0.30303`** | `[-0.001360, +0.000492]` | **`True`** |
+| `lid_median` | `0.002399` | **`+0.07416`** | `[-0.000207, +0.000051]` | **`True`** |
+| `hubness_skew` | `0.002901` | `-0.40914` | `[-0.000044, +0.000855]` | `False` |
+
+- **Scientific finding:** Removing contiguous-layout confounding yields **5 / 6 predictors achieving positive out-of-sample `R²`**, led by **`nn_cos_mean` (`R² = +0.54073`, `-32.8%` MAE)**. Paired bootstrap 95% CIs on `n=16` held-out pairs still narrowly cross `0.0`, so cross-corpus replication remains an open gate for formal `p < 0.05` confirmation.
+
+### `#12` 10-Seed Consolidation Frontier (`2,000 × 384` real MiniLM, complete byte accounting)
+- Reproduces **`k = 80`** as the first `k` passing `medoid ≥ 0.40`: **`medoid = 0.40225 ± 0.00270`**, centroid `0.55561`, raw vector ratio `25.00×`, **true byte ratio `20.92×`**. (`k=76`: `0.39915 ± 0.00271` `< 0.40`.)
+
+## Verification & Open Gates
+
+- **Manifests & frozen worker:** Both Round 229 manifests (`phaseA`, `part2_science`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.585s`).
+- **Open gates:**
+  - Independent Round 230 review (including native Windows confirmation of `round229_worker.py` across `9410626..HEAD`).
+  - Cross-corpus replication of `nn_cos_mean` (`#13`) to tighten CIs below `0.0`.
+  - Autonomous permanent writes and shared production serving remain in **shadow mode**.
