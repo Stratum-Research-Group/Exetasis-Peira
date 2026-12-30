@@ -66,6 +66,16 @@
   - Skewness-gated selector: `0.04260`
   - **Monotone Bounded Cornish–Fisher:** **`0.03416`** (**`-26.3%`** vs Gaussian; wins **`5/8`** pairs).
 
+## Part 6 — Genuine Interrupted Recovery Process-Exit Matrix (`#6`, `research_round239_part6_interrupted_recovery.py`)
+
+- **Script:** `research_round239_part6_interrupted_recovery.py`
+- **Results:** `runs_v3/research_round239_part6_interrupted_recovery/results.json` (`sha256=aaa16ead1c515893cbb6966bc2918efb97ae0e4578eff6cb46ecef86e2053645`, `MANIFEST.sha256: OK`, `all_ok=false` — preserving strict `idempotent_noop=True` check)
+- Executed **10 genuine two-stage OS process kills**: Child 1 commits `p0` (gen 1) and exits `os._exit(91)` during `p1` (gen 2) at each of 5 writer boundaries (`after_mem_replace`, `before_ckpt_replace`, `before_ckpt_meta`, `after_idx_save`, `after_journal`); Child 2 calls `recover_and_reconcile_v239` and exits immediately `before_ledger_commit` (`os._exit(77)`) or `after_ledger_commit` (`os._exit(78)`).
+- **Findings:**
+  - **`10/10`** interrupted cases achieve **exact serial parity** with their uninterrupted recovery baseline (`ckpt_version`, `ckpt_sha256`, `op_ledger_json == op_receipt_ledger_json`, `pending_count == 0`, zero duplicate charges, identical `p0`/`p1` retry outcomes, and `rec2_mutated == False`).
+  - **Honest minor finding (saved for Round 240, frozen worker untouched):** On the 3 late boundaries (`before_ckpt_meta`, `after_idx_save`, `after_journal`, `6/10` cases), the second recovery returns `idempotent_noop=True`. On the 2 early boundaries (`after_mem_replace`, `before_ckpt_replace`, `4/10` cases), `recover_and_reconcile_v239` returns `mutated=False` with `idempotent_noop=None` (omitted instead of explicit `True`).
+
 ## Open Gates
-- Independent native Windows confirmation of `round239_worker.py` (all 5 Round 239 manifests).
+- Independent native Windows confirmation of `round239_worker.py` (all 6 Round 239 manifests).
+- Normalize `idempotent_noop=True` on early-boundary second recovery in Round 240 (non-blocking API consistency).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
