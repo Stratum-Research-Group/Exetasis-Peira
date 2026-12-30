@@ -1,0 +1,43 @@
+{
+  "round": "227_part4_lifecycle",
+  "commit": "905a8099819ca69d2a6c20afe1788162647c6936",
+  "script_sha256": "5fb00a6aed71e859a2458a1f2a1dcece752c06788226a8e36d5163990d67de42",
+  "worker_sha256": "556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3",
+  "elapsed_s": 85.075,
+  "item10_3x64k_lifecycle": {
+    "ok": true,
+    "total_requests": 192000,
+    "runs": [
+      {
+        "run_id": 1,
+        "requests": 64000,
+        "served": 64000,
+        "disclosures": 0,
+        "errors": 0,
+        "ok": true
+      },
+      {
+        "run_id": 2,
+        "requests": 64000,
+        "served": 64000,
+        "disclosures": 0,
+        "errors": 0,
+        "ok": true
+      },
+      {
+        "run_id": 3,
+        "requests": 64000,
+        "served": 64000,
+        "disclosures": 0,
+        "errors": 0,
+        "ok": true
+      }
+    ]
+  },
+  "item11_enospc_backup": {
+    "ok": true,
+    "caught_enospc": true,
+    "post_restore_revoked_ok": true
+  },
+  "all_ok": true
+}

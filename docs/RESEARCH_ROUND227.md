@@ -55,11 +55,22 @@
 
 - **Policy conclusion:** Do **not** adopt `p=8` globally — `p=8` passes `1%` on `nq` (`0.897%`) but fails even `5%` on `climate-fever` (`7.271%`). Keep **`p=9`** as the conservative default.
 
+## Part 4 — `#10` `3×64k` Dual-Store Lifecycle & `#11` `ENOSPC`/Backup (`research_round227_part4_lifecycle.py`, `85.075s`)
+
+- **Script:** `research_round227_part4_lifecycle.py`
+- **Results:** `runs_v3/research_round227_part4_lifecycle/results.json` (`sha256=69c518bb0350b9c9d1743ea90176e7052cca2fb9b8f677b55332e5e08e7eaa79`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `905a8099819ca69d2a6c20afe1788162647c6936`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#10` `3 × 64,000`-request dual-store lifecycle | **`192,000 / 192,000 PASS`** | All 3 independent runs (`64,000/64,000` each) validated against `validate_response_oracle_v227`: **`0` disclosures**, **`0` errors**. |
+| `#11` `ENOSPC` + backup/restore revocation | **`PASS`** | `caught_enospc=true`, `post_restore_revoked_ok=true` (revoked doc `2` excluded after restore). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **3** Round 227 manifests (`phaseA`, `part2_phaseB`, `part3_phaseC`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3`.
+- **Manifests & frozen worker:** All **4** Round 227 manifests (`phaseA`, `part2_phaseB`, `part3_phaseC`, `part4_lifecycle`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.563s`).
+- **Round 227 status:** **`#1`–`#14` complete and verified on Linux** (`#15` 1M-doc serving & full write-heavy 1M restart soak remain optional scale extensions; Round 222 Part 19 already verified 1M mixed ops).
 - **Open gates:**
-  - Independent native Windows confirmation of `round227_worker.py` (`29a6f5b..HEAD`).
-  - Remaining extended endurance items (`#10` `3×64k`, `#11` interrupted backup, `#15` 1M-doc serving).
+  - Independent Round 228 review (including native Windows confirmation of all 4 Round 227 commits starting at `29a6f5b`).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
