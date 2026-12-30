@@ -1,0 +1,87 @@
+{
+  "round": "254_part4_fiqa_equal_cost_mixture",
+  "commit": "b30ce9c5803c710a62f2e2bb43215822a170f6b8",
+  "review_commit": "2844ff1",
+  "script_sha256": "501a537936fb176caf15002b472aee54bd79f9913357cb27d7b1db0436f3552b",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 318.963,
+  "corpus": "fiqa",
+  "k_centroids": 256,
+  "n_cal_queries": 324,
+  "n_eval_queries": 324,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "cal_mix": {
+        "p_lo": 13,
+        "p_hi": 14,
+        "w_hi": 0.5273
+      },
+      "eval_adaptive_mb": 1.162,
+      "eval_mixture_mb": 1.129,
+      "byte_drift_pct": 2.92,
+      "adaptive_ret_pct": 96.22,
+      "mixture_ret_pct": 95.22,
+      "adaptive_p50_p99_ms": [
+        0.632,
+        4.241
+      ],
+      "mixture_p50_p99_ms": [
+        0.884,
+        1.216
+      ],
+      "delta_ndcg_adapt_minus_mix": 0.003644,
+      "ci95_ndcg_adapt_minus_mix": [
+        -0.005657,
+        0.014329
+      ],
+      "delta_p50_ms_adapt_minus_mix": -0.252,
+      "ci95_p50_ms_adapt_minus_mix": [
+        -0.286,
+        -0.204
+      ],
+      "delta_p99_ms_adapt_minus_mix": 3.026,
+      "ci95_p99_ms_adapt_minus_mix": [
+        2.067,
+        4.386
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "cal_mix": {
+        "p_lo": 71,
+        "p_hi": 72,
+        "w_hi": 0.6472
+      },
+      "eval_adaptive_mb": 3.81,
+      "eval_mixture_mb": 3.83,
+      "byte_drift_pct": -0.53,
+      "adaptive_ret_pct": 99.13,
+      "mixture_ret_pct": 98.76,
+      "adaptive_p50_p99_ms": [
+        6.14,
+        9.457
+      ],
+      "mixture_p50_p99_ms": [
+        5.753,
+        8.003
+      ],
+      "delta_ndcg_adapt_minus_mix": 0.001473,
+      "ci95_ndcg_adapt_minus_mix": [
+        -0.000212,
+        0.00463
+      ],
+      "delta_p50_ms_adapt_minus_mix": 0.387,
+      "ci95_p50_ms_adapt_minus_mix": [
+        0.275,
+        0.517
+      ],
+      "delta_p99_ms_adapt_minus_mix": 1.454,
+      "ci95_p99_ms_adapt_minus_mix": [
+        0.285,
+        4.817
+      ]
+    }
+  ],
+  "all_ok": true
+}

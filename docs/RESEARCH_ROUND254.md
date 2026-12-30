@@ -35,8 +35,18 @@
 - **Results:**
   - `1,200/1,200` requests passed `_validate_queue_batch` under the execution-snapshot contract (`26` epochs observed, `113` sparse, `80` empty, `batch_validation_reason="ok"`).
   - Measured live drift: `enqueue_to_exec_drift=724`, `exec_to_resp_drift=32`, `revoked_under_resp_epoch=14`, `revoked_under_final_epoch=1,119` (demonstrating that current-authority-at-emission requires a pre-emission auth fence beyond execution-time snapshotting).
-  - All `4/4` batch negative controls rejected (`duplicate_qid_in_batch`, `batch_schedule_mismatch`, `invalid_or_unscheduled_qid`, `auth_rev_schedule_mismatch`).
+  - **`4/4` negative controls rejected:** duplicate qid (`duplicate_qid_in_batch`), missing qid (`batch_schedule_mismatch`), substituted qid (`invalid_or_unscheduled_qid`), stale `auth_rev` (`auth_rev_schedule_mismatch`).
+
+## Part 4 — FiQA Executable Equal-Cost Mixture Comparison (`#11`, `research_round254_part4_fiqa_equal_cost_mixture.py`)
+
+- **Script:** `research_round254_part4_fiqa_equal_cost_mixture.py`
+- **Results:** `runs_v3/research_round254_part4_fiqa_equal_cost_mixture/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=318.963`)
+- **Setup:** BEIR `fiqa` (`57,638` docs, `K=256`, `C=50`, `324` cal / `324` held-out eval by SHA-256), randomized interleaved execution on identical indexes with paired `Δ nDCG@10` (`10,000` bootstrap `CI95`) and paired `Δ p50` / `Δ p99` latency (`2,000` bootstrap `CI95`).
+- **Results (`adaptive - mixture`):**
+  - `minilm_l6` (`mix=(13/14, w=0.5273)`, `drift=+2.92%`): `adaptive=1.162 MB / 96.22% / [0.632, 4.241] ms` vs `mixture=1.129 MB / 95.22% / [0.884, 1.216] ms` | `ΔnDCG=+0.003644 [-0.005657, +0.014329]`, `Δp50=-0.252 ms [-0.286, -0.204]`, **`Δp99=+3.026 ms [+2.067, +4.386]`**.
+  - `bge_small` (`mix=(71/72, w=0.6472)`, `drift=-0.53%`): `adaptive=3.810 MB / 99.13% / [6.140, 9.457] ms` vs `mixture=3.830 MB / 98.76% / [5.753, 8.003] ms` | `ΔnDCG=+0.001473 [-0.000212, +0.004630]`, `Δp50=+0.387 ms [+0.275, +0.517]`, **`Δp99=+1.454 ms [+0.285, +4.817]`**.
+- **Conclusion:** Both nDCG gains span `0` at matched bytes, while the `p99` tail-latency penalty is statistically significant on both encoders.
 
 ## Open Gates
-- Independent native Windows verification covering Round 253 (`f52a862..e52f239`) and Round 254 (`round254_worker.py`, `round254b_worker.py`, and Part 3 live concurrent auth queue).
+- Independent native Windows verification covering Round 253 (`f52a862..e52f239`) and Round 254 (`round254_worker.py`, `round254b_worker.py`, Part 3 live concurrent auth queue, and Part 4 FiQA equal-cost mixture).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
