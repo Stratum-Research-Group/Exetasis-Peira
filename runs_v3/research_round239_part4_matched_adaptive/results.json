@@ -1,0 +1,32 @@
+{
+  "round": "239_part4_matched_adaptive",
+  "commit": "ed30c361ed63a0d791c30534bdb9da182d901325",
+  "review_commit": "f41b639",
+  "script_sha256": "bfc89d4b6e7ca4403edb7f91915ed2790df163939d9a4ab0f11b45588676f694",
+  "worker_sha256": "79cbdaece7428d1e34d5c539cabff249d0f5f37ae9c9d5be54a0d549f1da140a",
+  "elapsed_s": 86.934,
+  "dataset": "beir_fiqa_full",
+  "frozen_tau": 0.3,
+  "frozen_C": 50,
+  "matched_fixed_p": 39,
+  "adaptive": {
+    "avg_rows_decoded_pct": 15.93,
+    "p50_ms": 1.59,
+    "ndcg_at_10": 0.36676,
+    "ndcg_retention_pct": 99.48,
+    "top10_overlap_pct": 99.03
+  },
+  "matched_fixed": {
+    "avg_rows_decoded_pct": 16.01,
+    "p50_ms": 2.314,
+    "ndcg_at_10": 0.35915,
+    "ndcg_retention_pct": 97.42,
+    "top10_overlap_pct": 98.32
+  },
+  "paired_delta_ndcg_adaptive_minus_fixed": {
+    "mean": 0.007613,
+    "ci95_lo": 0.00173,
+    "ci95_hi": 0.014446
+  },
+  "all_ok": true
+}

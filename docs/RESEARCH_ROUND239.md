@@ -43,6 +43,19 @@
   | `32` | **`1`** | `8` | `23` | `1` | `True` | `0` |
 - **`#9` Lock FD reclamation:** `1,000` successful locks + `1,000` failed timeouts → **`fd_before=85`, `fd_after=85`, `delta=0`**.
 
+## Part 4 — Byte-Matched Adaptive vs Fixed Probing with Paired Bootstrap CI (`#11`, `research_round239_part4_matched_adaptive.py`, `86.934s`)
+
+- **Script:** `research_round239_part4_matched_adaptive.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round239_part4_matched_adaptive/results.json` (`sha256=c3f83101bdd1e5a44852c7b59be3d30fcd404c10e19bf294fb2e783a25293f85`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Randomized interleaved single-query evaluation on full BEIR `fiqa` (`57,638` docs, `648` human queries, `k=256`, tie-safe `lexsort` at centroid + `C=50` + top-10). Compares frozen `tau=0.30, C=50` directly against byte-matched `fixed_p39`.
+
+| Mode | Rows Decoded | Interleaved `p50` | `nDCG@10` Ret | Top-10 Overlap |
+| --- | ---: | ---: | ---: | ---: |
+| `fixed_p39` (byte-matched) | `16.01%` | `2.314 ms` | `97.42%` | `98.32%` |
+| **`adaptive` (`tau=0.30, C=50`)** | **`15.93%`** | **`1.590 ms`** (`1.46×` faster) | **`99.48%`** (`+2.06 pp`) | **`99.03%`** |
+
+- **10,000-resample paired bootstrap 95% CI on `Δ nDCG@10` (`adaptive - fixed_p39`):** **`+0.007613`**, **`CI95 = [+0.001730, +0.014446]`** (strictly positive — statistically significant improvement at matched scanned bytes).
+
 ## Open Gates
-- Independent native Windows confirmation of `round239_worker.py` (all 3 Round 239 manifests: `phaseA`, `part2_monotone_cf`, `part3_contention_reclaim`).
+- Independent native Windows confirmation of `round239_worker.py` (all 4 Round 239 manifests: `phaseA`, `part2_monotone_cf`, `part3_contention_reclaim`, `part4_matched_adaptive`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
