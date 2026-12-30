@@ -1,0 +1,638 @@
+{
+  "round": "242_part1_evt_28pairs",
+  "commit": "ed57878a49bc9629787d3f972c5f5225d7f35c81",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "4796ebfd03ce35c30dd1c100eadcf05f56fc829f47652b1e0ec88e09b9fa8b6f",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "source_sha256": "f9dde19197e84b71a9786d626c8c98e209a3c5bf2055904210c6fba8c9e233ce",
+  "elapsed_s": 85.976,
+  "n_corpora": 7,
+  "n_pairs": 28,
+  "mbcf_wins_total": "16/28",
+  "mean_rmse": {
+    "always_gaussian": 0.038675,
+    "always_mbcf": 0.037093,
+    "loco_ridge_g1_g2_effd": 0.03506,
+    "loeo_ridge_g1_g2_effd": 0.034739,
+    "oracle_upper_bound": 0.030368
+  },
+  "accuracy": {
+    "loco_ridge_g1_g2_effd": 0.6429,
+    "loeo_ridge_g1_g2_effd": 0.5714
+  },
+  "pearson_r_with_mbcf_advantage": {
+    "skewness": -0.15844,
+    "excess_kurtosis": 0.10542,
+    "abs_kurtosis": 0.20998,
+    "eff_dim_proxy": 0.14274
+  },
+  "cluster_bootstrap_contrasts": {
+    "loco_ridge_minus_gaussian": {
+      "mean": -0.003615,
+      "cluster_ci95": [
+        -0.010127,
+        0.00088
+      ],
+      "n_clusters": 7
+    },
+    "loco_ridge_minus_mbcf": {
+      "mean": -0.002034,
+      "cluster_ci95": [
+        -0.008012,
+        0.003397
+      ],
+      "n_clusters": 7
+    },
+    "loeo_ridge_minus_gaussian": {
+      "mean": -0.003936,
+      "cluster_ci95": [
+        -0.007389,
+        -0.000606
+      ],
+      "n_clusters": 4
+    },
+    "loeo_ridge_minus_mbcf": {
+      "mean": -0.002354,
+      "cluster_ci95": [
+        -0.007216,
+        0.002143
+      ],
+      "n_clusters": 4
+    }
+  },
+  "pairs": [
+    {
+      "corpus": "fiqa",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.0797,
+      "sigma_cos": 0.10718,
+      "skewness": 0.6594,
+      "excess_kurtosis": 0.7141,
+      "rmse": {
+        "gaussian": 0.084151,
+        "cf_raw": 0.071455,
+        "cf_clipped": 0.071432,
+        "cf_monotone_bounded": 0.071432
+      }
+    },
+    {
+      "corpus": "scidocs",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.06369293,
+      "sigma_cos": 0.11518351,
+      "skewness": 0.97962919,
+      "excess_kurtosis": 1.28903337,
+      "rmse": {
+        "gaussian": 0.108827,
+        "cf_raw": 0.081839,
+        "cf_clipped": 0.08162,
+        "cf_monotone_bounded": 0.08162
+      }
+    },
+    {
+      "corpus": "fiqa",
+      "encoder": "bge_small",
+      "mu_cos": 0.59171,
+      "sigma_cos": 0.08282,
+      "skewness": -0.1695,
+      "excess_kurtosis": -0.1666,
+      "rmse": {
+        "gaussian": 0.079269,
+        "cf_raw": 0.026934,
+        "cf_clipped": 0.026934,
+        "cf_monotone_bounded": 0.026934
+      }
+    },
+    {
+      "corpus": "scidocs",
+      "encoder": "bge_small",
+      "mu_cos": 0.57196996,
+      "sigma_cos": 0.06946887,
+      "skewness": 0.23592993,
+      "excess_kurtosis": -0.08058918,
+      "rmse": {
+        "gaussian": 0.005219,
+        "cf_raw": 0.019794,
+        "cf_clipped": 0.019794,
+        "cf_monotone_bounded": 0.019794
+      }
+    },
+    {
+      "corpus": "fiqa",
+      "encoder": "e5_small",
+      "mu_cos": 0.80173,
+      "sigma_cos": 0.03035,
+      "skewness": -0.4447,
+      "excess_kurtosis": 0.3463,
+      "rmse": {
+        "gaussian": 0.02886,
+        "cf_raw": 0.005919,
+        "cf_clipped": 0.005919,
+        "cf_monotone_bounded": 0.005919
+      }
+    },
+    {
+      "corpus": "scidocs",
+      "encoder": "e5_small",
+      "mu_cos": 0.79432061,
+      "sigma_cos": 0.02459177,
+      "skewness": 0.07361848,
+      "excess_kurtosis": 0.12900508,
+      "rmse": {
+        "gaussian": 0.003359,
+        "cf_raw": 0.008435,
+        "cf_clipped": 0.008435,
+        "cf_monotone_bounded": 0.008435
+      }
+    },
+    {
+      "corpus": "fiqa",
+      "encoder": "bge_base",
+      "mu_cos": 0.54817,
+      "sigma_cos": 0.07913,
+      "skewness": -0.0332,
+      "excess_kurtosis": -0.2097,
+      "rmse": {
+        "gaussian": 0.057448,
+        "cf_raw": 0.027705,
+        "cf_clipped": 0.027705,
+        "cf_monotone_bounded": 0.027705
+      }
+    },
+    {
+      "corpus": "scidocs",
+      "encoder": "bge_base",
+      "mu_cos": 0.53625291,
+      "sigma_cos": 0.07163288,
+      "skewness": 0.31696159,
+      "excess_kurtosis": 0.04498353,
+      "rmse": {
+        "gaussian": 0.003644,
+        "cf_raw": 0.03128,
+        "cf_clipped": 0.03128,
+        "cf_monotone_bounded": 0.03128
+      }
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.20198552,
+      "sigma_cos": 0.13489331,
+      "skewness": 0.44065016,
+      "excess_kurtosis": 0.21400944,
+      "rmse": {
+        "gaussian": 0.033657,
+        "cf_raw": 0.050885,
+        "cf_clipped": 0.05081,
+        "cf_monotone_bounded": 0.05081,
+        "skew_gated": 0.05081
+      }
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "bge_small",
+      "mu_cos": 0.67227468,
+      "sigma_cos": 0.06627591,
+      "skewness": -0.00551365,
+      "excess_kurtosis": -0.05458108,
+      "rmse": {
+        "gaussian": 0.032862,
+        "cf_raw": 0.029,
+        "cf_clipped": 0.029,
+        "cf_monotone_bounded": 0.029,
+        "skew_gated": 0.032862
+      }
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "e5_small",
+      "mu_cos": 0.81924867,
+      "sigma_cos": 0.02537056,
+      "skewness": 0.12240111,
+      "excess_kurtosis": 0.49069286,
+      "rmse": {
+        "gaussian": 0.005725,
+        "cf_raw": 0.012341,
+        "cf_clipped": 0.012332,
+        "cf_monotone_bounded": 0.012332,
+        "skew_gated": 0.005725
+      }
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "bge_base",
+      "mu_cos": 0.64025379,
+      "sigma_cos": 0.07133239,
+      "skewness": 0.02724794,
+      "excess_kurtosis": -0.12472861,
+      "rmse": {
+        "gaussian": 0.036872,
+        "cf_raw": 0.031403,
+        "cf_clipped": 0.031403,
+        "cf_monotone_bounded": 0.031403,
+        "skew_gated": 0.036872
+      }
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.13382324,
+      "sigma_cos": 0.13099946,
+      "skewness": 0.34765352,
+      "excess_kurtosis": -0.11233783,
+      "rmse": {
+        "gaussian": 0.027759,
+        "cf_monotone_bounded": 0.01472
+      }
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "bge_small",
+      "mu_cos": 0.62791799,
+      "sigma_cos": 0.06360219,
+      "skewness": -0.16875149,
+      "excess_kurtosis": -0.03122224,
+      "rmse": {
+        "gaussian": 0.019285,
+        "cf_monotone_bounded": 0.008447
+      }
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "e5_small",
+      "mu_cos": 0.81225659,
+      "sigma_cos": 0.02469724,
+      "skewness": -0.11203498,
+      "excess_kurtosis": 0.11757319,
+      "rmse": {
+        "gaussian": 0.003835,
+        "cf_monotone_bounded": 0.003274
+      }
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "bge_base",
+      "mu_cos": 0.57952021,
+      "sigma_cos": 0.06359548,
+      "skewness": -0.07010484,
+      "excess_kurtosis": 0.10634406,
+      "rmse": {
+        "gaussian": 0.006843,
+        "cf_monotone_bounded": 0.006066
+      }
+    },
+    {
+      "corpus": "trec-covid",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.16151368,
+      "sigma_cos": 0.1575187,
+      "skewness": 0.49715086,
+      "excess_kurtosis": -0.26651531,
+      "rmse": {
+        "gaussian": 0.068449,
+        "cf_monotone_bounded": 0.092019
+      }
+    },
+    {
+      "corpus": "trec-covid",
+      "encoder": "bge_small",
+      "mu_cos": 0.59771137,
+      "sigma_cos": 0.07579008,
+      "skewness": 0.06833945,
+      "excess_kurtosis": -0.2033202,
+      "rmse": {
+        "gaussian": 0.045645,
+        "cf_monotone_bounded": 0.037978
+      }
+    },
+    {
+      "corpus": "trec-covid",
+      "encoder": "e5_small",
+      "mu_cos": 0.80533529,
+      "sigma_cos": 0.03197323,
+      "skewness": 0.00144551,
+      "excess_kurtosis": 0.00698356,
+      "rmse": {
+        "gaussian": 0.01937,
+        "cf_monotone_bounded": 0.019655
+      }
+    },
+    {
+      "corpus": "trec-covid",
+      "encoder": "bge_base",
+      "mu_cos": 0.54985005,
+      "sigma_cos": 0.07703168,
+      "skewness": 0.15746973,
+      "excess_kurtosis": -0.16809249,
+      "rmse": {
+        "gaussian": 0.033645,
+        "cf_monotone_bounded": 0.036718
+      }
+    },
+    {
+      "corpus": "arguana",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.13431271,
+      "sigma_cos": 0.11524773,
+      "skewness": 0.88708959,
+      "excess_kurtosis": 1.69439984,
+      "rmse": {
+        "gaussian": 0.124384,
+        "cf_monotone_bounded": 0.095092
+      },
+      "per_N": [
+        {
+          "N": 250,
+          "obs": 0.533813,
+          "pred_gaussian": 0.459216,
+          "pred_cf_monotone_bounded": 0.619771
+        },
+        {
+          "N": 500,
+          "obs": 0.583992,
+          "pred_gaussian": 0.484284,
+          "pred_cf_monotone_bounded": 0.680086
+        },
+        {
+          "N": 1000,
+          "obs": 0.646536,
+          "pred_gaussian": 0.507879,
+          "pred_cf_monotone_bounded": 0.740033
+        },
+        {
+          "N": 2000,
+          "obs": 0.695008,
+          "pred_gaussian": 0.530226,
+          "pred_cf_monotone_bounded": 0.79896
+        }
+      ]
+    },
+    {
+      "corpus": "arguana",
+      "encoder": "bge_small",
+      "mu_cos": 0.55242682,
+      "sigma_cos": 0.06481154,
+      "skewness": 0.27049627,
+      "excess_kurtosis": 0.30041955,
+      "rmse": {
+        "gaussian": 0.022937,
+        "cf_monotone_bounded": 0.020036
+      },
+      "per_N": [
+        {
+          "N": 250,
+          "obs": 0.737535,
+          "pred_gaussian": 0.735142,
+          "pred_cf_monotone_bounded": 0.763901
+        },
+        {
+          "N": 500,
+          "obs": 0.763113,
+          "pred_gaussian": 0.749239,
+          "pred_cf_monotone_bounded": 0.784315
+        },
+        {
+          "N": 1000,
+          "obs": 0.786528,
+          "pred_gaussian": 0.762508,
+          "pred_cf_monotone_bounded": 0.804219
+        },
+        {
+          "N": 2000,
+          "obs": 0.811536,
+          "pred_gaussian": 0.775076,
+          "pred_cf_monotone_bounded": 0.823708
+        }
+      ]
+    },
+    {
+      "corpus": "arguana",
+      "encoder": "e5_small",
+      "mu_cos": 0.78621758,
+      "sigma_cos": 0.0263317,
+      "skewness": 0.19752298,
+      "excess_kurtosis": 0.62215415,
+      "rmse": {
+        "gaussian": 0.010318,
+        "cf_monotone_bounded": 0.013702
+      },
+      "per_N": [
+        {
+          "N": 250,
+          "obs": 0.861263,
+          "pred_gaussian": 0.860451,
+          "pred_cf_monotone_bounded": 0.876095
+        },
+        {
+          "N": 500,
+          "obs": 0.871411,
+          "pred_gaussian": 0.866179,
+          "pred_cf_monotone_bounded": 0.885958
+        },
+        {
+          "N": 1000,
+          "obs": 0.88396,
+          "pred_gaussian": 0.87157,
+          "pred_cf_monotone_bounded": 0.895812
+        },
+        {
+          "N": 2000,
+          "obs": 0.892304,
+          "pred_gaussian": 0.876676,
+          "pred_cf_monotone_bounded": 0.90568
+        }
+      ]
+    },
+    {
+      "corpus": "arguana",
+      "encoder": "bge_base",
+      "mu_cos": 0.50785387,
+      "sigma_cos": 0.06485123,
+      "skewness": 0.28722786,
+      "excess_kurtosis": 0.52243309,
+      "rmse": {
+        "gaussian": 0.029763,
+        "cf_monotone_bounded": 0.025756
+      },
+      "per_N": [
+        {
+          "N": 250,
+          "obs": 0.703958,
+          "pred_gaussian": 0.690681,
+          "pred_cf_monotone_bounded": 0.729354
+        },
+        {
+          "N": 500,
+          "obs": 0.727302,
+          "pred_gaussian": 0.704787,
+          "pred_cf_monotone_bounded": 0.752766
+        },
+        {
+          "N": 1000,
+          "obs": 0.747943,
+          "pred_gaussian": 0.718064,
+          "pred_cf_monotone_bounded": 0.775953
+        },
+        {
+          "N": 2000,
+          "obs": 0.774994,
+          "pred_gaussian": 0.730639,
+          "pred_cf_monotone_bounded": 0.798985
+        }
+      ]
+    },
+    {
+      "corpus": "webis-touche2020",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.0952658,
+      "sigma_cos": 0.10205879,
+      "skewness": 0.84371293,
+      "excess_kurtosis": 1.49868673,
+      "rmse": {
+        "gaussian": 0.080718,
+        "cf_monotone_bounded": 0.099299
+      },
+      "per_N": [
+        {
+          "N": 250,
+          "obs": 0.440509,
+          "pred_gaussian": 0.382987,
+          "pred_cf_monotone_bounded": 0.514905
+        },
+        {
+          "N": 500,
+          "obs": 0.470826,
+          "pred_gaussian": 0.405186,
+          "pred_cf_monotone_bounded": 0.566044
+        },
+        {
+          "N": 1000,
+          "obs": 0.513032,
+          "pred_gaussian": 0.426082,
+          "pred_cf_monotone_bounded": 0.617225
+        },
+        {
+          "N": 2000,
+          "obs": 0.550196,
+          "pred_gaussian": 0.445871,
+          "pred_cf_monotone_bounded": 0.668449
+        }
+      ]
+    },
+    {
+      "corpus": "webis-touche2020",
+      "encoder": "bge_small",
+      "mu_cos": 0.55968852,
+      "sigma_cos": 0.08434741,
+      "skewness": 0.25059515,
+      "excess_kurtosis": 0.03827645,
+      "rmse": {
+        "gaussian": 0.051826,
+        "cf_monotone_bounded": 0.07955
+      },
+      "per_N": [
+        {
+          "N": 250,
+          "obs": 0.750009,
+          "pred_gaussian": 0.797478,
+          "pred_cf_monotone_bounded": 0.819627
+        },
+        {
+          "N": 500,
+          "obs": 0.765725,
+          "pred_gaussian": 0.815825,
+          "pred_cf_monotone_bounded": 0.841574
+        },
+        {
+          "N": 1000,
+          "obs": 0.778945,
+          "pred_gaussian": 0.833094,
+          "pred_cf_monotone_bounded": 0.862404
+        },
+        {
+          "N": 2000,
+          "obs": 0.794238,
+          "pred_gaussian": 0.849449,
+          "pred_cf_monotone_bounded": 0.88226
+        }
+      ]
+    },
+    {
+      "corpus": "webis-touche2020",
+      "encoder": "e5_small",
+      "mu_cos": 0.79906134,
+      "sigma_cos": 0.03372791,
+      "skewness": -0.05770779,
+      "excess_kurtosis": -0.18997807,
+      "rmse": {
+        "gaussian": 0.037227,
+        "cf_monotone_bounded": 0.027994
+      },
+      "per_N": [
+        {
+          "N": 250,
+          "obs": 0.858161,
+          "pred_gaussian": 0.894146,
+          "pred_cf_monotone_bounded": 0.887654
+        },
+        {
+          "N": 500,
+          "obs": 0.864951,
+          "pred_gaussian": 0.901482,
+          "pred_cf_monotone_bounded": 0.893248
+        },
+        {
+          "N": 1000,
+          "obs": 0.870377,
+          "pred_gaussian": 0.908388,
+          "pred_cf_monotone_bounded": 0.898268
+        },
+        {
+          "N": 2000,
+          "obs": 0.876599,
+          "pred_gaussian": 0.914928,
+          "pred_cf_monotone_bounded": 0.902792
+        }
+      ]
+    },
+    {
+      "corpus": "webis-touche2020",
+      "encoder": "bge_base",
+      "mu_cos": 0.49922194,
+      "sigma_cos": 0.07531131,
+      "skewness": 0.21992577,
+      "excess_kurtosis": 0.28417947,
+      "rmse": {
+        "gaussian": 0.020996,
+        "cf_monotone_bounded": 0.06164
+      },
+      "per_N": [
+        {
+          "N": 250,
+          "obs": 0.688174,
+          "pred_gaussian": 0.711537,
+          "pred_cf_monotone_bounded": 0.741402
+        },
+        {
+          "N": 500,
+          "obs": 0.706082,
+          "pred_gaussian": 0.727919,
+          "pred_cf_monotone_bounded": 0.764592
+        },
+        {
+          "N": 1000,
+          "obs": 0.722632,
+          "pred_gaussian": 0.743338,
+          "pred_cf_monotone_bounded": 0.787206
+        },
+        {
+          "N": 2000,
+          "obs": 0.740279,
+          "pred_gaussian": 0.757941,
+          "pred_cf_monotone_bounded": 0.809353
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}
