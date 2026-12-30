@@ -17,7 +17,36 @@
 | `#2` Independent retrieval oracle | Reconstructs `Y_ref` purely from store `origin=0.0` + writer delta (NO `np.load`!) and separate fixed-quota reference | **`PASS`** (`pos_ok=true`; wrong-writer negative control caught as `expected_comb_order_mismatch`). |
 | `#11` Salted `hash(name)` seeds | Replaced with deterministic SHA-256 prefix across 3 fresh Python subprocesses | **`PASS`** (`3 / 3` identical seed arrays). |
 
+## Part 2 — Asymptotic Saturation Law (`#12`, `research_round231_part2_asymptotic.py`, `1.555s`)
+
+- **Script:** `research_round231_part2_asymptotic.py` (`sha256=21b16a69886bced34a355e07e60b26c8bec3da6105b8dc17bc5a5e6efe770470`)
+- **Results:** `runs_v3/research_round231_part2_asymptotic/results.json` (`sha256=c7d14625479dabb052f1b903c1e90fb42ac7b0d239513498a353eafc2d3ca8ed`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** `real_100k_fiqa_tcov_minilm.npz`, $N \in \{250, 500, 750, 1000, 1500, 2000, 5000, 10000, 25000, 50000, 90000\}$ with **independent fresh 256-query samples per replicate** (disjoint from the $N$ candidates). Models fit on $N \le 2{,}000$, extrapolated $45\times$ to held-out $N \in \{5{,}000..90{,}000\}$.
+
+| Model | Formula | Train $R^2$ ($N\le 2\text{k}$) | Extrap RMSE ($5\text{k}\text{–}90\text{k}$) | Max Rel Err | Full-Range $R^2$ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `log_N` | $a + b\ln N$ | `0.998667` | `0.017945` | `4.312%` | `0.997451` |
+| **`sqrt_log_N`** | **$a + b\sqrt{\ln N}$** | **`0.999647`** | **`0.003554`** | **`1.037%`** | **`0.999696`** |
+| `bounded_power` | $L_\infty - c N^{-\alpha},\ L_\infty \le 1$ | `0.999717` | `0.012880` | `2.762%` | `0.998772` |
+
+- **Finding:** `sqrt_log_N` (`-0.167396 + 0.249281 sqrt(ln N)` fit on $N\le 2{,}000$) predicts held-out $N=90{,}000$ as `0.674554` vs actual `0.677342` (error `-0.002788`), cutting extrapolation RMSE by **5.0×** vs `log_N` (which overshoots to `0.706549`) and **3.6×** vs `bounded_power` (which undershoots to `0.658632`). Consistent with Gaussian/hypersphere extreme-value scaling $\mu + \sigma\sqrt{2\ln N}$.
+
+## Part 3 — Strictly Unseen-Domain Transfer (`#13` & `#11`, `research_round231_part3_strict_lodo.py`, `23.574s`)
+
+- **Script:** `research_round231_part3_strict_lodo.py` (`sha256=7390d018b229ee927ec86504776d4c08205322671cd49fba6eb710f20ef5dc69`)
+- **Results:** `runs_v3/research_round231_part3_strict_lodo/results.json` (`sha256=3795eb65a418f46aad35849d633a7358ef61f03793b08f28081b6eef873a7190`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** 6 BEIR domains (`fiqa`, `scifact`, `nfcorpus`, `arguana`, `trec-covid`, `scidocs`), 2,000 docs/domain with **deterministic SHA-256 seeds (`#11`)**. When holding out domain $D_h$, **all** pairs with `src == D_h OR dst == D_h` are excluded from training (20 train / 10 test per fold; 60 OOS predictions).
+
+| CV Split | Features | OOS Predictions | Baseline MAE | Model MAE | MAE Reduction | OOS $R^2$ | Beats Baseline |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Strict (both roles excluded) | `nn_src + nn_dst` | 60 | `0.075852` | `0.086972` | **`-14.66%`** | **`-0.26678`** | **No** |
+| Strict (both roles excluded) | `nn_dst` only | 60 | `0.075852` | `0.085425` | `-12.62%` | `-0.24467` | No |
+| Strict (both roles excluded) | `nn_src` only | 60 | `0.075852` | `0.074783` | `+1.41%` | `+0.06797` | Yes (marginal) |
+| Source-only (R230 comparison) | `nn_src + nn_dst` | 30 | `0.074370` | `0.071861` | `+3.37%` | `+0.11297` | Yes |
+
+- **Honest negative finding:** Round 230's apparent cross-corpus transfer gain (`+0.11856` OOS $R^2$) does **not** hold for `nn_src + nn_dst` once the held-out domain is excluded from both source and destination roles (`-0.26678`). Per-domain breakdown shows `arguana` (debate corpus, `nn_within=0.70110`) drives the largest error (`mae_base=0.043041` → `mae_pred=0.119353`); `nn_src_only` beats baseline on the other 5 domains (`fiqa`, `scifact`, `nfcorpus`, `trec-covid`, `scidocs`) but remains only marginally positive overall (`+0.06797`).
+
 ## Open Gates
-- Round 231 Phase C priority **`#12` (asymptotic saturation `250 → 100,000+` comparing log, sqrt-log, and bounded power-law models with independent queries)** and **`#13` (strictly unseen-domain transfer excluding held-out domain from BOTH `A` and `B` roles)**.
+- Optional Round 231 Part 4 (`#10` physical compression-fidelity frontier: `Recall@10` / `nDCG@10` across `k ∈ {32,48,64,80,96,128,256}`).
 - Independent native Windows confirmation of `round231_worker.py`.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

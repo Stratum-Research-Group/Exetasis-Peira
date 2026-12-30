@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""
+research_round231_part3_strict_lodo.py — Round 231 Part 3 (#13 & #11)
+referencing frozen `round231_worker.py` (`23750e37f3fc...`):
+  Strictly unseen-domain cross-corpus transfer across 6 distinct BEIR domains
+  (`fiqa`, `scifact`, `nfcorpus`, `arguana`, `trec-covid`, `scidocs`),
+  2,000 docs/domain encoded with local MiniLM `all-MiniLM-L6-v2`:
+    - Uses deterministic SHA-256 reservoir sampling seeds (#11, fixing
+      Round 230's salted `hash(name)` non-determinism).
+    - Strict BOTH-role exclusion: when holding out domain D_h, ALL pairs
+      with `src == D_h OR dst == D_h` are excluded from training (20 train
+      pairs, 10 test pairs per fold; 60 total out-of-sample predictions).
+    - Also reports source-only LODO alongside for direct comparison with
+      Round 230 Part 3 (`6b3dcdd`).
+
+Writes runs_v3/research_round231_part3_strict_lodo/results.json and MANIFEST.sha256.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import time
+from pathlib import Path
+from typing import Any, Callable, Dict, List
+
+import numpy as np
+from sentence_transformers import SentenceTransformer  # type: ignore
+
+REPO_ROOT = Path(__file__).resolve().parent
+OUT_DIR = REPO_ROOT / "runs_v3" / "research_round231_part3_strict_lodo"
+BEIR_DIR = Path.home() / ".cache" / "exetasis_beir"
+MODEL_DIR = (
+    Path.home()
+    / ".cache"
+    / "exetasis_data"
+    / "hf_cache"
+    / "hub"
+    / "models--sentence-transformers--all-MiniLM-L6-v2"
+    / "snapshots"
+    / "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+)
+DOMAINS = ("fiqa", "scifact", "nfcorpus", "arguana", "trec-covid", "scidocs")
+
+
+def _sha256_file(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _git_head() -> str:
+    return subprocess.check_output(
+        ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True
+    ).strip()
+
+
+def _det_seed(name: str) -> int:
+    """Deterministic cross-process seed matching Round 231 Phase A (#11)."""
+    return int.from_bytes(hashlib.sha256(f"r231:{name}".encode("utf-8")).digest()[:4], "big")
+
+
+def _load_domain_texts(name: str, cap: int = 2000) -> tuple[List[str], int]:
+    seed = _det_seed(name)
+    rng = np.random.default_rng(seed)
+    texts: List[str] = []
+    seen = 0
+    with (BEIR_DIR / name / "corpus.jsonl").open("r", encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            title = str(row.get("title", "")).strip()
+            body = str(row.get("text", "")).strip()
+            txt = f"{title} {body}".strip() if title else body
+            seen += 1
+            if len(texts) < cap:
+                texts.append(txt)
+            else:
+                j = int(rng.integers(0, seen))
+                if j < cap:
+                    texts[j] = txt
+    return texts, seed
+
+
+def _eval_cv(
+    pairs: List[Dict[str, Any]],
+    hold_fn: Callable[[Dict[str, Any], str], bool],
+    feat_fn: Callable[[Dict[str, Any]], List[float]],
+) -> Dict[str, Any]:
+    errs_base, errs_pred, ys, yhats, ybars = [], [], [], [], []
+    per_domain: Dict[str, Dict[str, float]] = {}
+    for hold in DOMAINS:
+        tr = [p for p in pairs if not hold_fn(p, hold)]
+        te = [p for p in pairs if hold_fn(p, hold)]
+        y_tr = np.array([p["M_ab"] for p in tr], dtype=np.float64)
+        y_te = np.array([p["M_ab"] for p in te], dtype=np.float64)
+        y_bar = float(np.mean(y_tr))
+        X_tr = np.array([[1.0] + feat_fn(p) for p in tr], dtype=np.float64)
+        X_te = np.array([[1.0] + feat_fn(p) for p in te], dtype=np.float64)
+        w = np.linalg.lstsq(X_tr, y_tr, rcond=None)[0]
+        yh = X_te @ w
+        eb = np.abs(y_te - y_bar)
+        ep = np.abs(y_te - yh)
+        errs_base.extend(eb.tolist())
+        errs_pred.extend(ep.tolist())
+        ys.extend(y_te.tolist())
+        yhats.extend(yh.tolist())
+        ybars.extend([y_bar] * len(y_te))
+        per_domain[hold] = {
+            "n_train": len(tr),
+            "n_test": len(te),
+            "mae_base": round(float(np.mean(eb)), 6),
+            "mae_pred": round(float(np.mean(ep)), 6),
+        }
+    ys_a, yh_a, yb_a = np.array(ys), np.array(yhats), np.array(ybars)
+    mae_base = float(np.mean(errs_base))
+    mae_pred = float(np.mean(errs_pred))
+    ss_base = float(np.sum((ys_a - yb_a) ** 2))
+    r2 = (1.0 - float(np.sum((ys_a - yh_a) ** 2)) / ss_base) if ss_base > 0 else 0.0
+    return {
+        "n_oos_predictions": len(ys),
+        "mae_baseline": round(mae_base, 6),
+        "mae_model": round(mae_pred, 6),
+        "mae_reduction_pct": round((mae_base - mae_pred) / mae_base * 100.0, 2),
+        "oos_r2": round(r2, 5),
+        "beats_baseline": bool(mae_pred < mae_base),
+        "per_held_out_domain": per_domain,
+    }
+
+
+def main() -> int:
+    t0 = time.perf_counter()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    model = SentenceTransformer(str(MODEL_DIR), device="cuda", local_files_only=True)
+    embs: Dict[str, np.ndarray] = {}
+    nn_within: Dict[str, float] = {}
+    seeds: Dict[str, int] = {}
+    for dom in DOMAINS:
+        txts, seed = _load_domain_texts(dom, cap=2000)
+        seeds[dom] = seed
+        E = model.encode(
+            txts,
+            batch_size=64,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+            convert_to_numpy=True,
+        ).astype(np.float32)
+        embs[dom] = E
+        S_in = E @ E.T
+        np.fill_diagonal(S_in, -2.0)
+        nn_within[dom] = float(np.mean(np.max(S_in, axis=1)))
+        print(f"[#13] {dom:<12s} seed={seed} nn_within={nn_within[dom]:.5f}", flush=True)
+
+    pairs: List[Dict[str, Any]] = []
+    for a in DOMAINS:
+        for b in DOMAINS:
+            if a == b:
+                continue
+            M_ab = float(np.mean(np.max(embs[a] @ embs[b].T, axis=1)))
+            pairs.append(
+                {
+                    "src": a,
+                    "dst": b,
+                    "nn_src": nn_within[a],
+                    "nn_dst": nn_within[b],
+                    "M_ab": M_ab,
+                }
+            )
+
+    strict_hold = lambda p, h: (p["src"] == h or p["dst"] == h)
+    src_only_hold = lambda p, h: (p["src"] == h)
+
+    strict_both = _eval_cv(pairs, strict_hold, lambda p: [p["nn_src"], p["nn_dst"]])
+    strict_src = _eval_cv(pairs, strict_hold, lambda p: [p["nn_src"]])
+    strict_dst = _eval_cv(pairs, strict_hold, lambda p: [p["nn_dst"]])
+    src_only_both = _eval_cv(pairs, src_only_hold, lambda p: [p["nn_src"], p["nn_dst"]])
+
+    payload: Dict[str, Any] = {
+        "round": "231_part3_strict_lodo",
+        "commit": _git_head(),
+        "review_commit": "652023b",
+        "script_sha256": _sha256_file(Path(__file__)),
+        "worker_sha256": _sha256_file(REPO_ROOT / "round231_worker.py"),
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+        "domains": list(DOMAINS),
+        "deterministic_sha256_seeds": seeds,
+        "within_domain_nn_cos": {k: round(v, 5) for k, v in nn_within.items()},
+        "strict_both_roles_excluded": {
+            "nn_src_and_dst": strict_both,
+            "nn_src_only": strict_src,
+            "nn_dst_only": strict_dst,
+        },
+        "source_only_excluded_comparison": {
+            "nn_src_and_dst": src_only_both,
+        },
+        "all_ok": True,
+    }
+    res_p = OUT_DIR / "results.json"
+    res_p.write_text(json.dumps(payload, indent=2) + "\n")
+    (OUT_DIR / "MANIFEST.sha256").write_text(f"{_sha256_file(res_p)}  results.json\n")
+    print(
+        f"R231p3 ok=True elapsed={payload['elapsed_s']}s "
+        f"strict_both_r2={strict_both['oos_r2']} mae_red={strict_both['mae_reduction_pct']}% "
+        f"beats={strict_both['beats_baseline']}"
+    )
+    print(
+        f"  strict_src_only r2={strict_src['oos_r2']} mae_red={strict_src['mae_reduction_pct']}%"
+    )
+    print(
+        f"  strict_dst_only r2={strict_dst['oos_r2']} mae_red={strict_dst['mae_reduction_pct']}%"
+    )
+    print(
+        f"  src_only_comp   r2={src_only_both['oos_r2']} mae_red={src_only_both['mae_reduction_pct']}%"
+    )
+    print(f"Wrote {res_p} sha256={_sha256_file(res_p)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
