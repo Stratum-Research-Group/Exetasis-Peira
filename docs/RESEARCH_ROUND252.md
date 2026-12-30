@@ -66,7 +66,15 @@
   - `bge_small`: `K=64/p=16` `1.491±0.0177 MB` / `99.68±0.11%`; `K=128/p=32` `1.664±0.0275 MB` / **`99.97±0.12%`**; `K=256/p=64` `1.809±0.0125 MB` / `99.91±0.03%`.
 - **Takeaway:** Once `probe_frac` is held constant, retrieval retention is stable within `~0.4 pp` across a `4×` range of `K` and peaks at `K=128` on both encoders.
 
+## Part 7 — Executable Randomized Fixed-Probe Mixture (`#11`, `research_round252_part7_randomized_mixture.py`)
+
+- **Script:** `research_round252_part7_randomized_mixture.py`
+- **Results:** `runs_v3/research_round252_part7_randomized_mixture/results.json` (`sha256=792d28dba6119cb67f09bdbc139261fc6749feefb53633b3acd85f165405b7d1`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Calibration-matched `(p_lo, p_hi, w)` executed directly on `500` held-out BEIR `scidocs` queries with interleaved timing (`K=128`, `C=50`):
+  - `minilm_l6` (`mix=10/11, w=0.22`): `adapt=0.728 MB / 98.73%` vs `mix=0.716 MB / 99.36%` (`drift=+1.66%`, `Δ=-0.00134, CI95=[-0.002801, -0.000097]`).
+  - `bge_small` (`mix=26/27, w=0.27`): `adapt=1.453 MB / 99.88%` vs `mix=1.392 MB / 99.75%` (`drift=+4.37%`, `Δ=+0.00023, CI95=[-0.000055, +0.000761]`).
+
 ## Open Gates
 - Independent native Windows review of Round 252 (`f8605f9..`) and Windows-only items `#7–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` deadline distributions, extended post-`COMMIT` recovery).
-- Remaining research items: `#11` (executable randomized fixed-probe mixture) and `#12` (frozen worst-case rescue policy); distinct 1M real-doc corpus remains uncached locally.
+- Remaining research item: `#12` (frozen worst-case rescue policy on fresh seeds); distinct 1M real-doc corpus remains uncached locally.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

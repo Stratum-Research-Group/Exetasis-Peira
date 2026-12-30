@@ -1,0 +1,65 @@
+{
+  "round": "252_part7_randomized_mixture",
+  "commit": "3661876d0a87a01a819fa63b684fec0cbfed010e",
+  "review_commit": "e295e82",
+  "script_sha256": "4dd82a66b3f7e84b429f4c000b633003a8b7eacaeee359ed02b2534bb84df7a6",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 249.712,
+  "corpus": "scidocs",
+  "n_eval_queries": 500,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "cal_mix": {
+        "p_lo": 10,
+        "p_hi": 11,
+        "w_hi": 0.2237
+      },
+      "eval_adaptive_mb": 0.728,
+      "eval_mixture_mb": 0.716,
+      "byte_drift_pct": 1.66,
+      "adaptive_ret_pct": 98.73,
+      "mixture_ret_pct": 99.36,
+      "adaptive_p50_p99_ms": [
+        0.772,
+        9.917
+      ],
+      "mixture_p50_p99_ms": [
+        0.817,
+        19.65
+      ],
+      "delta_adapt_minus_mix": -0.001338,
+      "ci95_adapt_minus_mix": [
+        -0.002801,
+        -9.7e-05
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "cal_mix": {
+        "p_lo": 26,
+        "p_hi": 27,
+        "w_hi": 0.274
+      },
+      "eval_adaptive_mb": 1.453,
+      "eval_mixture_mb": 1.392,
+      "byte_drift_pct": 4.37,
+      "adaptive_ret_pct": 99.88,
+      "mixture_ret_pct": 99.75,
+      "adaptive_p50_p99_ms": [
+        2.309,
+        13.197
+      ],
+      "mixture_p50_p99_ms": [
+        2.35,
+        11.957
+      ],
+      "delta_adapt_minus_mix": 0.000232,
+      "ci95_adapt_minus_mix": [
+        -5.5e-05,
+        0.000761
+      ]
+    }
+  ],
+  "all_ok": true
+}
