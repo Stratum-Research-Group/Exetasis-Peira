@@ -159,7 +159,16 @@
 - **Concurrent endurance soak (`#29`, 50k slice):** `49,800` concurrent reads + `200` SQLite WAL commits (`50,000/50,000` accounted, `5` transient rollbacks retried, `integrity_check="ok"`, `journal_contiguous=True`). Full `1M`-op endurance remains open.
 - **Integrated shadow scorecard (`#50`):** `11/11` prior Round 261 parts verified `all_ok=true`; `deployment_mode = "shadow_only"`.
 
+## Part 13 — Cross-Encoder Online Routing Replication (`#36`, `research_round261_part13_cross_encoder_online.py`)
+
+- **Script:** `research_round261_part13_cross_encoder_online.py`
+- **Results:** `runs_v3/research_round261_part13_cross_encoder_online/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=124.88`)
+- **Corpus:** real BEIR `scifact` test (`5,183` docs, `300` queries, `3` spherical k-means seeds, `25%` probe fraction, centroid scoring+ordering timed online):
+  - **`e5-small-v2` (384-d, `mean_cos=0.7786`):** `K=64` mean `recall@10=92.66%` vs `K=128` **`95.03%`** (`+2.37 pp`, `3/3` seeds), `Δp50=+0.008 ms`.
+  - **`bge-base-en-v1.5` (768-d, `mean_cos=0.5258`):** `K=64` mean `recall@10=96.66%` vs `K=128` **`98.02%`** (`+1.37 pp`, `3/3` seeds), `Δp50=+0.006 ms`.
+- **Cross-check with Part 11:** higher anisotropy (`e5-small-v2`, `mean_cos=0.7786`) directly shows lower recall (`95.03%` vs `98.02%` on `bge-base-en-v1.5`) at identical probe fraction.
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Heavy GPU / extended items still open: `#29` (`1M`-op extension), `#36` (cross-encoder online routing on `e5-small-v2` / `bge-base-en-v1.5`), `#39` (`299`-query `1M` distinct real BEIR `nq` original-FP32 confirmation), and `#45` (double-held-out unseen corpus+encoder generalization).
+- Remaining extended/GPU items: `#29` (`1M`-op soak extension), `#39` (`299`-query `1M` distinct real BEIR `nq` original-FP32 confirmation), and `#45` (double-held-out unseen corpus+encoder generalization).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
