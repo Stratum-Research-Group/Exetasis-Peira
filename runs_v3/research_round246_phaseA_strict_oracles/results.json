@@ -1,0 +1,151 @@
+{
+  "round": "246_phaseA_strict_oracles",
+  "commit": "4720ae9efb340c17284306cec8174f15e4d5bc8f",
+  "review_commit": "75ff9c0",
+  "script_sha256": "e6eb6d9eb68e4074ba5265b36f5c8d17c12640c6209ba3c0da954e2c2e0470b3",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.063,
+  "meta_controls_rejected": "12/12",
+  "financial_controls_rejected": "8/8",
+  "meta_positive": {
+    "ok": true,
+    "reasons": []
+  },
+  "meta_negatives": {
+    "ckpt_version_bool_true": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:ckpt_version:bool"
+      ]
+    },
+    "ckpt_version_float_1_0": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:ckpt_version:float"
+      ]
+    },
+    "ckpt_version_neg_int": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:ckpt_version:int"
+      ]
+    },
+    "ckpt_version_str_1": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:ckpt_version:str"
+      ]
+    },
+    "journal_len_bool_true": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:journal_len:bool"
+      ]
+    },
+    "journal_len_float_1_0": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:journal_len:float"
+      ]
+    },
+    "journal_len_neg_int": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:journal_len:int"
+      ]
+    },
+    "journal_len_str_1": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:journal_len:str"
+      ]
+    },
+    "auth_rev_bool_true": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:auth_rev:bool"
+      ]
+    },
+    "auth_rev_float_1_0": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:auth_rev:float"
+      ]
+    },
+    "auth_rev_neg_int": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:auth_rev:int"
+      ]
+    },
+    "auth_rev_str_1": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:auth_rev:str"
+      ]
+    }
+  },
+  "financial": {
+    "positive": {
+      "ok": true,
+      "reasons": []
+    },
+    "neg_bump_0001": {
+      "ok": false,
+      "reasons": [
+        "charge_amount_mismatch:p0",
+        "total_charge_mismatch"
+      ]
+    },
+    "neg_extra_res": {
+      "ok": false,
+      "reasons": [
+        "unexpected_reservation:p0_dup",
+        "reservation_set_mismatch",
+        "total_charge_mismatch"
+      ]
+    },
+    "neg_missing_p1": {
+      "ok": false,
+      "reasons": [
+        "reservation_set_mismatch",
+        "total_charge_mismatch"
+      ]
+    },
+    "neg_wrong_session": {
+      "ok": false,
+      "reasons": [
+        "wrong_session:p0:BAD"
+      ]
+    },
+    "neg_same_total_swap": {
+      "ok": false,
+      "reasons": [
+        "charge_amount_mismatch:p0",
+        "charge_amount_mismatch:p1"
+      ]
+    },
+    "neg_deleted_pub_gen2": {
+      "ok": false,
+      "reasons": [
+        "journal_versions_mismatch",
+        "journal_ops_mismatch"
+      ]
+    },
+    "neg_changed_res_payload_hash": {
+      "ok": false,
+      "reasons": [
+        "payload_hash_mismatch:res_vs_prop:p0",
+        "payload_hash_mismatch:res_vs_pub:p0"
+      ]
+    },
+    "neg_emptied_both_ledgers": {
+      "ok": false,
+      "reasons": [
+        "op_ledger_keys_mismatch",
+        "receipt_ledger_keys_mismatch"
+      ]
+    }
+  },
+  "all_ok": true
+}
