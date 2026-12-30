@@ -41,7 +41,15 @@
   - **`F_eff = exp(H(q))/K`:** **`AUC=0.7200, CI95=[0.6614, 0.7725]`** (`+0.0506` vs raw!)
 - **Takeaway:** Normalizing out `K` dramatically strengthens the causal pre-retrieval signal, making `H_norm` / `F_eff` a prime foundation for entropy-conditioned probing (`#14`).
 
+## Part 4 — Entropy-Conditioned Routing Law (`#14`, `research_round252_part4_entropy_adaptive_law.py`)
+
+- **Script:** `research_round252_part4_entropy_adaptive_law.py`
+- **Results:** `runs_v3/research_round252_part4_entropy_adaptive_law/results.json` (`sha256=8e2e6bfa79e24197aac126cadd5f5ec215a75de62192dd2ace35b335cffd15bb`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Tests mean-centered `τ(q) = σ_cos · [k_0 + β · H(q)/log K]` (`k_0 = 1.75 - β · mean(H_norm)`), `β ∈ {0.0, 0.5, 1.0, 1.5, 2.0}`, `all-MiniLM-L6-v2`:
+  - **`scidocs | K=128`:** monotonic miss reduction **`24 → 21 → 20 → 19 → 18` (`-25%`)** and retention lift **`98.77% → 99.38%`**; at `β=2.0`, **`Δ=+0.00131, CI95=[+0.000137, +0.002763]`** (strictly superior to `β=0`, at `+11.12%` bytes, `p99: 2.167 → 3.265 ms`).
+  - **`fiqa | K=256`:** **honest flat result** — misses stay at `22` across all `β` while bytes drift `+2.61%` to `+9.83%` (`β=2.0`: `Δ=-0.00098, CI95=[-0.002903, 0.0]`), showing mean-centering alone does not fix an under-probed base margin.
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers (`DELETE`/`WAL` deadline distributions & extended post-`COMMIT` recovery).
-- Items `#10–#12`, `#14–#15`: Constant-probe-fraction `K`-invariance, executable randomized equal-byte frontier, worst-case rescue policy, entropy-conditioned `τ(q) = σ_cos [k_0 + β H(q)/log K]`, and actual GPU `torch.topk` 51-way tie control.
+- Items `#10–#12`, `#15`: Constant-probe-fraction `K`-invariance, executable randomized equal-byte frontier, worst-case rescue policy, and actual GPU `torch.topk` 51-way tie control.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

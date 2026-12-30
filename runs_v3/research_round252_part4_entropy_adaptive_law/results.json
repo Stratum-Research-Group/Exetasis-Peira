@@ -1,0 +1,166 @@
+{
+  "round": "252_part4_entropy_adaptive_law",
+  "commit": "756c52f8dc4e06720b158561b0b5a31fc41381a1",
+  "review_commit": "e295e82",
+  "script_sha256": "870b1037935276e2b38875261aca2ebfb25912c6e34490a6263297357b051f6d",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 139.352,
+  "base_k_sigma": 1.75,
+  "corpora": [
+    {
+      "corpus": "fiqa",
+      "k": 256,
+      "mean_H_norm": 0.7667,
+      "sweep": [
+        {
+          "beta": 0.0,
+          "k0": 1.75,
+          "mb_mean": 1.167,
+          "bytes_delta_pct": 0.0,
+          "ndcg_ret_pct": 95.98,
+          "missed_queries": 22,
+          "p99_ms": 4.436,
+          "delta_vs_beta0": 0.0,
+          "ci95_vs_beta0": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "beta": 0.5,
+          "k0": 1.3667,
+          "mb_mean": 1.197,
+          "bytes_delta_pct": 2.61,
+          "ndcg_ret_pct": 95.97,
+          "missed_queries": 22,
+          "p99_ms": 4.942,
+          "delta_vs_beta0": -2.7e-05,
+          "ci95_vs_beta0": [
+            -8.2e-05,
+            0.0
+          ]
+        },
+        {
+          "beta": 1.0,
+          "k0": 0.9833,
+          "mb_mean": 1.229,
+          "bytes_delta_pct": 5.31,
+          "ndcg_ret_pct": 95.97,
+          "missed_queries": 22,
+          "p99_ms": 5.559,
+          "delta_vs_beta0": -2.7e-05,
+          "ci95_vs_beta0": [
+            -8.2e-05,
+            0.0
+          ]
+        },
+        {
+          "beta": 1.5,
+          "k0": 0.6,
+          "mb_mean": 1.256,
+          "bytes_delta_pct": 7.61,
+          "ndcg_ret_pct": 95.97,
+          "missed_queries": 22,
+          "p99_ms": 5.499,
+          "delta_vs_beta0": -3.7e-05,
+          "ci95_vs_beta0": [
+            -0.000101,
+            0.0
+          ]
+        },
+        {
+          "beta": 2.0,
+          "k0": 0.2167,
+          "mb_mean": 1.282,
+          "bytes_delta_pct": 9.83,
+          "ndcg_ret_pct": 95.71,
+          "missed_queries": 22,
+          "p99_ms": 5.328,
+          "delta_vs_beta0": -0.000983,
+          "ci95_vs_beta0": [
+            -0.002903,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "corpus": "scidocs",
+      "k": 128,
+      "mean_H_norm": 0.6883,
+      "sweep": [
+        {
+          "beta": 0.0,
+          "k0": 1.75,
+          "mb_mean": 0.724,
+          "bytes_delta_pct": 0.0,
+          "ndcg_ret_pct": 98.77,
+          "missed_queries": 24,
+          "p99_ms": 2.167,
+          "delta_vs_beta0": 0.0,
+          "ci95_vs_beta0": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "beta": 0.5,
+          "k0": 1.4059,
+          "mb_mean": 0.743,
+          "bytes_delta_pct": 2.63,
+          "ndcg_ret_pct": 98.89,
+          "missed_queries": 21,
+          "p99_ms": 2.504,
+          "delta_vs_beta0": 0.000255,
+          "ci95_vs_beta0": [
+            -0.000199,
+            0.000747
+          ]
+        },
+        {
+          "beta": 1.0,
+          "k0": 1.0617,
+          "mb_mean": 0.761,
+          "bytes_delta_pct": 5.11,
+          "ndcg_ret_pct": 99.07,
+          "missed_queries": 20,
+          "p99_ms": 2.861,
+          "delta_vs_beta0": 0.000651,
+          "ci95_vs_beta0": [
+            -0.00016,
+            0.001729
+          ]
+        },
+        {
+          "beta": 1.5,
+          "k0": 0.7176,
+          "mb_mean": 0.781,
+          "bytes_delta_pct": 7.91,
+          "ndcg_ret_pct": 99.23,
+          "missed_queries": 19,
+          "p99_ms": 3.002,
+          "delta_vs_beta0": 0.000981,
+          "ci95_vs_beta0": [
+            -0.0,
+            0.002232
+          ]
+        },
+        {
+          "beta": 2.0,
+          "k0": 0.3734,
+          "mb_mean": 0.805,
+          "bytes_delta_pct": 11.12,
+          "ndcg_ret_pct": 99.38,
+          "missed_queries": 18,
+          "p99_ms": 3.265,
+          "delta_vs_beta0": 0.001314,
+          "ci95_vs_beta0": [
+            0.000137,
+            0.002763
+          ]
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}
