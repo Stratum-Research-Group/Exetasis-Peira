@@ -1,0 +1,28 @@
+{
+  "round": "258_part6_combined_exhaustion_restart",
+  "commit": "5220dffa11a2a75d1e5026a4b02c37660a75eb0b",
+  "review_commit": "1ec9996",
+  "script_sha256": "0743888f0ae9c0d6ca64391874c1c496bfe6b94476626cb10659383464f56ca5",
+  "worker_v258_sha256": "1b70ec106461892b6f7d617c4c61a6153dbe5a048ca980084c7002c85f18287a",
+  "elapsed_s": 0.605,
+  "storage_exhaustion_raised": "database or disk is full",
+  "competing_p2_blocked": true,
+  "rec1_ok": true,
+  "rec2_idempotent_noop": true,
+  "p2_commit_after_recovery_ok": true,
+  "generations": [
+    1,
+    2,
+    3
+  ],
+  "reservations": [
+    "p0",
+    "p1",
+    "p2"
+  ],
+  "serial_history_validation": {
+    "ok": true,
+    "reasons": []
+  },
+  "all_ok": true
+}

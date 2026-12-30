@@ -53,6 +53,15 @@
   - **`4/4` negative controls rejected:** `duplicate_doc_ids` (`duplicate_doc_id`), `reversed_ranking` (`stale_or_wrong_ranking`), `all_qid_zero` (`duplicate_request_id`), `stale_reinstated_ranking` (`stale_or_wrong_ranking`).
   - Threaded `auth_lock` held through validation + handoff: **`500/500` handoffs, `0` mismatches**.
 
+## Part 6 — Combined Storage Exhaustion, Restart & Competing Publication (`#14`, `research_round258_part6_combined_exhaustion_restart.py`)
+
+- **Script:** `research_round258_part6_combined_exhaustion_restart.py`
+- **Results:** `runs_v3/research_round258_part6_combined_exhaustion_restart/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.605`)
+- **Verified across 4 fresh child subprocess restarts against `round258_worker.py`:**
+  - `storage_exhaustion_raised="database or disk is full"` on `p1` → competing `p2` blocked fail-closed (`pending_recovery_required`, `pending_other=["p1"]`).
+  - Recovery #1 repairs `p1` (`rec1_ok=True`); recovery #2 is idempotent (`idempotent_noop=True`); subsequent `p2` commits gen 3 (`ok=True`).
+  - Independent serial-history reconstruction (`_validate_storage_v252`): **`ok=True, reasons=[]`**, `generations=[1, 2, 3]`, `reservations=["p0", "p1", "p2"]`.
+
 ## Open Gates
-- Independent native Windows regression review (`#15`) of `round258_worker.py` and Part 5 (`#8–#12`).
+- Independent native Windows regression review (`#15`) of `round258_worker.py`, Part 5 (`#8–#12`), and Part 6 (`#14`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
