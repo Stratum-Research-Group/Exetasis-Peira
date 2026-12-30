@@ -32,8 +32,17 @@
   - `sparse_4_eligible_ok=True` (exact 4 allowed IDs), `empty_0_eligible_ok=True` (exact `[]`).
   - `p50=8.127 ms`, `p99=9.420 ms`, **`peak_vram=767.28 MB`**, `0` disclosures.
 
+## Part 4 — Dependency-Aware Paired Entropy AUC-Difference Bootstrap (`#13`, `research_round253_part4_paired_entropy_ci.py`)
+
+- **Script:** `research_round253_part4_paired_entropy_ci.py`
+- **Results:** `runs_v3/research_round253_part4_paired_entropy_ci/results.json` (`sha256=24f490da494e196f2921619aea642e4fc1c1d9027e4e2de327c064ce3ba03a18`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Corpus-stratified, query-clustered `2,000`-resample bootstrap keeping each query's `K=128` and `K=256` observations paired (`856` unique queries = `217 fiqa + 639 scidocs`, `1,712` observations):
+  - **`AUC(H_norm) - AUC(H_raw)`:** **`+0.0453, CI95=[+0.0204, +0.0710]`** (strongly significant!)
+  - **`AUC(F_eff) - AUC(H_raw)`:** **`+0.0506, CI95=[+0.0192, +0.0838]`** (strongly significant!)
+  - `AUC(F_eff) - AUC(H_norm)`: `+0.0052, CI95=[-0.0029, +0.0136]` (indistinguishable).
+
 ## Open Gates
 - Item `#1`: Independent pre-write `policy_hash` derivation for both storage validation fixtures.
 - Items `#6–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers (`DELETE`/`WAL` 48-trial deadline matrix & repeated post-`COMMIT` interruption).
-- Items `#10–#13`: Constant-fraction `K`-invariance on `fiqa`, executable equal-cost comparison with CIs, `nfcorpus | e5_small` rescue decomposition, and paired dependency-aware entropy AUC-diff bootstrap.
+- Items `#10–#12`: Constant-fraction `K`-invariance on `fiqa`, executable equal-cost comparison with CIs, and `nfcorpus | e5_small` rescue decomposition.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

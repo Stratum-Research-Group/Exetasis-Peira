@@ -1,0 +1,49 @@
+{
+  "round": "253_part4_paired_entropy_ci",
+  "commit": "019e3fed5a056ec78459fe2a99476dce346c6c42",
+  "review_commit": "2844ff1",
+  "script_sha256": "9b74c3ed34043154cf11a31d082167d604100eea6f20631349d6f2bcb25f7c2b",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 140.138,
+  "n_unique_queries": 856,
+  "n_observations": 1712,
+  "point_aucs": {
+    "H_raw": 0.6694,
+    "H_norm": 0.7147,
+    "F_eff": 0.72
+  },
+  "clustered_auc_ci95": {
+    "H_norm": [
+      0.6429,
+      0.7807
+    ],
+    "F_eff": [
+      0.6459,
+      0.7868
+    ]
+  },
+  "paired_auc_diffs": {
+    "H_norm_minus_H_raw": {
+      "diff": 0.0453,
+      "ci95": [
+        0.0204,
+        0.071
+      ]
+    },
+    "F_eff_minus_H_raw": {
+      "diff": 0.0506,
+      "ci95": [
+        0.0192,
+        0.0838
+      ]
+    },
+    "F_eff_minus_H_norm": {
+      "diff": 0.0052,
+      "ci95": [
+        -0.0029,
+        0.0136
+      ]
+    }
+  },
+  "all_ok": true
+}
