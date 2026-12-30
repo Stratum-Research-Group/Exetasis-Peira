@@ -1,0 +1,63 @@
+{
+  "round": "257_part4_e5_dynamic_elig",
+  "commit": "0e5aba1a0f7e1dc45b7efd4f3859ec0eecd46ad3",
+  "review_commit": "6ae02aa",
+  "script_sha256": "f22d122c3d3921c3a081a31397976e3d21bb7bd015dddd71f86ae4422364c1ed",
+  "worker_v257_sha256": "60615ae2c1d6ebf441a1a1fdaf8af9cb051619e28723fdb959772e28cde4095c",
+  "corpus": "nfcorpus",
+  "encoder": "e5_small_v2",
+  "k_centroids": 128,
+  "seeds": [
+    2571,
+    2572,
+    2573,
+    2574,
+    2575
+  ],
+  "elapsed_s": 53.126,
+  "regimes": {
+    "full": {
+      "p64": {
+        "mean_ret_pct": 98.29,
+        "min_ret_pct": 96.61,
+        "std_ret_pct": 0.84,
+        "seeds_clearing_97": 4
+      },
+      "p72": {
+        "mean_ret_pct": 98.88,
+        "min_ret_pct": 97.21,
+        "std_ret_pct": 0.94,
+        "seeds_clearing_97": 5
+      }
+    },
+    "churn_30pct": {
+      "p64": {
+        "mean_ret_pct": 97.61,
+        "min_ret_pct": 95.96,
+        "std_ret_pct": 0.85,
+        "seeds_clearing_97": 4
+      },
+      "p72": {
+        "mean_ret_pct": 98.5,
+        "min_ret_pct": 96.84,
+        "std_ret_pct": 0.92,
+        "seeds_clearing_97": 4
+      }
+    },
+    "hard_margin_top5_revoked": {
+      "p64": {
+        "mean_ret_pct": 98.37,
+        "min_ret_pct": 97.64,
+        "std_ret_pct": 0.44,
+        "seeds_clearing_97": 5
+      },
+      "p72": {
+        "mean_ret_pct": 98.99,
+        "min_ret_pct": 98.21,
+        "std_ret_pct": 0.54,
+        "seeds_clearing_97": 5
+      }
+    }
+  },
+  "all_ok": true
+}

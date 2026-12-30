@@ -36,7 +36,16 @@
 - **48-case staged-writer matrix (`sqlite=3.55.0`):** `committed=12`, `timeouts=36`, `mutated_on_timeout=0`, **`within_5ms=35/36`**, **`within_15ms=36/36`**, `overshoot p50=0.151 ms / p95=0.795 ms / p99=3.999 ms / max=5.359 ms`, `after_connect_identical=True`.
 - **Interrupted recovery + competing pub (`round257_worker.py`):** `ok=True`, `competing_blocked=True`, `generations=[1, 2, 3]`, `reservations=["p0", "p1", "p2"]`, `idempotent_noop=True`, `serial_validation_ok=True`.
 
+## Part 4 — `e5-small-v2` `p64` vs `p72` Under Dynamic Eligibility (`#14`, `research_round257_part4_e5_dynamic_elig.py`)
+
+- **Script:** `research_round257_part4_e5_dynamic_elig.py`
+- **Results:** `runs_v3/research_round257_part4_e5_dynamic_elig/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=53.126`)
+- **Results (`nfcorpus`, `K=128`, `5` seeds `2571..2575`):**
+  - `full`: `p64=98.29% (min=96.61%, 4/5)` vs **`p72=98.88% (min=97.21%, 5/5)`**.
+  - `churn_30pct`: `p64=97.61% (min=95.96%, 4/5)` vs **`p72=98.50% (min=96.84%, 4/5)`** (honest near-floor dip under 30% churn).
+  - `hard_margin_top5_revoked`: `p64=98.37% (min=97.64%, 5/5)` vs **`p72=98.99% (min=98.21%, 5/5)`**.
+
 ## Open Gates
 - Independent native Windows verification of `round257_worker.py` (`#1–#8`) and Part 2 (`#9–#11`).
-- Round 257 remaining research items (`#12–#15`, notably genuine 1M-doc original-FP32 reranking).
+- Round 257 remaining research items (`#12`, `#13`, `#15`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
