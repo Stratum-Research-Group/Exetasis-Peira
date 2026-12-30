@@ -23,8 +23,17 @@
   - **`β=2.0` (`k_0=1.346`):** **`0.739 MB (-0.63%)`**, **`99.63%`**, `miss=8`, **`Δ=+0.00018, CI95=[0.000000, +0.000533]`** (fewer bytes & higher retention, zero regressions!).
   - `β=4.0` (`k_0=0.883`): `0.739 MB (-0.71%)`, `99.26%`, `miss=11`, `Δ=-0.00060` (over-redistributed; brackets interior optimum at `β ∈ [1.0, 2.0]`).
 
+## Part 3 — Sparse-Safe 1M Distinct Real BEIR `nq` Benchmark (`#15`, `research_round253_part3_real_1m_nq_sparse_safe.py`)
+
+- **Script:** `research_round253_part3_real_1m_nq_sparse_safe.py`
+- **Results:** `runs_v3/research_round253_part3_real_1m_nq_sparse_safe/results.json` (`sha256=6ebfc66fbc8616fd434f93a039503590b65810e1478e15208f65d50c6f9713ed`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Re-runs the cached **`1,000,000` distinct real BEIR `nq`** corpus (`~/.cache/exetasis_beir/real_1m_nq_minilm_fp16.npy`, zero augmentation) using the corrected sparse-safe selection rule **`(~m_g) & (sc16 >= kth_val)`** (`C=20`):
+  - Exact ordered agreement vs independent CPU FP32 `np.lexsort` reference: **`128/128 (100.0%)`**.
+  - `sparse_4_eligible_ok=True` (exact 4 allowed IDs), `empty_0_eligible_ok=True` (exact `[]`).
+  - `p50=8.127 ms`, `p99=9.420 ms`, **`peak_vram=767.28 MB`**, `0` disclosures.
+
 ## Open Gates
 - Item `#1`: Independent pre-write `policy_hash` derivation for both storage validation fixtures.
 - Items `#6–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers (`DELETE`/`WAL` 48-trial deadline matrix & repeated post-`COMMIT` interruption).
-- Items `#10–#13` & `#15`: Constant-fraction `K`-invariance on `fiqa`, executable equal-cost comparison with CIs, `nfcorpus | e5_small` rescue decomposition, paired dependency-aware entropy AUC-diff bootstrap, and corrected sparse-safe 1M real `nq` benchmark.
+- Items `#10–#13`: Constant-fraction `K`-invariance on `fiqa`, executable equal-cost comparison with CIs, `nfcorpus | e5_small` rescue decomposition, and paired dependency-aware entropy AUC-diff bootstrap.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
