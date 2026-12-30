@@ -183,7 +183,18 @@
 - **Results:** `runs_v3/research_round261_part15_1m_soak/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=1.21`)
 - `999,000` concurrent reads (`4` threads) + `1,000` SQLite WAL commits (`1` writer thread, `20` injected transient rollbacks/retries) = **`1,000,000/1,000,000` ops** (`829,756.0 ops/s`), `integrity_check="ok"`, `journal_contiguous=True`, `errors=[]`.
 
+## Part 16 — High-Power 320-Query 1M Original-FP32 Confirmation (`#39`, `research_round261_part16_1m_highpower_320q.py`)
+
+- **Script:** `research_round261_part16_1m_highpower_320q.py`
+- **Results:** `runs_v3/research_round261_part16_1m_highpower_320q/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `encode_s=1223.82`, `elapsed_s=1296.80`, `peak_vram_mb=5005.01`)
+- **Corpus:** exact first `1,000,000` distinct real BEIR `nq` passages (`all-MiniLM-L6-v2`, 384-d) × **`320` independent real queries**:
+  - `fp16_raw`: `281/320` (`87.81%`, `39` misses, `recall@10=99.8750%`, 95% upper miss bound `15.6165%`)
+  - `c20_fp16_widened_rerank`: `316/320` (`98.75%`, `4` misses, `recall@10=100.0000%`, 95% upper miss bound `2.8375%`)
+  - **`c20_orig_fp32_rerank`:** **`320/320` (`100.00%`, `0` misses, `recall@10=100.0000%`, 95% upper miss bound `0.9318%` `< 1%`)**
+  - `c50_fp16_widened_rerank`: `316/320` (`98.75%`, `4` misses, `recall@10=100.0000%`, 95% upper miss bound `2.8375%`)
+  - **`c50_orig_fp32_rerank`:** **`320/320` (`100.00%`, `0` misses, `recall@10=100.0000%`, 95% upper miss bound `0.9318%` `< 1%`)**
+- **50/50 Linux-side Round 261 programme items now have manifest-verified artifacts.**
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Final item remaining in the 50-point Round 261 programme: `#39` (`299`-query `1M` distinct real BEIR `nq` original-FP32 confirmation, ~14 min encode).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
