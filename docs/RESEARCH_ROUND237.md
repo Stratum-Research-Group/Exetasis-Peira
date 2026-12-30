@@ -61,6 +61,21 @@
 
 - **Mathematical reason:** The exact Gaussian extreme-value expansion includes the negative centering term $-\sigma(\ln\ln N + \ln 4\pi)/(2\sqrt{2\ln N})$, which shifts the linearized intercept **below** $\mu_{\text{cos}}$. Future zero-shot tests must include the full Gumbel centering term (or calibrate the intercept offset from $\sigma_{\text{cos}}$).
 
+## Part 5 — Exact Zero-Parameter Gumbel-Centered Gaussian EVT (`#14C`, `research_round237_part5_gumbel_evt.py`, `0.002s`)
+
+- **Script:** `research_round237_part5_gumbel_evt.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round237_part5_gumbel_evt/results.json` (`sha256=06eeae7585865123f258ebbef12611e683b076a4e33eff993e91d462c3ccb9f0`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Zero-parameter formula:** $E[M_N] \approx \mu_{\text{cos}} + \sigma_{\text{cos}}(b_N + \gamma / b_N)$ with $b_N = \sqrt{2\ln N} - (\ln\ln N + \ln 4\pi)/(2\sqrt{2\ln N})$, $\gamma = 0.5772156649$.
+
+| Encoder (`dim`) | Naive RMSE (P4) | `gumbel_bn` RMSE | `gumbel_full` RMSE | Error Red % | `N=8k` Obs vs Pred |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `minilm_l6` (`384`) | `0.10820` | `0.09674` | **`0.07893`** | `-27.1%` | `0.5843` vs `0.4912` (super-Gaussian) |
+| `bge_small` (`384`) | `0.22705` | **`0.06944`** | `0.08341` | `-63.3%` | `0.8212` vs `0.9096` (bounded tail) |
+| `e5_small` (`384`) | `0.08304` | **`0.02525`** | `0.03038` | `-63.4%` | `0.8871` vs `0.9182` (bounded tail) |
+| `bge_base` (`768`) | `0.19863` | **`0.04807`** | `0.06140` | `-69.1%` | `0.7868` vs `0.8519` (bounded tail) |
+
+- **Mean zero-parameter RMSE:** **`0.15423 → 0.06353`** (**`-58.8%`**). Cleanly exposes the physical boundary: low-anisotropy `minilm_l6` is super-Gaussian (heavy topical tail pushes `obs > pred`), whereas high-anisotropy `bge`/`e5` are sub-Gaussian (compressed by the cosine ceiling near `1.0`).
+
 ## Open Gates
-- Independent native Windows confirmation of `round237_worker.py` (all 4 Round 237 manifests: `phaseA`, `part2_sigma_slope_law`, `part3_ties_and_nfcorpus`, `part4_zero_shot_law`).
+- Independent native Windows confirmation of `round237_worker.py` (all 5 Round 237 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
