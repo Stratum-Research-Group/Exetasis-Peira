@@ -58,7 +58,24 @@ Directly reproduces review `c23b277`'s synthetic finding:
 | Model C `tanh(a + b sqrt(ln N))` | `0.019750` | 5.2× worse — curves downward too aggressively in `[0.45, 0.70]` |
 | Model D naive empirical CDF `F_q(s)^N` | `0.470967` | Finite-sample tail truncation: for `N > n_ref`, `((n_ref-0.5)/n_ref)^N → 0` (requires parametric tail fit / EVT Gumbel-Weibull) |
 
+## Part 5 — Continuous `os.replace` Identity Audit & Local Prototype (`#4`, `research_round232_part5_replace_isolation.py`, `15.831s`)
+
+- **Script:** `research_round232_part5_replace_isolation.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round232_part5_replace_isolation/results.json` (`sha256=f26853a848d8ba9c950dde397e16a19fe67a831ec3fe13831169a7ff705b3cc2`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Finding:** Confirms review `c23b277` `#4` with continuous background identity sampling across `2`, `8`, and `32` simultaneous stores:
+
+| Implementation | Stores | Samples | Mid-Exec Mismatches | Restored After | All Writes OK |
+| --- | ---: | ---: | ---: | --- | --- |
+| Legacy `round225_worker` swap | `2` | `59,351,302` | `29,630,292` (`49.9%`) | `True` | `True` |
+| Legacy `round225_worker` swap | `8` | `42,080,270` | `32,869,018` (`78.1%`) | `True` | `True` |
+| Legacy `round225_worker` swap | `32` | `48,905,920` | `34,041,637` (`69.6%`) | `True` | `True` |
+| **Local `replace_local_v232`** | **`2`** | `1,290,882` | **`0`** | `True` | `True` |
+| **Local `replace_local_v232`** | **`8`** | `2,151,454` | **`0`** | `True` | `True` |
+| **Local `replace_local_v232`** | **`32`** | `6,506,209` | **`0`** | `True` | `True` |
+
+- Timeout negative control passed (`replace_timeout`, predecessor preserved untouched). Next engineering step (Round 233 Phase A): wire `replace_local` directly into the writer path so `os.replace` is never swapped process-wide.
+
 ## Open Gates
-- Round 232 remaining engineering gate: `#4` (operation-local `os.replace` isolation) and larger `N >= 100k–1M` corpus scaling for `#13`/`#15`.
+- Integrate `replace_local` into `round233_worker.py` (closes `#4` inside the production writer path) and run larger `N >= 100k–1M` scaling (`#13`/`#15`).
 - Independent native Windows confirmation of `round232_worker.py`.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

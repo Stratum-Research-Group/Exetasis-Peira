@@ -1,0 +1,63 @@
+{
+  "round": "232_part5_replace_isolation",
+  "commit": "8a17bec3247c453ce79bd14e3cd227a9ae03b488",
+  "review_commit": "c23b277",
+  "script_sha256": "aef7ee09a2727fc11f57cce71570232fa1fc936db9073bf4176c603e338d2235",
+  "worker_sha256": "009c4ec1f26ce3c9703de468f84099a3841a8d497ebb198b45ed1633b799ccce",
+  "elapsed_s": 15.831,
+  "legacy_v230_audit": [
+    {
+      "n_stores": 2,
+      "all_writes_ok": true,
+      "elapsed_ms": 5315.42,
+      "identity_samples": 59351302,
+      "identity_mismatches_during_exec": 29630292,
+      "restored_after_exec": true
+    },
+    {
+      "n_stores": 8,
+      "all_writes_ok": true,
+      "elapsed_ms": 4421.67,
+      "identity_samples": 42080270,
+      "identity_mismatches_during_exec": 32869018,
+      "restored_after_exec": true
+    },
+    {
+      "n_stores": 32,
+      "all_writes_ok": true,
+      "elapsed_ms": 5294.38,
+      "identity_samples": 48905920,
+      "identity_mismatches_during_exec": 34041637,
+      "restored_after_exec": true
+    }
+  ],
+  "local_v232_prototype": [
+    {
+      "n_stores": 2,
+      "all_ops_ok": true,
+      "elapsed_ms": 86.94,
+      "identity_samples": 1290882,
+      "identity_mismatches_during_exec": 0,
+      "restored_after_exec": true
+    },
+    {
+      "n_stores": 8,
+      "all_ops_ok": true,
+      "elapsed_ms": 144.0,
+      "identity_samples": 2151454,
+      "identity_mismatches_during_exec": 0,
+      "restored_after_exec": true
+    },
+    {
+      "n_stores": 32,
+      "all_ops_ok": true,
+      "elapsed_ms": 435.81,
+      "identity_samples": 6506209,
+      "identity_mismatches_during_exec": 0,
+      "restored_after_exec": true
+    }
+  ],
+  "timeout_preserves_predecessor": true,
+  "finding_summary": "Inherited round225_worker temporarily swaps global os.replace during execution (restored on refcount 0). Operation-local replace_local_v232 achieves 0 mismatches continuously across 2/8/32 stores; integrate into round233_worker.py.",
+  "all_ok": true
+}
