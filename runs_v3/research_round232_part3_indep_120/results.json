@@ -1,0 +1,14 @@
+{
+  "round": "232_part3_indep_120",
+  "commit": "8bf0fea253e7707a6eb727c6f772f769e18c785c",
+  "review_commit": "c23b277",
+  "script_sha256": "7f37095cb226eef894dbfb31aab01dbdac012fdef4b9907069524f354a92655b",
+  "worker_sha256": "009c4ec1f26ce3c9703de468f84099a3841a8d497ebb198b45ed1633b799ccce",
+  "elapsed_s": 0.189,
+  "total_checks": 120,
+  "mismatches": 0,
+  "disclosures": 0,
+  "wrong_vector_control_caught": true,
+  "checkpoint_npz_read_in_oracle": false,
+  "all_ok": true
+}

@@ -39,7 +39,26 @@ Directly reproduces review `c23b277`'s synthetic finding:
 | `bq_1bit` (`28.8×`) | `200` | `100.04%` | `98.33%` | `99.91%` | `96.59%` |
 | `bq_1bit` (`28.8×`) | `500` | `100.0%` | `100.0%` | `100.0%` | `99.38%` |
 
+## Part 3 — Independent 120-Response Delta Reconstruction (`#2`, `research_round232_part3_indep_120.py`, `0.189s`)
+
+- **Script:** `research_round232_part3_indep_120.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round232_part3_indep_120/results.json` (`sha256=a5d1182c8d1399eb236d56d67b893bb42eb6011cd2837e8493b94bae33586f77`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Verification:** Reconstructs `Y_ref` strictly from store origin `0.0` + writer deltas (`checkpoint_npz_read_in_oracle=false`), uses independent `_ref_fixed_quota` and `_ref_protected` rankers, validates all 6 policies × 20 steps via `validate_response_oracle_v232`.
+  - **`120 / 120` checks PASS**, **`0` mismatches**, **`0` disclosures**, **`wrong_vector_control_caught=true`**.
+
+## Part 4 — Frozen `sqrt_log_N` vs Bounded Models (`#13`, `research_round232_part4_evt_models.py`, `1.552s`)
+
+- **Script:** `research_round232_part4_evt_models.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round232_part4_evt_models/results.json` (`sha256=6ef7cd570be698b3acca1da84454033b4ba9d629df579a4af798d6150b60bf73`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Evaluates the **frozen** Round 231 model `M(N) = -0.167396 + 0.249281 sqrt(ln N)` on fresh independent draws from `real_100k_fiqa_tcov_minilm.npz` up to `N=95,000` against bounded `tanh(a + b sqrt(ln N))` (fit on `N <= 2,000`) and naive unnormalized empirical CDF `F_q(s)^N` (`n_ref=10,000`).
+
+| Model | Held-Out RMSE (`5k–95k`) | Key Observation |
+| --- | ---: | --- |
+| **Frozen R231 `sqrt_log_N`** | **`0.003807`** | `N=50k`: obs `0.65352` vs pred `0.65258`; `N=95k`: obs `0.68407` vs pred `0.67655` |
+| Model C `tanh(a + b sqrt(ln N))` | `0.019750` | 5.2× worse — curves downward too aggressively in `[0.45, 0.70]` |
+| Model D naive empirical CDF `F_q(s)^N` | `0.470967` | Finite-sample tail truncation: for `N > n_ref`, `((n_ref-0.5)/n_ref)^N → 0` (requires parametric tail fit / EVT Gumbel-Weibull) |
+
 ## Open Gates
-- Round 232 remaining priorities: `#2` (120-response independent delta reconstruction), `#4` (operation-local `os.replace` isolation), `#13` (frozen `sqrt_log_N` vs bounded `tanh(a + b sqrt(ln N))` at larger $N$).
+- Round 232 remaining engineering gate: `#4` (operation-local `os.replace` isolation) and larger `N >= 100k–1M` corpus scaling for `#13`/`#15`.
 - Independent native Windows confirmation of `round232_worker.py`.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

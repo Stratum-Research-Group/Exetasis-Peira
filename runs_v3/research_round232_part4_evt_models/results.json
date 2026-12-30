@@ -1,0 +1,106 @@
+{
+  "round": "232_part4_evt_models",
+  "commit": "8bf0fea253e7707a6eb727c6f772f769e18c785c",
+  "review_commit": "c23b277",
+  "script_sha256": "f0bbf13b417bfeddaf7967364a168ea04d5913872f6a52791ac3307ca75f7108",
+  "worker_sha256": "009c4ec1f26ce3c9703de468f84099a3841a8d497ebb198b45ed1633b799ccce",
+  "elapsed_s": 1.552,
+  "frozen_r231_sqrt_log": {
+    "formula": "-0.167396 + 0.249281 * sqrt(ln N)",
+    "rmse_all_N": 0.003369,
+    "rmse_held_out_5k_to_95k": 0.003807,
+    "max_abs_err_5k_to_95k": 0.007524
+  },
+  "model_A_refit_sqrt_log": {
+    "a": -0.163382,
+    "b": 0.246927,
+    "extrap_rmse_5k_to_95k": 0.006214
+  },
+  "model_C_bounded_tanh_sqrt_log": {
+    "formula": "tanh(a + b * sqrt(ln N))",
+    "a": -0.3191,
+    "b": 0.323402,
+    "extrap_rmse_5k_to_95k": 0.01975,
+    "rmse_all_N": 0.01564
+  },
+  "model_D_empirical_evt": {
+    "formula": "sum_j s_(j) * (F_q(s_j)^N - F_q(s_{j-1})^N) from 10k ref pool",
+    "rmse_all_N": 0.372892,
+    "rmse_5k_to_95k": 0.470967
+  },
+  "by_N": [
+    {
+      "N": 500,
+      "reps": 15,
+      "observed_mean_M_N": 0.452981,
+      "std_M_N": 0.006291,
+      "pred_frozen_sqrt_log": 0.454039,
+      "pred_model_D_empirical_evt": 0.440051,
+      "pred_model_C_tanh_sqrt_log": 0.451922
+    },
+    {
+      "N": 1000,
+      "reps": 15,
+      "observed_mean_M_N": 0.483969,
+      "std_M_N": 0.00665,
+      "pred_frozen_sqrt_log": 0.48778,
+      "pred_model_D_empirical_evt": 0.461011,
+      "pred_model_C_tanh_sqrt_log": 0.486058
+    },
+    {
+      "N": 2000,
+      "reps": 15,
+      "observed_mean_M_N": 0.518226,
+      "std_M_N": 0.007098,
+      "pred_frozen_sqrt_log": 0.519865,
+      "pred_model_D_empirical_evt": 0.466806,
+      "pred_model_C_tanh_sqrt_log": 0.517201
+    },
+    {
+      "N": 5000,
+      "reps": 12,
+      "observed_mean_M_N": 0.557815,
+      "std_M_N": 0.005512,
+      "pred_frozen_sqrt_log": 0.560111,
+      "pred_model_D_empirical_evt": 0.430307,
+      "pred_model_C_tanh_sqrt_log": 0.554409
+    },
+    {
+      "N": 10000,
+      "reps": 10,
+      "observed_mean_M_N": 0.591906,
+      "std_M_N": 0.007317,
+      "pred_frozen_sqrt_log": 0.589136,
+      "pred_model_D_empirical_evt": 0.34845,
+      "pred_model_C_tanh_sqrt_log": 0.579944
+    },
+    {
+      "N": 25000,
+      "reps": 6,
+      "observed_mean_M_N": 0.624457,
+      "std_M_N": 0.005839,
+      "pred_frozen_sqrt_log": 0.625875,
+      "pred_model_D_empirical_evt": 0.169508,
+      "pred_model_C_tanh_sqrt_log": 0.610704
+    },
+    {
+      "N": 50000,
+      "reps": 5,
+      "observed_mean_M_N": 0.653519,
+      "std_M_N": 0.006158,
+      "pred_frozen_sqrt_log": 0.652575,
+      "pred_model_D_empirical_evt": 0.048861,
+      "pred_model_C_tanh_sqrt_log": 0.631965
+    },
+    {
+      "N": 95000,
+      "reps": 5,
+      "observed_mean_M_N": 0.68407,
+      "std_M_N": 0.007296,
+      "pred_frozen_sqrt_log": 0.676546,
+      "pred_model_D_empirical_evt": 0.005152,
+      "pred_model_C_tanh_sqrt_log": 0.650277
+    }
+  ],
+  "all_ok": true
+}
