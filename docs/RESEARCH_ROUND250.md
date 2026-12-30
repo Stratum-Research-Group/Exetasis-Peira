@@ -44,7 +44,18 @@
     - `bge_base` (768-d): `7.259 MB` (`+50.6%`), `99.69%`, `Δ=+0.00191`, `ni=True`.
 - **Scientific takeaway:** Directly confirms review `a215434`'s caution — `k_σ = 1.75` transfers cleanly at `k=128` (`nfcorpus`, `scifact`, `scidocs`: `12/12` passes) but under-probes `minilm_l6` on `k=256` `fiqa`, where `k_σ` or `p_min` should scale with `k`.
 
+## Part 4 — Held-Out Equal-Byte Frontier on `scidocs` (`#11`, `research_round250_part4_heldout_equal_byte.py`)
+
+- **Script:** `research_round250_part4_heldout_equal_byte.py`
+- **Results:** `runs_v3/research_round250_part4_heldout_equal_byte/results.json` (`sha256=977ee26bc11d5c8966a8be65b0d872f088913d0c75fe2e1e9f0f54acf303c68a`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Setup:** Deterministic SHA-256 50/50 split (`500` cal / `500` held-out eval) on BEIR `scidocs` (`k=128`, frozen `k_σ=1.75`); `p_match` selected **strictly from calibration bytes**.
+  - `minilm_l6` (`cal_p=10`): eval `0.720` vs `0.696 MB` (drift **`+3.39%`**), ret `98.74%` vs `98.66%`, `Δ=+0.00017, CI95=[-0.001812, +0.002371]`.
+  - `bge_small` (`cal_p=27`): eval `1.477` vs `1.414 MB` (drift **`+4.45%`**), ret `100.00%` vs `99.88%`, `Δ=+0.00023, CI95=[-0.000645, +0.001279]`.
+  - **`e5_small` (`cal_p=57`):** eval `2.713` vs `2.663 MB` (drift **`+1.91%`**), ret `100.29%` vs `99.86%`, **`Δ=+0.00072, CI95=[+0.000045, +0.001599]`**.
+  - `bge_base` (`cal_p=24`): eval `2.635` vs `2.486 MB` (drift **`+6.00%`**), ret `99.36%` vs `99.04%`, `Δ=+0.00068, CI95=[-0.000697, +0.002217]`.
+- **Takeaway:** `4/4` encoders show positive held-out `Δ nDCG@10` alongside `+1.91%` to `+6.00%` calibration-to-eval budget drift.
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite `COMMIT` retry loop against competing readers on Windows (`200 ms` budget vs `250 ms` reader hold), cross-platform WAL/DELETE deadline distributions, and multi-generation interrupted recovery convergence.
-- Items `#11–#14`: Held-out calibration equal-byte frontier, multi-seed fallback stability, routing-loss predictor, and queued concurrent adaptive serving.
+- Items `#12–#14`: Multi-seed fallback stability, routing-loss predictor, and queued concurrent adaptive serving.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

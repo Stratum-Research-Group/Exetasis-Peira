@@ -1,0 +1,83 @@
+{
+  "round": "250_part4_heldout_equal_byte",
+  "commit": "cf0da23872cb623c241b0ebfde69496d0da1599f",
+  "review_commit": "a215434",
+  "script_sha256": "be4c18eaaf9a0341593278f63d00be1d14c93c061f045a5337d369d17de802ca",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 332.46,
+  "corpus": "scidocs",
+  "n_cal_queries": 500,
+  "n_eval_queries": 500,
+  "frozen_k_sigma": 1.75,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "cal_p_match": 10,
+      "cal_adaptive_mb": 0.706,
+      "cal_fixed_mb": 0.697,
+      "eval_adaptive_mb": 0.72,
+      "eval_fixed_mb": 0.696,
+      "eval_budget_drift_pct": 3.39,
+      "eval_adaptive_ret_pct": 98.74,
+      "eval_fixed_ret_pct": 98.66,
+      "delta_eval_ndcg": 0.000171,
+      "ci95_eval_ndcg": [
+        -0.001812,
+        0.002371
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "cal_p_match": 27,
+      "cal_adaptive_mb": 1.428,
+      "cal_fixed_mb": 1.421,
+      "eval_adaptive_mb": 1.477,
+      "eval_fixed_mb": 1.414,
+      "eval_budget_drift_pct": 4.45,
+      "eval_adaptive_ret_pct": 100.0,
+      "eval_fixed_ret_pct": 99.88,
+      "delta_eval_ndcg": 0.000228,
+      "ci95_eval_ndcg": [
+        -0.000645,
+        0.001279
+      ]
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "cal_p_match": 57,
+      "cal_adaptive_mb": 2.657,
+      "cal_fixed_mb": 2.665,
+      "eval_adaptive_mb": 2.713,
+      "eval_fixed_mb": 2.663,
+      "eval_budget_drift_pct": 1.91,
+      "eval_adaptive_ret_pct": 100.29,
+      "eval_fixed_ret_pct": 99.86,
+      "delta_eval_ndcg": 0.000717,
+      "ci95_eval_ndcg": [
+        4.5e-05,
+        0.001599
+      ]
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "cal_p_match": 24,
+      "cal_adaptive_mb": 2.49,
+      "cal_fixed_mb": 2.498,
+      "eval_adaptive_mb": 2.635,
+      "eval_fixed_mb": 2.486,
+      "eval_budget_drift_pct": 6.0,
+      "eval_adaptive_ret_pct": 99.36,
+      "eval_fixed_ret_pct": 99.04,
+      "delta_eval_ndcg": 0.000683,
+      "ci95_eval_ndcg": [
+        -0.000697,
+        0.002217
+      ]
+    }
+  ],
+  "all_ok": true
+}
