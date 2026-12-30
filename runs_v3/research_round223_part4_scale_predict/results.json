@@ -1,0 +1,155 @@
+{
+  "round": "223_part4_scale_predict",
+  "commit": "5739738a4c47c10831206a0ed78f7800233e17e4",
+  "review_commit": "3fd01b6",
+  "script_sha256": "0b01c7607568289c67c3bca7cf69ddc49e3e1c4860ff79a595a9972fabe1e6e4",
+  "worker_sha256": "aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918",
+  "elapsed_s": 3.981,
+  "item11_scale": {
+    "scales": {
+      "100k_real": {
+        "N": 100000,
+        "synthetic_added": 0,
+        "matrix_mib": 146.48,
+        "warm_p50_ms": 2.7398,
+        "warm_p95_ms": 3.0166,
+        "cuda": true
+      },
+      "250k_mixed_150k_synth": {
+        "N": 250000,
+        "synthetic_added": 150000,
+        "matrix_mib": 366.21,
+        "warm_p50_ms": 3.3203,
+        "warm_p95_ms": 3.4736,
+        "cuda": true
+      },
+      "500k_mixed_400k_synth": {
+        "N": 500000,
+        "synthetic_added": 400000,
+        "matrix_mib": 732.42,
+        "warm_p50_ms": 5.0753,
+        "warm_p95_ms": 5.8083,
+        "cuda": true
+      }
+    },
+    "ok": true
+  },
+  "item13_deff_interference": {
+    "n_domains": 5,
+    "docs_per_domain": 10000,
+    "domains": [
+      {
+        "domain": 0,
+        "d_eff": 92.537,
+        "mean_max_cross_cos": 0.59106,
+        "p95_max_cross_cos": 0.74994
+      },
+      {
+        "domain": 1,
+        "d_eff": 93.184,
+        "mean_max_cross_cos": 0.58475,
+        "p95_max_cross_cos": 0.7361
+      },
+      {
+        "domain": 2,
+        "d_eff": 93.102,
+        "mean_max_cross_cos": 0.59079,
+        "p95_max_cross_cos": 0.74606
+      },
+      {
+        "domain": 3,
+        "d_eff": 92.143,
+        "mean_max_cross_cos": 0.59743,
+        "p95_max_cross_cos": 0.74954
+      },
+      {
+        "domain": 4,
+        "d_eff": 92.158,
+        "mean_max_cross_cos": 0.60263,
+        "p95_max_cross_cos": 0.75782
+      }
+    ],
+    "pearson_deff_vs_interf": -0.88406,
+    "ok": true
+  },
+  "item15_matched_summary": {
+    "nq_three_way_ref": {
+      "dataset": "nq",
+      "corpus_size": 50000,
+      "n_valid_queries": 3452,
+      "active_only_p10": {
+        "mean_ndcg10": 0.46624
+      },
+      "protected_p9": {
+        "mean_ndcg10": 0.84087,
+        "mean_active_loss_rate": 0.00172,
+        "max_cp_95_upper": 0.005662,
+        "mean_dormant_hit10": 0.465817,
+        "gate_1pct_pass": true
+      },
+      "unrestricted_eligible_p0": {
+        "mean_ndcg10": 0.88417,
+        "mean_active_loss_rate": 0.010974,
+        "max_cp_95_upper": 0.017371,
+        "mean_dormant_hit10": 0.536732,
+        "gate_1pct_pass": false
+      },
+      "delta_ndcg_p9_minus_unr": -0.0433,
+      "delta_loss_unr_minus_p9_pp": 0.9253,
+      "ok": true
+    },
+    "precision_baselines_ref": {
+      "numpy_fp64_oracle": {
+        "n_queries": 200,
+        "batch_total_ms": 436.26,
+        "exact_ordered_top10_rate": 1.0,
+        "recall_at_10": 1.0,
+        "max_abs_top10_score_err": 0.0
+      },
+      "numpy_fp32": {
+        "single_q_p50_ms": 5.7378,
+        "single_q_p95_ms": 6.0548,
+        "matrix_mib": 146.48,
+        "exact_ordered_top10_rate": 1.0,
+        "recall_at_10": 1.0,
+        "max_abs_top10_score_err": 6e-07
+      },
+      "torch_cuda_fp32": {
+        "single_q_p50_ms": 2.658,
+        "single_q_p95_ms": 2.8901,
+        "batched_qps": 23515.6,
+        "peak_allocated_vram_mib": 255.09,
+        "exact_ordered_top10_rate": 1.0,
+        "recall_at_10": 1.0,
+        "max_abs_top10_score_err": 6e-07
+      },
+      "torch_cuda_fp16": {
+        "single_q_p50_ms": 2.4558,
+        "single_q_p95_ms": 2.8366,
+        "matrix_mib": 73.24,
+        "exact_ordered_top10_rate": 0.865,
+        "recall_at_10": 0.9975,
+        "max_abs_top10_score_err": 0.0002964
+      }
+    },
+    "efficiency_ref": {
+      "N_docs": 100000,
+      "dim": 384,
+      "n_queries_bench": 200,
+      "cpu_fp32_qps": 174.28,
+      "cpu_fp32_ms_per_q": 5.7378,
+      "cuda_available": true,
+      "power_note": "nvidia-smi reports whole-board power draw including any concurrent host GPU load.",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_power_idle_w": 159.83,
+      "gpu_power_load_w": 149.16,
+      "gpu_fp32_batched_qps": 23515.6,
+      "gpu_fp32_single_p50_ms": 2.658,
+      "gpu_fp32_peak_allocated_vram_mib": 255.09,
+      "est_board_joules_per_1k_q_batched": 6.343,
+      "ok": true
+    },
+    "ok": true
+  },
+  "all_ok": true
+}

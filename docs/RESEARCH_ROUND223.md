@@ -61,12 +61,24 @@
 | `256` | `7.81×` | `0.64739` | `0.50775` | `True` |
 | `512` | `3.91×` | `0.72839` | `0.59993` | `True` |
 
+## Part 4 — `#11` GPU Scaling, `#13` `d_eff` vs Interference & `#15` Matched Summary (`research_round223_part4_scale_predict.py`, `3.981s`)
+
+- **Script:** `research_round223_part4_scale_predict.py` (`sha256=0b01c7607568289c67c3bca7cf69ddc49e3e1c4860ff79a595a9972fabe1e6e4`)
+- **Results:** `runs_v3/research_round223_part4_scale_predict/results.json` (`sha256=bb83baa77681dff6fe982d3ec0b9098a1f5b7cca45585118eea8f4082cc68778`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `5739738a4c47c10831206a0ed78f7800233e17e4`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#11` GPU FP32 scaling (RTX 5060 Ti) | **`PASS`** | `100k` real MiniLM: **`2.7398 ms`** (`p95=3.0166 ms`, `146.48 MiB`); `250k` (`150k` synth): **`3.3203 ms`** (`p95=3.4736 ms`, `366.21 MiB`); `500k` (`400k` synth): **`5.0753 ms`** (`p95=5.8083 ms`, `732.42 MiB`). |
+| `#13` `d_eff` vs cross-domain interference (`5` × `10k` MiniLM domains) | **`PASS`** | `d_eff` range `92.143–93.184` vs `mean_max_cross_cos` `0.58475–0.60263` → Pearson **`r = -0.88406`** (higher effective dimension predicts lower cross-domain interference). |
+| `#15` Matched ablation & baseline summary | **`PASS`** | Consolidated verified `nq` 3-way (`Part 3`) + CPU/GPU FP32/FP16 baseline efficiency (`R222 Part 15`). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **3** Round 223 manifests (`phaseA`, `part2_durability`, `part3_nq_consol`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918`.
+- **Manifests & frozen worker:** All **4** Round 223 manifests (`phaseA`, `part2_durability`, `part3_nq_consol`, `part4_scale_predict`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.657s`).
-- **Next steps / Open gates:**
+- **Round 223 completion:** **15 / 15** directions executed and verified on Linux (with honest `all_ok=false` on Part 2 `#8` `before_ckpt_replace`: `400/500`, `after_idx_save=100/100`).
+- **Open gates:**
   - Fix `before_ckpt_replace` intact-predecessor classification (`#8` `0/100`) in Round 224.
-  - Independent native Windows confirmation of `round223_worker.py` (`#1`–`#6` & `#7`–`#10`).
-  - Remaining Round 223 items: `#11`, `#13`, `#15`.
+  - Independent Round 224 review (including native Windows confirmation of `round223_worker.py` across all 4 Round 223 commits starting at `74dad83`).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
