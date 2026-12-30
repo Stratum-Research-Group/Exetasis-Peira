@@ -27,7 +27,24 @@
   - **`100,000` real docs (`real_100k_fiqa_tcov_minilm.npz`):** `p50=0.300 ms`, `p99=0.581 ms`, `peak_vram=106.48 MB`, **`100.0%` set, `100.0%` exact ordered (`0/128` mismatches, `0` disclosures)**.
   - **`1,000,000` docs (sign-flipped augmentation of real 100k):** `p50=2.218 ms`, `p99=2.638 ms`, **`peak_vram=769.19 MB`** (vs `1,505.43 MB` FP32), **`100.0%` set, `100.0%` exact ordered (`0/128` mismatches, `0` disclosures)**.
 
+## Part 3 — Disjoint `k_σ = 1.75` Confirmation on `scidocs` & `fiqa` (`#10`, `research_round250_part3_k175_fiqa_scidocs.py`)
+
+- **Script:** `research_round250_part3_k175_fiqa_scidocs.py`
+- **Results:** `runs_v3/research_round250_part3_k175_fiqa_scidocs/results.json` (`sha256=857d44a4a22a8339ba954e21af24602aa3057a0e2a847999c2ba15431e94808b`, `MANIFEST.sha256: OK`, `all_ok=false` — honest negative preserved)
+- Preregistered `Δ_NI = -0.005` vs `fixed_p40` (`p_min=8, p_max=80, C=50`): **`7/8` NI passes**:
+  - **`scidocs` (`k=128`, `1,000` q): `4/4` passes** (`3/4` save bytes!):
+    - `minilm_l6`: `0.726 MB` (**`-62.3%`**), `99.55%`, `Δ=-0.00096, CI95=[-0.002693, +0.000635]`, `ni=True`.
+    - `bge_small`: `1.489 MB` (**`-23.6%`**), `99.99%`, `Δ=+0.00018, CI95=[-0.000369, +0.000783]`, `ni=True`.
+    - `e5_small`: `2.665 MB` (`+38.4%`), `100.02%`, `Δ=+0.00124, CI95=[-0.000158, +0.002980]`, `ni=True`.
+    - `bge_base` (768-d): `2.609 MB` (**`-31.5%`**), `99.79%`, `Δ=+0.00005, CI95=[-0.000809, +0.001046]`, `ni=True`.
+  - **`fiqa` (`k=256`, `324` held-out q): `3/4` passes**:
+    - **`minilm_l6`: `ni=False`** (`1.180 MB`, `-51.0%`, `95.01%` vs `98.40%`, `Δ=-0.01235, CI95=[-0.025662, -0.001006]`) — confirms `k_σ=1.75` is **not** a universal minimum at `k=256` on isotropic MiniLM.
+    - `bge_small`: `3.979 MB` (`+64.3%`), `99.56%`, `Δ=+0.00134`, `ni=True`.
+    - `e5_small`: `4.185 MB` (`+78.3%`), `99.12%`, `Δ=+0.00856`, `ni=True`.
+    - `bge_base` (768-d): `7.259 MB` (`+50.6%`), `99.69%`, `Δ=+0.00191`, `ni=True`.
+- **Scientific takeaway:** Directly confirms review `a215434`'s caution — `k_σ = 1.75` transfers cleanly at `k=128` (`nfcorpus`, `scifact`, `scidocs`: `12/12` passes) but under-probes `minilm_l6` on `k=256` `fiqa`, where `k_σ` or `p_min` should scale with `k`.
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite `COMMIT` retry loop against competing readers on Windows (`200 ms` budget vs `250 ms` reader hold), cross-platform WAL/DELETE deadline distributions, and multi-generation interrupted recovery convergence.
-- Items `#10–#14`: Disjoint `k_σ = 1.75` confirmation on `fiqa`/`scidocs`, held-out calibration equal-byte frontier, multi-seed fallback stability, routing-loss predictor, and queued concurrent adaptive serving.
+- Items `#11–#14`: Held-out calibration equal-byte frontier, multi-seed fallback stability, routing-loss predictor, and queued concurrent adaptive serving.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
