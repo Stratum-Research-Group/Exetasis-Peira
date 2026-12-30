@@ -1,0 +1,23 @@
+{
+  "round": "254_phaseA_deadline_worker",
+  "commit": "e52f239c6ec009b3b0e704cf1544068e032315ee",
+  "review_commit": "2844ff1",
+  "script_sha256": "6a3d7212fba0b357fee99d8e090557a1c646dee08faacd48c70447a674e4de00",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "worker_v254_sha256": "074d0f3c85e33405bd1b3748ee13d52411a5dc5cfcc59753b31990a03b533db9",
+  "sqlite_version": "3.55.0",
+  "elapsed_s": 7.196,
+  "deadline_matrix_counts": {
+    "timely_commit": 12,
+    "late_commit": 0,
+    "timely_timeout": 36,
+    "late_timeout": 0
+  },
+  "worker_checks": {
+    "clean_commit_ok": true,
+    "idempotent_replay_ok": true,
+    "contended_pub_timeout_ok": true,
+    "contended_pub_elapsed_ms": 25.06
+  },
+  "all_ok": true
+}
