@@ -1,0 +1,40 @@
+{
+  "round": "231_phaseA",
+  "commit": "6b3dcddf352612315d44eead3ce4ddf4df0c92b5",
+  "review_commit": "652023b",
+  "script_sha256": "4c78336b45e710ed887c1603581dd04452c69924b038952ac66f6fa58dc7fd9a",
+  "worker_sha256": "23750e37f3fc0c965eaf6d13891fb019a7b17d855fa64cad8080f528e55d1bf7",
+  "elapsed_s": 0.094,
+  "item1_8_controls": {
+    "ok": true,
+    "n_controls_rejected": 8,
+    "reasons": {
+      "missing_exp_act": "missing_or_invalid_expected_act",
+      "missing_exp_dor": "missing_or_invalid_expected_dor",
+      "swapped": "expected_act_mismatch",
+      "overlap": "overlapping_channels",
+      "float_ids": "invalid_act_id_type",
+      "bool_revs": "invalid_rev_type",
+      "bad_auth_rev": "expected_auth_rev_mismatch",
+      "bad_sha": "expected_ckpt_sha256_mismatch"
+    }
+  },
+  "item2_indep_vector_oracle": {
+    "ok": true,
+    "pos_ok": true,
+    "neg_reason": "expected_comb_order_mismatch"
+  },
+  "item11_deterministic_seeds": {
+    "ok": true,
+    "n_fresh_procs": 3,
+    "seeds_sample": [
+      3636336702,
+      1236770048,
+      1571524177,
+      2565070113,
+      911678520,
+      706417541
+    ]
+  },
+  "all_ok": true
+}
