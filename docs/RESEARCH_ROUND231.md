@@ -84,6 +84,25 @@
 
 - **Takeaway:** Per-document quantization dominates centroid-only consolidation on judged top-10 retrieval. **`bq_1bit`** achieves **`28.73×`** physical compression at **`96.5%`** `nDCG@10` retention (`49.6 B/doc`); **`sq4`** achieves **`8.88×`** at **`100.3%`** retention; **`pq_m64`** achieves **`14.18×`** at **`99.5%`** retention even before amortizing its fixed ~`197 KB` `fp16` codebook (which drops below `2 B/doc` at `100k+` docs).
 
+## Part 6 — Graded-Relevance Quantization Replication (`#10C`, `research_round231_part6_nfcorpus_quant.py`, `13.651s`)
+
+- **Script:** `research_round231_part6_nfcorpus_quant.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round231_part6_nfcorpus_quant/results.json` (`sha256=b149a36af2a4fc92b2f85f5717021d8822ac3163a28b81eb56c0fa19c617c41a`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Full graded-relevance BEIR `nfcorpus` (`3,633` docs, `323` test queries, `12,334` qrels, MiniLM). Adds exact **top-10 ID overlap** vs `fp32_exact`.
+
+| Method | Comp Bytes | `B/doc` | Ratio vs Raw Comp | `nDCG@10` | `nDCG` Ret | `Recall@10` | `Recall` Ret | Top-10 Overlap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `fp32_exact` | `5,168,213` | `1422.6` | `1.00×` | `0.31727` | `100.0%` | `0.15499` | `100.0%` | `100.0%` |
+| `fp16` | `2,575,750` | `709.0` | `2.01×` | `0.31727` | `100.0%` | `0.15499` | `100.0%` | `100.0%` |
+| `sq8` | `1,303,476` | `358.8` | `3.96×` | `0.31645` | `99.7%` | `0.15479` | `99.9%` | `99.7%` |
+| **`sq4`** | **`581,292`** | **`160.0`** | **`8.89×`** | **`0.31441`** | **`99.1%`** | **`0.15371`** | **`99.2%`** | **`92.9%`** |
+| `bq_1bit` | `179,252` | `49.3` | `28.83×` | `0.29632` | `93.4%` | `0.13785` | `88.9%` | `65.4%` |
+| `pq_m32` | `301,089` | `82.9` | `17.17×` | `0.30190` | `95.2%` | `0.14781` | `95.4%` | `65.4%` |
+| **`pq_m48`** | **`359,831`** | **`99.0`** | **`14.36×`** | **`0.30894`** | **`97.4%`** | **`0.14521`** | **`93.7%`** | **`73.0%`** |
+| `pq_m64` | `418,275` | `115.1` | `12.36×` | `0.30510` | `96.2%` | `0.14681` | `94.7%` | `79.6%` |
+
+- **Cross-corpus takeaway (`scifact` + `nfcorpus`):** **`sq4`** is the strongest near-lossless operating point (`8.9×` physical compression, `99.1%–100.3%` `nDCG@10` retention, `92.9%` exact top-10 ID overlap on `nfcorpus`). **`bq_1bit`** (`28.8×`) retains `93.4%–96.5%` `nDCG@10` but drops to `65.4%` top-10 ID overlap on graded medical retrieval, making it suitable for candidate recall/filtering with rerank rather than final ranking.
+
 ## Open Gates
 - Independent native Windows confirmation of `round231_worker.py`.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

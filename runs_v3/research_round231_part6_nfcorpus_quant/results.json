@@ -1,0 +1,113 @@
+{
+  "round": "231_part6_nfcorpus_quant",
+  "commit": "8bbd06a55687d797d49c9baab752cc8a727f8fd7",
+  "review_commit": "652023b",
+  "script_sha256": "02fe79410cf4c76ea877fda24e5c60e2ea6c3d19c25b3385052affe5dafc2c1a",
+  "worker_sha256": "23750e37f3fc0c965eaf6d13891fb019a7b17d855fa64cad8080f528e55d1bf7",
+  "elapsed_s": 13.651,
+  "dataset": "beir_nfcorpus_full",
+  "n_docs": 3633,
+  "dim": 384,
+  "n_judged_test_queries": 323,
+  "raw_uncompressed_bytes": 5609842,
+  "raw_compressed_bytes": 5168213,
+  "frontier": [
+    {
+      "method": "fp32_exact",
+      "compressed_bytes": 5168213,
+      "ratio_vs_raw_uncomp": 1.09,
+      "ratio_vs_raw_comp": 1.0,
+      "bytes_per_doc": 1422.57,
+      "ndcg_at_10": 0.31727,
+      "recall_at_10": 0.15499,
+      "ndcg_retention_pct": 100.0,
+      "recall_retention_pct": 100.0,
+      "top10_overlap_pct": 100.0
+    },
+    {
+      "method": "fp16",
+      "compressed_bytes": 2575750,
+      "ratio_vs_raw_uncomp": 2.18,
+      "ratio_vs_raw_comp": 2.01,
+      "bytes_per_doc": 708.99,
+      "ndcg_at_10": 0.31727,
+      "recall_at_10": 0.15499,
+      "ndcg_retention_pct": 100.0,
+      "recall_retention_pct": 100.0,
+      "top10_overlap_pct": 100.0
+    },
+    {
+      "method": "sq8",
+      "compressed_bytes": 1303476,
+      "ratio_vs_raw_uncomp": 4.3,
+      "ratio_vs_raw_comp": 3.96,
+      "bytes_per_doc": 358.79,
+      "ndcg_at_10": 0.31645,
+      "recall_at_10": 0.15479,
+      "ndcg_retention_pct": 99.74,
+      "recall_retention_pct": 99.87,
+      "top10_overlap_pct": 99.66
+    },
+    {
+      "method": "sq4",
+      "compressed_bytes": 581292,
+      "ratio_vs_raw_uncomp": 9.65,
+      "ratio_vs_raw_comp": 8.89,
+      "bytes_per_doc": 160.0,
+      "ndcg_at_10": 0.31441,
+      "recall_at_10": 0.15371,
+      "ndcg_retention_pct": 99.1,
+      "recall_retention_pct": 99.17,
+      "top10_overlap_pct": 92.94
+    },
+    {
+      "method": "bq_1bit",
+      "compressed_bytes": 179252,
+      "ratio_vs_raw_uncomp": 31.3,
+      "ratio_vs_raw_comp": 28.83,
+      "bytes_per_doc": 49.34,
+      "ndcg_at_10": 0.29632,
+      "recall_at_10": 0.13785,
+      "ndcg_retention_pct": 93.4,
+      "recall_retention_pct": 88.94,
+      "top10_overlap_pct": 65.39
+    },
+    {
+      "method": "pq_m32",
+      "compressed_bytes": 301089,
+      "ratio_vs_raw_uncomp": 18.63,
+      "ratio_vs_raw_comp": 17.17,
+      "bytes_per_doc": 82.88,
+      "ndcg_at_10": 0.3019,
+      "recall_at_10": 0.14781,
+      "ndcg_retention_pct": 95.15,
+      "recall_retention_pct": 95.37,
+      "top10_overlap_pct": 65.36
+    },
+    {
+      "method": "pq_m48",
+      "compressed_bytes": 359831,
+      "ratio_vs_raw_uncomp": 15.59,
+      "ratio_vs_raw_comp": 14.36,
+      "bytes_per_doc": 99.05,
+      "ndcg_at_10": 0.30894,
+      "recall_at_10": 0.14521,
+      "ndcg_retention_pct": 97.37,
+      "recall_retention_pct": 93.69,
+      "top10_overlap_pct": 73.0
+    },
+    {
+      "method": "pq_m64",
+      "compressed_bytes": 418275,
+      "ratio_vs_raw_uncomp": 13.41,
+      "ratio_vs_raw_comp": 12.36,
+      "bytes_per_doc": 115.13,
+      "ndcg_at_10": 0.3051,
+      "recall_at_10": 0.14681,
+      "ndcg_retention_pct": 96.16,
+      "recall_retention_pct": 94.72,
+      "top10_overlap_pct": 79.63
+    }
+  ],
+  "all_ok": true
+}
