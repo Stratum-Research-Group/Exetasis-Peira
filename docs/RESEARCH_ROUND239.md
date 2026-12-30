@@ -56,6 +56,16 @@
 
 - **10,000-resample paired bootstrap 95% CI on `Δ nDCG@10` (`adaptive - fixed_p39`):** **`+0.007613`**, **`CI95 = [+0.001730, +0.014446]`** (strictly positive — statistically significant improvement at matched scanned bytes).
 
+## Part 5 — Consolidated Cross-Corpus EVT Dataset & Leave-One-Encoder-Out (`#12` & `#14`, `research_round239_part5_evt_dataset.py`)
+
+- **Script:** `research_round239_part5_evt_dataset.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round239_part5_evt_dataset/results.json` (`sha256=6b3b2b5e5bfd0b21b5ccde2156007dfde42a9f6ceb674a027f6b287d86b0b81a`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Bundles all `8` encoder–corpus pairs (`fiqa` + `scidocs` × 4 encoders), source SHA-256s, moments, and per-$N$ observations for independent reconstruction.
+- **Leave-one-encoder-out (LOEO) mean RMSE:**
+  - Plain finite-$N$ Gaussian: `0.04635`
+  - Skewness-gated selector: `0.04260`
+  - **Monotone Bounded Cornish–Fisher:** **`0.03416`** (**`-26.3%`** vs Gaussian; wins **`5/8`** pairs).
+
 ## Open Gates
-- Independent native Windows confirmation of `round239_worker.py` (all 4 Round 239 manifests: `phaseA`, `part2_monotone_cf`, `part3_contention_reclaim`, `part4_matched_adaptive`).
+- Independent native Windows confirmation of `round239_worker.py` (all 5 Round 239 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

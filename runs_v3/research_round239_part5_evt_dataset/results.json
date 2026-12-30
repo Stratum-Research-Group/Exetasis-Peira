@@ -1,0 +1,391 @@
+{
+  "round": "239_part5_evt_dataset",
+  "commit": "45a857d7c546771ece8ee2a1902f74f44138eea7",
+  "review_commit": "f41b639",
+  "script_sha256": "1401d54adb1a9caa96aae8f74b53bc40902e43b73234f42af8b23a2f7e9ea0d7",
+  "worker_sha256": "79cbdaece7428d1e34d5c539cabff249d0f5f37ae9c9d5be54a0d549f1da140a",
+  "source_sha256s": {
+    "r235": "581e8854620f49fce1d3ca70ece7dae2e7da308278a53da620bd67b4e9db5970",
+    "r237p4": "c08eee13e9ffceec2bdaaebe29dd2665ee39c93d799191f8b12b794b64e8cb61",
+    "r238p2": "6acce9efe5157be3a56de5c9f515343487cf0f9f3a6d29d48158a49f88c0c9c7",
+    "r238p4": "620068397be84c74666c094be4e9bfea2f09eb78921c764cbeb513b9b44aeae0",
+    "r239p2": "9be58772091e1b57996b64dc83bde8d60487217aa1b640f8be98857360b35664"
+  },
+  "elapsed_s": 0.0023,
+  "n_encoder_corpus_pairs": 8,
+  "cf_wins": "5/8",
+  "leave_one_encoder_out": {
+    "mean_gauss_rmse": 0.04635,
+    "mean_cf_rmse": 0.03416,
+    "mean_skew_gated_rmse": 0.0426,
+    "folds": [
+      {
+        "held_out_encoder": "minilm_l6",
+        "selected_tau_skew": 0.0,
+        "gauss_rmse": 0.09649,
+        "cf_rmse": 0.07663,
+        "skew_gated_rmse": 0.07663
+      },
+      {
+        "held_out_encoder": "bge_small",
+        "selected_tau_skew": 0.35,
+        "gauss_rmse": 0.04224,
+        "cf_rmse": 0.02336,
+        "skew_gated_rmse": 0.04224
+      },
+      {
+        "held_out_encoder": "e5_small",
+        "selected_tau_skew": 0.0,
+        "gauss_rmse": 0.01612,
+        "cf_rmse": 0.00717,
+        "skew_gated_rmse": 0.00717
+      },
+      {
+        "held_out_encoder": "bge_base",
+        "selected_tau_skew": 0.1,
+        "gauss_rmse": 0.03054,
+        "cf_rmse": 0.02949,
+        "skew_gated_rmse": 0.04436
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "corpus": "fiqa",
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "moments": {
+        "mu_cos": 0.0797,
+        "sigma_cos": 0.10718,
+        "skewness": 0.6594,
+        "excess_kurtosis": 0.7141
+      },
+      "gauss_rmse": 0.08415,
+      "mb_cf_rmse": 0.07143,
+      "winner": "mb_cf",
+      "observations_by_N": [
+        {
+          "N": 1000,
+          "obs": 0.4931,
+          "pred_zero_shot": 0.61027,
+          "err": -0.11717
+        },
+        {
+          "N": 2000,
+          "obs": 0.52464,
+          "pred_zero_shot": 0.63625,
+          "err": -0.11161
+        },
+        {
+          "N": 5000,
+          "obs": 0.56627,
+          "pred_zero_shot": 0.66884,
+          "err": -0.10257
+        },
+        {
+          "N": 8000,
+          "obs": 0.58428,
+          "pred_zero_shot": 0.68488,
+          "err": -0.1006
+        }
+      ]
+    },
+    {
+      "corpus": "scidocs",
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "moments": {
+        "skewness": 0.9796,
+        "excess_kurtosis": 1.289
+      },
+      "gauss_rmse": 0.10883,
+      "mb_cf_rmse": 0.08184,
+      "winner": "mb_cf",
+      "observations_by_N": [
+        {
+          "N": 250,
+          "mean_M_N": 0.463594,
+          "std_M_N": 0.00676
+        },
+        {
+          "N": 500,
+          "mean_M_N": 0.501659,
+          "std_M_N": 0.005506
+        },
+        {
+          "N": 1000,
+          "mean_M_N": 0.539588,
+          "std_M_N": 0.006274
+        },
+        {
+          "N": 2000,
+          "mean_M_N": 0.57312,
+          "std_M_N": 0.006788
+        },
+        {
+          "N": 5000,
+          "mean_M_N": 0.6161,
+          "std_M_N": 0.004234
+        },
+        {
+          "N": 8000,
+          "mean_M_N": 0.633591,
+          "std_M_N": 0.006577
+        }
+      ]
+    },
+    {
+      "corpus": "fiqa",
+      "encoder": "bge_small",
+      "dim": 384,
+      "moments": {
+        "mu_cos": 0.59171,
+        "sigma_cos": 0.08282,
+        "skewness": -0.1695,
+        "excess_kurtosis": -0.1666
+      },
+      "gauss_rmse": 0.07927,
+      "mb_cf_rmse": 0.02693,
+      "winner": "mb_cf",
+      "observations_by_N": [
+        {
+          "N": 1000,
+          "obs": 0.78695,
+          "pred_zero_shot": 1.00169,
+          "err": -0.21473
+        },
+        {
+          "N": 2000,
+          "obs": 0.80004,
+          "pred_zero_shot": 1.02176,
+          "err": -0.22173
+        },
+        {
+          "N": 5000,
+          "obs": 0.81413,
+          "pred_zero_shot": 1.04695,
+          "err": -0.23282
+        },
+        {
+          "N": 8000,
+          "obs": 0.82115,
+          "pred_zero_shot": 1.05934,
+          "err": -0.23819
+        }
+      ]
+    },
+    {
+      "corpus": "scidocs",
+      "encoder": "bge_small",
+      "dim": 384,
+      "moments": {
+        "skewness": 0.2359,
+        "excess_kurtosis": -0.0806
+      },
+      "gauss_rmse": 0.00522,
+      "mb_cf_rmse": 0.01979,
+      "winner": "gauss",
+      "observations_by_N": [
+        {
+          "N": 250,
+          "mean_M_N": 0.760637,
+          "std_M_N": 0.002737
+        },
+        {
+          "N": 500,
+          "mean_M_N": 0.777553,
+          "std_M_N": 0.001397
+        },
+        {
+          "N": 1000,
+          "mean_M_N": 0.791016,
+          "std_M_N": 0.002686
+        },
+        {
+          "N": 2000,
+          "mean_M_N": 0.806553,
+          "std_M_N": 0.002879
+        },
+        {
+          "N": 5000,
+          "mean_M_N": 0.823262,
+          "std_M_N": 0.002962
+        },
+        {
+          "N": 8000,
+          "mean_M_N": 0.832316,
+          "std_M_N": 0.002183
+        }
+      ]
+    },
+    {
+      "corpus": "fiqa",
+      "encoder": "e5_small",
+      "dim": 384,
+      "moments": {
+        "mu_cos": 0.80173,
+        "sigma_cos": 0.03035,
+        "skewness": -0.4447,
+        "excess_kurtosis": 0.3463
+      },
+      "gauss_rmse": 0.02887,
+      "mb_cf_rmse": 0.00592,
+      "winner": "mb_cf",
+      "observations_by_N": [
+        {
+          "N": 1000,
+          "obs": 0.87281,
+          "pred_zero_shot": 0.95199,
+          "err": -0.07918
+        },
+        {
+          "N": 2000,
+          "obs": 0.8776,
+          "pred_zero_shot": 0.95934,
+          "err": -0.08174
+        },
+        {
+          "N": 5000,
+          "obs": 0.8835,
+          "pred_zero_shot": 0.96857,
+          "err": -0.08508
+        },
+        {
+          "N": 8000,
+          "obs": 0.88712,
+          "pred_zero_shot": 0.97312,
+          "err": -0.086
+        }
+      ]
+    },
+    {
+      "corpus": "scidocs",
+      "encoder": "e5_small",
+      "dim": 384,
+      "moments": {
+        "skewness": 0.0736,
+        "excess_kurtosis": 0.129
+      },
+      "gauss_rmse": 0.00336,
+      "mb_cf_rmse": 0.00843,
+      "winner": "gauss",
+      "observations_by_N": [
+        {
+          "N": 250,
+          "mean_M_N": 0.858544,
+          "std_M_N": 0.00153
+        },
+        {
+          "N": 500,
+          "mean_M_N": 0.864359,
+          "std_M_N": 0.000865
+        },
+        {
+          "N": 1000,
+          "mean_M_N": 0.871117,
+          "std_M_N": 0.001145
+        },
+        {
+          "N": 2000,
+          "mean_M_N": 0.87761,
+          "std_M_N": 0.001848
+        },
+        {
+          "N": 5000,
+          "mean_M_N": 0.886337,
+          "std_M_N": 0.001001
+        },
+        {
+          "N": 8000,
+          "mean_M_N": 0.890455,
+          "std_M_N": 0.001616
+        }
+      ]
+    },
+    {
+      "corpus": "fiqa",
+      "encoder": "bge_base",
+      "dim": 768,
+      "moments": {
+        "mu_cos": 0.54817,
+        "sigma_cos": 0.07913,
+        "skewness": -0.0332,
+        "excess_kurtosis": -0.2097
+      },
+      "gauss_rmse": 0.05744,
+      "mb_cf_rmse": 0.0277,
+      "winner": "mb_cf",
+      "observations_by_N": [
+        {
+          "N": 1000,
+          "obs": 0.75242,
+          "pred_zero_shot": 0.93986,
+          "err": -0.18744
+        },
+        {
+          "N": 2000,
+          "obs": 0.76435,
+          "pred_zero_shot": 0.95905,
+          "err": -0.1947
+        },
+        {
+          "N": 5000,
+          "obs": 0.77957,
+          "pred_zero_shot": 0.98311,
+          "err": -0.20353
+        },
+        {
+          "N": 8000,
+          "obs": 0.78676,
+          "pred_zero_shot": 0.99495,
+          "err": -0.20819
+        }
+      ]
+    },
+    {
+      "corpus": "scidocs",
+      "encoder": "bge_base",
+      "dim": 768,
+      "moments": {
+        "skewness": 0.317,
+        "excess_kurtosis": 0.045
+      },
+      "gauss_rmse": 0.00364,
+      "mb_cf_rmse": 0.03128,
+      "winner": "gauss",
+      "observations_by_N": [
+        {
+          "N": 250,
+          "mean_M_N": 0.733471,
+          "std_M_N": 0.004061
+        },
+        {
+          "N": 500,
+          "mean_M_N": 0.749508,
+          "std_M_N": 0.002652
+        },
+        {
+          "N": 1000,
+          "mean_M_N": 0.766649,
+          "std_M_N": 0.002635
+        },
+        {
+          "N": 2000,
+          "mean_M_N": 0.781873,
+          "std_M_N": 0.002257
+        },
+        {
+          "N": 5000,
+          "mean_M_N": 0.803004,
+          "std_M_N": 0.002337
+        },
+        {
+          "N": 8000,
+          "mean_M_N": 0.813161,
+          "std_M_N": 0.002445
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}
