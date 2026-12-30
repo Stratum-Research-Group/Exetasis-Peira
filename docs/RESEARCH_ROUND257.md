@@ -20,7 +20,16 @@
   - `partial_mutation_truthfulness`: **`worker_ok=False, worker_mutated=True, worker_requires_recovery=True, outcome="partial_mutation_pending_recovery"`**, `mutated_fields=["ckpt_sha256", "led_rows", "stg_ckpt_ver", "stg_pending", "stg_props"]`, `rec1_ok=True`, `rec2_idempotent_noop=True`, `reservation_count_after_recovery=2`.
   - `preadmission_timeout_50ms`: `ok=True`, `mutated=False`, `requires_recovery=False`, `outcome="timeout_before_mutation"`, `lock_budget_ms=50.0`, **`total_elapsed_ms=50.114`**.
 
+## Part 2 — Pre-Emission Authorization Fence & Deterministic 64k Lifecycle (`#9–#11`, `research_round257_part2_emission_fence_64k.py`)
+
+- **Script:** `research_round257_part2_emission_fence_64k.py`
+- **Results:** `runs_v3/research_round257_part2_emission_fence_64k/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=1.072`)
+- **Setup:** `64,000` requests (`32,000` per store across overlapping IDs `0..255`), independent pre-assigned epoch schedule guaranteeing `empty=2,000`, `sparse=2,000`, and `full=28,000` on **both** stores `A` and `B`, with deterministic race injection on every `200`th request and persistent race injection on every `1,000`th request.
+- **Results:**
+  - Without fence: **`315` unauthorized disclosures**.
+  - With final pre-emission fence (`MAX_RETRIES=2`): **`432` races detected**, **`374` retries**, **`63,942` emitted**, **`58` fail-closed refusals**, **`0` unauthorized disclosures**.
+
 ## Open Gates
-- Independent native Windows verification of `round257_worker.py` (`#1–#6`).
-- Round 257 remaining items (`#7–#15`, including genuine 1M-doc original-FP32 reranking and final pre-emission auth fence).
+- Independent native Windows verification of `round257_worker.py` (`#1–#6`) and Part 2 (`#9–#11`).
+- Round 257 remaining items (`#7–#8`, `#12–#15`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

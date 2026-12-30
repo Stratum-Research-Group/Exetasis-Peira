@@ -1,0 +1,30 @@
+{
+  "round": "257_part2_emission_fence_64k",
+  "commit": "6f2ffa77e9aa1f8f975ee1b59a0f4fb1f5fe6377",
+  "review_commit": "6ae02aa",
+  "script_sha256": "dd40ebe23d8940de0b25c4f9dc00eaa91900530637888d7fa0e5ab5bf2f15193",
+  "worker_v257_sha256": "60615ae2c1d6ebf441a1a1fdaf8af9cb051619e28723fdb959772e28cde4095c",
+  "elapsed_s": 1.072,
+  "counts": {
+    "total_requests": 64000,
+    "emitted_ok": 63942,
+    "races_detected_by_fence": 432,
+    "retries_performed": 374,
+    "refused_auth_race": 58,
+    "disclosures_with_fence": 0,
+    "disclosures_without_fence": 315
+  },
+  "epoch_coverage": {
+    "A": {
+      "empty": 2000,
+      "sparse": 2000,
+      "full": 28000
+    },
+    "B": {
+      "empty": 2000,
+      "sparse": 2000,
+      "full": 28000
+    }
+  },
+  "all_ok": true
+}
