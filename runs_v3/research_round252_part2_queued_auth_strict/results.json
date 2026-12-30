@@ -1,0 +1,47 @@
+{
+  "round": "252_part2_queued_auth_strict",
+  "commit": "183ea40fdc36b85968eebcb796947d38044c3d11",
+  "review_commit": "e295e82",
+  "script_sha256": "767efdae40e372c493a6d137bb0eb2b23984fd41983f6487a34521fbb32fd810",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.002,
+  "positives_accepted": "3/3",
+  "negatives_rejected": "5/5",
+  "positives": {
+    "pos_12_eligible_returns_10": {
+      "ok": true,
+      "reason": "ok"
+    },
+    "pos_4_eligible_returns_exact_4": {
+      "ok": true,
+      "reason": "ok"
+    },
+    "pos_0_eligible_returns_empty": {
+      "ok": true,
+      "reason": "ok"
+    }
+  },
+  "negatives": {
+    "neg_revoked_doc": {
+      "ok": false,
+      "reason": "revoked_disclosure"
+    },
+    "neg_empty_with_12_eligible": {
+      "ok": false,
+      "reason": "cardinality_mismatch"
+    },
+    "neg_one_with_4_eligible": {
+      "ok": false,
+      "reason": "cardinality_mismatch"
+    },
+    "neg_wrong_historical_epoch": {
+      "ok": false,
+      "reason": "auth_rev_schedule_mismatch"
+    },
+    "neg_out_of_range_doc_id": {
+      "ok": false,
+      "reason": "doc_id_out_of_range"
+    }
+  },
+  "all_ok": true
+}
