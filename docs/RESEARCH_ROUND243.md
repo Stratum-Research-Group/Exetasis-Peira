@@ -45,6 +45,17 @@
 - **`before_commit` (`os._exit(77)`):** uncommitted receipt-ledger writes rolled back atomically (`keys=[]`), then 2× recovery (`rec1_mutated=True`, `rec2_noop=True`) and 2× idempotent retry of `p0` → `op_ledger == op_receipt_ledger == ['p0']`, `reservations=1`.
 - **`after_commit` (`os._exit(78)`):** durable commit survived (`keys=['p0']`), then 2× recovery (`rec1_noop=True`, `rec2_noop=True`) and 2× idempotent retry of `p0` → `op_ledger == op_receipt_ledger == ['p0']`, `reservations=1`.
 
+## Part 5 — Double-Held-Out & Chronological Transfer EVT Validation (`#12`, `#14`, `research_round243_part5_double_holdout_evt.py`)
+
+- **Script:** `research_round243_part5_double_holdout_evt.py`
+- **Results:** `runs_v3/research_round243_part5_double_holdout_evt/results.json` (`sha256=48878a694e5ccf64e3135e87e11f24f359da4cdc65a9c4cc54ef9491dae15055`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Reproduces review `44c4d5b` exactly:**
+  - Double-held-out `ridge_g1_g2_dproxy`: `0.034802` (`55.6%` acc; `always_mbcf=0.034283`, `always_gaussian=0.037484`, `oracle=0.028541`).
+  - Chronological `ridge_g1_g2_dproxy` (orig 5 → new 4): `0.035614` (`11/16`), refit-boot vs Gaussian `CI95=[-0.015003, +0.002369]`.
+- **New Part 2 hypothesis test (`inv_mu_sq = 1/μ²` replacing `d_proxy`):**
+  - Chronological **`ridge_g1_g2_inv_mu_sq`**: **`0.034453` (`12/16`, `75.0%`)**, beating both `always_gaussian` (`0.040293`) and `always_mbcf` (`0.038666`), with refit-inside-bootstrap **`CI95=[-0.016105, 0.000000]`** vs Gaussian.
+  - Double-held-out `ridge_g1_g2_inv_mu_sq`: `0.034888` (`55.6%` acc — slightly trails `always_mbcf=0.034283`).
+
 ## Open Gates
-- Independent native Windows confirmation of Round 243 Parts 1–4 and prior open Windows deadline/commit items.
+- Independent native Windows confirmation of Round 243 Parts 1–5 and prior open Windows deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

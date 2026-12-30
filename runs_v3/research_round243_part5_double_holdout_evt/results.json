@@ -1,0 +1,84 @@
+{
+  "round": "243_part5_double_holdout_evt",
+  "commit": "95a2353f2bcc3602a1a8f580de8f148b9af1f05b",
+  "review_commit": "44c4d5b",
+  "script_sha256": "9cc9179fd6b4ac3d338f67a56271d601698ef4b9c5e8a8a6c633692b142e9608",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "source_sha256": "d7615520a163b934690fced33b12ef3c36fe58a7a4e39a0edfbdb90dd08ef2bd",
+  "elapsed_s": 0.285,
+  "item12_double_held_out": {
+    "always_gaussian": {
+      "mean_rmse": 0.037484,
+      "accuracy": 0.4722
+    },
+    "always_mbcf": {
+      "mean_rmse": 0.034283,
+      "accuracy": 0.5278
+    },
+    "oracle_upper_bound": {
+      "mean_rmse": 0.028541,
+      "accuracy": 1.0
+    },
+    "ridge_g1_g2_dproxy": {
+      "mean_rmse": 0.034802,
+      "accuracy": 0.5556,
+      "n_selected_mbcf": 21
+    },
+    "ridge_g1_g2_inv_mu_sq": {
+      "mean_rmse": 0.034888,
+      "accuracy": 0.5556,
+      "n_selected_mbcf": 25
+    },
+    "ridge_abs_g2_inv_mu_sq": {
+      "mean_rmse": 0.039541,
+      "accuracy": 0.3333,
+      "n_selected_mbcf": 13
+    }
+  },
+  "item14_chronological_transfer": {
+    "n_train": 20,
+    "n_test": 16,
+    "always_gaussian_rmse": 0.040293,
+    "always_mbcf_rmse": 0.038666,
+    "ridge_g1_g2_dproxy": {
+      "mean_rmse": 0.035614,
+      "accuracy": 0.6875,
+      "n_correct": "11/16",
+      "refit_boot_vs_gaussian_ci95": [
+        -0.015003,
+        0.002369
+      ],
+      "refit_boot_vs_mbcf_ci95": [
+        -0.011245,
+        0.003815
+      ]
+    },
+    "ridge_g1_g2_inv_mu_sq": {
+      "mean_rmse": 0.034453,
+      "accuracy": 0.75,
+      "n_correct": "12/16",
+      "refit_boot_vs_gaussian_ci95": [
+        -0.016105,
+        0.0
+      ],
+      "refit_boot_vs_mbcf_ci95": [
+        -0.01151,
+        0.003275
+      ]
+    },
+    "ridge_abs_g2_inv_mu_sq": {
+      "mean_rmse": 0.04309,
+      "accuracy": 0.375,
+      "n_correct": "6/16",
+      "refit_boot_vs_gaussian_ci95": [
+        -0.012378,
+        0.010018
+      ],
+      "refit_boot_vs_mbcf_ci95": [
+        -0.006976,
+        0.013271
+      ]
+    }
+  },
+  "all_ok": true
+}
