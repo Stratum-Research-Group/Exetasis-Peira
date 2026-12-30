@@ -33,7 +33,19 @@
 - **Validator (`_validate_queue_batch_v255`):** enforces nonempty unique non-negative `int` `expected_qids`, nonempty `expected_schedule` with exact key equality (`set(expected_schedule) == set(expected_qids)`), valid non-negative `int` epochs present in `auth_history`, exact 1-to-1 bijection with returned responses, zero duplicate/out-of-range/revoked doc IDs, and exact `min(10, eligible)` cardinality.
 - **Results:** `1/1` positive control accepted; **`12/12` negative controls rejected** (`empty_expected_qids`, `empty_expected_schedule`, `dup_expected_qid`, `extra_schedule_key`, `missing_schedule_key`, `bool_schedule_epoch`, `unknown_schedule_epoch`, `dup_returned_qid`, `missing_returned_qid`, `substituted_qid`, `wrong_auth_rev`, `revoked_doc_returned`).
 
+## Part 3 — Original FP32 Precision Equivalence (`#11`, `research_round255_part3_fp32_orig_equiv.py`)
+
+- **Script:** `research_round255_part3_fp32_orig_equiv.py`
+- **Results:** `runs_v3/research_round255_part3_fp32_orig_equiv/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=24.757`)
+- **Setup:** `100,000 × 384` original FP32 real embeddings (`real_100k_fiqa_tcov_minilm.npz`) and `1,000` real queries on CUDA, separating quantization loss from candidate-selection loss against exact original FP32.
+- **Results vs original FP32 (`max_quant_abs_err=1.22e-4`, `mean_quant_abs_err=7.13e-6`, `max_score_diff_fp16=3.09e-4`, `max_score_diff_wide_c20=5.88e-5`):**
+  - `fp16_raw`: `851/1,000` (`85.10%` exact ordered, `99.75%` recall@10).
+  - `c20_fp16_widened_rerank`: `986/1,000` (`98.60%` exact ordered, `99.98%` recall@10).
+  - **`c20_orig_fp32_rerank`: `1,000/1,000` (`100.00%` exact ordered, `100.00%` recall@10)**.
+  - `c50_fp16_widened_rerank`: `986/1,000` (`98.60%`); `c50_orig_fp32_rerank`: `1,000/1,000` (`100.00%`).
+- **Conclusion:** `C=20` FP16 candidate generation incurs **`0` candidate-selection loss**; all `14/1,000` residual exact-order differences come from reranking with widened FP16 vectors rather than original FP32 vectors.
+
 ## Open Gates
 - Independent native Windows verification of `round255_worker.py` (`#1–#6`), Part 2 (`#9`), and Round 254 Parts 2–4 (`bc8be3a..8c0586a`).
-- Round 255 remaining research items (`#11–#15`).
+- Round 255 remaining research items (`#12–#15`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
