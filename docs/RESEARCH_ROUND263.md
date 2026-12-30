@@ -49,7 +49,17 @@
   - `cur_executescript` (`PRAGMA busy_timeout=500`): **`0.100 ms`** (clamped)
 - **Path-alias lock reclamation (`#15`, raw / symlink / resolved):** `3/3` acquired, **`retained_locks_after_release = 0`**.
 
+## Part 4 — BEIR Quora Batched GPU Replication, Revocation Retry & Microbatch Controller (`#38, #43, #47`, `research_round263_part4_quora_revocation_microbatch.py`)
+
+- **Script:** `research_round263_part4_quora_revocation_microbatch.py`
+- **Results:** `runs_v3/research_round263_part4_quora_revocation_microbatch/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=8.99`)
+- **BEIR `quora` `20k` batched GPU (`#43`, `200` timed batches, `mean_cos=0.049`, independent CPU FP32 oracle):**
+  - `B=1`: `443.7 QPS` (`1/1`) | `B=8`: `3,519.6 QPS` (`8/8`) | `B=16`: `6,890.0 QPS` (`16/16`) | `B=32`: `13,556.9 QPS` (`32/32`) | **`B=64`: `26,735.9 QPS` (`64/64`, `60.3×` vs `B=1`)**.
+- **Mid-flight revocation retry (`#38`, `B=32`, `3` winners revoked):**
+  - Selective retry (`Qg[affected]`): `73.279 ms` (`0` disclosures, cold fancy-index launch) vs warm contiguous full-batch retry: **`3.008 ms`** (`0` disclosures, `29` unaffected queries recomputed).
+- **Causal microbatch controller (`#47`):** `low` (`mean B=1.0`) → `bursty` (`21.2`) → `saturated` (`64.0`).
+
 ## Open Gates
 - Independent native Windows verification of `round263_worker.py` (`ccd25cb`).
-- Remaining items in the 50-point Round 263 programme (`#7–#8, #14, #18–#30, #32–#33, #38–#50`).
+- Remaining high-impact Round 263 items (`#41` disjoint 320-query `1M` `nq` confirmation, `#39` `1M` batched FP16+C20 FP32 rerank, `#43` `climate-fever`/`webis-touche2020`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

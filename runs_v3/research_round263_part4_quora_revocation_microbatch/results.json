@@ -1,0 +1,122 @@
+{
+  "round": "263_part4_quora_revocation_microbatch",
+  "commit": "9dfbe80710d78089269b757ea60870998c09a1e3",
+  "review_commit": "2f25116",
+  "script_sha256": "7797a680b2840b9905f5d1a783845b4614c44edf4f848f7d14651ba5db6bdf0b",
+  "worker_v263_sha256": "fc722ef6fd2f2853ee7cbe9c6f202ec62df3ac87c73b1d3a25dd821821e8fddc",
+  "elapsed_s": 8.99,
+  "revocation_retry_38": {
+    "batch_size": 32,
+    "revoked_docs_count": 3,
+    "affected_queries": 3,
+    "selective_retry_ms": 73.279,
+    "full_batch_retry_ms": 3.008,
+    "wasted_queries_full_retry": 29,
+    "selective_disclosures": 0,
+    "full_disclosures": 0
+  },
+  "quora_batched_gpu_43": {
+    "corpus": "beir_quora_first20k",
+    "n_docs": 20000,
+    "n_queries": 256,
+    "mean_cos": 0.049,
+    "batches": [
+      {
+        "batch_size": 1,
+        "timed_batches": 200,
+        "sustained_wall_qps": 443.7,
+        "cpu_oracle_matches_b0": "1/1",
+        "cpu_oracle_ok": true
+      },
+      {
+        "batch_size": 8,
+        "timed_batches": 200,
+        "sustained_wall_qps": 3519.6,
+        "cpu_oracle_matches_b0": "8/8",
+        "cpu_oracle_ok": true
+      },
+      {
+        "batch_size": 16,
+        "timed_batches": 200,
+        "sustained_wall_qps": 6890.0,
+        "cpu_oracle_matches_b0": "16/16",
+        "cpu_oracle_ok": true
+      },
+      {
+        "batch_size": 32,
+        "timed_batches": 200,
+        "sustained_wall_qps": 13556.9,
+        "cpu_oracle_matches_b0": "32/32",
+        "cpu_oracle_ok": true
+      },
+      {
+        "batch_size": 64,
+        "timed_batches": 200,
+        "sustained_wall_qps": 26735.9,
+        "cpu_oracle_matches_b0": "64/64",
+        "cpu_oracle_ok": true
+      }
+    ],
+    "all_oracle_ok": true
+  },
+  "causal_microbatch_controller_47": {
+    "regimes": [
+      {
+        "regime": "low",
+        "queue_depths": [
+          1,
+          1,
+          2,
+          1,
+          2
+        ],
+        "chosen_batch_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "mean_batch_size": 1.0
+      },
+      {
+        "regime": "bursty",
+        "queue_depths": [
+          1,
+          24,
+          64,
+          12,
+          2
+        ],
+        "chosen_batch_sizes": [
+          1,
+          32,
+          64,
+          8,
+          1
+        ],
+        "mean_batch_size": 21.2
+      },
+      {
+        "regime": "saturated",
+        "queue_depths": [
+          80,
+          96,
+          120,
+          100,
+          110
+        ],
+        "chosen_batch_sizes": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "mean_batch_size": 64.0
+      }
+    ],
+    "low_lt_bursty_lt_sat": true
+  },
+  "all_ok": true
+}
