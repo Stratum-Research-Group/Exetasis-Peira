@@ -1,0 +1,91 @@
+{
+  "round": "261_part4_queue_frontier_fairness",
+  "commit": "e27302797320512c5a0551c81ff2b4828a98ebfd",
+  "review_commit": "c1fd54b",
+  "script_sha256": "66e66dbf927632edb2eb946f26cb791ec467635f9f824b238d46ab649328187c",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "elapsed_s": 0.174,
+  "queue_capacity_frontier": [
+    {
+      "queue_max": 1,
+      "qps": 39658.9,
+      "backpressure_blocks": 1999,
+      "wait_p50_p99_ms": [
+        0.031,
+        0.063
+      ],
+      "exec_p50_p99_ms": [
+        0.024,
+        0.059
+      ]
+    },
+    {
+      "queue_max": 8,
+      "qps": 80841.8,
+      "backpressure_blocks": 379,
+      "wait_p50_p99_ms": [
+        0.071,
+        0.179
+      ],
+      "exec_p50_p99_ms": [
+        0.044,
+        0.114
+      ]
+    },
+    {
+      "queue_max": 64,
+      "qps": 74965.1,
+      "backpressure_blocks": 381,
+      "wait_p50_p99_ms": [
+        0.81,
+        1.327
+      ],
+      "exec_p50_p99_ms": [
+        0.05,
+        0.129
+      ]
+    },
+    {
+      "queue_max": 512,
+      "qps": 79458.1,
+      "backpressure_blocks": 274,
+      "wait_p50_p99_ms": [
+        5.643,
+        8.298
+      ],
+      "exec_p50_p99_ms": [
+        0.043,
+        0.163
+      ]
+    }
+  ],
+  "fairness_90_10": {
+    "shared_fifo": {
+      "mode": "shared_fifo",
+      "store_A_n": 1800,
+      "store_B_n": 200,
+      "store_A_p50_p99_ms": [
+        7.007,
+        12.666
+      ],
+      "store_B_p50_p99_ms": [
+        6.973,
+        12.613
+      ]
+    },
+    "round_robin_fair": {
+      "mode": "round_robin_fair",
+      "store_A_n": 1800,
+      "store_B_n": 200,
+      "store_A_p50_p99_ms": [
+        8.706,
+        16.049
+      ],
+      "store_B_p50_p99_ms": [
+        2.49,
+        3.649
+      ]
+    }
+  },
+  "all_ok": true
+}

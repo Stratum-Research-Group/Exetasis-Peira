@@ -37,7 +37,21 @@
   - `K=256`: `route=0.0261`, `decode=1.0957`, `select=0.4384`, `rerank=0.0205` (`total=1.5807 ms`).
   - Extra list-dispatch/decode cost (`+0.0532 ms`) almost exactly cancels fewer-rows `select` savings (`-0.0525 ms`).
 
+## Part 4 — Queue Capacity Frontier & Asymmetric 90/10 Fairness (`#22–#23`, `research_round261_part4_queue_frontier_fairness.py`)
+
+- **Script:** `research_round261_part4_queue_frontier_fairness.py`
+- **Results:** `runs_v3/research_round261_part4_queue_frontier_fairness/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.174`)
+- **Queue capacity frontier (`2,000` req, `4` workers):**
+  - `queue_max=1`: `39,658.9 QPS`, `bp=1,999`, `wait=[0.031, 0.063] ms`, `exec=[0.024, 0.059] ms`
+  - `queue_max=8`: **`80,841.8 QPS`**, `bp=379`, `wait=[0.071, 0.179] ms`, `exec=[0.044, 0.114] ms`
+  - `queue_max=64`: `74,965.1 QPS`, `bp=381`, `wait=[0.810, 1.327] ms`, `exec=[0.050, 0.129] ms`
+  - `queue_max=512`: `79,458.1 QPS`, `bp=274`, `wait=[5.643, 8.298] ms`, `exec=[0.043, 0.163] ms`
+  - `queue_max=8` maximizes throughput while cutting `p99` wait time by **`46.4×`** vs `queue_max=512` (`0.179 ms` vs `8.298 ms`).
+- **Asymmetric `90/10` fairness (`1,800` Store A / `200` Store B):**
+  - `shared_fifo`: `A=[7.007, 12.666] ms`, `B=[6.973, 12.613] ms`
+  - `round_robin_fair`: `A=[8.706, 16.049] ms`, **`B=[2.490, 3.649] ms`** (**`3.46×` lower `p99`** for light store `B`)
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` and Part 2.
-- Remaining items in the 50-point Round 261 research programme (`#16–#30, #33–#34, #36–#50`).
+- Remaining items in the 50-point Round 261 research programme (`#16–#21, #24–#30, #33–#34, #36–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
