@@ -1,0 +1,149 @@
+{
+  "round": "255_part4_e5_p72_fresh_seeds",
+  "commit": "98b7a20665b5c504d2dbcf2bcd70ea999ffdef4e",
+  "review_commit": "00f3849",
+  "script_sha256": "38d13cd257d13baaa9a70b48630ef735db18336593443a17d8578746b9c5c0d9",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "corpus": "nfcorpus",
+  "encoder": "e5_small_v2",
+  "k_centroids": 128,
+  "fresh_seeds": [
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110
+  ],
+  "floor_pct": 97.0,
+  "elapsed_s": 34.69,
+  "summary": {
+    "p64": {
+      "mean_ret_pct": 98.23,
+      "min_ret_pct": 97.34,
+      "max_ret_pct": 99.42,
+      "std_ret_pct": 0.7,
+      "seeds_clearing_97": 10,
+      "seeds_total": 10,
+      "all_clear_97": true,
+      "per_seed": [
+        {
+          "seed": 1101,
+          "ret_pct": 97.41,
+          "clears_97": true
+        },
+        {
+          "seed": 1102,
+          "ret_pct": 99.42,
+          "clears_97": true
+        },
+        {
+          "seed": 1103,
+          "ret_pct": 98.89,
+          "clears_97": true
+        },
+        {
+          "seed": 1104,
+          "ret_pct": 97.34,
+          "clears_97": true
+        },
+        {
+          "seed": 1105,
+          "ret_pct": 98.49,
+          "clears_97": true
+        },
+        {
+          "seed": 1106,
+          "ret_pct": 97.88,
+          "clears_97": true
+        },
+        {
+          "seed": 1107,
+          "ret_pct": 97.69,
+          "clears_97": true
+        },
+        {
+          "seed": 1108,
+          "ret_pct": 98.34,
+          "clears_97": true
+        },
+        {
+          "seed": 1109,
+          "ret_pct": 97.68,
+          "clears_97": true
+        },
+        {
+          "seed": 1110,
+          "ret_pct": 99.11,
+          "clears_97": true
+        }
+      ]
+    },
+    "p72": {
+      "mean_ret_pct": 98.9,
+      "min_ret_pct": 97.62,
+      "max_ret_pct": 100.25,
+      "std_ret_pct": 0.84,
+      "seeds_clearing_97": 10,
+      "seeds_total": 10,
+      "all_clear_97": true,
+      "per_seed": [
+        {
+          "seed": 1101,
+          "ret_pct": 98.47,
+          "clears_97": true
+        },
+        {
+          "seed": 1102,
+          "ret_pct": 99.48,
+          "clears_97": true
+        },
+        {
+          "seed": 1103,
+          "ret_pct": 100.17,
+          "clears_97": true
+        },
+        {
+          "seed": 1104,
+          "ret_pct": 98.52,
+          "clears_97": true
+        },
+        {
+          "seed": 1105,
+          "ret_pct": 98.72,
+          "clears_97": true
+        },
+        {
+          "seed": 1106,
+          "ret_pct": 97.62,
+          "clears_97": true
+        },
+        {
+          "seed": 1107,
+          "ret_pct": 98.83,
+          "clears_97": true
+        },
+        {
+          "seed": 1108,
+          "ret_pct": 99.13,
+          "clears_97": true
+        },
+        {
+          "seed": 1109,
+          "ret_pct": 97.78,
+          "clears_97": true
+        },
+        {
+          "seed": 1110,
+          "ret_pct": 100.25,
+          "clears_97": true
+        }
+      ]
+    }
+  },
+  "all_ok": true
+}

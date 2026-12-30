@@ -45,7 +45,16 @@
   - `c50_fp16_widened_rerank`: `986/1,000` (`98.60%`); `c50_orig_fp32_rerank`: `1,000/1,000` (`100.00%`).
 - **Conclusion:** `C=20` FP16 candidate generation incurs **`0` candidate-selection loss**; all `14/1,000` residual exact-order differences come from reranking with widened FP16 vectors rather than original FP32 vectors.
 
+## Part 4 — Frozen `e5-small-v2` `p=72` Fresh-Seed Retention Floor (`#12`, `research_round255_part4_e5_p72_fresh_seeds.py`)
+
+- **Script:** `research_round255_part4_e5_p72_fresh_seeds.py`
+- **Results:** `runs_v3/research_round255_part4_e5_p72_fresh_seeds/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=34.69`)
+- **Setup:** BEIR `nfcorpus` (`3,633` docs, `e5-small-v2`, `K=128`, `C=50`), `10` fresh unseen clustering seeds (`1101..1110`), preregistered `97.0%` worst-case retention floor.
+- **Results:**
+  - `p64`: `mean=98.23%`, `min=97.34%`, `max=99.42%`, `std=0.70%`, `10/10 >= 97.0%`.
+  - **`p72` (frozen):** **`mean=98.90%`**, **`min=97.62%`**, `max=100.25%`, `std=0.84%`, **`10/10 >= 97.0%`**.
+
 ## Open Gates
 - Independent native Windows verification of `round255_worker.py` (`#1–#6`), Part 2 (`#9`), and Round 254 Parts 2–4 (`bc8be3a..8c0586a`).
-- Round 255 remaining research items (`#12–#15`).
+- Round 255 remaining research items (`#13–#15`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
