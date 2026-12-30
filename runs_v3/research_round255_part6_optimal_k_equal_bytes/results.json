@@ -1,0 +1,124 @@
+{
+  "round": "255_part6_optimal_k_equal_bytes",
+  "commit": "1f1ffc5dd526b363adea834f92c3964fd994737f",
+  "review_commit": "00f3849",
+  "script_sha256": "63bfd4b1d1497fe09c254f0d5093c5834afa9f2e1d3368e93f99c8dda30dedcc",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "corpus": "scidocs",
+  "ks": [
+    64,
+    128,
+    256
+  ],
+  "seeds": [
+    2551,
+    2552,
+    2553
+  ],
+  "ref_k": 128,
+  "ref_p": 32,
+  "elapsed_s": 206.31,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "results": [
+        {
+          "k": 64,
+          "p_matched_per_seed": [
+            16,
+            16,
+            17
+          ],
+          "mean_mb": 1.571,
+          "mean_ret_pct": 99.06,
+          "std_ret_pct": 0.24,
+          "mean_p50_ms": 1.467,
+          "mean_p99_ms": 1.997,
+          "mean_qps": 669.3,
+          "byte_drift_vs_k128_pct": -0.98
+        },
+        {
+          "k": 128,
+          "p_matched_per_seed": [
+            32,
+            32,
+            32
+          ],
+          "mean_mb": 1.587,
+          "mean_ret_pct": 99.55,
+          "std_ret_pct": 0.05,
+          "mean_p50_ms": 1.452,
+          "mean_p99_ms": 1.93,
+          "mean_qps": 674.7,
+          "byte_drift_vs_k128_pct": 0.03
+        },
+        {
+          "k": 256,
+          "p_matched_per_seed": [
+            54,
+            52,
+            54
+          ],
+          "mean_mb": 1.578,
+          "mean_ret_pct": 99.5,
+          "std_ret_pct": 0.14,
+          "mean_p50_ms": 1.501,
+          "mean_p99_ms": 2.143,
+          "mean_qps": 643.4,
+          "byte_drift_vs_k128_pct": -0.54
+        }
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "results": [
+        {
+          "k": 64,
+          "p_matched_per_seed": [
+            16,
+            17,
+            17
+          ],
+          "mean_mb": 1.609,
+          "mean_ret_pct": 99.94,
+          "std_ret_pct": 0.1,
+          "mean_p50_ms": 1.561,
+          "mean_p99_ms": 2.204,
+          "mean_qps": 620.3,
+          "byte_drift_vs_k128_pct": 1.01
+        },
+        {
+          "k": 128,
+          "p_matched_per_seed": [
+            32,
+            32,
+            32
+          ],
+          "mean_mb": 1.593,
+          "mean_ret_pct": 99.98,
+          "std_ret_pct": 0.04,
+          "mean_p50_ms": 1.509,
+          "mean_p99_ms": 2.01,
+          "mean_qps": 647.5,
+          "byte_drift_vs_k128_pct": 0.0
+        },
+        {
+          "k": 256,
+          "p_matched_per_seed": [
+            53,
+            53,
+            52
+          ],
+          "mean_mb": 1.587,
+          "mean_ret_pct": 100.11,
+          "std_ret_pct": 0.07,
+          "mean_p50_ms": 1.655,
+          "mean_p99_ms": 2.311,
+          "mean_qps": 585.1,
+          "byte_drift_vs_k128_pct": -0.37
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}

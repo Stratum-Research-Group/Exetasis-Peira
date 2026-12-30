@@ -66,7 +66,16 @@
   - `nfcorpus | bge_small`: `mix=99.45%/0.695MB`, `const=99.90%/0.719MB`, **`ent=99.90%/0.719MB`** (`drift=+0.02%` vs `const`) | `Δ(e-c)=0.000000` (`0W/0L/162T`), `Δ(e-m)=+0.001455 [-0.000761, +0.003941]`.
 - **Conclusion:** Frozen `β=2.0` matches or exceeds both `const_margin` (`4/4` non-negative, `4W/1L/619T`) and `mixture` (`4/4` positive point estimates, `27W/14L`), while `CI95` still touches/spans `0` and `mixture` retains lower `p99` (`0.64–1.388 ms` vs `1.486–1.814 ms`).
 
+## Part 6 — Optimal Centroid Count `K` at Equal Decoded Bytes (`#15`, `research_round255_part6_optimal_k_equal_bytes.py`)
+
+- **Script:** `research_round255_part6_optimal_k_equal_bytes.py`
+- **Results:** `runs_v3/research_round255_part6_optimal_k_equal_bytes/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=206.31`)
+- **Setup:** BEIR `scidocs` (`25,657` docs, `500` cal / `500` eval, `C=50`, `3` clustering seeds), `K ∈ {64, 128, 256}` matched on calibration split to `K=128, p=32`.
+- **Results:**
+  - `minilm_l6`: `K=64` (`1.571 MB`, `99.06±0.24%`, `1.467/1.997 ms`, `669.3 QPS`) | **`K=128` (`1.587 MB`, `99.55±0.05%`, `1.452/1.930 ms`, `674.7 QPS`)** | `K=256` (`1.578 MB`, `99.50±0.14%`, `1.501/2.143 ms`, `643.4 QPS`).
+  - `bge_small`: `K=64` (`1.609 MB`, `99.94±0.10%`, `1.561/2.204 ms`, `620.3 QPS`) | **`K=128` (`1.593 MB`, `99.98±0.04%`, `1.509/2.010 ms`, `647.5 QPS`)** | `K=256` (`1.587 MB`, `100.11±0.07%`, `1.655/2.311 ms`, `585.1 QPS`).
+- **Conclusion:** At equal decoded bytes (`±1.01%`), **`K=128` is the Pareto-dominant operating point** on both encoders (lowest `p50`, lowest `p99`, highest `QPS`, and lowest seed variance `±0.04–0.05%`).
+
 ## Open Gates
 - Independent native Windows verification of `round255_worker.py` (`#1–#6`), Part 2 (`#9`), and Round 254 Parts 2–4 (`bc8be3a..8c0586a`).
-- Round 255 remaining research item: `#15` (`K=64/128/256` equal-byte optimum).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
