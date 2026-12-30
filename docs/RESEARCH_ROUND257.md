@@ -29,7 +29,14 @@
   - Without fence: **`315` unauthorized disclosures**.
   - With final pre-emission fence (`MAX_RETRIES=2`): **`432` races detected**, **`374` retries**, **`63,942` emitted**, **`58` fail-closed refusals**, **`0` unauthorized disclosures**.
 
+## Part 3 — Real 48-Case Staged-Writer Matrix & Competing Recovery on `v257` (`#7–#8`, `research_round257_part3_v257_matrix_and_recovery.py`)
+
+- **Script:** `research_round257_part3_v257_matrix_and_recovery.py`
+- **Results:** `runs_v3/research_round257_part3_v257_matrix_and_recovery/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=10.795`)
+- **48-case staged-writer matrix (`sqlite=3.55.0`):** `committed=12`, `timeouts=36`, `mutated_on_timeout=0`, **`within_5ms=35/36`**, **`within_15ms=36/36`**, `overshoot p50=0.151 ms / p95=0.795 ms / p99=3.999 ms / max=5.359 ms`, `after_connect_identical=True`.
+- **Interrupted recovery + competing pub (`round257_worker.py`):** `ok=True`, `competing_blocked=True`, `generations=[1, 2, 3]`, `reservations=["p0", "p1", "p2"]`, `idempotent_noop=True`, `serial_validation_ok=True`.
+
 ## Open Gates
-- Independent native Windows verification of `round257_worker.py` (`#1–#6`) and Part 2 (`#9–#11`).
-- Round 257 remaining items (`#7–#8`, `#12–#15`).
+- Independent native Windows verification of `round257_worker.py` (`#1–#8`) and Part 2 (`#9–#11`).
+- Round 257 remaining research items (`#12–#15`, notably genuine 1M-doc original-FP32 reranking).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

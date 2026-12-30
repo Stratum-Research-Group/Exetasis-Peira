@@ -1,0 +1,39 @@
+{
+  "round": "257_part3_v257_matrix_and_recovery",
+  "commit": "477f015592fbb6494a143f9ab9b15187e9a6e153",
+  "review_commit": "6ae02aa",
+  "script_sha256": "270cef83c98a3471514631d1691cafc391cbe3bd43d066c7279c4019bf0acea7",
+  "worker_v257_sha256": "60615ae2c1d6ebf441a1a1fdaf8af9cb051619e28723fdb959772e28cde4095c",
+  "sqlite_version": "3.55.0",
+  "elapsed_s": 10.795,
+  "staged_writer_matrix_48": {
+    "trials": 48,
+    "committed": 12,
+    "timeouts": 36,
+    "mutated_on_timeout": 0,
+    "timeouts_within_5ms": 35,
+    "timeouts_within_15ms": 36,
+    "overshoot_p50_ms": 0.151,
+    "overshoot_p95_ms": 0.795,
+    "overshoot_p99_ms": 3.999,
+    "overshoot_max_ms": 5.359,
+    "after_connect_identical": true
+  },
+  "interrupted_recovery_competing_pub": {
+    "ok": true,
+    "competing_blocked": true,
+    "generations": [
+      1,
+      2,
+      3
+    ],
+    "reservations": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "idempotent_noop": true,
+    "serial_validation_ok": true
+  },
+  "all_ok": true
+}
