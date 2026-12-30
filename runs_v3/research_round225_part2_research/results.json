@@ -1,0 +1,183 @@
+{
+  "round": "225_part2_research",
+  "commit": "250cc220c3d032325a806d3867804475772d3eda",
+  "review_commit": "bf143b7",
+  "script_sha256": "d2fec21f0594cf81813e178d2e57cbc4491be14348c798f5ca4a2a11bd8a3e07",
+  "worker_sha256": "b70ae4d698678deb6351513098b2cbe85475d892f45d501a545c26a43bf0a75b",
+  "elapsed_s": 143.56,
+  "item12_fine_consol": {
+    "first_k_ge_0_40": 80,
+    "sweep": [
+      {
+        "k": 64,
+        "compression_ratio": 31.25,
+        "centroid_mean_cosine": 0.54365,
+        "medoid_mean_cosine": 0.39147,
+        "medoid_ge_0_40": false
+      },
+      {
+        "k": 72,
+        "compression_ratio": 27.78,
+        "centroid_mean_cosine": 0.54752,
+        "medoid_mean_cosine": 0.39471,
+        "medoid_ge_0_40": false
+      },
+      {
+        "k": 80,
+        "compression_ratio": 25.0,
+        "centroid_mean_cosine": 0.55828,
+        "medoid_mean_cosine": 0.40629,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 88,
+        "compression_ratio": 22.73,
+        "centroid_mean_cosine": 0.56101,
+        "medoid_mean_cosine": 0.40723,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 96,
+        "compression_ratio": 20.83,
+        "centroid_mean_cosine": 0.56997,
+        "medoid_mean_cosine": 0.41684,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 104,
+        "compression_ratio": 19.23,
+        "centroid_mean_cosine": 0.57054,
+        "medoid_mean_cosine": 0.42012,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 112,
+        "compression_ratio": 17.86,
+        "centroid_mean_cosine": 0.58072,
+        "medoid_mean_cosine": 0.43303,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 120,
+        "compression_ratio": 16.67,
+        "centroid_mean_cosine": 0.58278,
+        "medoid_mean_cosine": 0.4341,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 128,
+        "compression_ratio": 15.62,
+        "centroid_mean_cosine": 0.58633,
+        "medoid_mean_cosine": 0.43554,
+        "medoid_ge_0_40": true
+      }
+    ],
+    "ok": true
+  },
+  "item13_heldout_deff": {
+    "n_train": 5,
+    "n_heldout": 5,
+    "slice_size": 5000,
+    "train_slope": -0.001554,
+    "train_intercept": 0.712369,
+    "heldout_mae": 0.004438,
+    "heldout_pearson_r": -0.72039,
+    "slices": [
+      {
+        "slice": 0,
+        "d_eff": 92.153,
+        "mean_max_cross_cos": 0.55445
+      },
+      {
+        "slice": 1,
+        "d_eff": 91.189,
+        "mean_max_cross_cos": 0.57036
+      },
+      {
+        "slice": 2,
+        "d_eff": 91.486,
+        "mean_max_cross_cos": 0.57963
+      },
+      {
+        "slice": 3,
+        "d_eff": 93.201,
+        "mean_max_cross_cos": 0.56513
+      },
+      {
+        "slice": 4,
+        "d_eff": 93.246,
+        "mean_max_cross_cos": 0.57523
+      },
+      {
+        "slice": 5,
+        "d_eff": 91.24,
+        "mean_max_cross_cos": 0.57204
+      },
+      {
+        "slice": 6,
+        "d_eff": 91.14,
+        "mean_max_cross_cos": 0.57829
+      },
+      {
+        "slice": 7,
+        "d_eff": 91.433,
+        "mean_max_cross_cos": 0.56876
+      },
+      {
+        "slice": 8,
+        "d_eff": 91.199,
+        "mean_max_cross_cos": 0.56686
+      },
+      {
+        "slice": 9,
+        "d_eff": 91.435,
+        "mean_max_cross_cos": 0.56238
+      }
+    ],
+    "ok": true
+  },
+  "item14_four_arm_nq": {
+    "dataset": "nq",
+    "n_valid_queries": 3452,
+    "arms": {
+      "active_only_p10": {
+        "p": 10,
+        "mean_ndcg10": 0.46624,
+        "mean_active_loss_rate": 0.0,
+        "max_cp_95_upper": 0.001662,
+        "mean_dormant_hit10": 0.0,
+        "gate_1pct_pass": true,
+        "gate_5pct_pass": true
+      },
+      "protected_p9": {
+        "p": 9,
+        "mean_ndcg10": 0.84087,
+        "mean_active_loss_rate": 0.00172,
+        "max_cp_95_upper": 0.005662,
+        "mean_dormant_hit10": 0.465817,
+        "gate_1pct_pass": true,
+        "gate_5pct_pass": true
+      },
+      "protected_p8": {
+        "p": 8,
+        "mean_ndcg10": 0.87319,
+        "mean_active_loss_rate": 0.003436,
+        "max_cp_95_upper": 0.008972,
+        "mean_dormant_hit10": 0.509907,
+        "gate_1pct_pass": true,
+        "gate_5pct_pass": true
+      },
+      "unrestricted_p0": {
+        "p": 0,
+        "mean_ndcg10": 0.88417,
+        "mean_active_loss_rate": 0.010974,
+        "max_cp_95_upper": 0.017371,
+        "mean_dormant_hit10": 0.536732,
+        "gate_1pct_pass": false,
+        "gate_5pct_pass": true
+      }
+    },
+    "ok": true
+  },
+  "all_ok": true
+}
