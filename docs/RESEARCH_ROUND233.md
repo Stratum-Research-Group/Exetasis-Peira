@@ -56,6 +56,21 @@
 
 - **Takeaway:** With 9 diverse domains (`lid` spanning `12.60` for `arguana` to `31.26` for `climate-fever`), **source geometry alone drives cross-domain interference predictability** — `nn_src_only` reduces strict OOS MAE by **`14.18%`** (`OOS R² = +0.25959`), and `lid_src_only` improves **`8/9`** held-out domains (`+13.57%` MAE reduction). `nn_dst_only` has no predictive power (`-2.43%`, `1/9`).
 
+## Part 4 — GPU Quantized Scaling Frontier (`#15`, `research_round233_part4_gpu_quant_scaling.py`, `20.742s`)
+
+- **Script:** `research_round233_part4_gpu_quant_scaling.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round233_part4_gpu_quant_scaling/results.json` (`sha256=bd888965d573d7c1218abc922aa4df65ccb3f9fa4c08392422e4696fd5afdb48`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Hardware:** `NVIDIA GeForce RTX 5060 Ti` (`real_100k_fiqa_tcov_minilm.npz`, deterministically perturbed tiles beyond 100k; 20 warmup + 100 timed single-query requests per scale).
+
+| `N` | `FP32` VRAM / `p50` | `SQ4` VRAM / `p50` / Rec@10 | `BQ` VRAM | `BQ + Rerank100` `p50` / Rec@10 |
+| ---: | --- | --- | ---: | --- |
+| `57,638` | `88.5 MB` / `2.52 ms` | `11.2 MB` / `3.40 ms` / **`92.4%`** | `2.8 MB` | `5.62 ms` / **`99.0%`** |
+| `100,000` | `153.6 MB` / `2.69 ms` | `19.4 MB` / `4.36 ms` / **`92.5%`** | `4.8 MB` | `6.25 ms` / **`98.9%`** |
+| `250,000` | `384.0 MB` / `3.25 ms` | `48.5 MB` / `12.20 ms` / **`92.5%`** | `12.0 MB` | `13.86 ms` / **`98.9%`** |
+| `500,000` | `768.0 MB` / `4.24 ms` | `97.0 MB` / `22.32 ms` / **`92.5%`** | `24.0 MB` | `23.14 ms` / **`98.9%`** |
+
+- **Takeaway:** Recall stability is completely flat across an `8.7×` jump in corpus size (`SQ4`: `92.4–92.5%` exact top-10 recall; `BQ + rerank C=100`: `98.9–99.0%`). Storage shrinks **`7.92×`** (`SQ4`) to **`32.0×`** (`BQ` stage-1). Naive eager PyTorch bit-unpacking is slower than native `FP32` matmul (`22–23 ms` vs `4.24 ms` at `500k`), so a fused CUDA/Triton int4/popcount kernel is required to convert VRAM savings into latency gains.
+
 ## Open Gates
-- Independent native Windows confirmation of `round232_worker.py` (Rounds 232 all 5 manifests) and `round233_worker.py` (all 3 Round 233 manifests).
+- Independent native Windows confirmation of `round232_worker.py` (all 5 Round 232 manifests) and `round233_worker.py` (all 4 Round 233 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
