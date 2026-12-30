@@ -61,7 +61,17 @@
   - **`qid=2076`** (`exact=1.0000`, `p8[p=24]=0.6131`, `p25[p=25]=0.6131`, `fixed_p36=1.0000`): `doc=184646` (exact rank `2`) sits in centroid `6` at **`c_rank=29`**, gap `0.3201` — missed by both `p_min=8` and `p_min=25`, rescued to rank `2` once probed (`fixed_p36`).
   - **`qid=10812`** (`exact=0.5856`, `p8[p=21]=0.3904`, `p25[p=25]=0.5856`, `fixed_p36=0.5856`): `doc=342756` (exact rank `3`) sits in centroid `178` at **`c_rank=24`**, gap `0.3216` — missed by `p_min=8`, rescued to rank `3` by `p_min=25`.
 
+## Part 6 — `p_fallback` Pareto Frontier for `μ_cos ≤ 0.25` Router (`#14` follow-up, `research_round249_part6_pfallback_sweep.py`)
+
+- **Script:** `research_round249_part6_pfallback_sweep.py`
+- **Results:** `runs_v3/research_round249_part6_pfallback_sweep/results.json` (`sha256=e4f5a66e62542f79c5183b1203610f25ff2e8063fc4ceb86add2aa607800d3ed`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **8-pair aggregate vs pure `adaptive(1.75σ)`** (`0.856 MB`, `p99=1.827 ms`):
+  - `p_fallback=40`: `0.722 MB` (`-15.6%`), `p99=1.228 ms` (`-32.8%`), `ret mean=98.44%`, `min=96.54%`.
+  - **`p_fallback=48` (Pareto sweet spot):** **`0.783 MB` (`-8.5%`), `p99=1.356 ms` (`-25.8%`), `ret mean=98.99%`, `min=97.71%`** (`6/6` anisotropic pairs `>= 97.80%`, `5/6` `>= 98.71%`).
+  - `p_fallback=56`: `0.843 MB` (`-1.5%`), `p99=1.474 ms` (`-19.3%`), `ret mean=99.19%`, `min=97.71%`.
+  - `p_fallback=64`: `0.902 MB` (`+5.4%`), `p99=1.665 ms` (`-8.9%`), `ret mean=99.33%`, `min=97.71%`.
+
 ## Open Gates
 - Independent native Windows confirmation of Round 249 Phase A (`31/31`) and items `#8–#9` (Windows SQLite deadline/commit & recovery convergence).
-- Item `#15` (1M-doc authenticated serving with live authorization changes) and `p_fallback` sweep for the encoder-aware router.
+- Item `#15` (1M-doc authenticated serving with live authorization changes).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
