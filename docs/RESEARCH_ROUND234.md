@@ -1,0 +1,43 @@
+# Round 234 Research Results (Review Baselines `df6b5aa` / `e0b0ea9`)
+
+- **Base commit:** `b50d1f3163169a8dffdd6e8f19dffedf23c61ba0`
+- **Review baselines:** `df6b5aa`, `e0b0ea9` (Round 233 independently reviewed + Round 234 programme)
+- **Status:** **Shadow mode maintained** for autonomous permanent writes and shared production serving pending independent review.
+- **Frozen shared worker:** `round234_worker.py` (`sha256=1d1a425ad702e026820a3b6c7a6da0eac236e0783f60a7354bfa503378477425`) — frozen before Phase A completion. **DO NOT edit** so all Round 234 manifests share one SHA-256.
+
+## Phase A — False Ack Elimination, Pre-Mutation Generation Validation & Truthful Timeout (`#1`, `#2`, `#4`, `research_round234_phaseA.py`, `0.096s`)
+
+- **Script:** `research_round234_phaseA.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round234_phaseA/results.json` (`sha256=3cd069943446e29243524d12577a6be1361ad29d284d2b697eb5352666c9dd45`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.520s`)
+
+| Finding (`df6b5aa` / `e0b0ea9`) | Fix in `round234_worker.py` | Verified Phase A Result |
+| --- | --- | --- |
+| `#1` False acknowledgement on inner `stale_rejected` | Verifies `out.get("decision") == "accept"` **and** `db_ver_after == new_ver` before advancing metadata, sidecar, or receipts; clears pending digest on rejection | **`PASS`** (`ok=False, reason=stale_rejected, ckpt_version=1, sidecar=1`, retry never returns `idempotent_replay`). |
+| `#2` Invalid / non-contiguous generation mutation | Enforces strict `ckpt_version == cur_ver + 1` (and strict nonneg int) **before** writing `pending_op_digests_json` or calling `v186` | **`PASS`** (`5/5` rejected: `5`, `1`, `True`, `-1`, `1.5`; `ckpt_version=1`, `pending_ops={}`). |
+| `#4` Windows timeout `mutated=False` dishonesty | Reports `mutated=True, outcome="pending"` when binding/pending metadata was already written before `PermissionError` | **`PASS`** (`ckpt_replace_permission_timeout`, predecessor SHA-256 unchanged). |
+| Global `os.replace` isolation | Preserves Round 233 `_LocalOSProxy` | **`PASS`** (`os.replace is orig`). |
+
+## Part 2 — Repaired Model D Empirical EVT Normalization (`#13`, `research_round234_part2_evt_repaired.py`)
+
+- **Script:** `research_round234_part2_evt_repaired.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round234_part2_evt_repaired/results.json` (`sha256=66ef6fa19edab62349e73579c437498562ed4f461ea4e49a060d81f2f618985a`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Fix:** Uses exact empirical CDF endpoint $F(s_m)=1.0$ so $\sum_j P(M_N = s_j) = 1.000000000000000$ at every $N$. Verified exact agreement against brute-force enumeration on a 5-point discrete distribution (`N=2`: 25 outcomes; `N=3`: 125 outcomes; error `< 1e-14`).
+
+| `N` | Obs $E[M_N]$ | Frozen R231 `sqrt_log_N` | Repaired `emp_EVT` (`mass=1.0`, top-bin) | Buggy R232 `emp_EVT` (`mass`) |
+| ---: | ---: | ---: | ---: | ---: |
+| `500` | `0.45479` | `0.45404` | `0.45119` (`top=0.049`) | `0.44005` (`0.9753`) |
+| `1,000` | `0.48477` | `0.48778` | `0.48465` (`top=0.095`) | `0.46101` (`0.9512`) |
+| `2,000` | `0.51974` | `0.51987` | `0.51590` (`top=0.181`) | `0.46681` (`0.9048`) |
+| `5,000` | `0.55778` | `0.56011` | `0.55253` (`top=0.393`) | `0.43031` (`0.7788`) |
+| `10,000` | `0.59309` | `0.58914` | `0.57450` (`top=0.632`) | `0.34845` (`0.6065`) |
+| `25,000` | `0.62769` | `0.62588` | `0.59166` (`top=0.918`) | `0.16951` (`0.2865`) |
+| `50,000` | `0.65923` | `0.65257` | `0.59528` (`top=0.993`) | `0.04886` (`0.0821`) |
+| `95,000` | `0.67773` | `0.67655` | `0.59559` (`top=1.000`) | `0.00515` (`0.0087`) |
+
+- **Held-out RMSE (`5k–95k`):** Frozen R231 `sqrt_log_N` = **`0.003744`** vs repaired `emp_EVT` (`n_ref=10,000`) = **`0.050016`** (10× better than buggy `0.471369`, explicitly showing saturation at $s_{(n_{\text{ref}})}=0.59559$ once $N > n_{\text{ref}}$).
+
+## Open Gates
+- Independent native Windows confirmation of `round234_worker.py` (fixes `#1`, `#2`, `#4` from `df6b5aa`/`e0b0ea9`) and repaired `#13`.
+- Remaining Round 234 research items: `#10` (frozen `sq4` `C=50` on untouched queries), `#11` (physical inverted lists), `#15` (disjoint human-query GPU benchmark with full memory accounting).
+- Autonomous permanent writes and shared production serving remain in **shadow mode**.

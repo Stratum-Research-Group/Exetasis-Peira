@@ -1,0 +1,46 @@
+{
+  "round": "234_phaseA",
+  "commit": "b50d1f3163169a8dffdd6e8f19dffedf23c61ba0",
+  "review_commit": "e0b0ea9",
+  "script_sha256": "3b44f0e31b2a49a01eefe5414fa089733b5311e82e8d717b001806fb344856b9",
+  "worker_sha256": "1d1a425ad702e026820a3b6c7a6da0eac236e0783f60a7354bfa503378477425",
+  "elapsed_s": 0.096,
+  "fix1_no_false_ack_on_stale_rejected": true,
+  "fix2_pre_mutation_generation_validation": true,
+  "fix4_truthful_timeout_pending_outcome": true,
+  "global_os_replace_untouched": true,
+  "bad_version_responses": {
+    "non_contig_5": {
+      "ok": false,
+      "reason": "non_contiguous_ckpt_version",
+      "mutated": false
+    },
+    "stale_ver_1": {
+      "ok": false,
+      "reason": "non_contiguous_ckpt_version",
+      "mutated": false
+    },
+    "bool_true": {
+      "ok": false,
+      "reason": "invalid_ckpt_version",
+      "mutated": false
+    },
+    "neg_1": {
+      "ok": false,
+      "reason": "invalid_ckpt_version",
+      "mutated": false
+    },
+    "float_1_5": {
+      "ok": false,
+      "reason": "invalid_ckpt_version",
+      "mutated": false
+    }
+  },
+  "timeout_response": {
+    "ok": false,
+    "reason": "ckpt_replace_permission_timeout",
+    "mutated": true,
+    "outcome": "pending"
+  },
+  "all_ok": true
+}
