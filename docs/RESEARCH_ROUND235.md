@@ -1,0 +1,36 @@
+# Round 235 Research Results (Review Baseline `6fb7264`)
+
+- **Base commit:** `8533e019e869cdb253b7f975f80b29bac041d325`
+- **Review baseline:** `6fb7264` (Round 234 Part 6 independently verified on native Windows multi-process 2/8/32 races; `#6` closed for fresh-generation ownership)
+- **Status:** **Shadow mode maintained** for autonomous permanent writes and shared production serving pending independent review.
+- **Frozen shared worker:** `round235_worker.py` (`sha256=f65810c980939405a735b40d740ceb71de12a63cf780a0c83803df7ecba21ad0`) — frozen before Phase A completion. **DO NOT edit** so all Round 235 manifests share one SHA-256.
+
+## Phase A — Unified Receipt Ledger, False-Receipt Rejection & Migration (`#1`, `#2`, `#4`, `research_round235_phaseA.py`, `0.041s`)
+
+- **Script:** `research_round235_phaseA.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round235_phaseA/results.json` (`sha256=51f4c1179627365dc0f21446ed9cf9e998078ff3e79ae7431df13424e434e28c`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.577s`)
+- **Root cause found:** `round225_worker` / `recover_and_reconcile_v225` used `op_ledger_json`, whereas `round233_worker` / `round234_worker` wrote `op_receipt_ledger_json`.
+- **Fixes in `round235_worker.py` (`6/6` checks PASS):**
+  - `#2` Single canonical `op_ledger_json` mirrored atomically to `op_receipt_ledger_json` inside the same SQLite transaction (`unified_ledgers_identical=True`).
+  - `#1` Replay verifies `proposals.status == 'committed'` and `rec_ver <= cur_ver` (`unbacked_receipt_rejected=True`, `ahead_receipt_rejected=True`, `divergent_receipt_rejected=True`).
+  - `#4` `reconcile_and_isolate_receipts_v235` preserves legitimate committed receipts while quarantining invalid/divergent entries into `quarantined_receipts_json` (`migration_preserved_1_quarantined_3=True`, `legit_replay_succeeded=True`).
+
+## Part 2 — Cross-Encoder & Cross-Dimension Population Scaling (`#14`, `research_round235_part2_universal_scaling.py`, `241.089s`)
+
+- **Script:** `research_round235_part2_universal_scaling.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round235_part2_universal_scaling/results.json` (`sha256=581e8854620f49fce1d3ca70ece7dae2e7da308278a53da620bd67b4e9db5970`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Unseen `scidocs` `10,000`-doc sample across **4 encoders / 3 families / 2 dimensions (`384-d` & `768-d`)**, fit on `N <= 2,000`, extrapolated to held-out `N in {5000, 8000}` with fresh 256-query samples per replicate.
+
+| Encoder (`dim`) | `sqrt_log_N` Full $R^2$ | `sqrt_log_N` RMSE (`5k–8k`) | `log_N` Full $R^2$ | `log_N` RMSE (`5k–8k`) | Winner |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `minilm_l6` (`384`) | **`0.99949`** | **`0.00360`** | `0.99713` | `0.01112` | **`sqrt_log_N`** |
+| `bge_small` (`384`) | **`0.99952`** | **`0.00086`** | `0.99791` | `0.00399` | **`sqrt_log_N`** |
+| `e5_small` (`384`) | `0.99796` | `0.00161` | **`0.99968`** | **`0.00029`** | **`log_N`** |
+| `bge_base` (`768`) | `0.99942` | `0.00225` | **`0.99973`** | **`0.00119`** | **`log_N`** |
+
+- **Honest nuance (`2/4` split):** Both `sqrt_log_N` and `log_N` fit every model with $R^2 \ge 0.9971$ and `sqrt_log_N` keeps extrapolation RMSE $\le 0.00360$ across all 4 encoders. However, `sqrt_log_N` is **not** strictly dominant over `log_N` on every encoder at `N <= 8,000` (`minilm_l6` & `bge_small` favor `sqrt_log_N`; `e5_small` & `bge_base` favor `log_N`). Larger `N` (`>= 50k`) across multiple encoders is needed to separate tail curvature.
+
+## Open Gates
+- Independent native Windows confirmation of `round235_worker.py` (fixes `#1`, `#2`, `#4` receipt defects from `6fb7264`).
+- Autonomous permanent writes and shared production serving remain in **shadow mode**.

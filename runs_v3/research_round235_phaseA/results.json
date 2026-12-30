@@ -1,0 +1,23 @@
+{
+  "round": "235_phaseA",
+  "commit": "8533e019e869cdb253b7f975f80b29bac041d325",
+  "review_commit": "6fb7264",
+  "script_sha256": "d555c08360b606deb95cb8421f7791e10bc6279c35a78a74a56b27d6bac92e81",
+  "worker_sha256": "f65810c980939405a735b40d740ceb71de12a63cf780a0c83803df7ecba21ad0",
+  "elapsed_s": 0.041,
+  "checks": {
+    "unified_ledgers_identical": true,
+    "unbacked_receipt_rejected": true,
+    "ahead_receipt_rejected": true,
+    "divergent_receipt_rejected": true,
+    "migration_preserved_1_quarantined_3": true,
+    "legit_replay_succeeded": true
+  },
+  "migration_result": {
+    "ok": true,
+    "preserved": 1,
+    "quarantined": 3,
+    "unified_count": 1
+  },
+  "all_ok": true
+}
