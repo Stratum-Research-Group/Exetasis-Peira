@@ -53,7 +53,15 @@
   - Mean `p99` latency: **`1.035 ms`** (router) vs `1.499 ms` (adaptive, **`-31.0%`**) vs `0.886 ms` (`fixed_p40`).
 - **Honest trade-off:** Falling back to `fixed_p40` reduces `nDCG@10` retention on `nfcorpus | e5_small` (`94.78%`) and `nfcorpus | bge_small` (`96.88%`) compared with `adaptive_1p75s` — suggesting `p_fallback` should be parameterized by the target retention floor (e.g. `p=48..50`).
 
+## Part 5 — FiQA `2076` & `10812` Per-Stage Trace (`#13`, `research_round249_part5_fiqa_trace.py`)
+
+- **Script:** `research_round249_part5_fiqa_trace.py`
+- **Results:** `runs_v3/research_round249_part5_fiqa_trace/results.json` (`sha256=236964279c47c0ffcd819e6f0d73f4170194e4815411961dc25d255b190c8ee4`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Both misses are **pure centroid-routing cutoffs** just `0.02` past `τ = 0.30` (zero SQ4 error, zero `C=50` truncation, zero reranking error):
+  - **`qid=2076`** (`exact=1.0000`, `p8[p=24]=0.6131`, `p25[p=25]=0.6131`, `fixed_p36=1.0000`): `doc=184646` (exact rank `2`) sits in centroid `6` at **`c_rank=29`**, gap `0.3201` — missed by both `p_min=8` and `p_min=25`, rescued to rank `2` once probed (`fixed_p36`).
+  - **`qid=10812`** (`exact=0.5856`, `p8[p=21]=0.3904`, `p25[p=25]=0.5856`, `fixed_p36=0.5856`): `doc=342756` (exact rank `3`) sits in centroid `178` at **`c_rank=24`**, gap `0.3216` — missed by `p_min=8`, rescued to rank `3` by `p_min=25`.
+
 ## Open Gates
 - Independent native Windows confirmation of Round 249 Phase A (`31/31`) and items `#8–#9` (Windows SQLite deadline/commit & recovery convergence).
-- Items `#13` & `#15` (FiQA `2076`/`10812` trace, 1M-doc authenticated serving) and `p_fallback` sweep for the encoder-aware router.
+- Item `#15` (1M-doc authenticated serving with live authorization changes) and `p_fallback` sweep for the encoder-aware router.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

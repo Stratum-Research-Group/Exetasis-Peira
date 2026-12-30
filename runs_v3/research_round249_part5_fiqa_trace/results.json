@@ -1,0 +1,211 @@
+{
+  "round": "249_part5_fiqa_trace",
+  "commit": "eb229cb97ef01117ca0f540fd81479d4c4399bc9",
+  "review_commit": "942f048",
+  "script_sha256": "b891b412ff1c872b90aa4b0d8c824f642364d80f17aadbdf58f0fe75a55b8029",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 43.855,
+  "traces": [
+    {
+      "qid": "2076",
+      "query_text": "Can vet / veterinary bills be considered deductions (tax-deductible) for Income Tax purposes [Canada]?",
+      "exact_ndcg10": 1.0,
+      "adaptive_p8": {
+        "n_probes": 24,
+        "ndcg10": 0.613147
+      },
+      "adaptive_p25": {
+        "n_probes": 25,
+        "ndcg10": 0.613147
+      },
+      "fixed_p36": {
+        "n_probes": 36,
+        "ndcg10": 1.0
+      },
+      "relevant_docs": [
+        {
+          "doc_id": "278824",
+          "rel": 1.0,
+          "exact_fp32_rank": 1,
+          "exact_fp32_cos": 0.6167,
+          "centroid_id": 91,
+          "centroid_rank": 1,
+          "centroid_gap": 0.0,
+          "adaptive_p8": {
+            "probed": true,
+            "sq4_rank": 1,
+            "in_c50": true,
+            "final_top10_rank": 1
+          },
+          "adaptive_p25": {
+            "probed": true,
+            "sq4_rank": 1,
+            "in_c50": true,
+            "final_top10_rank": 1
+          },
+          "fixed_p36": {
+            "probed": true,
+            "sq4_rank": 2,
+            "in_c50": true,
+            "final_top10_rank": 1
+          }
+        },
+        {
+          "doc_id": "184646",
+          "rel": 1.0,
+          "exact_fp32_rank": 2,
+          "exact_fp32_cos": 0.60673,
+          "centroid_id": 6,
+          "centroid_rank": 29,
+          "centroid_gap": 0.32008,
+          "adaptive_p8": {
+            "probed": false,
+            "sq4_rank": null,
+            "in_c50": false,
+            "final_top10_rank": null
+          },
+          "adaptive_p25": {
+            "probed": false,
+            "sq4_rank": null,
+            "in_c50": false,
+            "final_top10_rank": null
+          },
+          "fixed_p36": {
+            "probed": true,
+            "sq4_rank": 1,
+            "in_c50": true,
+            "final_top10_rank": 2
+          }
+        }
+      ]
+    },
+    {
+      "qid": "10812",
+      "query_text": "Is is possible to dispute IRS underpayment penalties?",
+      "exact_ndcg10": 0.58557,
+      "adaptive_p8": {
+        "n_probes": 21,
+        "ndcg10": 0.39038
+      },
+      "adaptive_p25": {
+        "n_probes": 25,
+        "ndcg10": 0.58557
+      },
+      "fixed_p36": {
+        "n_probes": 36,
+        "ndcg10": 0.58557
+      },
+      "relevant_docs": [
+        {
+          "doc_id": "314455",
+          "rel": 1.0,
+          "exact_fp32_rank": 1,
+          "exact_fp32_cos": 0.7365,
+          "centroid_id": 201,
+          "centroid_rank": 1,
+          "centroid_gap": 0.0,
+          "adaptive_p8": {
+            "probed": true,
+            "sq4_rank": 1,
+            "in_c50": true,
+            "final_top10_rank": 1
+          },
+          "adaptive_p25": {
+            "probed": true,
+            "sq4_rank": 1,
+            "in_c50": true,
+            "final_top10_rank": 1
+          },
+          "fixed_p36": {
+            "probed": true,
+            "sq4_rank": 1,
+            "in_c50": true,
+            "final_top10_rank": 1
+          }
+        },
+        {
+          "doc_id": "342756",
+          "rel": 1.0,
+          "exact_fp32_rank": 3,
+          "exact_fp32_cos": 0.63567,
+          "centroid_id": 178,
+          "centroid_rank": 24,
+          "centroid_gap": 0.3216,
+          "adaptive_p8": {
+            "probed": false,
+            "sq4_rank": null,
+            "in_c50": false,
+            "final_top10_rank": null
+          },
+          "adaptive_p25": {
+            "probed": true,
+            "sq4_rank": 4,
+            "in_c50": true,
+            "final_top10_rank": 3
+          },
+          "fixed_p36": {
+            "probed": true,
+            "sq4_rank": 4,
+            "in_c50": true,
+            "final_top10_rank": 3
+          }
+        },
+        {
+          "doc_id": "451935",
+          "rel": 1.0,
+          "exact_fp32_rank": 14,
+          "exact_fp32_cos": 0.56584,
+          "centroid_id": 132,
+          "centroid_rank": 4,
+          "centroid_gap": 0.14979,
+          "adaptive_p8": {
+            "probed": true,
+            "sq4_rank": 13,
+            "in_c50": true,
+            "final_top10_rank": null
+          },
+          "adaptive_p25": {
+            "probed": true,
+            "sq4_rank": 14,
+            "in_c50": true,
+            "final_top10_rank": null
+          },
+          "fixed_p36": {
+            "probed": true,
+            "sq4_rank": 14,
+            "in_c50": true,
+            "final_top10_rank": null
+          }
+        },
+        {
+          "doc_id": "46737",
+          "rel": 1.0,
+          "exact_fp32_rank": 175,
+          "exact_fp32_cos": 0.41181,
+          "centroid_id": 201,
+          "centroid_rank": 1,
+          "centroid_gap": 0.0,
+          "adaptive_p8": {
+            "probed": true,
+            "sq4_rank": 141,
+            "in_c50": false,
+            "final_top10_rank": null
+          },
+          "adaptive_p25": {
+            "probed": true,
+            "sq4_rank": 149,
+            "in_c50": false,
+            "final_top10_rank": null
+          },
+          "fixed_p36": {
+            "probed": true,
+            "sq4_rank": 154,
+            "in_c50": false,
+            "final_top10_rank": null
+          }
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}
