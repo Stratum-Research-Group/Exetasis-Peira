@@ -40,6 +40,22 @@
 
 - **Takeaway:** Adding document-specific residuals **completely recovers** the ranking discrimination lost in centroid-only consolidation (`5.0% → 94.1%` with 1-bit binary residuals, `5.0% → 100.4%` with 4-bit SQ4 residuals). However, direct per-document quantization from Round 232 (`sq4`: `832,260 B`, `8.88×`, `100.2%`; `bq_1bit`: `257,156 B`, `28.73×`, `96.5%`) remains slightly smaller and higher-scoring at `n=5,183` because cluster centroids add ~`62–72 KB` overhead; hierarchical IVF probing earns its advantage via sublinear candidate scanning at larger scales.
 
+## Part 3 — 9-Domain Strict Both-Role Cross-Domain Transfer (`#14`, `research_round233_part3_9domain_transfer.py`, `54.803s`)
+
+- **Script:** `research_round233_part3_9domain_transfer.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round233_part3_9domain_transfer/results.json` (`sha256=a27b4e1a6fded542e7962371cfe5e273496cf627f65c7e8e31405537aa89824e`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Expands strict both-role exclusion (`src != hold AND dst != hold`) from 6 domains (`30` pairs) to **all 9 cached BEIR domains** (`fiqa`, `scifact`, `nfcorpus`, `arguana`, `trec-covid`, `scidocs`, `quora`, `webis-touche2020`, `climate-fever`; **`72` ordered pairs**, **`144` strict OOS predictions**), retaining `arguana` in the primary analysis, deterministic SHA-256 seeds (`#11`).
+
+| Features (Strict Both-Role) | MAE Baseline | MAE Model | MAE Reduction | OOS $R^2$ | Domains Improved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **`nn_src_only`** | `0.060128` | **`0.051602`** | **`+14.18%`** | **`+0.25959`** | **`7/9`** |
+| **`lid_src_only`** (Levina–Bickel $k=20$) | `0.060128` | **`0.051971`** | **`+13.57%`** | **`+0.22180`** | **`8/9`** |
+| `nn_src_and_dst` | `0.060128` | `0.053050` | `+11.77%` | `+0.23055` | `7/9` |
+| `nn_src_and_lid_src` | `0.060128` | `0.053451` | `+11.11%` | `+0.22702` | `6/9` |
+| `nn_dst_only` | `0.060128` | `0.061588` | `-2.43%` | `-0.03034` | `1/9` |
+
+- **Takeaway:** With 9 diverse domains (`lid` spanning `12.60` for `arguana` to `31.26` for `climate-fever`), **source geometry alone drives cross-domain interference predictability** — `nn_src_only` reduces strict OOS MAE by **`14.18%`** (`OOS R² = +0.25959`), and `lid_src_only` improves **`8/9`** held-out domains (`+13.57%` MAE reduction). `nn_dst_only` has no predictive power (`-2.43%`, `1/9`).
+
 ## Open Gates
-- Independent native Windows confirmation of `round232_worker.py` (Rounds 232 all 5 manifests) and `round233_worker.py` (closes `#4` across `175.2M` continuous samples).
+- Independent native Windows confirmation of `round232_worker.py` (Rounds 232 all 5 manifests) and `round233_worker.py` (all 3 Round 233 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

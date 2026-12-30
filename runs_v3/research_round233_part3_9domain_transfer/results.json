@@ -1,0 +1,397 @@
+{
+  "round": "233_part3_9domain_transfer",
+  "commit": "97b97763375057bec1ca216eded9629a25de9102",
+  "review_commit": "c23b277",
+  "script_sha256": "822d16845607a669d185f7eef34764feb7af19e66ea8506368ad2cc6348f8d99",
+  "worker_sha256": "e0d33cbb6bf18602a70bf71efca4c1b451604db695706604b3310ba56040689c",
+  "elapsed_s": 54.803,
+  "domains": [
+    "fiqa",
+    "scifact",
+    "nfcorpus",
+    "arguana",
+    "trec-covid",
+    "scidocs",
+    "quora",
+    "webis-touche2020",
+    "climate-fever"
+  ],
+  "n_ordered_pairs": 72,
+  "deterministic_sha256_seeds": {
+    "fiqa": 2418179198,
+    "scifact": 3509005771,
+    "nfcorpus": 3656613694,
+    "arguana": 2002438209,
+    "trec-covid": 1576813093,
+    "scidocs": 1394883429,
+    "quora": 1573700463,
+    "webis-touche2020": 901410773,
+    "climate-fever": 2315484055
+  },
+  "domain_stats": {
+    "fiqa": {
+      "nn_within": 0.53092,
+      "lid_median_k20": 24.249
+    },
+    "scifact": {
+      "nn_within": 0.62667,
+      "lid_median_k20": 18.807
+    },
+    "nfcorpus": {
+      "nn_within": 0.70886,
+      "lid_median_k20": 15.119
+    },
+    "arguana": {
+      "nn_within": 0.70294,
+      "lid_median_k20": 12.603
+    },
+    "trec-covid": {
+      "nn_within": 0.63635,
+      "lid_median_k20": 20.535
+    },
+    "scidocs": {
+      "nn_within": 0.57508,
+      "lid_median_k20": 19.276
+    },
+    "quora": {
+      "nn_within": 0.49774,
+      "lid_median_k20": 23.074
+    },
+    "webis-touche2020": {
+      "nn_within": 0.56259,
+      "lid_median_k20": 21.727
+    },
+    "climate-fever": {
+      "nn_within": 0.42935,
+      "lid_median_k20": 31.259
+    }
+  },
+  "strict_both_roles_excluded": {
+    "nn_src_only": {
+      "n_oos_predictions": 144,
+      "mae_baseline": 0.060128,
+      "mae_model": 0.051602,
+      "mae_reduction_pct": 14.18,
+      "oos_r2": 0.25959,
+      "domains_improved": "7/9",
+      "beats_baseline": true,
+      "per_held_out_domain": {
+        "fiqa": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.056621,
+          "mae_pred": 0.053915
+        },
+        "scifact": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.082788,
+          "mae_pred": 0.076547
+        },
+        "nfcorpus": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.084528,
+          "mae_pred": 0.068295
+        },
+        "arguana": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058599,
+          "mae_pred": 0.060462
+        },
+        "trec-covid": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058736,
+          "mae_pred": 0.047658
+        },
+        "scidocs": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.044407,
+          "mae_pred": 0.032898
+        },
+        "quora": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.036693,
+          "mae_pred": 0.038296
+        },
+        "webis-touche2020": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.057874,
+          "mae_pred": 0.054246
+        },
+        "climate-fever": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.06091,
+          "mae_pred": 0.032103
+        }
+      }
+    },
+    "nn_dst_only": {
+      "n_oos_predictions": 144,
+      "mae_baseline": 0.060128,
+      "mae_model": 0.061588,
+      "mae_reduction_pct": -2.43,
+      "oos_r2": -0.03034,
+      "domains_improved": "1/9",
+      "beats_baseline": false,
+      "per_held_out_domain": {
+        "fiqa": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.056621,
+          "mae_pred": 0.056639
+        },
+        "scifact": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.082788,
+          "mae_pred": 0.083419
+        },
+        "nfcorpus": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.084528,
+          "mae_pred": 0.084673
+        },
+        "arguana": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058599,
+          "mae_pred": 0.059512
+        },
+        "trec-covid": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058736,
+          "mae_pred": 0.061348
+        },
+        "scidocs": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.044407,
+          "mae_pred": 0.044351
+        },
+        "quora": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.036693,
+          "mae_pred": 0.03853
+        },
+        "webis-touche2020": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.057874,
+          "mae_pred": 0.057887
+        },
+        "climate-fever": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.06091,
+          "mae_pred": 0.067933
+        }
+      }
+    },
+    "nn_src_and_dst": {
+      "n_oos_predictions": 144,
+      "mae_baseline": 0.060128,
+      "mae_model": 0.05305,
+      "mae_reduction_pct": 11.77,
+      "oos_r2": 0.23055,
+      "domains_improved": "7/9",
+      "beats_baseline": true,
+      "per_held_out_domain": {
+        "fiqa": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.056621,
+          "mae_pred": 0.054162
+        },
+        "scifact": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.082788,
+          "mae_pred": 0.076638
+        },
+        "nfcorpus": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.084528,
+          "mae_pred": 0.069632
+        },
+        "arguana": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058599,
+          "mae_pred": 0.062621
+        },
+        "trec-covid": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058736,
+          "mae_pred": 0.048004
+        },
+        "scidocs": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.044407,
+          "mae_pred": 0.033064
+        },
+        "quora": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.036693,
+          "mae_pred": 0.044313
+        },
+        "webis-touche2020": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.057874,
+          "mae_pred": 0.05555
+        },
+        "climate-fever": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.06091,
+          "mae_pred": 0.03347
+        }
+      }
+    },
+    "lid_src_only": {
+      "n_oos_predictions": 144,
+      "mae_baseline": 0.060128,
+      "mae_model": 0.051971,
+      "mae_reduction_pct": 13.57,
+      "oos_r2": 0.2218,
+      "domains_improved": "8/9",
+      "beats_baseline": true,
+      "per_held_out_domain": {
+        "fiqa": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.056621,
+          "mae_pred": 0.050242
+        },
+        "scifact": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.082788,
+          "mae_pred": 0.079711
+        },
+        "nfcorpus": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.084528,
+          "mae_pred": 0.072987
+        },
+        "arguana": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058599,
+          "mae_pred": 0.058743
+        },
+        "trec-covid": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058736,
+          "mae_pred": 0.047225
+        },
+        "scidocs": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.044407,
+          "mae_pred": 0.040805
+        },
+        "quora": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.036693,
+          "mae_pred": 0.033321
+        },
+        "webis-touche2020": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.057874,
+          "mae_pred": 0.053985
+        },
+        "climate-fever": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.06091,
+          "mae_pred": 0.030717
+        }
+      }
+    },
+    "nn_src_and_lid_src": {
+      "n_oos_predictions": 144,
+      "mae_baseline": 0.060128,
+      "mae_model": 0.053451,
+      "mae_reduction_pct": 11.11,
+      "oos_r2": 0.22702,
+      "domains_improved": "6/9",
+      "beats_baseline": true,
+      "per_held_out_domain": {
+        "fiqa": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.056621,
+          "mae_pred": 0.057123
+        },
+        "scifact": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.082788,
+          "mae_pred": 0.077001
+        },
+        "nfcorpus": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.084528,
+          "mae_pred": 0.06893
+        },
+        "arguana": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058599,
+          "mae_pred": 0.059648
+        },
+        "trec-covid": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.058736,
+          "mae_pred": 0.048149
+        },
+        "scidocs": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.044407,
+          "mae_pred": 0.033337
+        },
+        "quora": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.036693,
+          "mae_pred": 0.046107
+        },
+        "webis-touche2020": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.057874,
+          "mae_pred": 0.054512
+        },
+        "climate-fever": {
+          "n_train": 56,
+          "n_test": 16,
+          "mae_base": 0.06091,
+          "mae_pred": 0.03625
+        }
+      }
+    }
+  },
+  "all_ok": true
+}
