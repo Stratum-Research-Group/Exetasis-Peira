@@ -1,0 +1,12 @@
+{
+  "round": "230_part4_live_oracle",
+  "commit": "412684e1d51143f7c0662f52694879a0b2807442",
+  "review_commit": "b23edc5",
+  "script_sha256": "834d12afaf5a81078d26adca80d25a4b8348e72ac86aa6161f9f2e4c84b7203e",
+  "worker_sha256": "6dd6404fe796b7491a994408922aa1f4406fa1bdbc8abea903b8f5937e74a516",
+  "elapsed_s": 0.156,
+  "total_checks": 120,
+  "mismatches": 0,
+  "disclosures": 0,
+  "all_ok": true
+}

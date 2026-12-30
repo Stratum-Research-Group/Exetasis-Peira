@@ -51,11 +51,18 @@
 | `#12` Actual physical NPZ compression (`k=80`, `2,000 × 384`) | **`PASS`** | Raw uncompressed `3,072,256 B` / raw compressed `2,849,092 B` → consolidated (`C` + `int32` `A` + `int64` `P`) **`120,160 B`** (**`25.57×`** vs raw uncompressed, **`23.71×`** vs raw compressed — exceeding the `20.92×` modelled ratio!). |
 | `#13B` LODO cross-corpus transfer (`6` distinct BEIR domains, `30` ordered pairs) | **`PASS`** | Within-domain `nn_cos` spans **`0.52524` (`fiqa`) to `0.70991` (`nfcorpus`)**. Leave-one-source-domain-out CV predicting `M(A→B)` from `(nn_src, nn_dst)`: `MAE = 0.072103` vs baseline `0.076583` (**`-5.85%`**, **`lodo_oos_r2 = +0.11856`**, `beats_baseline=true`). |
 
+## Part 4 — `#3`/`#5`/`#14` Live Strict Independent Oracle (`research_round230_part4_live_oracle.py`, `0.156s`)
+
+- **Script:** `research_round230_part4_live_oracle.py`
+- **Results:** `runs_v3/research_round230_part4_live_oracle/results.json` (`sha256=b34708c1c076929256508122eb6964876fe6cf5955f4b5fb913da0e5ddf2fe5a`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `412684e1d51143f7c0662f52694879a0b2807442`
+- **Summary:** **`120 / 120`** live authenticated queries across all 6 policies (`p=10`, `fixed_7_3`, `p=7`, `p=8`, `p=9`, `p=0`) through `AuthBoundCompactCacheV230.query_single_lock_snapshot_v230` under gen advancement, membership rotation, and live revocation/reinstatement — every expected field (`auth_rev`, `ckpt_sha256`, `act`, `dor`, `comb`, `revs`) reconstructed strictly from writer history: **`0` mismatches**, **`0` disclosures**.
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **3** Round 230 manifests (`phaseA`, `part2_pop_law`, `part3_cross_corpus`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=6dd6404fe796b7491a994408922aa1f4406fa1bdbc8abea903b8f5937e74a516`.
+- **Manifests & frozen worker:** All **4** Round 230 manifests (`phaseA`, `part2_pop_law`, `part3_cross_corpus`, `part4_live_oracle`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=6dd6404fe796b7491a994408922aa1f4406fa1bdbc8abea903b8f5937e74a516`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.680s`).
-- **Round 230 ready for Round 231 review:** All 5 P0 fixes (`#1`–`#5`), population-size extreme-value law (`#13A`, `R²=0.99805`), heterogeneous cross-corpus transfer (`#13B`, `LODO R²=+0.11856`), and physical serialized NPZ compression (`#12`, `25.57×`) verified on Linux.
+- **Round 230 ready for Round 231 review:** All 5 P0 fixes (`#1`–`#5`), population-size extreme-value law (`#13A`, `R²=0.99805`), heterogeneous cross-corpus transfer (`#13B`, `LODO R²=+0.11856`), physical serialized NPZ compression (`#12`, `25.57×`), and live independent strict oracle (`120/120`, `0` mm) verified on Linux.
 - **Open gates:**
   - Independent Round 231 review (including native Windows confirmation of `round230_worker.py` across `cd9998b..HEAD`).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
