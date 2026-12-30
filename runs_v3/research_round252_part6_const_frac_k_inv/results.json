@@ -1,0 +1,81 @@
+{
+  "round": "252_part6_const_frac_k_inv",
+  "commit": "9f3e5312fa41b4f77e57fd1e8c8ec3445b0976e4",
+  "review_commit": "e295e82",
+  "script_sha256": "96b8ec9bf506007e30a3d5fbf47ae88289a579b34bb9b6626e1671d37f79ee83",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 354.403,
+  "corpus": "scidocs",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "grid": [
+        {
+          "k": 64,
+          "p": 16,
+          "probe_frac": 0.25,
+          "mb_mean": 1.498,
+          "mb_std": 0.0224,
+          "ret_mean_pct": 99.46,
+          "ret_std_pct": 0.16
+        },
+        {
+          "k": 128,
+          "p": 32,
+          "probe_frac": 0.25,
+          "mb_mean": 1.567,
+          "mb_std": 0.0164,
+          "ret_mean_pct": 99.86,
+          "ret_std_pct": 0.21
+        },
+        {
+          "k": 256,
+          "p": 64,
+          "probe_frac": 0.25,
+          "mb_mean": 1.759,
+          "mb_std": 0.0178,
+          "ret_mean_pct": 99.79,
+          "ret_std_pct": 0.09
+        }
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "grid": [
+        {
+          "k": 64,
+          "p": 16,
+          "probe_frac": 0.25,
+          "mb_mean": 1.491,
+          "mb_std": 0.0177,
+          "ret_mean_pct": 99.68,
+          "ret_std_pct": 0.11
+        },
+        {
+          "k": 128,
+          "p": 32,
+          "probe_frac": 0.25,
+          "mb_mean": 1.664,
+          "mb_std": 0.0275,
+          "ret_mean_pct": 99.97,
+          "ret_std_pct": 0.12
+        },
+        {
+          "k": 256,
+          "p": 64,
+          "probe_frac": 0.25,
+          "mb_mean": 1.809,
+          "mb_std": 0.0125,
+          "ret_mean_pct": 99.91,
+          "ret_std_pct": 0.03
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}

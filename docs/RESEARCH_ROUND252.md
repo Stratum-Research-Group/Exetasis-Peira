@@ -57,8 +57,16 @@
   - **Raw GPU `torch.topk(sc_masked, 20)`:** **`0/100`** exact ascending global-ID order (`0` disclosures) — directly confirming review `e295e82`'s warning!
   - **Tie-safe GPU boundary expansion (`sc_masked >= kth_val` + `np.lexsort((global_ids, -scores))[:10]`):** **`100/100`** exact ascending global-ID order (`0` disclosures).
 
+## Part 6 — Constant-Probe-Fraction `K`-Invariance (`#10`, `research_round252_part6_const_frac_k_inv.py`)
+
+- **Script:** `research_round252_part6_const_frac_k_inv.py`
+- **Results:** `runs_v3/research_round252_part6_const_frac_k_inv/results.json` (`sha256=4c5aa8326bea2183f429f23fd0c75fd15134b1491c6869dcd0ebce1188b41045`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Holding probe fraction constant at **`f = 0.25`** across 3 clustering seeds (`[11, 22, 33]`) on BEIR `scidocs` (`C=50`):
+  - `minilm_l6`: `K=64/p=16` `1.498±0.0224 MB` / `99.46±0.16%`; `K=128/p=32` `1.567±0.0164 MB` / **`99.86±0.21%`**; `K=256/p=64` `1.759±0.0178 MB` / `99.79±0.09%`.
+  - `bge_small`: `K=64/p=16` `1.491±0.0177 MB` / `99.68±0.11%`; `K=128/p=32` `1.664±0.0275 MB` / **`99.97±0.12%`**; `K=256/p=64` `1.809±0.0125 MB` / `99.91±0.03%`.
+- **Takeaway:** Once `probe_frac` is held constant, retrieval retention is stable within `~0.4 pp` across a `4×` range of `K` and peaks at `K=128` on both encoders.
+
 ## Open Gates
-- Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers (`DELETE`/`WAL` deadline distributions & extended post-`COMMIT` recovery).
-- Items `#10–#12`: Constant-probe-fraction `K`-invariance, executable randomized equal-byte frontier, and worst-case rescue policy.
-- Distinct 1M real-doc corpus remains uncached locally.
+- Independent native Windows review of Round 252 (`f8605f9..`) and Windows-only items `#7–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` deadline distributions, extended post-`COMMIT` recovery).
+- Remaining research items: `#11` (executable randomized fixed-probe mixture) and `#12` (frozen worst-case rescue policy); distinct 1M real-doc corpus remains uncached locally.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
