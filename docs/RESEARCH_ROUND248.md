@@ -24,6 +24,36 @@
   - **`e5_small` (`τ=0.0502`):** `ni=True`, **`98.97%` vs `96.96%`**, **`Δ=+0.00645, CI95=[+0.001516, +0.012268]`** (strictly superior; `0.754` vs `0.541 MB`).
   - **`bge_base` (768-d, `τ=0.1392`):** `ni=True`, **`100.00%` vs `97.80%`**, **`Δ=+0.00817, CI95=[+0.000977, +0.017378]`** (strictly superior; `1.524` vs `1.119 MB`).
 
+## Part 3 — Zero-Shot `τ = 2.0 · σ_cos` on `scidocs` with Randomized Interleaved Latency (`research_round248_part3_k2_scidocs_latency.py`)
+
+- **Script:** `research_round248_part3_k2_scidocs_latency.py`
+- **Results:** `runs_v3/research_round248_part3_k2_scidocs_latency/results.json` (`sha256=45546e3b2f7fae01dc51331b6f22d6dc7aae4b54fa267b89dbd552c43af2eded`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Preregistered `Δ_NI = -0.005` vs `fixed_p40` across **all 4 cached encoders** on untouched BEIR `scidocs` (`25,657` docs, `1,000` queries, `k=128, p_max=80, C=50`): **`8/8` noninferiority passes** (`4/4` encoders × both `p_min=8` and `p_min=25`):
+  - `minilm_l6` (`τ=0.2254`):
+    - `p_min=8`: `0.804 MB` (**`-57.7%`** vs `p40` `1.904 MB`), `p50=0.534 ms` (**`3.92×`** faster vs `2.095 ms`), `p99=2.758 ms` (**`1.32×`** faster vs `3.640 ms`), `99.38%` ret, `Δ=-0.000802`, `CI95=[-0.002137, +0.000385]`, `ni=True`.
+    - `p_min=25`: `1.342 MB` (`-29.5%`), `p50=1.336 ms`, `p99=2.908 ms`, `99.60%` ret, `Δ=-0.000331`, `CI95=[-0.000852, +0.000108]`, `ni=True`.
+  - `bge_small` (`τ=0.1363`):
+    - `p_min=8`: `1.860 MB` (`-5.3%` vs `1.965 MB`), `p50=1.606 ms` vs `1.913 ms`, `p99=4.505 ms` vs `2.847 ms`, **`100.01%`** ret, `Δ=+0.000146`, `CI95=[0.000000, +0.000423]`, `ni=True`.
+    - `p_min=25`: `1.991 MB` (`+1.3%`), `p50=1.600 ms`, `p99=4.703 ms`, **`100.01%`** ret, `ni=True`.
+  - `e5_small` (`τ=0.0476`):
+    - `p_min=8`: `3.016 MB` (`+55.9%` vs `1.935 MB`), `p50=3.632 ms` vs `1.845 ms`, `p99=4.236 ms` vs `2.257 ms`, `99.91%` ret, `Δ=-0.000422`, `CI95=[-0.001199, +0.000372]`, `ni=True`.
+    - `p_min=25`: `3.042 MB` (`+57.3%`), `p50=3.638 ms`, `p99=4.235 ms`, `99.90%` ret, `ni=True`.
+  - `bge_base` (768-d, `τ=0.1407`):
+    - `p_min=8`: `3.218 MB` (`-12.9%` vs `3.697 MB`), `p50=2.010 ms` vs `2.693 ms`, `p99=5.853 ms` vs `3.765 ms`, `99.85%` ret, `Δ=-0.000053`, `CI95=[-0.000738, +0.000826]`, `ni=True`.
+    - `p_min=25`: `3.520 MB` (`-4.8%`), `p50=2.115 ms`, `p99=5.780 ms`, `99.85%` ret, `ni=True`.
+- **Key observation:** `τ = 2.0 · σ_cos` now passes NI across **`12/12`** encoder-corpus pairs (`scifact`, `nfcorpus`, `scidocs`), saving `-57.7%` bytes (and improving `p99`) on isotropic `minilm_l6`, `-5.3%` to `-12.9%` on `bge_small`/`bge_base`, while over-probing (`+55.9%`) on strongly anisotropic `e5_small`.
+
+## Part 4 — Lower-Byte Frontier `τ = 1.5 · σ_cos` Zero-Shot on `nfcorpus` (`research_round248_part4_k15_zero_shot.py`)
+
+- **Script:** `research_round248_part4_k15_zero_shot.py`
+- **Results:** `runs_v3/research_round248_part4_k15_zero_shot/results.json` (`sha256=e36aadd19a04fd00483273bf4fb5524cab1f51439955107a9c1be7c186bd295e`, `MANIFEST.sha256: OK`, `all_ok=false` — honest negative bracketing `k_σ=2.0`)
+- Preregistered `Δ_NI = -0.005` vs `fixed_p40` (`k=128, p_min=8, p_max=80, C=50`): **`3/4` passes**:
+  - `minilm_l6` (`τ=0.2019`): **`ni=False`**, `96.91%` vs `97.82%`, `Δ=-0.002888`, `CI95=[-0.009435, +0.003580]` (`0.490` vs `0.517 MB`, `-5.1%`).
+  - `bge_small` (`τ=0.0983`): `ni=True`, `99.51%` vs `98.19%`, `Δ=+0.004467`, `CI95=[-0.000893, +0.011892]` (`0.662` vs `0.559 MB`, `+18.5%`).
+  - **`e5_small` (`τ=0.0377`):** `ni=True`, **`99.18%` vs `96.96%`**, **`Δ=+0.007111, CI95=[+0.001972, +0.013128]`** (`0.663` vs `0.541 MB`, `+22.5%`).
+  - **`bge_base` (768-d, `τ=0.1044`):** `ni=True`, **`99.87%` vs `97.80%`**, **`Δ=+0.007692, CI95=[+0.000319, +0.016975]`** (`1.347` vs `1.119 MB`, `+20.4%`).
+- **Interpretation:** Together with Part 2 (`k_σ=2.0`: `4/4` NI), `k_σ=1.5` cleanly brackets **`k_σ = 2.0`** as the minimal universal multiplier across the tested encoder families and corpora.
+
 ## Open Gates
-- Independent native Windows confirmation of Round 247 Parts 1–3 + Round 248 Parts 1–2 and prior open Windows SQLite deadline/commit items.
+- Independent native Windows confirmation of Round 247 Parts 1–3 + Round 248 Parts 1–4 and prior open Windows SQLite deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

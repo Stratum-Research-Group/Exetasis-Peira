@@ -1,0 +1,175 @@
+{
+  "round": "248_part3_k2_scidocs_latency",
+  "commit": "404edef55fd461a762d5433a78e3321f25010e74",
+  "script_sha256": "b0fa8847720b4e78abba080ed510d3d3146f6a531def9148743d422c4a531a6a",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 357.813,
+  "corpus": "scidocs",
+  "n_docs": 25657,
+  "n_queries": 1000,
+  "frozen_k_sigma": 2.0,
+  "preregistered_ni_margin": -0.005,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "exact_ndcg10": 0.21641,
+      "sigma_cos": 0.11271,
+      "tau_2p0_sigma": 0.2254,
+      "elapsed_s": 31.42,
+      "adaptive_pmin8": {
+        "mb_mean": 0.804,
+        "p50_ms": 0.534,
+        "p99_ms": 2.758,
+        "ndcg_ret_pct": 99.38,
+        "delta_vs_p40": -0.000802,
+        "ci95_vs_p40": [
+          -0.002137,
+          0.000385
+        ],
+        "ni_pass": true,
+        "bytes_delta_pct": -57.7
+      },
+      "adaptive_pmin25": {
+        "mb_mean": 1.342,
+        "p50_ms": 1.336,
+        "p99_ms": 2.908,
+        "ndcg_ret_pct": 99.6,
+        "delta_vs_p40": -0.000331,
+        "ci95_vs_p40": [
+          -0.000852,
+          0.000108
+        ],
+        "ni_pass": true,
+        "bytes_delta_pct": -29.5
+      },
+      "fixed_p40": {
+        "mb_mean": 1.904,
+        "p50_ms": 2.095,
+        "p99_ms": 3.64,
+        "ndcg_ret_pct": 99.75
+      }
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "exact_ndcg10": 0.19726,
+      "sigma_cos": 0.06815,
+      "tau_2p0_sigma": 0.1363,
+      "elapsed_s": 72.9,
+      "adaptive_pmin8": {
+        "mb_mean": 1.86,
+        "p50_ms": 1.606,
+        "p99_ms": 4.505,
+        "ndcg_ret_pct": 100.01,
+        "delta_vs_p40": 0.000146,
+        "ci95_vs_p40": [
+          0.0,
+          0.000423
+        ],
+        "ni_pass": true,
+        "bytes_delta_pct": -5.3
+      },
+      "adaptive_pmin25": {
+        "mb_mean": 1.991,
+        "p50_ms": 1.6,
+        "p99_ms": 4.703,
+        "ndcg_ret_pct": 100.01,
+        "delta_vs_p40": 0.000146,
+        "ci95_vs_p40": [
+          0.0,
+          0.000423
+        ],
+        "ni_pass": true,
+        "bytes_delta_pct": 1.3
+      },
+      "fixed_p40": {
+        "mb_mean": 1.965,
+        "p50_ms": 1.913,
+        "p99_ms": 2.847,
+        "ndcg_ret_pct": 99.93
+      }
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "exact_ndcg10": 0.17365,
+      "sigma_cos": 0.0238,
+      "tau_2p0_sigma": 0.0476,
+      "elapsed_s": 75.16,
+      "adaptive_pmin8": {
+        "mb_mean": 3.016,
+        "p50_ms": 3.632,
+        "p99_ms": 4.236,
+        "ndcg_ret_pct": 99.91,
+        "delta_vs_p40": -0.000422,
+        "ci95_vs_p40": [
+          -0.001199,
+          0.000372
+        ],
+        "ni_pass": true,
+        "bytes_delta_pct": 55.9
+      },
+      "adaptive_pmin25": {
+        "mb_mean": 3.042,
+        "p50_ms": 3.638,
+        "p99_ms": 4.235,
+        "ndcg_ret_pct": 99.9,
+        "delta_vs_p40": -0.000429,
+        "ci95_vs_p40": [
+          -0.001205,
+          0.000364
+        ],
+        "ni_pass": true,
+        "bytes_delta_pct": 57.3
+      },
+      "fixed_p40": {
+        "mb_mean": 1.935,
+        "p50_ms": 1.845,
+        "p99_ms": 2.257,
+        "ndcg_ret_pct": 100.15
+      }
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "exact_ndcg10": 0.21467,
+      "sigma_cos": 0.07034,
+      "tau_2p0_sigma": 0.1407,
+      "elapsed_s": 177.01,
+      "adaptive_pmin8": {
+        "mb_mean": 3.218,
+        "p50_ms": 2.01,
+        "p99_ms": 5.853,
+        "ndcg_ret_pct": 99.85,
+        "delta_vs_p40": -5.3e-05,
+        "ci95_vs_p40": [
+          -0.000738,
+          0.000826
+        ],
+        "ni_pass": true,
+        "bytes_delta_pct": -12.9
+      },
+      "adaptive_pmin25": {
+        "mb_mean": 3.52,
+        "p50_ms": 2.115,
+        "p99_ms": 5.78,
+        "ndcg_ret_pct": 99.85,
+        "delta_vs_p40": -5.3e-05,
+        "ci95_vs_p40": [
+          -0.000738,
+          0.000826
+        ],
+        "ni_pass": true,
+        "bytes_delta_pct": -4.8
+      },
+      "fixed_p40": {
+        "mb_mean": 3.697,
+        "p50_ms": 2.693,
+        "p99_ms": 3.765,
+        "ndcg_ret_pct": 99.88
+      }
+    }
+  ],
+  "all_ok": true
+}

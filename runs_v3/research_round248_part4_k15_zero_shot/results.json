@@ -1,0 +1,80 @@
+{
+  "round": "248_part4_k15_zero_shot",
+  "commit": "404edef55fd461a762d5433a78e3321f25010e74",
+  "script_sha256": "2696052e54df1e24a6f997cde73ed95fb85227fa25c5d01eb2b2a4be0449e46f",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 67.673,
+  "frozen_k_sigma": 1.5,
+  "preregistered_ni_margin": -0.005,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "sigma_cos": 0.13461,
+      "tau_1p5_sigma": 0.2019,
+      "adaptive_mb": 0.49,
+      "adaptive_ndcg_ret_pct": 96.91,
+      "fixed_p40_mb": 0.517,
+      "fixed_p40_ndcg_ret_pct": 97.82,
+      "bytes_delta_pct": -5.1,
+      "delta_ndcg": -0.002888,
+      "ci95": [
+        -0.009435,
+        0.00358
+      ],
+      "ni_pass": false
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "sigma_cos": 0.06553,
+      "tau_1p5_sigma": 0.0983,
+      "adaptive_mb": 0.662,
+      "adaptive_ndcg_ret_pct": 99.51,
+      "fixed_p40_mb": 0.559,
+      "fixed_p40_ndcg_ret_pct": 98.19,
+      "bytes_delta_pct": 18.5,
+      "delta_ndcg": 0.004467,
+      "ci95": [
+        -0.000893,
+        0.011892
+      ],
+      "ni_pass": true
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "sigma_cos": 0.02512,
+      "tau_1p5_sigma": 0.0377,
+      "adaptive_mb": 0.663,
+      "adaptive_ndcg_ret_pct": 99.18,
+      "fixed_p40_mb": 0.541,
+      "fixed_p40_ndcg_ret_pct": 96.96,
+      "bytes_delta_pct": 22.5,
+      "delta_ndcg": 0.007111,
+      "ci95": [
+        0.001972,
+        0.013128
+      ],
+      "ni_pass": true
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "sigma_cos": 0.06958,
+      "tau_1p5_sigma": 0.1044,
+      "adaptive_mb": 1.347,
+      "adaptive_ndcg_ret_pct": 99.87,
+      "fixed_p40_mb": 1.119,
+      "fixed_p40_ndcg_ret_pct": 97.8,
+      "bytes_delta_pct": 20.4,
+      "delta_ndcg": 0.007692,
+      "ci95": [
+        0.000319,
+        0.016975
+      ],
+      "ni_pass": true
+    }
+  ],
+  "all_ok": false
+}
