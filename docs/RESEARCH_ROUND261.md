@@ -177,7 +177,13 @@
   - `causal_selector_cpu_exact_optimal=True`: `cpu_exact` (`p50=0.064 ms`, `p99=0.129 ms`, `recall@10=100.0%`) beats IVF `K=128` (`mean p50=0.099 ms`, `93.01%`) on both speed and recall.
   - `k128_beats_k64_recall_all_3_seeds=True`: `K=128, p=32` (`93.00%`, `92.82%`, `93.22%`) beats `K=64, p=16` (`89.60%`, `89.85%`, `88.95%`) on `3/3` seeds.
 
+## Part 15 — Full 1,000,000-Op Concurrent Endurance Soak (`#29`, `research_round261_part15_1m_soak.py`)
+
+- **Script:** `research_round261_part15_1m_soak.py`
+- **Results:** `runs_v3/research_round261_part15_1m_soak/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=1.21`)
+- `999,000` concurrent reads (`4` threads) + `1,000` SQLite WAL commits (`1` writer thread, `20` injected transient rollbacks/retries) = **`1,000,000/1,000,000` ops** (`829,756.0 ops/s`), `integrity_check="ok"`, `journal_contiguous=True`, `errors=[]`.
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Final 2 extended items remaining in the 50-point Round 261 programme: `#29` (`1M`-op soak extension) and `#39` (`299`-query `1M` distinct real BEIR `nq` original-FP32 confirmation, ~14 min encode).
+- Final item remaining in the 50-point Round 261 programme: `#39` (`299`-query `1M` distinct real BEIR `nq` original-FP32 confirmation, ~14 min encode).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

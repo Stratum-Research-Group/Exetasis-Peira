@@ -1,0 +1,17 @@
+{
+  "round": "261_part15_1m_soak",
+  "commit": "fa5d1fb97d287ca39d2428b525c41681efef8584",
+  "review_commit": "c1fd54b",
+  "script_sha256": "f3e44e33d333994e23511978f55e15758219341a87e1b52f1121434c10761a44",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "elapsed_s": 1.21,
+  "read_ops_completed": 999000,
+  "write_ops_committed": 1000,
+  "total_ops": 1000000,
+  "aggregate_ops_per_s": 829756.0,
+  "transient_rollbacks_retried": 20,
+  "integrity_check": "ok",
+  "journal_contiguous": true,
+  "errors": [],
+  "all_ok": true
+}
