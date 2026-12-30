@@ -1,0 +1,17 @@
+{
+  "round": "238_part5_full_tie_audit",
+  "commit": "634d1734e60d868a36227eb1e17cb38052d1d162",
+  "review_commit": "6dd414f",
+  "script_sha256": "995083cdc8d1de09dc67c90f183acb1c1f1f964fd585e16630c11609badecef0",
+  "worker_sha256": "25c96d729671b8673db96fe758306785c9c5041d81fcc56f1d24fc844b1a82a1",
+  "elapsed_s": 0.007,
+  "centroid_16way_tie_probe4": {
+    "lexsort_pass": "100/100",
+    "naive_argpartition_pass": "0/100"
+  },
+  "physical_4list_51way_tie_e2e": {
+    "lexsort_pass": "100/100",
+    "naive_argsort_pass": "0/100"
+  },
+  "all_ok": true
+}

@@ -66,6 +66,13 @@
 - **Mean RMSE on `scidocs`:** plain finite-$N$ Gaussian **`0.03026`** vs CF full `0.03533` (`+16.8%`).
 - **Unified two-corpus conclusion (`fiqa` + `scidocs`):** Plain finite-$N$ Gaussian achieves **`0.0034–0.0052`** zero-parameter RMSE whenever cosine scores are nearly Gaussian (`bge`/`e5` on `scidocs`), where the asymptotic CF polynomial over-corrects for $z > 3$. When skewness is substantial (`minilm_l6` on both corpora, and negatively skewed `bge`/`e5` on `fiqa`), Cornish–Fisher cuts zero-parameter RMSE by **`15%–80%`**.
 
+## Part 5 — Full Centroid & Physical-List Tie Determinism Audit (`#10`, `research_round238_part5_full_tie_audit.py`, `0.007s`)
+
+- **Script:** `research_round238_part5_full_tie_audit.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round238_part5_full_tie_audit/results.json` (`sha256=c0d115f7a6058eff0831627b2967f6668f1acf575e2e1e8b92aac1455b8c679e`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **16-way centroid-selection tie (probe limit `4`, `100` random permutations):** `lexsort` **`100/100`** vs naive `argpartition` **`0/100`**.
+- **Shuffled 4-list physical inverted lists with 51-way exact score tie (`100` random permutations):** end-to-end `lexsort` at centroid + `C=50` + top-10 **`100/100`** vs naive `argsort` **`0/100`**.
+
 ## Open Gates
-- Independent native Windows confirmation of `round238_worker.py` (all 4 Round 238 manifests: `phaseA`, `part2_skew_kurt_evt`, `part3_cornish_fisher_evt`, `part4_cf_scidocs_rep`).
+- Independent native Windows confirmation of `round238_worker.py` (all 5 Round 238 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
