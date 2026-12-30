@@ -1,0 +1,44 @@
+{
+  "round": "230_part3_cross_corpus",
+  "commit": "26b47f606aac5c96c0786584b6e5072574846c04",
+  "review_commit": "b23edc5",
+  "script_sha256": "216ea6964d5b3a219d5908211af92a60be38c7a881fa126a56ddb1cf2c5ba4ec",
+  "worker_sha256": "6dd6404fe796b7491a994408922aa1f4406fa1bdbc8abea903b8f5937e74a516",
+  "elapsed_s": 24.423,
+  "item12_physical_npz": {
+    "n_docs": 2000,
+    "k": 80,
+    "raw_uncompressed_bytes": 3072256,
+    "raw_compressed_bytes": 2849092,
+    "consolidated_compressed_bytes": 120160,
+    "physical_ratio_vs_raw_uncompressed": 25.57,
+    "physical_ratio_vs_raw_compressed": 23.71,
+    "ok": true
+  },
+  "item13b_cross_corpus": {
+    "domains": [
+      "fiqa",
+      "scifact",
+      "nfcorpus",
+      "arguana",
+      "trec-covid",
+      "scidocs"
+    ],
+    "n_ordered_pairs": 30,
+    "within_domain_nn_cos": {
+      "fiqa": 0.52524,
+      "scifact": 0.62882,
+      "nfcorpus": 0.70991,
+      "arguana": 0.70063,
+      "trec-covid": 0.62524,
+      "scidocs": 0.57452
+    },
+    "lodo_mae_baseline": 0.076583,
+    "lodo_mae_nn_src_dst": 0.072103,
+    "lodo_mae_reduction_pct": 5.85,
+    "lodo_oos_r2": 0.11856,
+    "beats_baseline": true,
+    "ok": true
+  },
+  "all_ok": true
+}

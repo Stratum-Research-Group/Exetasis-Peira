@@ -40,11 +40,22 @@
   - Extrapolation to held-out `N = 5,000`: predicted **`0.56519`**, actual **`0.56166`** (**`0.629%`** relative error!).
 - **Resolution of Round 229 Part 2 vs Part 4:** `r(nn_cos, M_N)` is **consistently strongly positive (`+0.54` to `+0.77`) across ALL 7 population sizes** (`30` reps each), showing Part 4's `-0.04` was split-level sampling variance rather than failure of local-geometry scaling.
 
+## Part 3 — `#13B` Heterogeneous Cross-Corpus Transfer & `#12` Physical Serialized NPZ (`research_round230_part3_cross_corpus.py`, `24.423s`)
+
+- **Script:** `research_round230_part3_cross_corpus.py` (`sha256=216ea6964d5b3a219d5908211af92a60be38c7a881fa126a56ddb1cf2c5ba4ec`)
+- **Results:** `runs_v3/research_round230_part3_cross_corpus/results.json` (`sha256=8bdc74568eeb1f6a9127ec8e62b4f18b10df94e1598a204efaac30634718a1f8`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `26b47f606aac5c96c0786584b6e5072574846c04`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#12` Actual physical NPZ compression (`k=80`, `2,000 × 384`) | **`PASS`** | Raw uncompressed `3,072,256 B` / raw compressed `2,849,092 B` → consolidated (`C` + `int32` `A` + `int64` `P`) **`120,160 B`** (**`25.57×`** vs raw uncompressed, **`23.71×`** vs raw compressed — exceeding the `20.92×` modelled ratio!). |
+| `#13B` LODO cross-corpus transfer (`6` distinct BEIR domains, `30` ordered pairs) | **`PASS`** | Within-domain `nn_cos` spans **`0.52524` (`fiqa`) to `0.70991` (`nfcorpus`)**. Leave-one-source-domain-out CV predicting `M(A→B)` from `(nn_src, nn_dst)`: `MAE = 0.072103` vs baseline `0.076583` (**`-5.85%`**, **`lodo_oos_r2 = +0.11856`**, `beats_baseline=true`). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 230 manifests (`phaseA`, `part2_pop_law`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=6dd6404fe796b7491a994408922aa1f4406fa1bdbc8abea903b8f5937e74a516`.
+- **Manifests & frozen worker:** All **3** Round 230 manifests (`phaseA`, `part2_pop_law`, `part3_cross_corpus`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=6dd6404fe796b7491a994408922aa1f4406fa1bdbc8abea903b8f5937e74a516`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.680s`).
+- **Round 230 ready for Round 231 review:** All 5 P0 fixes (`#1`–`#5`), population-size extreme-value law (`#13A`, `R²=0.99805`), heterogeneous cross-corpus transfer (`#13B`, `LODO R²=+0.11856`), and physical serialized NPZ compression (`#12`, `25.57×`) verified on Linux.
 - **Open gates:**
   - Independent Round 231 review (including native Windows confirmation of `round230_worker.py` across `cd9998b..HEAD`).
-  - Heterogeneous cross-corpus transfer (`#13B`) across distinct BEIR domains.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
