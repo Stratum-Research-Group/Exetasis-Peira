@@ -71,7 +71,18 @@
   - `p_fallback=56`: `0.843 MB` (`-1.5%`), `p99=1.474 ms` (`-19.3%`), `ret mean=99.19%`, `min=97.71%`.
   - `p_fallback=64`: `0.902 MB` (`+5.4%`), `p99=1.665 ms` (`-8.9%`), `ret mean=99.33%`, `min=97.71%`.
 
+## Part 7 — 1M-Doc Authenticated GPU Serving with Live Authorization Churn (`#15`, `research_round249_part7_1m_live_auth.py`)
+
+- **Script:** `research_round249_part7_1m_live_auth.py`
+- **Results:** `runs_v3/research_round249_part7_1m_live_auth/results.json` (`sha256=ff428765021d6396ae16f5c7ddb22eda1be50e91e8be424c075e8df9ae63bd6d`, `MANIFEST.sha256: OK`, `all_ok=true`, `total_disclosures=0`)
+- **Setup:** `128` real `scifact` queries encoded with `all-MiniLM-L6-v2`; starts at `20%` revoked and toggles `500` docs **before every request** with full H2D mask transfer timed explicitly.
+  - **`100,000` real docs (`real_100k_fiqa_tcov_minilm.npz`):**
+    - `gpu_fp32`: `tot=0.628 / 1.007 ms` (`h2d=0.106 ms`), `peak_vram=179.35 MB`, `0` disclosures.
+    - `gpu_fp16`: `tot=0.299 / 0.454 ms` (`h2d=0.044 ms`), `peak_vram=106.48 MB`, `99.84%` top-10 set, **`88.28%` exact ordered top-10**, `0` disclosures.
+  - **`1,000,000` docs (explicitly labeled `sign_flipped_augmentation_of_real_100k`):**
+    - `gpu_fp32`: `tot=4.122 / 5.976 ms` (`h2d=0.193 ms`), `peak_vram=1,505.43 MB`, `0` disclosures.
+    - `gpu_fp16`: `tot=2.147 / 2.489 ms` (`h2d=0.177 ms`), **`peak_vram=769.19 MB`**, `99.92%` top-10 set, **`87.50%` exact ordered top-10**, `0` disclosures.
+
 ## Open Gates
-- Independent native Windows confirmation of Round 249 Phase A (`31/31`) and items `#8–#9` (Windows SQLite deadline/commit & recovery convergence).
-- Item `#15` (1M-doc authenticated serving with live authorization changes).
+- Independent native Windows review of Round 249 (`#1–#7` `31/31` validator controls + `#10–#15` research artifacts) and Windows-only items `#8–#9` (SQLite deadline/commit & recovery convergence).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
