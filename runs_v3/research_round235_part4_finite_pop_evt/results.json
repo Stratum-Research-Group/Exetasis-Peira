@@ -1,0 +1,122 @@
+{
+  "round": "235_part4_finite_pop_evt",
+  "commit": "78893fa971ae78557c0cfa971e900696c5943faf",
+  "review_commit": "6fb7264",
+  "script_sha256": "af547b710b94c167ba437db829f961d4b162ca21145ea2eb18c52a05a6706439",
+  "worker_sha256": "f65810c980939405a735b40d740ceb71de12a63cf780a0c83803df7ecba21ad0",
+  "elapsed_s": 7.441,
+  "pool_size_M": 99744,
+  "n_queries": 256,
+  "gap_rmse_obs_vs_Neff_theory": 0.001119,
+  "by_N": [
+    {
+      "N": 500,
+      "sampling_fraction_N_over_M": 0.005,
+      "reps": 30,
+      "mean_M_without_rep": 0.444128,
+      "mean_M_with_rep": 0.443193,
+      "obs_unique_draws": 499.2,
+      "theory_N_eff": 498.8,
+      "obs_gap_with_minus_without": -0.000936,
+      "pred_gap_sqrt_log_Neff": -0.000125,
+      "gap_abs_err": 0.000811
+    },
+    {
+      "N": 1000,
+      "sampling_fraction_N_over_M": 0.01,
+      "reps": 30,
+      "mean_M_without_rep": 0.477006,
+      "mean_M_with_rep": 0.477558,
+      "obs_unique_draws": 995.1,
+      "theory_N_eff": 995.0,
+      "obs_gap_with_minus_without": 0.000552,
+      "pred_gap_sqrt_log_Neff": -0.000237,
+      "gap_abs_err": 0.000789
+    },
+    {
+      "N": 2500,
+      "sampling_fraction_N_over_M": 0.0251,
+      "reps": 25,
+      "mean_M_without_rep": 0.521722,
+      "mean_M_with_rep": 0.523024,
+      "obs_unique_draws": 2467.8,
+      "theory_N_eff": 2468.9,
+      "obs_gap_with_minus_without": 0.001302,
+      "pred_gap_sqrt_log_Neff": -0.000557,
+      "gap_abs_err": 0.001859
+    },
+    {
+      "N": 5000,
+      "sampling_fraction_N_over_M": 0.0501,
+      "reps": 25,
+      "mean_M_without_rep": 0.555566,
+      "mean_M_with_rep": 0.552893,
+      "obs_unique_draws": 4878.7,
+      "theory_N_eff": 4876.8,
+      "obs_gap_with_minus_without": -0.002673,
+      "pred_gap_sqrt_log_Neff": -0.001067,
+      "gap_abs_err": 0.001606
+    },
+    {
+      "N": 10000,
+      "sampling_fraction_N_over_M": 0.1003,
+      "reps": 20,
+      "mean_M_without_rep": 0.586703,
+      "mean_M_with_rep": 0.584667,
+      "obs_unique_draws": 9513.2,
+      "theory_N_eff": 9515.1,
+      "obs_gap_with_minus_without": -0.002035,
+      "pred_gap_sqrt_log_Neff": -0.002044,
+      "gap_abs_err": 9e-06
+    },
+    {
+      "N": 25000,
+      "sampling_fraction_N_over_M": 0.2506,
+      "reps": 15,
+      "mean_M_without_rep": 0.628418,
+      "mean_M_with_rep": 0.623448,
+      "obs_unique_draws": 22100.6,
+      "theory_N_eff": 22113.2,
+      "obs_gap_with_minus_without": -0.00497,
+      "pred_gap_sqrt_log_Neff": -0.004821,
+      "gap_abs_err": 0.00015
+    },
+    {
+      "N": 50000,
+      "sampling_fraction_N_over_M": 0.5013,
+      "reps": 15,
+      "mean_M_without_rep": 0.658059,
+      "mean_M_with_rep": 0.648653,
+      "obs_unique_draws": 39312.9,
+      "theory_N_eff": 39323.9,
+      "obs_gap_with_minus_without": -0.009407,
+      "pred_gap_sqrt_log_Neff": -0.009152,
+      "gap_abs_err": 0.000254
+    },
+    {
+      "N": 75000,
+      "sampling_fraction_N_over_M": 0.7519,
+      "reps": 15,
+      "mean_M_without_rep": 0.675685,
+      "mean_M_with_rep": 0.661523,
+      "obs_unique_draws": 52675.5,
+      "theory_N_eff": 52719.1,
+      "obs_gap_with_minus_without": -0.014162,
+      "pred_gap_sqrt_log_Neff": -0.013219,
+      "gap_abs_err": 0.000944
+    },
+    {
+      "N": 95000,
+      "sampling_fraction_N_over_M": 0.9524,
+      "reps": 15,
+      "mean_M_without_rep": 0.685866,
+      "mean_M_with_rep": 0.667834,
+      "obs_unique_draws": 61290.3,
+      "theory_N_eff": 61263.0,
+      "obs_gap_with_minus_without": -0.018032,
+      "pred_gap_sqrt_log_Neff": -0.016309,
+      "gap_abs_err": 0.001723
+    }
+  ],
+  "all_ok": true
+}

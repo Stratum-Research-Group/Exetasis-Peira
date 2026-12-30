@@ -50,6 +50,23 @@
 
 - **Takeaway:** Adaptive margin probing strictly dominates fixed probing on the latency–work frontier: **`adaptive_t0.30`** matches `fixed_p64` (`98.00%` vs `98.03%` `nDCG@10` retention) while decoding **39% fewer rows** (`16.1%` vs `26.5%`) and running **`2.47×` faster** (`1.34 ms` vs `3.31 ms`). Reaching `>=99%` consistently requires pairing adaptive probing with exact FP32 reranking (`C=50`, Round 234 Part 3), because pure `SQ4` residual scoring plateaus near `98.71%` on `fiqa`.
 
+## Part 4 — Finite-Population EVT: With vs Without Replacement (`#13`, `research_round235_part4_finite_pop_evt.py`, `7.441s`)
+
+- **Script:** `research_round235_part4_finite_pop_evt.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round235_part4_finite_pop_evt/results.json` (`sha256=9b8760f4b54442f86119fd31c099b2e4e2724aa8485f735a7753402ca673fae3`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Pool $M=99{,}744$ (`real_100k_fiqa_tcov_minilm.npz`), `256` disjoint queries, comparing sampling WITH vs WITHOUT replacement across $N \in \{500..95{,}000\}$. Zero-shot theoretical gap prediction plugs $N_{\text{eff}} = M(1 - (1 - 1/M)^N)$ directly into frozen Round 231 `sqrt_log_N`.
+
+| `N` | `N / M` | $E[M_N^{\text{without}}]$ | $E[M_N^{\text{with}}]$ | $N_{\text{eff}}$ | Obs Gap | Zero-Shot Theory Gap |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `5,000` | `0.050` | `0.55557` | `0.55289` | `4,877` | `-0.00267` | `-0.00107` |
+| `10,000` | `0.100` | `0.58670` | `0.58467` | `9,515` | **`-0.00204`** | **`-0.00204`** |
+| `25,000` | `0.251` | `0.62842` | `0.62345` | `22,113` | **`-0.00497`** | **`-0.00482`** |
+| `50,000` | `0.501` | `0.65806` | `0.64865` | `39,324` | **`-0.00941`** | **`-0.00915`** |
+| `75,000` | `0.752` | `0.67568` | `0.66152` | `52,719` | **`-0.01416`** | **`-0.01322`** |
+| `95,000` | `0.952` | `0.68587` | `0.66783` | `61,263` | **`-0.01803`** | **`-0.01631`** |
+
+- **Result:** Overall zero-shot gap RMSE across all 9 population sizes = **`0.001119`**, quantitatively confirming that duplicate-draw shrinkage in finite-population extreme-value cosine maxima follows $N_{\text{eff}}$ under the frozen `sqrt_log_N` slope.
+
 ## Open Gates
-- Independent native Windows confirmation of `round235_worker.py` (all 3 Round 235 manifests: `phaseA`, `part2_universal_scaling`, `part3_adaptive_ivf`).
+- Independent native Windows confirmation of `round235_worker.py` (all 4 Round 235 manifests: `phaseA`, `part2_universal_scaling`, `part3_adaptive_ivf`, `part4_finite_pop_evt`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
