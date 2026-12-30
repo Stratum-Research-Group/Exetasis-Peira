@@ -1,0 +1,134 @@
+{
+  "round": "234_part5_isolated_gpu_bench",
+  "commit": "cc785644058d2724b76cf59a796ea74e0d67eaf2",
+  "review_commit": "e0b0ea9",
+  "script_sha256": "eb72559eb25726f0f88d99954e3db03825e001ce1469a8cbdebc326ff5fd7fd4",
+  "worker_sha256": "1d1a425ad702e026820a3b6c7a6da0eac236e0783f60a7354bfa503378477425",
+  "elapsed_s": 72.15,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+  "disjoint_human_queries": true,
+  "isolated_per_codec_vram": true,
+  "fiqa": {
+    "n_docs": 57638,
+    "n_disjoint_human_queries": 648,
+    "codecs": [
+      {
+        "codec": "fp32",
+        "resident_vram_mb": 89.53,
+        "peak_vram_mb": 123.31,
+        "p50_ms": 0.29,
+        "p95_ms": 0.315,
+        "p99_ms": 0.539,
+        "ndcg_at_10": 0.36867,
+        "ndcg_retention_pct": 100.0,
+        "top10_overlap_pct": 100.0
+      },
+      {
+        "codec": "fp16",
+        "resident_vram_mb": 44.76,
+        "peak_vram_mb": 78.43,
+        "p50_ms": 0.177,
+        "p95_ms": 0.194,
+        "p99_ms": 0.329,
+        "ndcg_at_10": 0.36862,
+        "ndcg_retention_pct": 99.99,
+        "top10_overlap_pct": 99.74
+      },
+      {
+        "codec": "sq4",
+        "resident_vram_mb": 12.65,
+        "peak_vram_mb": 145.44,
+        "p50_ms": 1.153,
+        "p95_ms": 1.37,
+        "p99_ms": 1.521,
+        "ndcg_at_10": 0.36633,
+        "ndcg_retention_pct": 99.36,
+        "top10_overlap_pct": 92.01
+      },
+      {
+        "codec": "bq_1bit",
+        "resident_vram_mb": 3.27,
+        "peak_vram_mb": 91.8,
+        "p50_ms": 1.036,
+        "p95_ms": 1.225,
+        "p99_ms": 1.259,
+        "ndcg_at_10": 0.34789,
+        "ndcg_retention_pct": 94.36,
+        "top10_overlap_pct": 66.9
+      },
+      {
+        "codec": "sq4_rerank_C50",
+        "resident_vram_mb": 101.18,
+        "peak_vram_mb": 233.98,
+        "p50_ms": 1.161,
+        "p95_ms": 1.388,
+        "p99_ms": 1.419,
+        "ndcg_at_10": 0.36867,
+        "ndcg_retention_pct": 100.0,
+        "top10_overlap_pct": 100.0
+      }
+    ]
+  },
+  "scidocs": {
+    "n_docs": 25657,
+    "n_disjoint_human_queries": 1000,
+    "codecs": [
+      {
+        "codec": "fp32",
+        "resident_vram_mb": 41.94,
+        "peak_vram_mb": 75.6,
+        "p50_ms": 0.172,
+        "p95_ms": 0.197,
+        "p99_ms": 0.313,
+        "ndcg_at_10": 0.21641,
+        "ndcg_retention_pct": 100.0,
+        "top10_overlap_pct": 100.0
+      },
+      {
+        "codec": "fp16",
+        "resident_vram_mb": 20.47,
+        "peak_vram_mb": 54.08,
+        "p50_ms": 0.081,
+        "p95_ms": 0.107,
+        "p99_ms": 0.206,
+        "ndcg_at_10": 0.21645,
+        "ndcg_retention_pct": 100.02,
+        "top10_overlap_pct": 99.8
+      },
+      {
+        "codec": "sq4",
+        "resident_vram_mb": 7.08,
+        "peak_vram_mb": 80.25,
+        "p50_ms": 0.388,
+        "p95_ms": 0.583,
+        "p99_ms": 0.703,
+        "ndcg_at_10": 0.21659,
+        "ndcg_retention_pct": 100.08,
+        "top10_overlap_pct": 93.17
+      },
+      {
+        "codec": "bq_1bit",
+        "resident_vram_mb": 2.12,
+        "peak_vram_mb": 55.43,
+        "p50_ms": 0.311,
+        "p95_ms": 0.443,
+        "p99_ms": 0.56,
+        "ndcg_at_10": 0.20274,
+        "ndcg_retention_pct": 93.69,
+        "top10_overlap_pct": 70.61
+      },
+      {
+        "codec": "sq4_rerank_C50",
+        "resident_vram_mb": 46.92,
+        "peak_vram_mb": 120.09,
+        "p50_ms": 0.395,
+        "p95_ms": 0.472,
+        "p99_ms": 0.631,
+        "ndcg_at_10": 0.21641,
+        "ndcg_retention_pct": 100.0,
+        "top10_overlap_pct": 100.0
+      }
+    ]
+  },
+  "all_ok": true
+}

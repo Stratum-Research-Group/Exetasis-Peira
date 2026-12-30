@@ -69,6 +69,27 @@
 
 - **Takeaway:** On `fiqa` (`57,638` docs, `648` human queries), genuine physical inverted lists deliver **`13.46×`** faster CPU query latency at **`96.9%`** `nDCG@10` retention (`13.8%` decoded rows) and **`6.39×`** faster at **`98.6%`** retention (`27.2%` decoded rows).
 
+## Part 5 — Isolated Disjoint Human-Query GPU Benchmark (`#15`, `research_round234_part5_isolated_gpu_bench.py`, `72.15s`)
+
+- **Script:** `research_round234_part5_isolated_gpu_bench.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round234_part5_isolated_gpu_bench/results.json` (`sha256=d501587440ddb6ee71159e6dd57929dd6a9a8bcf4bb6779ec8bcbe0156b1f85a`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Addresses review `e0b0ea9` `#15`: **disjoint human test queries** (zero self-matches), **strict per-codec isolation** (`gc.collect()` + `torch.cuda.empty_cache()` + `reset_peak_memory_stats()`), reporting both resident VRAM and `max_memory_allocated` peak VRAM on RTX 5060 Ti.
+
+| Corpus | Codec | Resident VRAM | Peak VRAM | `p50` | `p99` | `nDCG@10` Ret | Top-10 Overlap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `fiqa` (`57,638`d, `648`q) | `fp32` | `89.5 MB` | `123.3 MB` | `0.29 ms` | `0.54 ms` | `100.00%` | `100.00%` |
+| `fiqa` (`57,638`d, `648`q) | **`fp16`** | **`44.8 MB`** | **`78.4 MB`** | **`0.18 ms`** | **`0.33 ms`** | **`99.99%`** | **`99.74%`** |
+| `fiqa` (`57,638`d, `648`q) | `sq4` | `12.7 MB` | `145.4 MB` | `1.15 ms` | `1.52 ms` | `99.36%` | `92.01%` |
+| `fiqa` (`57,638`d, `648`q) | `bq_1bit` | `3.3 MB` | `91.8 MB` | `1.04 ms` | `1.26 ms` | `94.36%` | `66.90%` |
+| `fiqa` (`57,638`d, `648`q) | `sq4_rerank_C50` | `101.2 MB` | `234.0 MB` | `1.16 ms` | `1.42 ms` | `100.00%` | `100.00%` |
+| `scidocs` (`25,657`d, `1,000`q) | `fp32` | `41.9 MB` | `75.6 MB` | `0.17 ms` | `0.31 ms` | `100.00%` | `100.00%` |
+| `scidocs` (`25,657`d, `1,000`q) | **`fp16`** | **`20.5 MB`** | **`54.1 MB`** | **`0.08 ms`** | **`0.21 ms`** | **`100.02%`** | **`99.80%`** |
+| `scidocs` (`25,657`d, `1,000`q) | `sq4` | `7.1 MB` | `80.2 MB` | `0.39 ms` | `0.70 ms` | `100.08%` | `93.17%` |
+| `scidocs` (`25,657`d, `1,000`q) | `bq_1bit` | `2.1 MB` | `55.4 MB` | `0.31 ms` | `0.56 ms` | `93.69%` | `70.61%` |
+| `scidocs` (`25,657`d, `1,000`q) | `sq4_rerank_C50` | `46.9 MB` | `120.1 MB` | `0.40 ms` | `0.63 ms` | `100.00%` | `100.00%` |
+
+- **Takeaway:** On GPU, **`fp16`** dominates every metric simultaneously (`2×` smaller resident VRAM, `28–36%` lower peak VRAM, `1.6×–2.1×` lower `p50`, `99.99%–100.02%` `nDCG@10` retention, `99.74–99.80%` overlap). Measuring **peak** VRAM exposes that naive eager PyTorch unpacking makes `sq4` peak *higher* (`145.4 MB`) than `fp32` (`123.3 MB`) on `fiqa`, confirming that `sq4`/`bq_1bit` need fused CUDA/Triton kernels for GPU serving while already excelling for **disk/checkpoint storage** (`8.89×`–`28.8×`) and **physical CPU IVF probing** (`13.5×`–`52×`).
+
 ## Open Gates
-- Independent native Windows confirmation of `round234_worker.py` (all 4 Round 234 manifests: `phaseA`, `part2_evt_repaired`, `part3_sq4_c50_untouched`, `part4_physical_ivf`).
+- Independent native Windows confirmation of `round234_worker.py` (all 5 Round 234 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
