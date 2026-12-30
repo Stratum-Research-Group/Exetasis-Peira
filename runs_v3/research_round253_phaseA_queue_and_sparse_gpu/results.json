@@ -1,0 +1,104 @@
+{
+  "round": "253_phaseA_queue_and_sparse_gpu",
+  "commit": "0bb8c4f9c0325c45e63b6ee3b88f2c2b1549d1ce",
+  "review_commit": "2844ff1",
+  "script_sha256": "65dfb987b9e1cde8a13d93f9e7f1ac6e6b894ecd42c03085aead3cf3ffb647db",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": 0.576,
+  "queue_batch_positive": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "queue_batch_negatives_rejected": "3/3",
+  "queue_batch_negatives": {
+    "neg_duplicated_0_0_2": {
+      "ok": false,
+      "reason": "duplicate_qid_in_batch"
+    },
+    "neg_substituted_0_9_2": {
+      "ok": false,
+      "reason": "invalid_or_unscheduled_qid"
+    },
+    "neg_missing_0_2": {
+      "ok": false,
+      "reason": "batch_schedule_mismatch"
+    }
+  },
+  "sparse_gpu_controls": [
+    {
+      "eligible_count": 0,
+      "old_ineligible_returned": 10,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 0,
+      "expected_len": 0,
+      "fixed_exact_match": true
+    },
+    {
+      "eligible_count": 1,
+      "old_ineligible_returned": 10,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 1,
+      "expected_len": 1,
+      "fixed_exact_match": true
+    },
+    {
+      "eligible_count": 4,
+      "old_ineligible_returned": 10,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 4,
+      "expected_len": 4,
+      "fixed_exact_match": true
+    },
+    {
+      "eligible_count": 9,
+      "old_ineligible_returned": 10,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 9,
+      "expected_len": 9,
+      "fixed_exact_match": true
+    },
+    {
+      "eligible_count": 10,
+      "old_ineligible_returned": 10,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 10,
+      "expected_len": 10,
+      "fixed_exact_match": true
+    },
+    {
+      "eligible_count": 19,
+      "old_ineligible_returned": 10,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 10,
+      "expected_len": 10,
+      "fixed_exact_match": true
+    },
+    {
+      "eligible_count": 20,
+      "old_ineligible_returned": 0,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 10,
+      "expected_len": 10,
+      "fixed_exact_match": true
+    },
+    {
+      "eligible_count": 21,
+      "old_ineligible_returned": 0,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 10,
+      "expected_len": 10,
+      "fixed_exact_match": true
+    },
+    {
+      "eligible_count": 51,
+      "old_ineligible_returned": 0,
+      "fixed_ineligible_returned": 0,
+      "fixed_len": 10,
+      "expected_len": 10,
+      "fixed_exact_match": true
+    }
+  ],
+  "sparse_gpu_all_ok": true,
+  "all_ok": true
+}

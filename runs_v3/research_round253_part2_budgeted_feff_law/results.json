@@ -1,0 +1,79 @@
+{
+  "round": "253_part2_budgeted_feff_law",
+  "commit": "0bb8c4f9c0325c45e63b6ee3b88f2c2b1549d1ce",
+  "review_commit": "2844ff1",
+  "script_sha256": "d2fa432dad2775f768fc51a8f9524dcf0aea560b12718400c9f71195729c05f0",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 53.475,
+  "corpus": "scidocs",
+  "cal_F_bar": 0.2559,
+  "cal_budget_mb": 0.733,
+  "sweep": [
+    {
+      "beta": 0.0,
+      "cal_k0": 1.75,
+      "eval_mb": 0.744,
+      "bytes_delta_pct": 0.0,
+      "ndcg_ret_pct": 99.54,
+      "misses": 8,
+      "delta_vs_beta0": 0.0,
+      "ci95_vs_beta0": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "beta": 0.5,
+      "cal_k0": 1.6606,
+      "eval_mb": 0.744,
+      "bytes_delta_pct": -0.03,
+      "ndcg_ret_pct": 99.61,
+      "misses": 8,
+      "delta_vs_beta0": 0.000136,
+      "ci95_vs_beta0": [
+        0.0,
+        0.000408
+      ]
+    },
+    {
+      "beta": 1.0,
+      "cal_k0": 1.5641,
+      "eval_mb": 0.744,
+      "bytes_delta_pct": -0.02,
+      "ndcg_ret_pct": 99.61,
+      "misses": 8,
+      "delta_vs_beta0": 0.000136,
+      "ci95_vs_beta0": [
+        0.0,
+        0.000408
+      ]
+    },
+    {
+      "beta": 2.0,
+      "cal_k0": 1.3458,
+      "eval_mb": 0.739,
+      "bytes_delta_pct": -0.63,
+      "ndcg_ret_pct": 99.63,
+      "misses": 8,
+      "delta_vs_beta0": 0.000178,
+      "ci95_vs_beta0": [
+        0.0,
+        0.000533
+      ]
+    },
+    {
+      "beta": 4.0,
+      "cal_k0": 0.8835,
+      "eval_mb": 0.739,
+      "bytes_delta_pct": -0.71,
+      "ndcg_ret_pct": 99.26,
+      "misses": 11,
+      "delta_vs_beta0": -0.000603,
+      "ci95_vs_beta0": [
+        -0.001888,
+        0.00036
+      ]
+    }
+  ],
+  "all_ok": true
+}
