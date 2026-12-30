@@ -1,0 +1,41 @@
+{
+  "round": "230_phaseA",
+  "commit": "2a132494ca8fd49cf664e37cb7bc8fb690ff974e",
+  "review_commit": "b23edc5",
+  "script_sha256": "a0ddd51f405cc067caf4907c26cf13abfefdf59c79a57342a0106b723c24391f",
+  "worker_sha256": "6dd6404fe796b7491a994408922aa1f4406fa1bdbc8abea903b8f5937e74a516",
+  "elapsed_s": 0.098,
+  "items_1_2_3_validator_controls": {
+    "ok": true,
+    "positive": {
+      "ok": true
+    },
+    "swapped": {
+      "ok": false,
+      "reason": "expected_act_mismatch"
+    },
+    "overlap": {
+      "ok": false,
+      "reason": "overlapping_channels"
+    },
+    "float_ids": {
+      "ok": false,
+      "reason": "invalid_act_id_type"
+    },
+    "bool_revs": {
+      "ok": false,
+      "reason": "invalid_rev_type"
+    }
+  },
+  "item4_outcome_reconciliation": {
+    "ok": true,
+    "other_outcome": "unchanged",
+    "other_mutated": false
+  },
+  "item5_membership_digest": {
+    "ok": true,
+    "empty_ok": true,
+    "tampered_reason": "membership_digest_mismatch"
+  },
+  "all_ok": true
+}
