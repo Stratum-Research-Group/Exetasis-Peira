@@ -1,0 +1,43 @@
+{
+  "round": "236_part3_frozen_adaptive_val",
+  "commit": "677b1e3903a20514376db37cd3bd8236966ebac4",
+  "review_commit": "1d13d69",
+  "script_sha256": "3b3a42c5f5430b9c0a38a69a38971e2b25f0bf3f1e4000d3ccb817f1bf8b1645",
+  "worker_sha256": "37e5632909b3806a68a2d9e1ca0471ecffa281ce5f3c818ad79e539c0e53c9dc",
+  "elapsed_s": 60.395,
+  "frozen_tau": 0.3,
+  "frozen_C": 50,
+  "scidocs": {
+    "n_docs": 25657,
+    "n_queries": 1000,
+    "k_clusters": 160,
+    "frozen_tau": 0.3,
+    "frozen_C": 50,
+    "avg_probes": 24.3,
+    "avg_rows_decoded_pct": 15.65,
+    "p50_ms": 0.89,
+    "ndcg_retention_pct": 99.42,
+    "recall_retention_pct": 99.63,
+    "top10_overlap_pct": 99.26,
+    "exact_set_match": "936/1000",
+    "exact_set_match_pct": 93.6,
+    "exact_set_wilson_lb95_pct": 91.91
+  },
+  "scifact": {
+    "n_docs": 5183,
+    "n_queries": 300,
+    "k_clusters": 80,
+    "frozen_tau": 0.3,
+    "frozen_C": 50,
+    "avg_probes": 31.0,
+    "avg_rows_decoded_pct": 42.36,
+    "p50_ms": 0.845,
+    "ndcg_retention_pct": 99.99,
+    "recall_retention_pct": 100.0,
+    "top10_overlap_pct": 99.1,
+    "exact_set_match": "279/300",
+    "exact_set_match_pct": 93.0,
+    "exact_set_wilson_lb95_pct": 89.54
+  },
+  "all_ok": true
+}

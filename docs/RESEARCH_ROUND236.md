@@ -32,6 +32,20 @@
 
 - **Result:** Crosses the **`>= 99%` `nDCG@10` retention target** at **`10.7%` decoded rows / `0.89 ms`** (`tau=0.25`: **`99.17%`**), **`16.6%` / `1.45 ms`** (`tau=0.30`: **`99.40%`**, `99.0%` overlap), and **`24.6%` / `2.44 ms`** (`tau=0.35`: **`99.72%`**, `99.6%` overlap, `96.5%` exact set match).
 
+## Part 3 — Zero-Shot Validation of Frozen `tau=0.30, C=50` Policy (`#11`, `research_round236_part3_frozen_adaptive_val.py`, `60.395s`)
+
+- **Script:** `research_round236_part3_frozen_adaptive_val.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round236_part3_frozen_adaptive_val/results.json` (`sha256=b6a6ca07132b492d43908bad1432d0289163d5a0ebfa4e215575030995673606`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Zero-shot replication across all 3 BEIR corpora (frozen `tau=0.30, C=50` chosen on `fiqa`):**
+
+| Corpus | Docs | Human Queries | Rows Decoded | `p50` Latency | `nDCG@10` Ret | Top-10 Overlap | Exact Set (Wilson LB95) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `fiqa` (design, Part 2) | `57,638` | `648` | `16.6%` | `1.45 ms` | **`99.40%`** | **`99.0%`** | `92.0%` |
+| **`scidocs` (untouched)** | `25,657` | `1,000` | **`15.7%`** | **`0.89 ms`** | **`99.42%`** | **`99.3%`** | **`936/1000`** (`LB95=91.9%`) |
+| **`scifact` (untouched)** | `5,183` | `300` | `42.4%` | **`0.84 ms`** | **`99.99%`** | **`99.1%`** | **`279/300`** (`LB95=89.5%`) |
+
+- Every corpus achieves **`>= 99.40%` `nDCG@10` retention** and **`>= 99.0%` top-10 ID overlap** in **`0.84–1.45 ms` CPU** (note higher decoded share on small `scifact` because `k=80` has broader inter-centroid cosine margins).
+
 ## Open Gates
-- Independent native Windows confirmation of `round236_worker.py` (fixes `#1`, `#2`, `#3` from `1d13d69`).
+- Independent native Windows confirmation of `round236_worker.py` (all 3 Round 236 manifests: `phaseA`, `part2_adaptive_ivf_rerank`, `part3_frozen_adaptive_val`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
