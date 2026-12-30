@@ -1,0 +1,339 @@
+{
+  "round": "251_part5_interpolated_frontier",
+  "commit": "22b501425cdc8ec1f2c652e9c14794a308f987a1",
+  "review_commit": "9295f1f",
+  "script_sha256": "9f5943d61bad6be6b505b7a0ca87302f8e62bca1fdfc50cae05aa291d41ea632",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 392.871,
+  "corpus": "scidocs",
+  "n_eval_queries": 500,
+  "byte_tolerance_pct": 5.0,
+  "adaptive_wins_vs_interpolated": "2/4",
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "adaptive_mb": 0.718,
+      "adaptive_ret_pct": 99.08,
+      "interpolated_fixed_ret_pct": 98.94,
+      "equal_byte_gain_pp": 0.14,
+      "beats_interpolated_curve": true,
+      "curve": [
+        {
+          "p": 8,
+          "mb": 0.6174,
+          "ret_pct": 98.62
+        },
+        {
+          "p": 12,
+          "mb": 0.783,
+          "ret_pct": 99.15
+        },
+        {
+          "p": 16,
+          "mb": 0.9461,
+          "ret_pct": 99.22
+        },
+        {
+          "p": 20,
+          "mb": 1.1067,
+          "ret_pct": 99.14
+        },
+        {
+          "p": 24,
+          "mb": 1.266,
+          "ret_pct": 99.15
+        },
+        {
+          "p": 28,
+          "mb": 1.4235,
+          "ret_pct": 99.26
+        },
+        {
+          "p": 32,
+          "mb": 1.5826,
+          "ret_pct": 99.27
+        },
+        {
+          "p": 36,
+          "mb": 1.7428,
+          "ret_pct": 99.37
+        },
+        {
+          "p": 40,
+          "mb": 1.9004,
+          "ret_pct": 99.52
+        },
+        {
+          "p": 48,
+          "mb": 2.2159,
+          "ret_pct": 99.68
+        },
+        {
+          "p": 56,
+          "mb": 2.5269,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 64,
+          "mb": 2.8391,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 72,
+          "mb": 3.1487,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 80,
+          "mb": 3.4566,
+          "ret_pct": 100.0
+        }
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "adaptive_mb": 1.497,
+      "adaptive_ret_pct": 100.04,
+      "interpolated_fixed_ret_pct": 100.28,
+      "equal_byte_gain_pp": -0.23,
+      "beats_interpolated_curve": false,
+      "curve": [
+        {
+          "p": 8,
+          "mb": 0.6351,
+          "ret_pct": 98.49
+        },
+        {
+          "p": 12,
+          "mb": 0.8036,
+          "ret_pct": 99.23
+        },
+        {
+          "p": 16,
+          "mb": 0.9655,
+          "ret_pct": 99.62
+        },
+        {
+          "p": 20,
+          "mb": 1.129,
+          "ret_pct": 100.09
+        },
+        {
+          "p": 24,
+          "mb": 1.2911,
+          "ret_pct": 100.34
+        },
+        {
+          "p": 28,
+          "mb": 1.4489,
+          "ret_pct": 100.33
+        },
+        {
+          "p": 32,
+          "mb": 1.6079,
+          "ret_pct": 100.16
+        },
+        {
+          "p": 36,
+          "mb": 1.7684,
+          "ret_pct": 100.16
+        },
+        {
+          "p": 40,
+          "mb": 1.9263,
+          "ret_pct": 100.16
+        },
+        {
+          "p": 48,
+          "mb": 2.2448,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 56,
+          "mb": 2.564,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 64,
+          "mb": 2.8742,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 72,
+          "mb": 3.1866,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 80,
+          "mb": 3.4975,
+          "ret_pct": 100.0
+        }
+      ]
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "adaptive_mb": 2.718,
+      "adaptive_ret_pct": 100.37,
+      "interpolated_fixed_ret_pct": 99.98,
+      "equal_byte_gain_pp": 0.39,
+      "beats_interpolated_curve": true,
+      "curve": [
+        {
+          "p": 8,
+          "mb": 0.6235,
+          "ret_pct": 97.94
+        },
+        {
+          "p": 12,
+          "mb": 0.7954,
+          "ret_pct": 99.04
+        },
+        {
+          "p": 16,
+          "mb": 0.9649,
+          "ret_pct": 99.08
+        },
+        {
+          "p": 20,
+          "mb": 1.1325,
+          "ret_pct": 99.99
+        },
+        {
+          "p": 24,
+          "mb": 1.3009,
+          "ret_pct": 99.83
+        },
+        {
+          "p": 28,
+          "mb": 1.468,
+          "ret_pct": 100.02
+        },
+        {
+          "p": 32,
+          "mb": 1.6343,
+          "ret_pct": 100.05
+        },
+        {
+          "p": 36,
+          "mb": 1.8008,
+          "ret_pct": 99.94
+        },
+        {
+          "p": 40,
+          "mb": 1.9681,
+          "ret_pct": 100.37
+        },
+        {
+          "p": 48,
+          "mb": 2.3035,
+          "ret_pct": 99.95
+        },
+        {
+          "p": 56,
+          "mb": 2.6361,
+          "ret_pct": 99.93
+        },
+        {
+          "p": 64,
+          "mb": 2.9655,
+          "ret_pct": 100.12
+        },
+        {
+          "p": 72,
+          "mb": 3.2941,
+          "ret_pct": 100.12
+        },
+        {
+          "p": 80,
+          "mb": 3.6196,
+          "ret_pct": 100.01
+        }
+      ]
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "adaptive_mb": 2.671,
+      "adaptive_ret_pct": 99.53,
+      "interpolated_fixed_ret_pct": 99.7,
+      "equal_byte_gain_pp": -0.16,
+      "beats_interpolated_curve": false,
+      "curve": [
+        {
+          "p": 8,
+          "mb": 1.2817,
+          "ret_pct": 97.03
+        },
+        {
+          "p": 12,
+          "mb": 1.6357,
+          "ret_pct": 98.16
+        },
+        {
+          "p": 16,
+          "mb": 1.981,
+          "ret_pct": 98.45
+        },
+        {
+          "p": 20,
+          "mb": 2.3203,
+          "ret_pct": 98.77
+        },
+        {
+          "p": 24,
+          "mb": 2.6582,
+          "ret_pct": 99.7
+        },
+        {
+          "p": 28,
+          "mb": 2.9883,
+          "ret_pct": 99.58
+        },
+        {
+          "p": 32,
+          "mb": 3.3215,
+          "ret_pct": 99.58
+        },
+        {
+          "p": 36,
+          "mb": 3.6585,
+          "ret_pct": 99.58
+        },
+        {
+          "p": 40,
+          "mb": 3.9917,
+          "ret_pct": 99.67
+        },
+        {
+          "p": 48,
+          "mb": 4.6581,
+          "ret_pct": 99.77
+        },
+        {
+          "p": 56,
+          "mb": 5.3217,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 64,
+          "mb": 5.9718,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 72,
+          "mb": 6.6129,
+          "ret_pct": 100.0
+        },
+        {
+          "p": 80,
+          "mb": 7.2453,
+          "ret_pct": 100.0
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}

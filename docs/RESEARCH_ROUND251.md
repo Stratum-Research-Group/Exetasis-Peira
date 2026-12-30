@@ -49,8 +49,19 @@
   - `100,000` real cached BEIR MiniLM docs: **`128/128 (100.0%)` exact ordered**, `p50=0.690 ms`, `p99=3.814 ms`, `peak_vram=106.48 MB`, `0` disclosures.
   - `1,000,000` docs (explicitly labeled `sign_flipped_augmentation_of_real_100k` — no 1M distinct real-doc corpus cached locally): **`128/128 (100.0%)` exact ordered**, `p50=2.481 ms`, `p99=3.048 ms`, `peak_vram=769.19 MB`, `0` disclosures.
 
+## Part 5 — Interpolated Equal-Byte Frontier on `scidocs` (`#11`, `research_round251_part5_interpolated_frontier.py`)
+
+- **Script:** `research_round251_part5_interpolated_frontier.py`
+- **Results:** `runs_v3/research_round251_part5_interpolated_frontier/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `adaptive_wins_vs_interpolated=2/4`)
+- Linearly interpolates the held-out fixed-probe cost curve (`p ∈ {8..80}`) at the **exact** held-out physical decoded byte cost of `adaptive(1.75σ)` (`500` held-out queries):
+  - `minilm_l6`: `0.718 MB` / `99.08%` vs `98.94%` (**`+0.14 pp`**).
+  - `bge_small`: `1.497 MB` / `100.04%` vs `100.28%` (`-0.23 pp`).
+  - `e5_small`: `2.718 MB` / `100.37%` vs `99.98%` (**`+0.39 pp`**).
+  - `bge_base`: `2.671 MB` / `99.53%` vs `99.70%` (`-0.16 pp`).
+- **Takeaway:** At exact 0.00% byte gap on `scidocs`, adaptive and interpolated fixed probing lie within `±0.4 pp` across all 4 encoders (`2/4` wins).
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers on Windows (`DELETE`/`WAL` deadline distributions & exact post-commit interruption).
-- Items `#11–#13`: Held-out interpolated equal-byte frontier, unseen-seed fallback stability, and causal pre-retrieval routing-loss predictor.
+- Items `#12–#13`: Unseen-seed fallback stability and causal pre-retrieval routing-loss predictor.
 - Distinct 1M real-doc corpus remains uncached locally.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
