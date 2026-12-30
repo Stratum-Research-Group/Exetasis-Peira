@@ -26,7 +26,14 @@
     - `led_reader`: `ok=True`, `sqlite_lock_timeout`, `committed=False`, **`50.108 ms`**, `pub_versions_after=[1]`.
     - `stg_reader`: `ok=True`, `sqlite_lock_timeout`, `committed=False`, **`50.114 ms`**, `pub_versions_after=[1]`, `unhandled=null`.
 
+## Part 2 — Authoritative Schedule Completeness (`#9`, `research_round255_part2_authoritative_schedule.py`)
+
+- **Script:** `research_round255_part2_authoritative_schedule.py`
+- **Results:** `runs_v3/research_round255_part2_authoritative_schedule/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.002`)
+- **Validator (`_validate_queue_batch_v255`):** enforces nonempty unique non-negative `int` `expected_qids`, nonempty `expected_schedule` with exact key equality (`set(expected_schedule) == set(expected_qids)`), valid non-negative `int` epochs present in `auth_history`, exact 1-to-1 bijection with returned responses, zero duplicate/out-of-range/revoked doc IDs, and exact `min(10, eligible)` cardinality.
+- **Results:** `1/1` positive control accepted; **`12/12` negative controls rejected** (`empty_expected_qids`, `empty_expected_schedule`, `dup_expected_qid`, `extra_schedule_key`, `missing_schedule_key`, `bool_schedule_epoch`, `unknown_schedule_epoch`, `dup_returned_qid`, `missing_returned_qid`, `substituted_qid`, `wrong_auth_rev`, `revoked_doc_returned`).
+
 ## Open Gates
-- Independent native Windows verification of `round255_worker.py` (`#1–#6`), plus Round 254 Parts 2–4 (`bc8be3a..8c0586a`).
-- Round 255 remaining research items (`#9`, `#11–#15`).
+- Independent native Windows verification of `round255_worker.py` (`#1–#6`), Part 2 (`#9`), and Round 254 Parts 2–4 (`bc8be3a..8c0586a`).
+- Round 255 remaining research items (`#11–#15`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

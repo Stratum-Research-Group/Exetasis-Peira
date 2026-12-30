@@ -1,0 +1,65 @@
+{
+  "round": "255_part2_authoritative_schedule",
+  "commit": "a2af774109d362cf8816cc08e6f011197ea6ff4c",
+  "review_commit": "00f3849",
+  "script_sha256": "94918a17f4081c2dc78e9312a2050fd7daeff7dfcebaf6bb611dc2d7b44a496c",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.002,
+  "positive_control": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "negative_controls_total": 12,
+  "negative_controls_rejected": 12,
+  "negative_controls": {
+    "empty_expected_qids": {
+      "ok": false,
+      "reason": "empty_or_invalid_expected_qids"
+    },
+    "empty_expected_schedule": {
+      "ok": false,
+      "reason": "empty_or_invalid_expected_schedule"
+    },
+    "dup_expected_qid": {
+      "ok": false,
+      "reason": "duplicate_expected_qid"
+    },
+    "extra_schedule_key": {
+      "ok": false,
+      "reason": "schedule_qid_set_mismatch"
+    },
+    "missing_schedule_key": {
+      "ok": false,
+      "reason": "schedule_qid_set_mismatch"
+    },
+    "bool_schedule_epoch": {
+      "ok": false,
+      "reason": "invalid_schedule_entry_type"
+    },
+    "unknown_schedule_epoch": {
+      "ok": false,
+      "reason": "unknown_scheduled_auth_rev"
+    },
+    "dup_returned_qid": {
+      "ok": false,
+      "reason": "duplicate_qid_in_batch"
+    },
+    "missing_returned_qid": {
+      "ok": false,
+      "reason": "response_count_mismatch"
+    },
+    "substituted_qid": {
+      "ok": false,
+      "reason": "invalid_or_unscheduled_qid"
+    },
+    "wrong_auth_rev": {
+      "ok": false,
+      "reason": "auth_rev_schedule_mismatch"
+    },
+    "revoked_doc_returned": {
+      "ok": false,
+      "reason": "revoked_disclosure"
+    }
+  },
+  "all_ok": true
+}
