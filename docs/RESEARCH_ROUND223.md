@@ -35,12 +35,38 @@
 
 > **Honest self-caught finding (`#8` `before_ckpt_replace`, `0/100`):** At `before_ckpt_replace`, `pending_ckpt_intents` is already inserted for gen `2` while `idx.npz` still holds the intact predecessor gen `1`. `recover_and_reconcile_v223` checks `next_sha == actual_sha` and falls through to `unrelated_checkpoint_corruption` instead of recognizing intact predecessor `actual_sha == store_meta.ckpt_sha256` (so returning `predecessor_intact=true, requires_retry=true` without mutating). Because `round223_worker.py` (`aa4e4144873b...`) is frozen, this real finding is preserved verbatim (`all_ok=false`) for Round 224.
 
+## Part 3 — `#12` Consolidation Frontier & `#14` 3-Way BEIR `nq` Comparison (`research_round223_part3_nq_consol.py`, `93.86s`)
+
+- **Script:** `research_round223_part3_nq_consol.py` (`sha256=c497cf20c40e3405c3652afefc640937053c1d199e87a902d361bcfbed40c8d3`)
+- **Results:** `runs_v3/research_round223_part3_nq_consol/results.json` (`sha256=644bf8f7d6c41a51df77a0b81bec0866024c4f3ff977283eb9d7a6e6420501f5`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `aafdac8ac8f9d5a47491065aa08fc82580afe990`
+
+### `#14` 3-Way BEIR `nq` Comparison (`50,000` docs, `3,452` queries, seeds `101..105`, MiniLM)
+
+| Policy | Mean `nDCG@10` | Mean Active Loss | Max CP 95% Upper | Strict `1%` Gate | Mean Dormant Hit@10 |
+| --- | --- | --- | --- | --- | --- |
+| `active_only` (`p=10`) | `0.46624` | `0.0000%` | — | — | `0.000%` |
+| `protected_p9` (`p=9`) | **`0.84087`** | **`0.1720%`** | **`0.5662%`** | **`PASS`** | **`46.582%`** |
+| `unrestricted_eligible` (`p=0`) | `0.88417` | `1.0974%` | `1.7371%` | **`FAIL`** | `53.673%` |
+
+- **Isolation of protected `p=9` contribution:** Relative to unrestricted global top-10, `p=9` sacrifices `0.04330` `nDCG@10` in exchange for **`-0.9253 pp` lower mean active loss** and a **`3.07×` lower worst-case upper bound** (`1.7371% → 0.5662%`), turning a **failed** strict `1%` non-regression gate into a **pass**.
+
+### `#12` Consolidation Fidelity Frontier (`2,000 × 384` real MiniLM)
+
+| Clusters `k` | Compression | Centroid Mean Cosine | Medoid Mean Cosine | Medoid `≥ 0.40` |
+| --- | --- | --- | --- | --- |
+| `32` | `62.50×` | `0.50079` | `0.35185` | `False` |
+| `64` | `31.25×` | `0.54286` | `0.38814` | `False` *(reproduces R222 Part 9)* |
+| **`128`** | **`15.62×`** | **`0.58599`** | **`0.43926`** | **`True` (crossing point)** |
+| `256` | `7.81×` | `0.64739` | `0.50775` | `True` |
+| `512` | `3.91×` | `0.72839` | `0.59993` | `True` |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 223 manifests (`phaseA`, `part2_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918`.
+- **Manifests & frozen worker:** All **3** Round 223 manifests (`phaseA`, `part2_durability`, `part3_nq_consol`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.657s`).
 - **Next steps / Open gates:**
-  - Fix `before_ckpt_replace` intact-predecessor classification in Round 224.
+  - Fix `before_ckpt_replace` intact-predecessor classification (`#8` `0/100`) in Round 224.
   - Independent native Windows confirmation of `round223_worker.py` (`#1`–`#6` & `#7`–`#10`).
-  - Remaining Round 223 items: `#11`–`#15` (including unrestricted eligible top-10 comparison on BEIR `nq`).
+  - Remaining Round 223 items: `#11`, `#13`, `#15`.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

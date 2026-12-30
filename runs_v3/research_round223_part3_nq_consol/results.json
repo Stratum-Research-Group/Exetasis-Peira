@@ -1,0 +1,76 @@
+{
+  "round": "223_part3_nq_consol",
+  "commit": "aafdac8ac8f9d5a47491065aa08fc82580afe990",
+  "review_commit": "3fd01b6",
+  "script_sha256": "c497cf20c40e3405c3652afefc640937053c1d199e87a902d361bcfbed40c8d3",
+  "worker_sha256": "aa4e4144873b13987105a53e7ac1b0a06932342920e0cf7a9277b25aceb76918",
+  "elapsed_s": 93.86,
+  "item12_consolidation_frontier": {
+    "n_docs": 2000,
+    "dim": 384,
+    "frontier": [
+      {
+        "k": 32,
+        "compression_ratio": 62.5,
+        "centroid_mean_cosine": 0.50079,
+        "medoid_mean_cosine": 0.35185,
+        "medoid_ge_0_40": false
+      },
+      {
+        "k": 64,
+        "compression_ratio": 31.25,
+        "centroid_mean_cosine": 0.54286,
+        "medoid_mean_cosine": 0.38814,
+        "medoid_ge_0_40": false
+      },
+      {
+        "k": 128,
+        "compression_ratio": 15.62,
+        "centroid_mean_cosine": 0.58599,
+        "medoid_mean_cosine": 0.43926,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 256,
+        "compression_ratio": 7.81,
+        "centroid_mean_cosine": 0.64739,
+        "medoid_mean_cosine": 0.50775,
+        "medoid_ge_0_40": true
+      },
+      {
+        "k": 512,
+        "compression_ratio": 3.91,
+        "centroid_mean_cosine": 0.72839,
+        "medoid_mean_cosine": 0.59993,
+        "medoid_ge_0_40": true
+      }
+    ],
+    "ok": true
+  },
+  "item14_nq_three_way": {
+    "dataset": "nq",
+    "corpus_size": 50000,
+    "n_valid_queries": 3452,
+    "active_only_p10": {
+      "mean_ndcg10": 0.46624
+    },
+    "protected_p9": {
+      "mean_ndcg10": 0.84087,
+      "mean_active_loss_rate": 0.00172,
+      "max_cp_95_upper": 0.005662,
+      "mean_dormant_hit10": 0.465817,
+      "gate_1pct_pass": true
+    },
+    "unrestricted_eligible_p0": {
+      "mean_ndcg10": 0.88417,
+      "mean_active_loss_rate": 0.010974,
+      "max_cp_95_upper": 0.017371,
+      "mean_dormant_hit10": 0.536732,
+      "gate_1pct_pass": false
+    },
+    "delta_ndcg_p9_minus_unr": -0.0433,
+    "delta_loss_unr_minus_p9_pp": 0.9253,
+    "ok": true
+  },
+  "all_ok": true
+}
