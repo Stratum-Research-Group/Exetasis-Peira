@@ -1,0 +1,38 @@
+{
+  "round": "233_phaseA",
+  "commit": "6ce81ba2c8e50e839ba5f7cfea7a8ff43f2e9aff",
+  "review_commit": "c23b277",
+  "script_sha256": "591e56a7b69598ec1949334a04d2a1093c14e9f253f0aeefd4b16325a3c021b3",
+  "worker_sha256": "e0d33cbb6bf18602a70bf71efca4c1b451604db695706604b3310ba56040689c",
+  "elapsed_s": 13.794,
+  "concurrent_stores": [
+    {
+      "n_stores": 2,
+      "all_writes_ok": true,
+      "elapsed_ms": 4780.98,
+      "identity_samples": 68176872,
+      "identity_mismatches_during_exec": 0,
+      "restored_after_exec": true
+    },
+    {
+      "n_stores": 8,
+      "all_writes_ok": true,
+      "elapsed_ms": 4063.67,
+      "identity_samples": 48299841,
+      "identity_mismatches_during_exec": 0,
+      "restored_after_exec": true
+    },
+    {
+      "n_stores": 32,
+      "all_writes_ok": true,
+      "elapsed_ms": 4809.12,
+      "identity_samples": 58759656,
+      "identity_mismatches_during_exec": 0,
+      "restored_after_exec": true
+    }
+  ],
+  "transient_retry_ok": true,
+  "conflict_rejected_ok": true,
+  "timeout_preserves_predecessor": true,
+  "all_ok": true
+}
