@@ -31,6 +31,13 @@
   - **Interaction matters:** `d_proxy` alone scores `LOCO=0.037628` / `LOEO=0.038610`; **combining `(g1, g2, d_proxy)`** drops to **`LOCO=0.034041` / `LOEO=0.031487`** (beating both `always_gaussian=0.037484` and `always_mbcf=0.034283`).
   - **Physical interpretation:** Isotropic embeddings (`μ ≈ 0`, large `1/μ²`) exhibit non-Gaussian upper tails where MB-CF excels; anisotropic embeddings (`μ` large, shifted cone) behave nearly Gaussian.
 
+## Part 3 — Concurrent Dual-Store 64k Lifecycle with Complete Snapshot Provenance (`#4`, `#5`, `research_round243_part3_concurrent_64k.py`)
+
+- **Script:** `research_round243_part3_concurrent_64k.py`
+- **Results:** `runs_v3/research_round243_part3_concurrent_64k/results.json` (`sha256=50f21e5ee28cf07b13279909cae3a374aaf9ec1dd9d51964d566d231b8b08d44`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Two independent stores (`st-A`, `st-B`) executed **concurrently** (`Barrier(2)`, `ThreadPoolExecutor(2)`, `32,000` reqs/store = **`64,000`** total, `0.804 s`) with overlapping doc IDs `0..63` and distinct top-1 winners (`st-A`=`5`, `st-B`=`50`).
+- Every response carried `{store_id, ckpt_version, journal_len, auth_rev, ordered_doc_ids}`: **`0`** disclosures, **`0`** cross-store substitutions, **`0`** provenance errors; both stores ended at `ckpt_version=4`, `reservations=4`, `op_ledger == op_receipt_ledger`, `pending_digests=0`.
+
 ## Open Gates
-- Independent native Windows confirmation of Round 243 Parts 1–2 and prior open Windows deadline/commit items.
+- Independent native Windows confirmation of Round 243 Parts 1–3 and prior open Windows deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

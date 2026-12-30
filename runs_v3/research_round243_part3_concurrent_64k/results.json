@@ -1,0 +1,59 @@
+{
+  "round": "243_part3_concurrent_64k",
+  "commit": "5ba61af355d85941d5c6a803a6cf027a8734ffbf",
+  "review_commit": "44c4d5b",
+  "script_sha256": "fad30b6c51f58c2cef3eafba7d47bef0337e7b9b3a5b35bd805d58e3b7162bbb",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "concurrent_threads": 2,
+  "elapsed_s": 0.804,
+  "total_requests": 64000,
+  "stores": [
+    {
+      "store_id": "st-A",
+      "winner_doc": 5,
+      "scheduled": 32000,
+      "accounted": 32000,
+      "elapsed_ms": 755.28,
+      "counts": {
+        "auth_read": 31944,
+        "revoke": 8,
+        "reinstate": 8,
+        "migrate": 32,
+        "write": 4,
+        "recover": 4
+      },
+      "disclosures": 0,
+      "cross_store_substitutions": 0,
+      "provenance_errors": 0,
+      "durable_ckpt_version": 4,
+      "reservation_count": 4,
+      "ledgers_equal": true,
+      "pending_digests": 0,
+      "ok": true
+    },
+    {
+      "store_id": "st-B",
+      "winner_doc": 50,
+      "scheduled": 32000,
+      "accounted": 32000,
+      "elapsed_ms": 789.57,
+      "counts": {
+        "auth_read": 31944,
+        "revoke": 8,
+        "reinstate": 8,
+        "migrate": 32,
+        "write": 4,
+        "recover": 4
+      },
+      "disclosures": 0,
+      "cross_store_substitutions": 0,
+      "provenance_errors": 0,
+      "durable_ckpt_version": 4,
+      "reservation_count": 4,
+      "ledgers_equal": true,
+      "pending_digests": 0,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}
