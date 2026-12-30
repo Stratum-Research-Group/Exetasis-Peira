@@ -1,0 +1,44 @@
+{
+  "round": "234_part6_competing_writers",
+  "commit": "aaf8ac5824037516c2aaebff357b919dc017c2d9",
+  "review_commit": "e0b0ea9",
+  "script_sha256": "b569ad2c25eeb55656d81e3f88d59c84bfb213862a097b9ac874e45a500ba7bb",
+  "worker_sha256": "1d1a425ad702e026820a3b6c7a6da0eac236e0783f60a7354bfa503378477425",
+  "elapsed_s": 0.071,
+  "races": [
+    {
+      "n_writers": 2,
+      "winners": 1,
+      "losers": 1,
+      "db_version": 1,
+      "ledger_entries": 1,
+      "pending_ops_remaining": 0,
+      "sidecar_matches_winner": true,
+      "elapsed_ms": 35.29,
+      "ok": true
+    },
+    {
+      "n_writers": 8,
+      "winners": 1,
+      "losers": 7,
+      "db_version": 1,
+      "ledger_entries": 1,
+      "pending_ops_remaining": 0,
+      "sidecar_matches_winner": true,
+      "elapsed_ms": 10.7,
+      "ok": true
+    },
+    {
+      "n_writers": 32,
+      "winners": 1,
+      "losers": 31,
+      "db_version": 1,
+      "ledger_entries": 1,
+      "pending_ops_remaining": 0,
+      "sidecar_matches_winner": true,
+      "elapsed_ms": 17.85,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

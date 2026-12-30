@@ -90,6 +90,18 @@
 
 - **Takeaway:** On GPU, **`fp16`** dominates every metric simultaneously (`2×` smaller resident VRAM, `28–36%` lower peak VRAM, `1.6×–2.1×` lower `p50`, `99.99%–100.02%` `nDCG@10` retention, `99.74–99.80%` overlap). Measuring **peak** VRAM exposes that naive eager PyTorch unpacking makes `sq4` peak *higher* (`145.4 MB`) than `fp32` (`123.3 MB`) on `fiqa`, confirming that `sq4`/`bq_1bit` need fused CUDA/Triton kernels for GPU serving while already excelling for **disk/checkpoint storage** (`8.89×`–`28.8×`) and **physical CPU IVF probing** (`13.5×`–`52×`).
 
+## Part 6 — Competing Publication Ownership (`#6`, `research_round234_part6_competing_writers.py`, `0.071s`)
+
+- **Script:** `research_round234_part6_competing_writers.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round234_part6_competing_writers/results.json` (`sha256=124ea5834e7a7825fbebcd09bd62cac4767f2e9dee95b9881ead0f6a8e0b0e3b`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Verification:** `threading.Barrier` races `2`, `8`, and `32` distinct writers against the same store and target `ckpt_version=1`:
+
+| Writers | Winners | Clean Losers | `db_version` | Ledger Entries | Pending Remaining | Sidecar Matches Winner | Elapsed |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| `2` | **`1`** | `1` | `1` | `1` | `0` | `True` | `35.29 ms` |
+| `8` | **`1`** | `7` | `1` | `1` | `0` | `True` | `10.70 ms` |
+| `32` | **`1`** | `31` | `1` | `1` | `0` | `True` | `17.85 ms` |
+
 ## Open Gates
-- Independent native Windows confirmation of `round234_worker.py` (all 5 Round 234 manifests).
+- Independent native Windows confirmation of `round234_worker.py` (all 6 Round 234 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
