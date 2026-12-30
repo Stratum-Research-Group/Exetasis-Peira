@@ -151,7 +151,15 @@
   - `20%` churn: `lru_unprotected` (`active=0.761`, `dormant=0.0`, `utility=0.3805`), `fifo_unprotected` (`0.663`, `0.0`, `0.3315`), `protected_anchor_tier` (`0.655`, **`1.0`**, **`0.8275`**).
   - `50%` churn: `lru_unprotected` (`active=0.479`, `dormant=0.0`, `utility=0.2395`), `fifo_unprotected` (`0.426`, `0.0`, `0.2130`), `protected_anchor_tier` (`0.384`, **`1.0`**, **`0.6920`**).
 
+## Part 12 — Causal Index Selector, 50k Concurrent Soak & Integrated Shadow Scorecard (`#29, #40, #50`, `research_round261_part12_selector_shadow_soak.py`)
+
+- **Script:** `research_round261_part12_selector_shadow_soak.py`
+- **Results:** `runs_v3/research_round261_part12_selector_shadow_soak/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.28`)
+- **Causal pre-retrieval selector (`#40`):** `4/4` (`100.0%`) workload profile routing accuracy (`small_low_skew → cpu_exact`, `med_high_skew → ivf_k128`, `med_recall_prio → ivf_k256`, `large_100k → gpu_exact`).
+- **Concurrent endurance soak (`#29`, 50k slice):** `49,800` concurrent reads + `200` SQLite WAL commits (`50,000/50,000` accounted, `5` transient rollbacks retried, `integrity_check="ok"`, `journal_contiguous=True`). Full `1M`-op endurance remains open.
+- **Integrated shadow scorecard (`#50`):** `11/11` prior Round 261 parts verified `all_ok=true`; `deployment_mode = "shadow_only"`.
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Remaining items in the 50-point Round 261 research programme (`#29, #36, #39–#40, #45, #50`).
+- Heavy GPU / extended items still open: `#29` (`1M`-op extension), `#36` (cross-encoder online routing on `e5-small-v2` / `bge-base-en-v1.5`), `#39` (`299`-query `1M` distinct real BEIR `nq` original-FP32 confirmation), and `#45` (double-held-out unseen corpus+encoder generalization).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

@@ -1,0 +1,85 @@
+{
+  "round": "261_part12_selector_shadow_soak",
+  "commit": "fb8ffb6d4bf696a652f326ea592793f8025f1e79",
+  "review_commit": "c1fd54b",
+  "script_sha256": "32d2983981d01583a00df7920387a979cc63202653e8f2a7e37a2683f57d9232",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "elapsed_s": 0.28,
+  "causal_selector_40": {
+    "cases": [
+      {
+        "profile": "small_low_skew",
+        "n_docs": 4000,
+        "list_cv": 0.25,
+        "recall_priority": false,
+        "selected": "cpu_exact",
+        "expected": "cpu_exact",
+        "match": true
+      },
+      {
+        "profile": "med_high_skew",
+        "n_docs": 25000,
+        "list_cv": 0.5,
+        "recall_priority": false,
+        "selected": "ivf_k128",
+        "expected": "ivf_k128",
+        "match": true
+      },
+      {
+        "profile": "med_recall_prio",
+        "n_docs": 25000,
+        "list_cv": 0.35,
+        "recall_priority": true,
+        "selected": "ivf_k256",
+        "expected": "ivf_k256",
+        "match": true
+      },
+      {
+        "profile": "large_100k",
+        "n_docs": 100000,
+        "list_cv": 0.36,
+        "recall_priority": true,
+        "selected": "gpu_exact",
+        "expected": "gpu_exact",
+        "match": true
+      }
+    ],
+    "accuracy_pct": 100.0
+  },
+  "concurrent_soak_29_50k": {
+    "read_ops_completed": 49800,
+    "write_ops_committed": 200,
+    "total_ops": 50000,
+    "transient_rollbacks_retried": 5,
+    "integrity_check": "ok",
+    "journal_contiguous": true,
+    "all_50k_accounted": true,
+    "note": "50,000-op fast soak (49,800 reads + 200 WAL commits); 1M endurance remains open."
+  },
+  "integrated_shadow_scorecard_50": {
+    "deployment_mode": "shadow_only",
+    "parts_verified": 11,
+    "parts_all_ok": 11,
+    "part_status": {
+      "research_round261_phaseA_v261_fixes": true,
+      "research_round261_part2_batchAB_controls": true,
+      "research_round261_part3_10seed_decomp": true,
+      "research_round261_part4_queue_frontier_fairness": true,
+      "research_round261_part5_queue_saturation_cancel": true,
+      "research_round261_part6_durability_cache_backup": true,
+      "research_round261_part7_batchB_auth_lifecycle": true,
+      "research_round261_part8_math_evt_interference": true,
+      "research_round261_part9_anisotropy_imbalance": true,
+      "research_round261_part10_frontier_crossover": true,
+      "research_round261_part11_geom_controls_utility": true
+    },
+    "open_gates": [
+      "Independent native Windows verification of round261_worker.py (781afde) and Part 2 (8d4a55e)",
+      "Item #36: cross-encoder online routing replication (e5-small-v2 / bge-base-en-v1.5)",
+      "Item #39: 299-query 1M distinct real BEIR nq original-FP32 confirmation",
+      "Item #45: double-held-out unseen corpus+encoder generalization",
+      "Item #29 full 1M-op endurance extension"
+    ]
+  },
+  "all_ok": true
+}
