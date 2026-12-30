@@ -53,11 +53,17 @@
 | `#6` Simultaneous independent stores (`2, 8, 32`) | **`PASS`** | `2` stores: `26.21 ms`; `8` stores: `75.15 ms`; **`32` stores: `379.12 ms`** (`0` errors, `os_replace_restored=true` at all 3 scales). |
 | `#14` Live-vs-offline 6-policy exact ordered equivalence | **`18 / 18 PASS`** | **`0 / 18`** mismatches across all 6 policies (`p=10`, `fixed_7_3`, `p=7`, `p=8`, `p=9`, `p=0`) × 3 layouts (`populated`, `empty_dormant`, `sparse`) with high-scoring dormant doc `15`, validated by `validate_response_oracle_v229`. |
 
+## Part 4 — `#13` 64-Pair IID Replication (`research_round229_part4_nn_cos_64pairs.py`, `0.316s`)
+
+- **Script:** `research_round229_part4_nn_cos_64pairs.py`
+- **Results:** `runs_v3/research_round229_part4_nn_cos_64pairs/results.json` (`sha256=d4823cccedd4b2725f6520ec1f87b5658aabcb67cd1d3b9e2803f126b3a681bb`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `85988a8c2af631fda948073a6a544676019abbfe`
+- **Honest negative replication:** On `64` disjoint globally shuffled pairs (`128 × 750 = 96,000` docs; `32` train / `32` held-out), `nn_cos_mean` did **not** replicate Part 2's `+0.541` `R²`: **`MAE = 0.003118`** vs constant baseline **`0.003086`** (**`oos_r2 = -0.04026`**, `ΔMAE 95% CI = [-0.000592, +0.000667]`, `sig=false`). Homogeneous IID slices of one corpus exhibit too little true variance (`~0.003`) to validate a general interference law — **genuinely heterogeneous cross-corpus pairs** are required.
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **3** Round 229 manifests (`phaseA`, `part2_science`, `part3_equiv_scale`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7`.
+- **Manifests & frozen worker:** All **4** Round 229 manifests (`phaseA`, `part2_science`, `part3_equiv_scale`, `part4_nn_cos_64pairs`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.585s`).
 - **Open gates:**
   - Independent Round 230 review (including native Windows confirmation of `round229_worker.py` across `9410626..HEAD`).
-  - Cross-corpus replication of `nn_cos_mean` (`#13`) to tighten paired 95% CIs strictly below `0.0`.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.

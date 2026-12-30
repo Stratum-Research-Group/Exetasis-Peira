@@ -1,0 +1,24 @@
+{
+  "round": "229_part4_nn_cos_64pairs",
+  "commit": "85988a8c2af631fda948073a6a544676019abbfe",
+  "review_commit": "cf36a5a",
+  "script_sha256": "b32b0e07757ba7bcc24c036e40859265414203ca411b08ed6cbb55517c2233c3",
+  "worker_sha256": "8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7",
+  "elapsed_s": 0.316,
+  "n_disjoint_pairs": 64,
+  "n_train": 32,
+  "n_heldout": 32,
+  "slice_size": 750,
+  "fit_slope": 0.551695,
+  "fit_intercept": 0.211168,
+  "train_mean_baseline_mae": 0.003086,
+  "nn_cos_mean_mae": 0.003118,
+  "mae_reduction_pct": -1.06,
+  "oos_r2": -0.04026,
+  "delta_mae_ci95": [
+    -0.000592,
+    0.000667
+  ],
+  "sig_beats_baseline_p05": false,
+  "all_ok": true
+}
