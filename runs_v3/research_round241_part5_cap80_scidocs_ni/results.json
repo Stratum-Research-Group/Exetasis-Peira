@@ -1,0 +1,43 @@
+{
+  "round": "241_part5_cap80_scidocs_ni",
+  "commit": "eb6ea3d1d39cbbd43bb2cb0adac4fdcdbe476c87",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "fc63354c4c40f014056107c393c43019b1b3d2aef98dbe9010965e20f9663bd4",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 53.943,
+  "dataset": "beir_scidocs_full_25657_docs_1000_queries",
+  "preregistered_ni_margin": -0.005,
+  "frozen_policy": {
+    "tau": 0.3,
+    "p_min": 8,
+    "p_max": 80,
+    "C": 50
+  },
+  "adaptive_cap80": {
+    "mean_physical_mb": 1.051,
+    "avg_rows_decoded_pct": 11.43,
+    "p50_ms": 0.82,
+    "p95_ms": 2.988,
+    "p99_ms": 4.015,
+    "ndcg_at_10": 0.21459,
+    "ndcg_retention_pct": 99.16,
+    "top10_overlap_pct": 99.11
+  },
+  "fixed_p40": {
+    "mean_physical_mb": 1.291,
+    "avg_rows_decoded_pct": 16.17,
+    "p50_ms": 1.523,
+    "p95_ms": 2.247,
+    "p99_ms": 2.543,
+    "ndcg_at_10": 0.21545,
+    "ndcg_retention_pct": 99.56,
+    "top10_overlap_pct": 99.34
+  },
+  "paired_delta_ndcg_cap80_minus_fixed40": {
+    "mean": -0.000859,
+    "ci95_lo": -0.002001,
+    "ci95_hi": 8.9e-05,
+    "noninferiority_pass": true
+  },
+  "all_ok": true
+}

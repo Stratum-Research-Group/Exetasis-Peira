@@ -44,6 +44,15 @@
   - `120/120` structured `sqlite_lock_timeout` with `mutated=False` (max overshoot `+0.43 ms`).
 - **`#6` Dirty-transaction crash recovery:** Child executed genuine uncommitted receipt-ledger writes and called `os._exit(77)` in `_before_commit_hook` → atomic rollback (`op_ledger_json == []`), followed by clean recovery (`rec1_mutated=True`, `rec2_noop=True`, `final=['p0']`, `ledgers_equal=True`).
 
+## Part 5 — Preregistered Zero-Shot Noninferiority on `scidocs` (`#12`, `research_round241_part5_cap80_scidocs_ni.py`)
+
+- **Script:** `research_round241_part5_cap80_scidocs_ni.py`
+- **Results:** `runs_v3/research_round241_part5_cap80_scidocs_ni/results.json` (`sha256=4304f3b9c12a09f1053a5a2a7af6b7c006f14c59878e1a081dcb8f3d578b178e`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Frozen `adaptive_cap80` (`τ=0.30, p_min=8, p_max=80, C=50`) vs `fixed_p40` on untouched full BEIR `scidocs` (`25,657` docs, `1,000` queries, preregistered margin `Δ_NI = -0.005`):
+  - **`ni_pass = True`**: paired `Δ nDCG@10 = -0.000859`, **`CI95 = [-0.002001, +0.000089]`** (`2.5×` inside `-0.005`).
+  - `adaptive_cap80`: **`1.051 MB`/q (`-18.6%`)**, **`p50=0.820 ms` (`1.86×` faster)**, `p99=4.015 ms`, **`99.16%` `nDCG@10` ret**, `99.11%` overlap.
+  - `fixed_p40`: `1.291 MB`/q, `p50=1.523 ms`, `p99=2.543 ms`, `99.56%` `nDCG@10` ret, `99.34%` overlap.
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 4 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`).
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 5 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`, `part5_cap80_scidocs_ni`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
