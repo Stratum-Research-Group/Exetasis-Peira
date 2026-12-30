@@ -1,0 +1,144 @@
+{
+  "round": "247_part2_universal_tau_law",
+  "commit": "ff88f773b5756f990dec109efaaa1e42a3f37ce8",
+  "review_commit": "0f7c539",
+  "script_sha256": "6c12b90c4023ba50fe08cf94d125eafae9712c69d07a0d5f9f76441c1b66a35c",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 110.785,
+  "k_sigma": 2.5,
+  "entries": [
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "corpus": "nfcorpus",
+      "sigma_cos": 0.0253,
+      "tau_norm": 0.0633,
+      "runs": [
+        {
+          "policy": "tau_0.30",
+          "tau": 0.3,
+          "mean_mb": 0.788,
+          "p50_ms": 1.037,
+          "p99_ms": 1.531,
+          "ndcg_ret_pct": 100.14
+        },
+        {
+          "policy": "tau_2.5_sigma",
+          "tau": 0.0633,
+          "mean_mb": 0.776,
+          "p50_ms": 1.03,
+          "p99_ms": 1.351,
+          "ndcg_ret_pct": 100.12
+        },
+        {
+          "policy": "fixed_p40",
+          "tau": null,
+          "mean_mb": 0.547,
+          "p50_ms": 0.541,
+          "p99_ms": 0.763,
+          "ndcg_ret_pct": 95.68
+        }
+      ]
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "corpus": "scifact",
+      "sigma_cos": 0.02385,
+      "tau_norm": 0.0596,
+      "runs": [
+        {
+          "policy": "tau_0.30",
+          "tau": 0.3,
+          "mean_mb": 0.955,
+          "p50_ms": 1.186,
+          "p99_ms": 1.878,
+          "ndcg_ret_pct": 99.62
+        },
+        {
+          "policy": "tau_2.5_sigma",
+          "tau": 0.0596,
+          "mean_mb": 0.942,
+          "p50_ms": 1.235,
+          "p99_ms": 1.941,
+          "ndcg_ret_pct": 99.62
+        },
+        {
+          "policy": "fixed_p40",
+          "tau": null,
+          "mean_mb": 0.625,
+          "p50_ms": 0.611,
+          "p99_ms": 1.018,
+          "ndcg_ret_pct": 98.54
+        }
+      ]
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "corpus": "nfcorpus",
+      "sigma_cos": 0.07103,
+      "tau_norm": 0.1776,
+      "runs": [
+        {
+          "policy": "tau_0.30",
+          "tau": 0.3,
+          "mean_mb": 1.626,
+          "p50_ms": 1.31,
+          "p99_ms": 1.883,
+          "ndcg_ret_pct": 100.02
+        },
+        {
+          "policy": "tau_2.5_sigma",
+          "tau": 0.1776,
+          "mean_mb": 1.607,
+          "p50_ms": 1.312,
+          "p99_ms": 1.553,
+          "ndcg_ret_pct": 99.95
+        },
+        {
+          "policy": "fixed_p40",
+          "tau": null,
+          "mean_mb": 1.125,
+          "p50_ms": 0.693,
+          "p99_ms": 0.96,
+          "ndcg_ret_pct": 97.69
+        }
+      ]
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "corpus": "scifact",
+      "sigma_cos": 0.0628,
+      "tau_norm": 0.157,
+      "runs": [
+        {
+          "policy": "tau_0.30",
+          "tau": 0.3,
+          "mean_mb": 1.874,
+          "p50_ms": 1.472,
+          "p99_ms": 1.803,
+          "ndcg_ret_pct": 100.0
+        },
+        {
+          "policy": "tau_2.5_sigma",
+          "tau": 0.157,
+          "mean_mb": 1.71,
+          "p50_ms": 1.452,
+          "p99_ms": 1.773,
+          "ndcg_ret_pct": 100.0
+        },
+        {
+          "policy": "fixed_p40",
+          "tau": null,
+          "mean_mb": 1.236,
+          "p50_ms": 0.764,
+          "p99_ms": 1.011,
+          "ndcg_ret_pct": 99.57
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}

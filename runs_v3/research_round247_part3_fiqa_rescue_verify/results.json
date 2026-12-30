@@ -1,0 +1,64 @@
+{
+  "round": "247_part3_fiqa_rescue_verify",
+  "commit": "ff88f773b5756f990dec109efaaa1e42a3f37ce8",
+  "review_commit": "0f7c539",
+  "script_sha256": "5df5a9cd0003f4a8bd55b9ebe4b3cc065992bba8060a7498ba45ad0f0d46b136",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 43.845,
+  "n_eval_queries": 324,
+  "watch_6_queries": [
+    {
+      "qid": "6554",
+      "p8": 0.571429,
+      "p25": 0.571429,
+      "fixed36": 0.580279,
+      "delta_p25_minus_p8": 0.0
+    },
+    {
+      "qid": "8271",
+      "p8": 0.613147,
+      "p25": 0.613147,
+      "fixed36": 0.0,
+      "delta_p25_minus_p8": 0.0
+    },
+    {
+      "qid": "7590",
+      "p8": 0.650921,
+      "p25": 0.650921,
+      "fixed36": 0.919721,
+      "delta_p25_minus_p8": 0.0
+    },
+    {
+      "qid": "10812",
+      "p8": 0.39038,
+      "p25": 0.58557,
+      "fixed36": 0.58557,
+      "delta_p25_minus_p8": 0.19519
+    },
+    {
+      "qid": "2076",
+      "p8": 0.613147,
+      "p25": 0.613147,
+      "fixed36": 1.0,
+      "delta_p25_minus_p8": 0.0
+    },
+    {
+      "qid": "7178",
+      "p8": 0.5,
+      "p25": 0.5,
+      "fixed36": 0.0,
+      "delta_p25_minus_p8": 0.0
+    }
+  ],
+  "p25_vs_p8_gains": [
+    {
+      "qid": "10812",
+      "p8": 0.39038,
+      "p25": 0.58557,
+      "fixed36": 0.58557,
+      "delta_p25_minus_p8": 0.19519
+    }
+  ],
+  "p25_vs_p8_losses": [],
+  "all_ok": true
+}
