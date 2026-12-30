@@ -16,7 +16,25 @@
      - Strict 5×2 genuine OS process-exit (`os._exit`) interrupted recovery matrix: **`10/10`** strict passes with exact baseline parity across `ckpt_version`, `ckpt_sha256`, `op_ledger == op_receipt_ledger`, zero duplicate charges, and explicit `idempotent_noop=True` on second recovery (with `requires_retry=True, pending_count=1 -> 0` on `after_mem_replace`/`before_ckpt_replace` and `requires_retry=False, pending_count=0` on the 3 late boundaries).
   3. **`#4` Partial durable mutation reporting:** Recovery mutating at `after_journal` followed by simulated ledger-sync `sqlite_lock_timeout` returns `ok=False, mutated=True, idempotent_noop=False, requires_retry=True, outcome=pending`.
 
+## Part 2 — Complete `scidocs` Moments & Identical Monotone Bounded Cornish–Fisher Replication (`#12`, `#13`, `research_round240_part2_scidocs_mbcf.py`)
+
+- **Script:** `research_round240_part2_scidocs_mbcf.py`
+- **Results:** `runs_v3/research_round240_part2_scidocs_mbcf/results.json` (`sha256=bbe2fd04b473d965264d948f8c122c523a581ceff65ff61e77ea1169fa797c82`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Computes and publishes **full** `scidocs` moments (`mu_cos`, `sigma_cos`, `skewness`, `excess_kurtosis`) for all 4 encoders on the deterministic 2,000-doc sample (`r237_p2_cos_moments` from `r235_scidocs_10k`), plus every per-$N$ observation and prediction across all 8 encoder–corpus pairs using the **identical** implementation:
+  - Pooled mean RMSE: `gaussian=0.046347`, `cf_raw=0.034170`, `cf_clipped=0.034140`, **`cf_monotone_bounded=0.034140`** (`-26.3%` vs Gaussian; wins **`5/8`** pairs; **`0`** tail reversals or cosine-bound violations through $N=10^6$).
+  - Separating clipping vs monotonicity: clipping (`[-1, 1]`) lowers RMSE on high-skew `minilm_l6` (`fiqa`: `0.07146→0.07143`; `scidocs`: `0.08184→0.08162`); isotonization removes upper-tail reversals through $N=10^6$ with **zero RMSE penalty**.
+
+## Part 3 — Calibration-Split Physical Byte-Matched Adaptive Probing (`#11`, `research_round240_part3_cal_byte_matched.py`)
+
+- **Script:** `research_round240_part3_cal_byte_matched.py`
+- **Results:** `runs_v3/research_round240_part3_cal_byte_matched/results.json` (`sha256=e610f71d2abd216f6d9b146d6c870626efb77c1e8991b7b2ba1716804f50a578`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Deterministic 50/50 split of BEIR `fiqa` test queries (`324` calibration / `324` untouched held-out eval); direct physical byte accounting (`cents + ivf_ids + sq4_codes + sq4_scales + fp32_rerank`).
+- Calibration selected `fixed_p=40` (`2.361 MB` vs adaptive target `2.353 MB`).
+- **Held-out evaluation (`324` untouched queries, randomized interleaved):**
+  - `adaptive (tau=0.30, C=50)`: `2.266 MB`/q (`-4.8%`), `15.74%` decoded, `p50=1.656 ms` (**`1.56×` faster**), `p99=10.886 ms`, `99.27%` `nDCG@10` ret, `99.20%` overlap.
+  - `fixed_p40`: `2.380 MB`/q, `16.74%` decoded, `p50=2.581 ms`, **`p99=3.707 ms`**, `99.09%` `nDCG@10` ret, `98.49%` overlap.
+  - Paired $\Delta\text{nDCG@10}$ (`adaptive - fixed_p40`): **`+0.000666`**, **`CI95=[-0.003180, +0.005638]`** (includes zero — honest qualification of Round 239's in-sample `fixed_p39` gap). Adaptive delivers fewer bytes and faster median latency at matched quality, with higher tail latency (`p99`) on hard queries.
+
 ## Open Gates
-- Independent native Windows confirmation of `round240_worker.py` (`b0de191a0dfb...`).
-- Remaining Round 240 research directions (`#11` true byte-matched adaptive probing on fresh queries with calibration split, `#12/#13/#14` complete SciDocs reconstruction and identical monotone bounded Cornish–Fisher replication).
+- Independent native Windows confirmation of `round240_worker.py` (`b0de191a0dfb...`) across all 3 Round 240 manifests (`phaseA`, `part2_scidocs_mbcf`, `part3_cal_byte_matched`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
