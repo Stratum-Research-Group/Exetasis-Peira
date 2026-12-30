@@ -87,7 +87,23 @@
 - **Exact ranking equivalence (`#20`):** `6/6` sparse and tie controls match pure-Python oracle (`empty_0`, `single_1`, `sparse_4`, `sparse_9`, `exact_10`, `full_ties_12`); reinstatement restores doc `0` at rank `0`.
 - **Batch A & B complete:** items `#1–#20` are now implemented and Linux-verified.
 
+## Part 8 — Finite-Population EVT & Correlated Semantic Interference (`#46–#47`, `research_round261_part8_math_evt_interference.py`)
+
+- **Script:** `research_round261_part8_math_evt_interference.py`
+- **Results:** `runs_v3/research_round261_part8_math_evt_interference/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.13`)
+- **Finite-population EVT (`#46`, `N_pop=8,192`, `skew=-0.1335`, `cap=0.6231`):**
+  - Bounded Cornish-Fisher cuts mean `|err|` by **`44%`** vs raw Gaussian EVT (`0.0111` vs `0.0198`).
+  - `m=64`: emp `0.4102`, Gauss `0.4365`, bCF `0.4235`
+  - `m=256`: emp `0.4726`, Gauss `0.4943`, bCF `0.4745`
+  - `m=1024`: emp `0.5260`, Gauss `0.5451`, bCF `0.5183`
+  - `m=4096`: emp `0.5788`, Gauss `0.5910`, bCF `0.5571`
+- **Correlated semantic interference (`#47`, `n_items=64`, `rho≈0.98`, marginal `p≈0.020`):**
+  - `c=1`: `P_emp=0.7292` (`iid=0.7289`), `N_eff=64.07`
+  - `c=2`: `P_emp=0.5413` (`iid=0.7321`), `N_eff=37.87`
+  - `c=4`: `P_emp=0.3655` (`iid=0.7296`), `N_eff=22.26`
+  - `c=8`: `P_emp=0.2142` (`iid=0.6973`), `N_eff=12.91` (`monotonic_neff_decrease=True`)
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Remaining items in the 50-point Round 261 research programme (`#29, #33–#34, #36–#50`).
+- Remaining items in the 50-point Round 261 research programme (`#29, #33–#34, #36–#45, #48–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
