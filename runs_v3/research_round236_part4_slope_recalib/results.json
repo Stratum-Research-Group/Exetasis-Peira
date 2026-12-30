@@ -1,0 +1,60 @@
+{
+  "round": "236_part4_slope_recalib",
+  "commit": "2ab354b1e5c984b1219ffaf14357e1cd79411617",
+  "review_commit": "1d13d69",
+  "script_sha256": "984ae981ec81a0f50f590b21b869e2bf56454494c181ed90a22933e58561fa0b",
+  "worker_sha256": "37e5632909b3806a68a2d9e1ca0471ecffa281ce5f3c818ad79e539c0e53c9dc",
+  "source_results_sha256": "581e8854620f49fce1d3ca70ece7dae2e7da308278a53da620bd67b4e9db5970",
+  "elapsed_s": 0.0026,
+  "frozen_r231_params": {
+    "a": -0.167396,
+    "b": 0.249281
+  },
+  "encoders": {
+    "minilm_l6": {
+      "dim": 384,
+      "frozen_r231_rmse": 0.054845,
+      "intercept_only_a": -0.11792,
+      "intercept_only_rmse": 0.005476,
+      "intercept_vs_frozen_reduction_pct": 90.01,
+      "full_refit_a": -0.17121,
+      "full_refit_b": 0.27012,
+      "full_refit_rmse": 0.003603,
+      "slope_ratio_vs_r231": 1.084
+    },
+    "bge_small": {
+      "dim": 384,
+      "frozen_r231_rmse": 0.257832,
+      "intercept_only_a": 0.14653,
+      "intercept_only_rmse": 0.05641,
+      "intercept_vs_frozen_reduction_pct": 78.12,
+      "full_refit_a": 0.49901,
+      "full_refit_b": 0.11143,
+      "full_refit_rmse": 0.000858,
+      "slope_ratio_vs_r231": 0.447
+    },
+    "e5_small": {
+      "dim": 384,
+      "frozen_r231_rmse": 0.318479,
+      "intercept_only_a": 0.2305,
+      "intercept_only_rmse": 0.0799,
+      "intercept_vs_frozen_reduction_pct": 74.91,
+      "full_refit_a": 0.74753,
+      "full_refit_b": 0.04708,
+      "full_refit_rmse": 0.001613,
+      "slope_ratio_vs_r231": 0.189
+    },
+    "bge_base": {
+      "dim": 768,
+      "frozen_r231_rmse": 0.238118,
+      "intercept_only_a": 0.12047,
+      "intercept_only_rmse": 0.050028,
+      "intercept_vs_frozen_reduction_pct": 78.99,
+      "full_refit_a": 0.45205,
+      "full_refit_b": 0.1196,
+      "full_refit_rmse": 0.00225,
+      "slope_ratio_vs_r231": 0.48
+    }
+  },
+  "all_ok": true
+}

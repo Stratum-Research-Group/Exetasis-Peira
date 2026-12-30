@@ -46,6 +46,21 @@
 
 - Every corpus achieves **`>= 99.40%` `nDCG@10` retention** and **`>= 99.0%` top-10 ID overlap** in **`0.84–1.45 ms` CPU** (note higher decoded share on small `scifact` because `k=80` has broader inter-centroid cosine margins).
 
+## Part 4 — Encoder-Dependent Slope vs Intercept Recalibration (`#14`, `research_round236_part4_slope_recalib.py`, `0.0026s`)
+
+- **Script:** `research_round236_part4_slope_recalib.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round236_part4_slope_recalib/results.json` (`sha256=a01540fcc180494dfe2f2828176d0955a36dc3df0a2342df0132a2baa03ec2fd`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Comparison on held-out `N in {5000, 8000}` (calibrated on `N <= 2,000` from Round 235 Part 2):**
+
+| Encoder (`dim`) | Frozen R231 RMSE | Intercept-Only RMSE (Red %) | Full Refit RMSE | Slope `b_enc` | Ratio vs R231 `b` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `minilm_l6` (`384`) | `0.05484` | `0.00548` (`-90.0%`) | **`0.00360`** | `0.2701` | `1.08×` |
+| `bge_small` (`384`) | `0.25783` | `0.05641` (`-78.1%`) | **`0.00086`** | `0.1114` | `0.45×` |
+| `e5_small` (`384`) | `0.31848` | `0.07990` (`-74.9%`) | **`0.00161`** | `0.0471` | `0.19×` |
+| `bge_base` (`768`) | `0.23812` | `0.05003` (`-79.0%`) | **`0.00225`** | `0.1196` | `0.48×` |
+
+- **Takeaway:** Intercept-only recalibration removes `74.9%–90.0%` of frozen R231 error (mean anisotropy shift $\mu_{\text{enc}}$), while the slope $b_{\text{enc}}$ itself varies **`5.7×`** across model families — matching the Gaussian extreme-value form $\mu_{\text{enc}} + \sigma_{\text{enc}}\sqrt{2\ln N}$. Notably, `bge_small` (`384-d`, `b=0.1114`) and `bge_base` (`768-d`, `b=0.1196`) share nearly identical slopes despite doubling dimension, indicating `b` tracks **encoder-family cosine spread**, not embedding dimension alone.
+
 ## Open Gates
-- Independent native Windows confirmation of `round236_worker.py` (all 3 Round 236 manifests: `phaseA`, `part2_adaptive_ivf_rerank`, `part3_frozen_adaptive_val`).
+- Independent native Windows confirmation of `round236_worker.py` (all 4 Round 236 manifests: `phaseA`, `part2_adaptive_ivf_rerank`, `part3_frozen_adaptive_val`, `part4_slope_recalib`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
