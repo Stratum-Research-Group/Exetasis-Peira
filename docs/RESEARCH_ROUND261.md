@@ -138,7 +138,20 @@
   - **`N=50k` (crossover):** CPU `3.305 ms` vs GPU **`2.475 ms`** (**`1.34×`**)
   - **`N=100k`:** CPU `7.317 ms` (`p99=9.667`) vs GPU **`2.681 ms` (`p99=2.889`)** (**`2.73×`**)
 
+## Part 11 — Geometric Predictors, Broken-Ranking Controls & Protected-Memory Utility (`#44, #48–#49`, `research_round261_part11_geom_controls_utility.py`)
+
+- **Script:** `research_round261_part11_geom_controls_utility.py`
+- **Results:** `runs_v3/research_round261_part11_geom_controls_utility/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=1.24`)
+- **Geometric predictors (`#44`, `10k` real `fiqa+tcov` MiniLM docs, `4` regimes):**
+  - `cov_eff_rank` predicts **list imbalance** (`r=+0.9885` vs `list_cv_k64`, `-0.3594` vs `recall@10`).
+  - `mean_cos` (`r=-0.9690`), `score_sd` (`r=+0.9457`), and `hubness_skew` (`r=-0.8850`) predict **`recall@10`**.
+  - Note: correlations are across `n=4` geometry regimes (directional exploratory evidence, not inferential CIs).
+- **Independent scientific controls (`#48`):** zero-shared-code pure-Python oracle rejects `3/3` broken-ranking controls (`reversed`, `shifted_by_1`, `random_perm`).
+- **Protected-memory utility under churn (`#49`, `cap=100`, `25` anchors, `1,000` steps):**
+  - `20%` churn: `lru_unprotected` (`active=0.761`, `dormant=0.0`, `utility=0.3805`), `fifo_unprotected` (`0.663`, `0.0`, `0.3315`), `protected_anchor_tier` (`0.655`, **`1.0`**, **`0.8275`**).
+  - `50%` churn: `lru_unprotected` (`active=0.479`, `dormant=0.0`, `utility=0.2395`), `fifo_unprotected` (`0.426`, `0.0`, `0.2130`), `protected_anchor_tier` (`0.384`, **`1.0`**, **`0.6920`**).
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Remaining items in the 50-point Round 261 research programme (`#29, #36, #39–#40, #44–#45, #48–#50`).
+- Remaining items in the 50-point Round 261 research programme (`#29, #36, #39–#40, #45, #50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
