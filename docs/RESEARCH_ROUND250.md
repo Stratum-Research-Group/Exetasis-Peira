@@ -65,7 +65,15 @@
   - **`p_fb=56`:** `0.835±0.0016 MB` (`-1.1%`), `ret=99.14±0.13%`, `worst_mean=97.85%`, `worst_min=97.32%`.
   - `p_fb=64`: `0.893±0.0018 MB` (`+5.8%`), `ret=99.34±0.13%`, `worst_mean=97.88%`, `worst_min=97.32%`.
 
+## Part 6 — Routing-Loss Geometric Predictor (`#13`, `research_round250_part6_routing_loss_predictor.py`)
+
+- **Script:** `research_round250_part6_routing_loss_predictor.py`
+- **Results:** `runs_v3/research_round250_part6_routing_loss_predictor/results.json` (`sha256=86b61e1cfd5bb9d66f88b83985a261be8180dc0d2635353f6be596bcb0fa9432`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Across **`338`** relevant-in-exact-top-10 `(query, doc)` pairs on all `324` held-out BEIR `fiqa` queries (`k=256`, `τ=0.30`, `all-MiniLM-L6-v2`): **`6/338` (`1.775%`) routing misses**.
+  - Routing-criterion sanity checks: `centroid_gap` (`AUC=0.9985`, `r=+0.5189`), `centroid_rank` (`AUC=0.9950`, `r=+0.7461`).
+  - Intrinsic predictors (non-criterion): **`neg_exact_cos` (`AUC=0.8173`, `r=+0.1549`)**, **`doc_res_norm` / `neg_doc_to_centroid_cos` (`AUC=0.6295`, `r=+0.0702`)**, `neg_n_probes` (`AUC=0.4601`, `r=+0.0031`), `query_top1_cent_cos` (`AUC=0.3145`, `r=-0.0584`).
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite `COMMIT` retry loop against competing readers on Windows (`200 ms` budget vs `250 ms` reader hold), cross-platform WAL/DELETE deadline distributions, and multi-generation interrupted recovery convergence.
-- Items `#13–#14`: Routing-loss predictor beyond FiQA `2076`/`10812` and queued concurrent adaptive serving.
+- Item `#14`: Queued concurrent adaptive serving under live authorization churn (pooled end-to-end `p99`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

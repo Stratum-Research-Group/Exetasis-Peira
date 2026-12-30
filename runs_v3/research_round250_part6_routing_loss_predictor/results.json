@@ -1,0 +1,117 @@
+{
+  "round": "250_part6_routing_loss_predictor",
+  "commit": "3b164096a7367a588897172732503e0944cad6bb",
+  "review_commit": "a215434",
+  "script_sha256": "1ed34099fc40e40146bb4cb837249e63ce84c0a5cc5a137818167627a12ce5c6",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 45.392,
+  "n_eval_queries": 324,
+  "n_rel_top10_pairs": 338,
+  "n_routing_misses": 6,
+  "miss_rate_pct": 1.775,
+  "feature_predictive_power": {
+    "centroid_rank": {
+      "auc": 0.995,
+      "corr": 0.7461
+    },
+    "centroid_gap": {
+      "auc": 0.9985,
+      "corr": 0.5189
+    },
+    "doc_res_norm": {
+      "auc": 0.6295,
+      "corr": 0.0702
+    },
+    "query_top1_cent_cos": {
+      "auc": 0.3145,
+      "corr": -0.0584
+    },
+    "neg_doc_to_centroid_cos": {
+      "auc": 0.6295,
+      "corr": 0.0713
+    },
+    "neg_exact_cos": {
+      "auc": 0.8173,
+      "corr": 0.1549
+    },
+    "neg_n_probes": {
+      "auc": 0.4601,
+      "corr": 0.0031
+    }
+  },
+  "missed_examples": [
+    {
+      "qid": "10497",
+      "doc_id": "147765",
+      "missed": 1,
+      "centroid_rank": 54,
+      "centroid_gap": 0.36036,
+      "doc_to_centroid_cos": 0.61937,
+      "doc_res_norm": 0.8725,
+      "exact_cos": 0.5051,
+      "n_probes": 27,
+      "query_top1_cent_cos": 0.52617
+    },
+    {
+      "qid": "1826",
+      "doc_id": "181787",
+      "missed": 1,
+      "centroid_rank": 85,
+      "centroid_gap": 0.39489,
+      "doc_to_centroid_cos": 0.57025,
+      "doc_res_norm": 0.92709,
+      "exact_cos": 0.51064,
+      "n_probes": 29,
+      "query_top1_cent_cos": 0.50768
+    },
+    {
+      "qid": "10812",
+      "doc_id": "342756",
+      "missed": 1,
+      "centroid_rank": 24,
+      "centroid_gap": 0.3216,
+      "doc_to_centroid_cos": 0.44299,
+      "doc_res_norm": 1.05547,
+      "exact_cos": 0.63567,
+      "n_probes": 21,
+      "query_top1_cent_cos": 0.61843
+    },
+    {
+      "qid": "5343",
+      "doc_id": "2860",
+      "missed": 1,
+      "centroid_rank": 77,
+      "centroid_gap": 0.40636,
+      "doc_to_centroid_cos": 0.61798,
+      "doc_res_norm": 0.8741,
+      "exact_cos": 0.53375,
+      "n_probes": 32,
+      "query_top1_cent_cos": 0.50262
+    },
+    {
+      "qid": "2076",
+      "doc_id": "184646",
+      "missed": 1,
+      "centroid_rank": 29,
+      "centroid_gap": 0.32008,
+      "doc_to_centroid_cos": 0.46797,
+      "doc_res_norm": 1.03154,
+      "exact_cos": 0.60673,
+      "n_probes": 24,
+      "query_top1_cent_cos": 0.53695
+    },
+    {
+      "qid": "2994",
+      "doc_id": "569145",
+      "missed": 1,
+      "centroid_rank": 81,
+      "centroid_gap": 0.30734,
+      "doc_to_centroid_cos": 0.68104,
+      "doc_res_norm": 0.7987,
+      "exact_cos": 0.45142,
+      "n_probes": 68,
+      "query_top1_cent_cos": 0.45322
+    }
+  ],
+  "all_ok": true
+}
