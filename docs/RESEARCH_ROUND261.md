@@ -51,7 +51,23 @@
   - `shared_fifo`: `A=[7.007, 12.666] ms`, `B=[6.973, 12.613] ms`
   - `round_robin_fair`: `A=[8.706, 16.049] ms`, **`B=[2.490, 3.649] ms`** (**`3.46×` lower `p99`** for light store `B`)
 
+## Part 5 — Queue Saturation, Consumer Backpressure & Request Cancellation (`#21, #24, #25`, `research_round261_part5_queue_saturation_cancel.py`)
+
+- **Script:** `research_round261_part5_queue_saturation_cancel.py`
+- **Results:** `runs_v3/research_round261_part5_queue_saturation_cancel/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.48`)
+- **Queue saturation curve (`queue_max=16`, `4` workers, GIL-bound ~`2,000 QPS` cap):**
+  - `1,000 QPS`: `completed=120`, `dropped=0` (`0.00%`), `achieved=988.7 QPS`, `peak_backlog=6`, `wait=[3.674, 5.282] ms`
+  - `2,000 QPS`: `completed=230`, `dropped=10` (`4.17%`), `achieved=1,873.3 QPS`, `peak_backlog=16`, `wait=[5.282, 6.805] ms`
+  - `4,000 QPS`: `completed=200`, `dropped=200` (`50.00%`), `achieved=1,934.2 QPS`, `peak_backlog=16`, `wait=[6.308, 8.285] ms`
+  - `8,000 QPS`: `completed=112`, `dropped=288` (`72.00%`), `achieved=2,085.1 QPS`, `peak_backlog=16`, `wait=[6.080, 8.094] ms`
+  - `16,000 QPS`: `completed=64`, `dropped=336` (`84.00%`), `achieved=2,206.2 QPS`, `peak_backlog=16`, `wait=[6.002, 8.211] ms`
+- **Consumer backpressure (`400` items, `3×10 ms` consumer stalls):**
+  - `fast_consumer`: `400/400` exact order parity, `wall=1.78 ms`, `auth_lock_hold_max=0.0033 ms`
+  - `stalled_consumer_3x10ms`: `400/400` exact order parity, `wall=32.62 ms`, `auth_lock_hold_max=0.0015 ms` (lock never held across blocking handoff)
+- **Request cancellation semantics (`600` admitted):**
+  - `emitted=340`, `cancelled_in_queue=78`, `cancelled_in_exec=87`, `cancelled_in_prep=95`, `leaked_cancelled=0`, `duplicates=0`, `exact_conservation=True`.
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` and Part 2.
-- Remaining items in the 50-point Round 261 research programme (`#16–#21, #24–#30, #33–#34, #36–#50`).
+- Remaining items in the 50-point Round 261 research programme (`#16–#20, #26–#30, #33–#34, #36–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
