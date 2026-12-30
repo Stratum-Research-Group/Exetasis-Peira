@@ -1,0 +1,30 @@
+{
+  "round": "229_phaseA",
+  "commit": "af42ec1cadae79abc6d102f647640450aeb98f1a",
+  "review_commit": "cf36a5a",
+  "script_sha256": "bed24ea9ed0c237ae2f166a87474fb5b9967e45023dfd49f7cfdf635581a3820",
+  "worker_sha256": "8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7",
+  "elapsed_s": 0.315,
+  "item1_idempotency_matrix": {
+    "ok": true
+  },
+  "item2_p1_vs_other": {
+    "ok": true,
+    "other_reason": "immutable_generation_binding_conflict",
+    "other_mutated": false,
+    "other_outcome": "unchanged"
+  },
+  "item4_malformed_membership": {
+    "ok": true,
+    "reason": "invalid_membership_schema"
+  },
+  "item5_live_protected_and_10k": {
+    "ok": true,
+    "empty_dor_fq_len": 7,
+    "empty_dor_p7_len": 10,
+    "empty_dor_p9_len": 10,
+    "populated_exact_and_oracle_ok": true,
+    "randomized_10k_mismatches": 0
+  },
+  "all_ok": true
+}
