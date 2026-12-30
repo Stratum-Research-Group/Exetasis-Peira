@@ -29,7 +29,18 @@
   - `validation_failures=0`
   - `negative_control_caught=True` (injected revoked doc rejected as `revoked_disclosure`)
 
+## Part 3 — Paired Centroid-Count Scaling Law (`K=128` vs `K=256`) (`#10`, `research_round251_part3_k_scaling_law.py`)
+
+- **Script:** `research_round251_part3_k_scaling_law.py`
+- **Results:** `runs_v3/research_round251_part3_k_scaling_law/results.json` (`sha256=afd9a6d38069788fae5c3b40328f33b5c2f2999bced7408c2de6ee42478db246`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Holding encoder, queries, and `τ = 1.75 · σ_cos` constant (`p_min=8, p_max=80, C=50`):
+  - `scidocs | minilm_l6`: `K=128` `8.10%` probed / `0.703 MB` / `99.10%` (`ni=True`) vs `K=256` `4.91%` / `0.741 MB` / `98.82%` (`ni=True`), `Δ(256-128)=-0.00061`.
+  - **`fiqa | minilm_l6`:** `K=128` `9.15%` / `1.397 MB` / **`96.53%` (`ni=False`)** vs `K=256` `5.38%` / `1.147 MB` / **`95.88%` (`ni=False`)**, `Δ(256-128)=-0.00237`.
+  - `scidocs | bge_small`: `K=128` `21.87%` / `1.425 MB` / `99.93%` (`ni=True`) vs `K=256` `14.59%` / `1.299 MB` / `99.79%` (`ni=True`), `Δ(256-128)=-0.00027`.
+  - `fiqa | bge_small`: `K=128` `45.64%` / `6.005 MB` / `99.83%` (`ni=True`) vs `K=256` `27.32%` / `3.942 MB` / `99.07%` (`ni=True`), `Δ(256-128)=-0.00295`.
+- **Key finding:** On all `4/4` pairs, doubling `K: 128 → 256` shrinks `probe_frac` by ~`33–41%` and produces a small negative `Δ(256-128)` (`-0.00027` to `-0.00295`). Crucially, `fiqa | minilm_l6` fails at **both** `K=128` and `K=256` — showing the root cause is the low probed fraction (`5.4–9.2%`) on isotropic MiniLM in the broader FiQA domain, compounded by higher `K`.
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers on Windows (`DELETE`/`WAL` deadline distributions & exact post-commit interruption).
-- Items `#10–#13` & `#15`: Paired `K=128,256` centroid-count scaling law on `fiqa`/`scidocs`, held-out interpolated equal-byte frontier, unseen-seed fallback stability, causal pre-retrieval routing-loss predictor, and `C=20`-gated 1M distinct real-doc mixed-precision benchmark.
+- Items `#11–#13` & `#15`: Held-out interpolated equal-byte frontier, unseen-seed fallback stability, causal pre-retrieval routing-loss predictor, and `C=20`-gated 1M distinct real-doc mixed-precision benchmark.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
