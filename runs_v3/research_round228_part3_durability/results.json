@@ -1,0 +1,54 @@
+{
+  "round": "228_part3_durability",
+  "commit": "9fee130b86c9913fc8a2ee5dc877a7d1154a68c9",
+  "review_commit": "15621fa",
+  "script_sha256": "c05d0f1c998e02e2ee4a60e1c6b87d8afc5efd4b9f282f137feeb4326d8a6332",
+  "worker_sha256": "c6a5f9e0489be189b6dd7fc63c97fd6b489bf0fadc6aa9ef415d9aca6eed178a",
+  "elapsed_s": 1.215,
+  "item6_cross_store": {
+    "ok": true,
+    "writer_b_ms": 7.18,
+    "os_replace_restored": true
+  },
+  "item8_drain_queues": {
+    "ok": true,
+    "cases": {
+      "n_2": {
+        "ok": true,
+        "final_gen": 3,
+        "j_len": 3
+      },
+      "n_4": {
+        "ok": true,
+        "final_gen": 5,
+        "j_len": 5
+      },
+      "n_8": {
+        "ok": true,
+        "final_gen": 9,
+        "j_len": 9
+      },
+      "n_16": {
+        "ok": true,
+        "final_gen": 17,
+        "j_len": 17
+      }
+    }
+  },
+  "item9_recursive_recovery": {
+    "ok": true,
+    "depths": {
+      "d_1": true,
+      "d_2": true,
+      "d_4": true,
+      "d_8": true,
+      "d_16": true
+    }
+  },
+  "item11_backup_revoke_restore": {
+    "ok": true,
+    "revoked_doc2_absent": true,
+    "oracle_ok": true
+  },
+  "all_ok": true
+}

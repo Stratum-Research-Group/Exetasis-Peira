@@ -52,9 +52,22 @@
 
 - **Policy confirmation:** **`protected_p9`** is the **only** dormant-enabled policy passing the strict `1%` gate on fresh `nq` seeds `301..305` (`0.7835% < 1.0%`), reinforcing keeping **`p=9`** as the conservative default.
 
+## Part 3 — `#6`, `#8`, `#9`, `#11` Cross-Store, Queue Drain, Genuine Recursive Recovery & Backup/Revoke/Restore (`research_round228_part3_durability.py`, `1.215s`)
+
+- **Script:** `research_round228_part3_durability.py`
+- **Results:** `runs_v3/research_round228_part3_durability/results.json` (`sha256=70000a0bf23422322189a85001cdd2fa28b7e7715fa92982697a022bd62f6279`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `9fee130b86c9913fc8a2ee5dc877a7d1154a68c9`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#6` Cross-store isolation & `os.replace` restore | **`PASS`** | Writer B committed in **`7.18 ms`** *(budget `150 ms`)* while Writer A paused `400 ms`; `os_replace_restored=true`. |
+| `#8` Multi-pending queue drain (`2, 4, 8, 16`) | **`PASS`** | All 4 queues drained sequentially to exact contiguous journals `[1..n+1]`. |
+| `#9` Genuine recursive recovery (`d=1, 2, 4, 8, 16`) | **`PASS`** | All 5 depths execute real recovery inside child processes exiting `137` and converge cleanly to `[1, 2]` with `idempotent_noop=true`. |
+| `#11` Backup → revoke → restore checkpoint | **`PASS`** | Restoring pre-revocation checkpoint bytes preserves live SQLite revocation (`revoked_doc2_absent=true`, `oracle_ok=true`). |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 228 manifests (`phaseA`, `part2_science`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=c6a5f9e0489be189b6dd7fc63c97fd6b489bf0fadc6aa9ef415d9aca6eed178a`.
+- **Manifests & frozen worker:** All **3** Round 228 manifests (`phaseA`, `part2_science`, `part3_durability`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=c6a5f9e0489be189b6dd7fc63c97fd6b489bf0fadc6aa9ef415d9aca6eed178a`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.611s`).
 - **Open gates:**
   - Independent Round 229 review (including native Windows confirmation of `round228_worker.py` across `2f9f8de..HEAD`).
