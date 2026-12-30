@@ -26,7 +26,19 @@
   - `k_σ = 2.000`: **`4/4`** (`3/4` strictly superior `CI95 > 0`)
 - **Qualification:** Review `942f048` correctly noted that Round 248 Part 4 (`k_σ = 1.5`) did not establish `2.0` as the minimum viable multiplier. On `nfcorpus`, **`k_σ = 1.75`** is the minimum passing value in the `{1.625, 1.75, 1.875, 2.0}` grid; disjoint validation (`scidocs` / `fiqa`) remains open before any universal claim.
 
+## Part 3 — `scifact` Paired CIs & Equal-Byte Frontier (`#10` & `#12`, `research_round249_part3_scifact_matched_bytes.py`)
+
+- **Script:** `research_round249_part3_scifact_matched_bytes.py`
+- **Results:** `runs_v3/research_round249_part3_scifact_matched_bytes/results.json` (`sha256=8650dfebf73d9d2fe2c317643a662a37000f526844e410508cd3c9c923bb85a2`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Zero-shot `k_σ = 1.75`** (selected on `nfcorpus` in Part 2, evaluated disjointly on `scifact`, `Δ_NI = -0.005` vs `fixed_p40`): **`4/4` NI passes (`99.30%–100.00%` ret)**:
+  - `minilm_l6` (`0.514 MB`, `99.30%`): vs `p40` `Δ=+0.00120, CI95=[-0.004789, +0.007785]` (`ni=True`); vs equal-byte **`fixed_p28`** (`0.515 MB`, `97.51%`): **`Δ=+0.01157, CI95=[+0.002673, +0.022543]`** (strictly superior at matched bytes!).
+  - `bge_small` (`0.699 MB`, `100.00%`): vs `p40` `Δ=+0.00667, CI95=[0.000000, +0.016667]` (`ni=True`); vs equal-byte `fixed_p50` (`0.696 MB`, `99.54%`): `Δ=+0.00333, CI95=[0.000000, +0.010000]`.
+  - `e5_small` (`0.877 MB`, `99.35%`): vs `p40` `Δ=+0.01146, CI95=[+0.001460, +0.024796]` (`ni=True`); vs equal-byte `fixed_p67` (`0.875 MB`, `99.33%`): `Δ=+0.00008, CI95=[0.000000, +0.000229]`.
+  - `bge_base` (`1.308 MB`, `99.94%`): vs `p40` `Δ=-0.00062, CI95=[-0.001684, 0.000000]` (`ni=True`); vs equal-byte `fixed_p44` (`1.304 MB`, `100.03%`): `Δ=-0.00062, CI95=[-0.001684, 0.000000]`.
+- **Calibration `k_σ = 2.0`** (explicitly labeled calibration corpus from R248p1): `4/4` NI vs `p40`; equal-byte deltas: `minilm_l6` `+0.00187` vs `p35`, `bge_small` `+0.00333` vs `p60`, `e5_small` `0.00000` vs `p73`, `bge_base` `-0.00015` vs `p54`.
+- **Key finding:** At matched physical decoded bytes, adaptive probing gives a statistically significant gain on isotropic `minilm_l6` (`+0.01157`), while tracking `fixed_p_match` closely on anisotropic encoders (`bge_small`, `e5_small`, `bge_base`).
+
 ## Open Gates
-- Independent native Windows confirmation of Round 249 Phase A (`31/31`) and prior open Windows SQLite deadline/commit items (`#8–#9`).
-- Disjoint zero-shot confirmation of `k_σ = 1.75` and equal-byte / encoder-aware routing (`#10`, `#12–#15`).
+- Independent native Windows confirmation of Round 249 Phase A (`31/31`) and items `#8–#9` (Windows SQLite deadline/commit & recovery convergence).
+- Items `#13–#15` (FiQA `2076`/`10812` trace, encoder-aware routing fallback, 1M-doc authenticated serving).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

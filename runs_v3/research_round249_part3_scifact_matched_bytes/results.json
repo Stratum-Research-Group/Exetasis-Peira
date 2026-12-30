@@ -1,0 +1,240 @@
+{
+  "round": "249_part3_scifact_matched_bytes",
+  "commit": "32b4b66ff1283faec5de6e9ec3f9e205525ac6ad",
+  "review_commit": "942f048",
+  "script_sha256": "8156661e710a2eeb2bc9769cdc0ab7f625bdac2884c6ad2229ec08a427968fa1",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 90.738,
+  "corpus": "scifact",
+  "n_docs": 5183,
+  "n_queries": 300,
+  "preregistered_ni_margin": -0.005,
+  "zero_shot_k175_ni_passes": "4/4",
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "sigma_cos": 0.13077,
+      "exact_ndcg10": 0.64508,
+      "comparisons": [
+        {
+          "k_sigma": 1.75,
+          "role": "zero_shot_from_nfcorpus_r249p2",
+          "tau": 0.2288,
+          "adaptive_mb": 0.514,
+          "adaptive_ndcg_ret_pct": 99.3,
+          "fixed_p40_mb": 0.615,
+          "fixed_p40_ndcg_ret_pct": 99.11,
+          "delta_vs_p40": 0.001204,
+          "ci95_vs_p40": [
+            -0.004789,
+            0.007785
+          ],
+          "ni_vs_p40": true,
+          "matched_fixed_p": 28,
+          "matched_fixed_mb": 0.515,
+          "matched_fixed_ndcg_ret_pct": 97.51,
+          "delta_vs_matched": 0.011573,
+          "ci95_vs_matched": [
+            0.002673,
+            0.022543
+          ],
+          "bytes_diff_vs_matched_pct": -0.26
+        },
+        {
+          "k_sigma": 2.0,
+          "role": "calibration_corpus_r248p1",
+          "tau": 0.2615,
+          "adaptive_mb": 0.576,
+          "adaptive_ndcg_ret_pct": 99.4,
+          "fixed_p40_mb": 0.615,
+          "fixed_p40_ndcg_ret_pct": 99.11,
+          "delta_vs_p40": 0.001872,
+          "ci95_vs_p40": [
+            -0.003564,
+            0.008282
+          ],
+          "ni_vs_p40": true,
+          "matched_fixed_p": 35,
+          "matched_fixed_mb": 0.573,
+          "matched_fixed_ndcg_ret_pct": 99.11,
+          "delta_vs_matched": 0.001872,
+          "ci95_vs_matched": [
+            -0.003564,
+            0.008282
+          ],
+          "bytes_diff_vs_matched_pct": 0.47
+        }
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "sigma_cos": 0.06181,
+      "exact_ndcg10": 0.72,
+      "comparisons": [
+        {
+          "k_sigma": 1.75,
+          "role": "zero_shot_from_nfcorpus_r249p2",
+          "tau": 0.1082,
+          "adaptive_mb": 0.699,
+          "adaptive_ndcg_ret_pct": 100.0,
+          "fixed_p40_mb": 0.614,
+          "fixed_p40_ndcg_ret_pct": 99.07,
+          "delta_vs_p40": 0.006667,
+          "ci95_vs_p40": [
+            0.0,
+            0.016667
+          ],
+          "ni_vs_p40": true,
+          "matched_fixed_p": 50,
+          "matched_fixed_mb": 0.696,
+          "matched_fixed_ndcg_ret_pct": 99.54,
+          "delta_vs_matched": 0.003333,
+          "ci95_vs_matched": [
+            0.0,
+            0.01
+          ],
+          "bytes_diff_vs_matched_pct": 0.38
+        },
+        {
+          "k_sigma": 2.0,
+          "role": "calibration_corpus_r248p1",
+          "tau": 0.1236,
+          "adaptive_mb": 0.775,
+          "adaptive_ndcg_ret_pct": 100.0,
+          "fixed_p40_mb": 0.614,
+          "fixed_p40_ndcg_ret_pct": 99.07,
+          "delta_vs_p40": 0.006667,
+          "ci95_vs_p40": [
+            0.0,
+            0.016667
+          ],
+          "ni_vs_p40": true,
+          "matched_fixed_p": 60,
+          "matched_fixed_mb": 0.777,
+          "matched_fixed_ndcg_ret_pct": 99.54,
+          "delta_vs_matched": 0.003333,
+          "ci95_vs_matched": [
+            0.0,
+            0.01
+          ],
+          "bytes_diff_vs_matched_pct": -0.23
+        }
+      ]
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "sigma_cos": 0.02428,
+      "exact_ndcg10": 0.67965,
+      "comparisons": [
+        {
+          "k_sigma": 1.75,
+          "role": "zero_shot_from_nfcorpus_r249p2",
+          "tau": 0.0425,
+          "adaptive_mb": 0.877,
+          "adaptive_ndcg_ret_pct": 99.35,
+          "fixed_p40_mb": 0.639,
+          "fixed_p40_ndcg_ret_pct": 97.66,
+          "delta_vs_p40": 0.011462,
+          "ci95_vs_p40": [
+            0.00146,
+            0.024796
+          ],
+          "ni_vs_p40": true,
+          "matched_fixed_p": 67,
+          "matched_fixed_mb": 0.875,
+          "matched_fixed_ndcg_ret_pct": 99.33,
+          "delta_vs_matched": 7.6e-05,
+          "ci95_vs_matched": [
+            0.0,
+            0.000229
+          ],
+          "bytes_diff_vs_matched_pct": 0.3
+        },
+        {
+          "k_sigma": 2.0,
+          "role": "calibration_corpus_r248p1",
+          "tau": 0.0486,
+          "adaptive_mb": 0.926,
+          "adaptive_ndcg_ret_pct": 99.33,
+          "fixed_p40_mb": 0.639,
+          "fixed_p40_ndcg_ret_pct": 97.66,
+          "delta_vs_p40": 0.011386,
+          "ci95_vs_p40": [
+            0.00136,
+            0.024796
+          ],
+          "ni_vs_p40": true,
+          "matched_fixed_p": 73,
+          "matched_fixed_mb": 0.924,
+          "matched_fixed_ndcg_ret_pct": 99.33,
+          "delta_vs_matched": 0.0,
+          "ci95_vs_matched": [
+            0.0,
+            0.0
+          ],
+          "bytes_diff_vs_matched_pct": 0.21
+        }
+      ]
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "sigma_cos": 0.06335,
+      "exact_ndcg10": 0.73763,
+      "comparisons": [
+        {
+          "k_sigma": 1.75,
+          "role": "zero_shot_from_nfcorpus_r249p2",
+          "tau": 0.1109,
+          "adaptive_mb": 1.308,
+          "adaptive_ndcg_ret_pct": 99.94,
+          "fixed_p40_mb": 1.236,
+          "fixed_p40_ndcg_ret_pct": 100.03,
+          "delta_vs_p40": -0.000615,
+          "ci95_vs_p40": [
+            -0.001684,
+            0.0
+          ],
+          "ni_vs_p40": true,
+          "matched_fixed_p": 44,
+          "matched_fixed_mb": 1.304,
+          "matched_fixed_ndcg_ret_pct": 100.03,
+          "delta_vs_matched": -0.000615,
+          "ci95_vs_matched": [
+            -0.001684,
+            0.0
+          ],
+          "bytes_diff_vs_matched_pct": 0.38
+        },
+        {
+          "k_sigma": 2.0,
+          "role": "calibration_corpus_r248p1",
+          "tau": 0.1267,
+          "adaptive_mb": 1.48,
+          "adaptive_ndcg_ret_pct": 100.0,
+          "fixed_p40_mb": 1.236,
+          "fixed_p40_ndcg_ret_pct": 100.03,
+          "delta_vs_p40": -0.000194,
+          "ci95_vs_p40": [
+            -0.000534,
+            0.0
+          ],
+          "ni_vs_p40": true,
+          "matched_fixed_p": 54,
+          "matched_fixed_mb": 1.474,
+          "matched_fixed_ndcg_ret_pct": 100.02,
+          "delta_vs_matched": -0.000146,
+          "ci95_vs_matched": [
+            -0.000438,
+            0.0
+          ],
+          "bytes_diff_vs_matched_pct": 0.4
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}
