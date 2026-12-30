@@ -1,0 +1,26 @@
+# Research Round 257
+
+- **Review baseline:** `6ae02aa` (independent Windows review of `8abbed9`)
+- **Frozen prior workers (all untouched):**
+  - `round241_worker.py` (`sha256=11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc`)
+  - `round255_worker.py` (`sha256=0ab955c34027be78a75dd5b862b5d0b66c1f3f6e2561a76206bc503654f8446f`)
+- **New versioned worker:** `round257_worker.py` (`sha256=60615ae2c1d6ebf441a1a1fdaf8af9cb051619e28723fdb959772e28cde4095c`)
+
+## Phase A — Thread-Isolated Connection Hook & Truthful Partial-Mutation Reporting (`#1–#6`, `research_round257_phaseA_isolation_and_truth.py`)
+
+- **Script:** `research_round257_phaseA_isolation_and_truth.py`
+- **Results:** `runs_v3/research_round257_phaseA_isolation_and_truth/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.289`)
+- **Fixes for both P0 findings from review `6ae02aa`:**
+  1. **Refcounted, TLS-scoped connection isolation (`#1–#2`):** replaces unguarded global `sqlite3.connect` reassignment with `_HOOK_LOCK`-refcounted `_scoped_zero_busy_connect()` dispatching via `_TLS.zero_busy_depth`. Unrelated threads always receive their exact requested `busy_timeout=3000` (even during overlap), and `sqlite3.connect` is restored identically once the final worker exits under any completion order or exception.
+  2. **Truthful partial-mutation reporting (`#3–#5`):** snapshots durable state (`led_rows`, `stg_props`, `stg_pending`, `stg_ckpt_ver`, `pub_count`, `ckpt_sha256`) before delegation and re-reads after any failure/lock timeout. If any artifact changed, returns `mutated=True`, `requires_recovery=True`, `mutated_fields=[...]`, `outcome="partial_mutation_pending_recovery"`.
+  3. **Explicit deadline separation (`#6`):** reports `lock_budget_ms` and `total_elapsed_ms` separately.
+- **Verified Results (Linux):**
+  - `isolation_a_then_b`, `isolation_b_then_a`, `isolation_exception_in_a`: all `ok=True`, `after_connect_identical=True`, `inside_a/b=0`, **`during_overlap/between/after=3000`**.
+  - `concurrent_real_writers`: `ok=True`, `after_connect_identical=True`, `unrelated_mid_bt=3000`, `unrelated_after_bt=3000`.
+  - `partial_mutation_truthfulness`: **`worker_ok=False, worker_mutated=True, worker_requires_recovery=True, outcome="partial_mutation_pending_recovery"`**, `mutated_fields=["ckpt_sha256", "led_rows", "stg_ckpt_ver", "stg_pending", "stg_props"]`, `rec1_ok=True`, `rec2_idempotent_noop=True`, `reservation_count_after_recovery=2`.
+  - `preadmission_timeout_50ms`: `ok=True`, `mutated=False`, `requires_recovery=False`, `outcome="timeout_before_mutation"`, `lock_budget_ms=50.0`, **`total_elapsed_ms=50.114`**.
+
+## Open Gates
+- Independent native Windows verification of `round257_worker.py` (`#1–#6`).
+- Round 257 remaining items (`#7–#15`, including genuine 1M-doc original-FP32 reranking and final pre-emission auth fence).
+- Autonomous permanent writes and shared production serving remain in **shadow mode**.

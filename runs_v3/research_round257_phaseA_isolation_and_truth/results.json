@@ -1,0 +1,78 @@
+{
+  "round": "257_phaseA_isolation_and_truth",
+  "commit": "8abbed948d2c42d62a469016b8a98e7c4e414b6e",
+  "review_commit": "6ae02aa",
+  "script_sha256": "1e917da1f5c6283411028077fb458c06cb28dd49cee22ee4d959e97d1357123c",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "worker_v255_sha256": "0ab955c34027be78a75dd5b862b5d0b66c1f3f6e2561a76206bc503654f8446f",
+  "worker_v257_sha256": "60615ae2c1d6ebf441a1a1fdaf8af9cb051619e28723fdb959772e28cde4095c",
+  "elapsed_s": 0.289,
+  "isolation_a_then_b": {
+    "ok": true,
+    "after_connect_identical": true,
+    "busy_timeouts": {
+      "inside_a": 0,
+      "during_overlap": 3000,
+      "inside_b": 0,
+      "between": 3000,
+      "after": 3000
+    }
+  },
+  "isolation_b_then_a": {
+    "ok": true,
+    "after_connect_identical": true,
+    "busy_timeouts": {
+      "inside_a": 0,
+      "inside_b": 0,
+      "during_overlap": 3000,
+      "between": 3000,
+      "after": 3000
+    }
+  },
+  "isolation_exception_in_a": {
+    "ok": true,
+    "after_connect_identical": true,
+    "busy_timeouts": {
+      "inside_a": 0,
+      "during_overlap": 3000,
+      "inside_b": 0,
+      "between": 3000,
+      "after": 3000
+    }
+  },
+  "concurrent_real_writers": {
+    "ok": true,
+    "after_connect_identical": true,
+    "unrelated_mid_bt": 3000,
+    "unrelated_after_bt": 3000,
+    "w1_lock_budget_ms": 2000.0,
+    "w1_total_elapsed_ms": 53.234
+  },
+  "partial_mutation_truthfulness": {
+    "ok": true,
+    "injected_fired": true,
+    "worker_ok": false,
+    "worker_mutated": true,
+    "worker_requires_recovery": true,
+    "worker_outcome": "partial_mutation_pending_recovery",
+    "mutated_fields": [
+      "ckpt_sha256",
+      "led_rows",
+      "stg_ckpt_ver",
+      "stg_pending",
+      "stg_props"
+    ],
+    "rec1_ok": true,
+    "rec2_idempotent_noop": true,
+    "reservation_count_after_recovery": 2
+  },
+  "preadmission_timeout_50ms": {
+    "ok": true,
+    "mutated": false,
+    "requires_recovery": false,
+    "outcome": "timeout_before_mutation",
+    "lock_budget_ms": 50.0,
+    "total_elapsed_ms": 50.114
+  },
+  "all_ok": true
+}
