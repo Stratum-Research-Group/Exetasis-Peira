@@ -54,7 +54,19 @@
   - `p64`: `mean=98.23%`, `min=97.34%`, `max=99.42%`, `std=0.70%`, `10/10 >= 97.0%`.
   - **`p72` (frozen):** **`mean=98.90%`**, **`min=97.62%`**, `max=100.25%`, `std=0.84%`, **`10/10 >= 97.0%`**.
 
+## Part 5 — 3-Arm Equal-Budget Comparison & Frozen `β=2.0` Transfer (`#13–#14`, `research_round255_part5_threearm_feff_transfer.py`)
+
+- **Script:** `research_round255_part5_threearm_feff_transfer.py`
+- **Results:** `runs_v3/research_round255_part5_threearm_feff_transfer/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=81.798`)
+- **Setup:** Fresh untouched corpora (`scifact` `150` eval, `nfcorpus` `162` eval, `K=128`, `C=50`, `minilm_l6` & `bge_small`), identical indexes, interleaved execution across `mixture`, `const_margin` (`k0=1.75`), and frozen **`β=2.0` `entropy_b2`**.
+- **Results:**
+  - `scifact | minilm_l6`: `mix=96.14%/0.509MB`, `const=98.41%/0.511MB`, **`ent=98.76%/0.511MB`** (`drift=0.00%` vs `const`) | `Δ(e-c)=+0.002183 [0.0, +0.006549]` (`2W/0L/148T`), `Δ(e-m)=+0.016066 [-0.000218, +0.037824]`.
+  - `scifact | bge_small`: `mix=98.15%/0.702MB`, `const=100.0%/0.695MB`, **`ent=100.0%/0.695MB`** (`drift=+0.10%` vs `const`) | `Δ(e-c)=0.000000` (`0W/0L/150T`), `Δ(e-m)=+0.013333 [0.0, +0.033333]`.
+  - `nfcorpus | minilm_l6`: `mix=96.33%/0.537MB`, `const=97.34%/0.556MB`, **`ent=97.83%/0.561MB`** (`drift=+0.89%` vs `const`) | `Δ(e-c)=+0.001471 [-0.001445, +0.005244]` (`2W/1L/159T`), `Δ(e-m)=+0.004547 [-0.005550, +0.015979]`.
+  - `nfcorpus | bge_small`: `mix=99.45%/0.695MB`, `const=99.90%/0.719MB`, **`ent=99.90%/0.719MB`** (`drift=+0.02%` vs `const`) | `Δ(e-c)=0.000000` (`0W/0L/162T`), `Δ(e-m)=+0.001455 [-0.000761, +0.003941]`.
+- **Conclusion:** Frozen `β=2.0` matches or exceeds both `const_margin` (`4/4` non-negative, `4W/1L/619T`) and `mixture` (`4/4` positive point estimates, `27W/14L`), while `CI95` still touches/spans `0` and `mixture` retains lower `p99` (`0.64–1.388 ms` vs `1.486–1.814 ms`).
+
 ## Open Gates
 - Independent native Windows verification of `round255_worker.py` (`#1–#6`), Part 2 (`#9`), and Round 254 Parts 2–4 (`bc8be3a..8c0586a`).
-- Round 255 remaining research items (`#13–#15`).
+- Round 255 remaining research item: `#15` (`K=64/128/256` equal-byte optimum).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
