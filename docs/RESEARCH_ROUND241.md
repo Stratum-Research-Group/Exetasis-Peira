@@ -16,7 +16,24 @@
   3. **`#4` Generation-consistent responses:** `reconcile_and_isolate_receipts_v241` reads and returns `(ckpt_version, ckpt_sha256)` in the same SQLite transaction.
      - Concurrent advance `gen 2 → gen 3` between recovery and receipt sync returns **`ckpt_version=3`**, `recovered_ckpt_version=2`, `concurrent_advance=True`, matching ledgers `['p0', 'p1', 'p2']`.
 
+## Part 2 — Distribution-Adaptive EVT Geometry Selector (`#14`, `research_round241_part2_evt_geometry_selector.py`)
+
+- **Script:** `research_round241_part2_evt_geometry_selector.py`
+- **Results:** `runs_v3/research_round241_part2_evt_geometry_selector/results.json` (`sha256=4c638e6abcef737beb3fc08bfa713e66c5881f27361855d2d264055fdb13b960`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Across all **12 complete encoder–corpus pairs** (`fiqa`, `scidocs`, `nfcorpus` × 4 encoders; MB-CF wins `7/12`):
+  - Strongest univariate correlations with MB-CF advantage (`rmse_G - rmse_MB`): `|excess_kurtosis|` (`r=+0.33816`), `eff_dim_proxy = 1/(μ²+σ²)` (`r=+0.20194`), `skewness` (`r=-0.21878`).
+  - **Leave-One-Encoder-Out (LOEO, 4 folds):** `ridge_g1_g2_effd` achieves **`0.030376`** RMSE (**`75.0%`** accuracy), beating both `always_mbcf` (`0.033055`) and `always_gaussian` (`0.039991`, **`-24.0%`**; oracle `0.027135`).
+  - **Leave-One-Corpus-Out (LOCO, 3 folds):** `ridge_g1_g2_effd` achieves `0.039859` (`41.67%` acc) — corpus shift dominates with only `n=3` corpora.
+
+## Part 3 — Tail-Constrained Adaptive Retrieval Cap Sweep (`#11`, `research_round241_part3_tail_capped_adaptive.py`)
+
+- **Script:** `research_round241_part3_tail_capped_adaptive.py`
+- **Results:** `runs_v3/research_round241_part3_tail_capped_adaptive/results.json` (`sha256=9544024e21316c5435ff4b5c6dbfd26a63097baf455e33ab1a139535f9fd9643`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Swept `p_max ∈ {48, 56, 64, 80, 96, 128, 160}` on full BEIR `fiqa` (`57,638` docs, `648` queries, frozen `τ=0.30, C=50`):
+  - **`adaptive_cap80` (Pareto winner):** **`2.144 MB`** (`-10.3%` vs `fixed_p40`, `-10.4%` vs `cap160`), `14.67%` decoded, `p50=1.690 ms` (**`1.46×` faster** than `fixed_p40`), **`p99=5.166 ms`** (**`1.88×` lower** than `cap160`'s `9.731 ms`), **`99.64%` `nDCG@10` ret** (**zero loss** vs `cap160`), `98.77%` overlap.
+  - `adaptive_cap64`: `2.029 MB` (`-15.1%`), `p50=1.705 ms`, `p99=4.947 ms`, `99.27%` `nDCG@10` ret.
+  - `adaptive_cap48`: `1.869 MB` (`-21.8%`), `p50=1.753 ms`, `p99=3.921 ms` (vs `fixed_p40`'s `3.475 ms`), `98.92%` `nDCG@10` ret (matches `fixed_p40`).
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`).
-- High-value Round 241 research items next: `#11` tail-constrained adaptive retrieval (capping max probes to tame `p99`), `#14` distribution-adaptive EVT model prediction from embedding geometry.
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 3 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

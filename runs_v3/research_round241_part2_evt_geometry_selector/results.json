@@ -1,0 +1,143 @@
+{
+  "round": "241_part2_evt_geometry_selector",
+  "commit": "b35d42e596aa8d61f8fd4204fa7f209e7f557c08",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "5426af4cdc6317ff18389f135cc3b72844c765f2d8bb2e4bf78f9654a029b1e8",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "source_sha256s": {
+    "r240_p2": "bbe2fd04b473d965264d948f8c122c523a581ceff65ff61e77ea1169fa797c82",
+    "r240_p4": "4e77b8b2a6108374a8c2031c038f0b8d84a8b8316e1cdffe0bdc97d7c8d76ec5"
+  },
+  "elapsed_s": 0.006,
+  "n_pairs": 12,
+  "mbcf_wins_total": "7/12",
+  "pearson_r_with_mbcf_advantage": {
+    "mu_cos": -0.07921,
+    "sigma_cos": 0.09452,
+    "skewness": -0.21878,
+    "excess_kurtosis": 0.09512,
+    "abs_skewness": 0.13275,
+    "abs_kurtosis": 0.33816,
+    "mu_over_sigma": -0.14219,
+    "eff_dim_proxy": 0.20194
+  },
+  "leave_one_corpus_out": {
+    "always_gaussian": {
+      "mean_rmse": 0.039991,
+      "accuracy": 0.4167
+    },
+    "always_mbcf": {
+      "mean_rmse": 0.033055,
+      "accuracy": 0.5833
+    },
+    "oracle_upper_bound": {
+      "mean_rmse": 0.027135,
+      "accuracy": 1.0
+    },
+    "frozen_abs_g1_gt_025": {
+      "mean_rmse": 0.038485,
+      "accuracy": 0.5
+    },
+    "ridge_skewness": {
+      "mean_rmse": 0.044074,
+      "accuracy": 0.25,
+      "n_selected_mbcf": 8
+    },
+    "ridge_abs_skewness": {
+      "mean_rmse": 0.041807,
+      "accuracy": 0.3333,
+      "n_selected_mbcf": 9
+    },
+    "ridge_kurtosis": {
+      "mean_rmse": 0.044074,
+      "accuracy": 0.25,
+      "n_selected_mbcf": 8
+    },
+    "ridge_mu_sigma": {
+      "mean_rmse": 0.041807,
+      "accuracy": 0.3333,
+      "n_selected_mbcf": 9
+    },
+    "ridge_skew_kurt": {
+      "mean_rmse": 0.042162,
+      "accuracy": 0.3333,
+      "n_selected_mbcf": 9
+    },
+    "ridge_all_moments": {
+      "mean_rmse": 0.041612,
+      "accuracy": 0.4167,
+      "n_selected_mbcf": 8
+    },
+    "ridge_g1_g2_effd": {
+      "mean_rmse": 0.039859,
+      "accuracy": 0.4167,
+      "n_selected_mbcf": 8
+    }
+  },
+  "leave_one_encoder_out": {
+    "always_gaussian": {
+      "mean_rmse": 0.039991,
+      "accuracy": 0.4167
+    },
+    "always_mbcf": {
+      "mean_rmse": 0.033055,
+      "accuracy": 0.5833
+    },
+    "oracle_upper_bound": {
+      "mean_rmse": 0.027135,
+      "accuracy": 1.0
+    },
+    "frozen_abs_g1_gt_025": {
+      "mean_rmse": 0.038485,
+      "accuracy": 0.5
+    },
+    "ridge_skewness": {
+      "mean_rmse": 0.034953,
+      "accuracy": 0.5,
+      "n_selected_mbcf": 9
+    },
+    "ridge_abs_skewness": {
+      "mean_rmse": 0.036704,
+      "accuracy": 0.3333,
+      "n_selected_mbcf": 9
+    },
+    "ridge_kurtosis": {
+      "mean_rmse": 0.039529,
+      "accuracy": 0.4167,
+      "n_selected_mbcf": 8
+    },
+    "ridge_mu_sigma": {
+      "mean_rmse": 0.036383,
+      "accuracy": 0.4167,
+      "n_selected_mbcf": 10
+    },
+    "ridge_skew_kurt": {
+      "mean_rmse": 0.033738,
+      "accuracy": 0.5833,
+      "n_selected_mbcf": 8
+    },
+    "ridge_all_moments": {
+      "mean_rmse": 0.031757,
+      "accuracy": 0.5833,
+      "n_selected_mbcf": 6
+    },
+    "ridge_g1_g2_effd": {
+      "mean_rmse": 0.030376,
+      "accuracy": 0.75,
+      "n_selected_mbcf": 8
+    }
+  },
+  "best_loco_selector": {
+    "name": "ridge_g1_g2_effd",
+    "mean_rmse": 0.039859,
+    "accuracy": 0.4167,
+    "n_selected_mbcf": 8
+  },
+  "best_loeo_selector": {
+    "name": "ridge_g1_g2_effd",
+    "mean_rmse": 0.030376,
+    "accuracy": 0.75,
+    "n_selected_mbcf": 8
+  },
+  "all_ok": true
+}
