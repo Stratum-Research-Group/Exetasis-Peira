@@ -1,0 +1,88 @@
+{
+  "round": "257_part5_multicorpus_k128_k256",
+  "commit": "839b09526e16a632a6b3e66f7ed85498a7c75b5c",
+  "review_commit": "6ae02aa",
+  "script_sha256": "d7e517f04428f81b28b1838bc50c7b039e6c1f5a30d4380ab4f5ffc96b26cb26",
+  "worker_v257_sha256": "60615ae2c1d6ebf441a1a1fdaf8af9cb051619e28723fdb959772e28cde4095c",
+  "encoder": "minilm_l6",
+  "seeds": [
+    25751,
+    25752
+  ],
+  "elapsed_s": 132.028,
+  "corpora": [
+    {
+      "corpus": "scifact",
+      "n_docs": 5183,
+      "results": [
+        {
+          "k": 128,
+          "p_matched": [
+            32,
+            32
+          ],
+          "mean_build_s": 0.186,
+          "mean_index_mb": 1.223,
+          "mean_mb": 0.547,
+          "byte_drift_pct": 0.0,
+          "mean_ret_pct": 96.79,
+          "mean_p50_ms": 0.906,
+          "mean_p99_ms": 2.434,
+          "mean_qps": 1021.1
+        },
+        {
+          "k": 256,
+          "p_matched": [
+            18,
+            18
+          ],
+          "mean_build_s": 0.455,
+          "mean_index_mb": 1.419,
+          "mean_mb": 0.55,
+          "byte_drift_pct": 0.46,
+          "mean_ret_pct": 94.84,
+          "mean_p50_ms": 0.422,
+          "mean_p99_ms": 3.171,
+          "mean_qps": 1820.6
+        }
+      ]
+    },
+    {
+      "corpus": "fiqa",
+      "n_docs": 57638,
+      "results": [
+        {
+          "k": 128,
+          "p_matched": [
+            32,
+            32
+          ],
+          "mean_build_s": 2.273,
+          "mean_index_mb": 11.609,
+          "mean_mb": 3.314,
+          "byte_drift_pct": 0.0,
+          "mean_ret_pct": 100.19,
+          "mean_p50_ms": 4.197,
+          "mean_p99_ms": 22.083,
+          "mean_qps": 202.1
+        },
+        {
+          "k": 256,
+          "p_matched": [
+            62,
+            58
+          ],
+          "mean_build_s": 2.274,
+          "mean_index_mb": 11.806,
+          "mean_mb": 3.309,
+          "byte_drift_pct": -0.14,
+          "mean_ret_pct": 99.56,
+          "mean_p50_ms": 5.767,
+          "mean_p99_ms": 49.2,
+          "mean_qps": 126.1
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}

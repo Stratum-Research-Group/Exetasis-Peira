@@ -45,7 +45,16 @@
   - `churn_30pct`: `p64=97.61% (min=95.96%, 4/5)` vs **`p72=98.50% (min=96.84%, 4/5)`** (honest near-floor dip under 30% churn).
   - `hard_margin_top5_revoked`: `p64=98.37% (min=97.64%, 5/5)` vs **`p72=98.99% (min=98.21%, 5/5)`**.
 
+## Part 5 — Multi-Corpus `K=128` vs `K=256` at Matched Decoded Bytes (`#15`, `research_round257_part5_multicorpus_k128_k256.py`)
+
+- **Script:** `research_round257_part5_multicorpus_k128_k256.py`
+- **Results:** `runs_v3/research_round257_part5_multicorpus_k128_k256/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=132.028`)
+- **Results (`minilm_l6`, `C=50`, `2` seeds, matched to `K=128, p=32`):**
+  - `scifact` (`5,183` docs): **`K=128`** (`build=0.186s`, `1.223 MB`, `0.547 MB`, **`96.79%`**, `0.906/2.434 ms`, `1021.1 QPS`) vs `K=256` (`build=0.455s`, `1.419 MB`, `0.550 MB`, `94.84%`, `0.422/3.171 ms`, `1820.6 QPS`).
+  - `fiqa` (`57,638` docs): **`K=128`** (`build=2.273s`, `11.609 MB`, `3.314 MB`, **`100.19%`**, **`4.197/22.083 ms`**, **`202.1 QPS`**) vs `K=256` (`build=2.274s`, `11.806 MB`, `3.309 MB`, `99.56%`, `5.767/49.200 ms`, `126.1 QPS`).
+- **Conclusion:** Combined with `scidocs` (Round 255 Part 6), **`K=128` outperforms `K=256` on both retention and `p99` tail latency across `3/3` corpora**, with `2.23×` lower `p99` and `1.60×` higher `QPS` on `fiqa`.
+
 ## Open Gates
 - Independent native Windows verification of `round257_worker.py` (`#1–#8`) and Part 2 (`#9–#11`).
-- Round 257 remaining research items (`#12`, `#13`, `#15`).
+- Note on `#12` (1M-doc original FP32 reranking): local 1M `nq` cache is FP16-only (`real_1m_nq_minilm_fp16.npy`); re-encoding 1M original FP32 passages (`1.54 GB`) would be an expensive offline pass, whereas `100k` original FP32 (`real_100k_fiqa_tcov_minilm.npz`) already proved `1,000/1,000` (`0` candidate-selection loss) at `C=20` in Round 255 Part 3 (`98b7a20`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
