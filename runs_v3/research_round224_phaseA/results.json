@@ -1,0 +1,25 @@
+{
+  "round": "224_phaseA",
+  "commit": "ca3afb999f08421935f0668ff6c095e5e886a401",
+  "script_sha256": "4325f86164d7413a9f1694ffbf443699339a6f76fb66bb091aac1214592f8160",
+  "worker_sha256": "33e50cc3275ba648254d3f4e9c135ec0957d770a96425183d236571656a64f73",
+  "elapsed_s": 20.172,
+  "item_500_genuine_exits": {
+    "ok": true,
+    "total_ok": 500,
+    "total_trials": 500,
+    "by_boundary": {
+      "after_mem_replace": 100,
+      "before_ckpt_replace": 100,
+      "before_ckpt_meta": 100,
+      "after_idx_save": 100,
+      "after_journal": 100
+    }
+  },
+  "item_unrelated_corruption_control": {
+    "ok": true,
+    "reason": "unrelated_checkpoint_corruption",
+    "mutated": false
+  },
+  "all_ok": true
+}
