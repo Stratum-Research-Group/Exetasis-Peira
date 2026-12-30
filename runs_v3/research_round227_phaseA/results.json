@@ -1,0 +1,83 @@
+{
+  "round": "227_phaseA",
+  "commit": "fb0be32278c0dd9013bf887a519789e31cb8d917",
+  "script_sha256": "6607f2829e079dc06e8fa66c6b760273a03f99105a283889212e4b1ca421bd82",
+  "worker_sha256": "556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3",
+  "elapsed_s": 0.165,
+  "item1_empty_and_sparse": {
+    "ok": true,
+    "cases": {
+      "empty_0": {
+        "ok": true,
+        "n_comb": 0,
+        "expected": 0
+      },
+      "active_1": {
+        "ok": true,
+        "n_comb": 1,
+        "expected": 1
+      },
+      "dormant_3": {
+        "ok": true,
+        "n_comb": 3,
+        "expected": 3
+      },
+      "sparse_7": {
+        "ok": true,
+        "n_comb": 7,
+        "expected": 7
+      },
+      "sparse_9": {
+        "ok": true,
+        "n_comb": 9,
+        "expected": 9
+      },
+      "sparse_10": {
+        "ok": true,
+        "n_comb": 10,
+        "expected": 10
+      }
+    }
+  },
+  "item2_fail_closed_authority": {
+    "ok": true,
+    "cases": {
+      "row_eligibility": {
+        "ok": true,
+        "reason": "missing_authority_metadata"
+      },
+      "channel_membership": {
+        "ok": true,
+        "reason": "missing_authority_metadata"
+      }
+    }
+  },
+  "item3_global_id_ties": {
+    "ok": true,
+    "comb": [
+      0,
+      1,
+      64,
+      65
+    ],
+    "expected": [
+      0,
+      1,
+      64,
+      65
+    ]
+  },
+  "item4_truthful_outcomes": {
+    "ok": true,
+    "r0_outcome": "committed",
+    "r_to_outcome": "unchanged",
+    "r_to_mutated": false
+  },
+  "item5_oracle_v227": {
+    "ok": true,
+    "bad_sha": "expected_ckpt_sha256_mismatch",
+    "bad_order": "expected_comb_order_mismatch",
+    "bad_revs": "expected_revs_mismatch"
+  },
+  "all_ok": true
+}
