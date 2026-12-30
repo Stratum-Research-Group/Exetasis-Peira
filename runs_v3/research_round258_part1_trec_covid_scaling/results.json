@@ -1,0 +1,70 @@
+{
+  "round": "258_part1_trec_covid_scaling",
+  "commit": "102f9a8178ef3559e96a7d73ba741584d9dda2af",
+  "script_sha256": "85934fce86bc139024184adfc32d2eecceb6f3eeff46f55fa02f077b78e60f75",
+  "worker_v257_sha256": "60615ae2c1d6ebf441a1a1fdaf8af9cb051619e28723fdb959772e28cde4095c",
+  "corpus": "trec-covid",
+  "n_docs": 171332,
+  "n_queries": 50,
+  "encoder": "minilm_l6",
+  "ks": [
+    128,
+    256,
+    512
+  ],
+  "seeds": [
+    2581,
+    2582
+  ],
+  "encode_s": 133.33,
+  "elapsed_s": 141.8,
+  "exact_ndcg10": 0.453805,
+  "results": [
+    {
+      "k": 128,
+      "p_matched": [
+        32,
+        32
+      ],
+      "mean_build_s": 0.311,
+      "mean_index_mb": 34.12,
+      "mean_mb": 11.419,
+      "byte_drift_pct": 0.0,
+      "mean_ret_pct": 99.85,
+      "mean_p50_ms": 13.192,
+      "mean_p99_ms": 16.026,
+      "mean_qps": 74.8
+    },
+    {
+      "k": 256,
+      "p_matched": [
+        68,
+        60
+      ],
+      "mean_build_s": 0.375,
+      "mean_index_mb": 34.317,
+      "mean_mb": 11.422,
+      "byte_drift_pct": 0.02,
+      "mean_ret_pct": 99.81,
+      "mean_p50_ms": 14.012,
+      "mean_p99_ms": 15.699,
+      "mean_qps": 71.0
+    },
+    {
+      "k": 512,
+      "p_matched": [
+        128,
+        120
+      ],
+      "mean_build_s": 0.392,
+      "mean_index_mb": 34.71,
+      "mean_mb": 11.41,
+      "byte_drift_pct": -0.08,
+      "mean_ret_pct": 99.81,
+      "mean_p50_ms": 14.34,
+      "mean_p99_ms": 17.214,
+      "mean_qps": 70.2
+    }
+  ],
+  "all_ok": true
+}
