@@ -1,0 +1,32 @@
+{
+  "round": "254_part3_live_concurrent_auth_queue",
+  "commit": "bc8be3aaab2f4d8b033b9a4e14e832496a3bc2cc",
+  "review_commit": "2844ff1",
+  "script_sha256": "182fab456e605371a1be8f49071e8c3831df7f0906a4e6321e916d5fdc8f9ccb",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.107,
+  "n_requests": 1200,
+  "n_epochs": 40,
+  "epochs_observed": 26,
+  "batch_validation_ok": true,
+  "batch_validation_reason": "ok",
+  "sparse_responses_seen": 113,
+  "empty_responses_seen": 80,
+  "drift_metrics": {
+    "enqueue_to_exec_drift": 724,
+    "exec_to_resp_drift": 32,
+    "revoked_under_resp_epoch": 14,
+    "revoked_under_final_epoch": 1119
+  },
+  "negative_controls": {
+    "dup_qid_rejected": true,
+    "dup_qid_reason": "duplicate_qid_in_batch",
+    "missing_qid_rejected": true,
+    "missing_qid_reason": "batch_schedule_mismatch",
+    "substituted_qid_rejected": true,
+    "substituted_qid_reason": "invalid_or_unscheduled_qid",
+    "stale_auth_rev_rejected": true,
+    "stale_auth_rev_reason": "auth_rev_schedule_mismatch"
+  },
+  "all_ok": true
+}

@@ -27,6 +27,16 @@
   - Survives **4 consecutive post-`COMMIT` subprocess crashes** (`p1` `pub.db` exit `77`, recovery #1 `stg.db` exit `78`, `p2` `pub.db` exit `80`, recovery #2 `stg.db` exit `81`), converges cleanly, and returns `idempotent_noop=True` on replay.
   - Independent serial-history reconstruction (`_validate_storage_v252`, 100% pre-write derived expectations): **`ok=True, reasons=[]`**; both negative controls (receipt gen `99`, deleted `p2` proposal) rejected.
 
+## Part 3 — Live Concurrent Authorization Queue (`#3`, `research_round254_part3_live_concurrent_auth_queue.py`)
+
+- **Script:** `research_round254_part3_live_concurrent_auth_queue.py`
+- **Results:** `runs_v3/research_round254_part3_live_concurrent_auth_queue/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.107`)
+- **Setup:** Genuine concurrent multi-threaded queue (`queue.Queue`, 1 producer, 2 workers, 1 live auth-churn writer across `40` epochs including sparse `4`-eligible and empty `0`-eligible epochs), recording `enqueue_auth_rev`, `exec_auth_rev`, and `resp_auth_rev` per request.
+- **Results:**
+  - `1,200/1,200` requests passed `_validate_queue_batch` under the execution-snapshot contract (`26` epochs observed, `113` sparse, `80` empty, `batch_validation_reason="ok"`).
+  - Measured live drift: `enqueue_to_exec_drift=724`, `exec_to_resp_drift=32`, `revoked_under_resp_epoch=14`, `revoked_under_final_epoch=1,119` (demonstrating that current-authority-at-emission requires a pre-emission auth fence beyond execution-time snapshotting).
+  - All `4/4` batch negative controls rejected (`duplicate_qid_in_batch`, `batch_schedule_mismatch`, `invalid_or_unscheduled_qid`, `auth_rev_schedule_mismatch`).
+
 ## Open Gates
-- Independent native Windows verification covering Round 253 (`f52a862..e52f239`) and Round 254 (`round254_worker.py` 48-trial matrix, live contended `COMMIT` test, and `round254b_worker.py` `#8–#9` repeated post-`COMMIT` interruption & competing-writer fail-closed gate).
+- Independent native Windows verification covering Round 253 (`f52a862..e52f239`) and Round 254 (`round254_worker.py`, `round254b_worker.py`, and Part 3 live concurrent auth queue).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
