@@ -1,0 +1,111 @@
+{
+  "round": "259_part3_geometry_ablation",
+  "commit": "21ff25aa44a9fec60de7ed69cdb6b26a5159bcb6",
+  "review_commit": "f786f56",
+  "script_sha256": "221528d0689a2d01ca63e9498a0ed792f3a63f4f7ecf1d84ac34a68a267baf67",
+  "worker_v258_sha256": "1b70ec106461892b6f7d617c4c61a6153dbe5a048ca980084c7002c85f18287a",
+  "corpus": "scidocs",
+  "n_eval": 500,
+  "alphas": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "elapsed_s": 62.15,
+  "results": [
+    {
+      "alpha": 0.0,
+      "mu_cos": 0.0649,
+      "sigma_cos": 0.1156,
+      "by_k": {
+        "K128": {
+          "p": 32,
+          "mean_mb": 1.623,
+          "mean_rows": 6815.5,
+          "ret_pct": 99.68,
+          "p50_ms": 1.925,
+          "p99_ms": 2.643
+        },
+        "K256": {
+          "p": 56,
+          "mean_mb": 1.628,
+          "mean_rows": 5848.1,
+          "ret_pct": 100.0,
+          "p50_ms": 2.016,
+          "p99_ms": 2.505
+        }
+      }
+    },
+    {
+      "alpha": 0.5,
+      "mu_cos": 0.2587,
+      "sigma_cos": 0.0953,
+      "by_k": {
+        "K128": {
+          "p": 32,
+          "mean_mb": 1.611,
+          "mean_rows": 6756.2,
+          "ret_pct": 99.88,
+          "p50_ms": 1.865,
+          "p99_ms": 2.496
+        },
+        "K256": {
+          "p": 56,
+          "mean_mb": 1.622,
+          "mean_rows": 5819.2,
+          "ret_pct": 100.19,
+          "p50_ms": 1.925,
+          "p99_ms": 2.577
+        }
+      }
+    },
+    {
+      "alpha": 1.0,
+      "mu_cos": 0.5378,
+      "sigma_cos": 0.0603,
+      "by_k": {
+        "K128": {
+          "p": 32,
+          "mean_mb": 1.596,
+          "mean_rows": 6681.0,
+          "ret_pct": 99.88,
+          "p50_ms": 1.806,
+          "p99_ms": 2.529
+        },
+        "K256": {
+          "p": 55,
+          "mean_mb": 1.592,
+          "mean_rows": 5665.8,
+          "ret_pct": 100.05,
+          "p50_ms": 1.637,
+          "p99_ms": 2.431
+        }
+      }
+    },
+    {
+      "alpha": 2.0,
+      "mu_cos": 0.8149,
+      "sigma_cos": 0.0238,
+      "by_k": {
+        "K128": {
+          "p": 32,
+          "mean_mb": 1.587,
+          "mean_rows": 6632.8,
+          "ret_pct": 99.87,
+          "p50_ms": 1.643,
+          "p99_ms": 2.371
+        },
+        "K256": {
+          "p": 55,
+          "mean_mb": 1.583,
+          "mean_rows": 5619.8,
+          "ret_pct": 100.06,
+          "p50_ms": 1.627,
+          "p99_ms": 2.334
+        }
+      }
+    }
+  ],
+  "all_ok": true
+}
