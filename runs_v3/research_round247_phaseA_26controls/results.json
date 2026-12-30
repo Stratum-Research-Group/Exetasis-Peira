@@ -1,0 +1,192 @@
+{
+  "round": "247_phaseA_26controls",
+  "commit": "5ea26b94b36c8a2a57ce4557db78a8cff0394a9a",
+  "review_commit": "0f7c539",
+  "script_sha256": "1f795b35d9d5bd7b3b5da2112df07e5ef4383b1753589a6fb05e3c8c10d45da3",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.066,
+  "meta_controls_rejected": "12/12",
+  "storage_controls_rejected": "14/14",
+  "total_controls_rejected": "26/26",
+  "meta_positive": {
+    "ok": true,
+    "reasons": []
+  },
+  "meta_negatives": {
+    "ckpt_version_bool_true": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:ckpt_version:bool"
+      ]
+    },
+    "ckpt_version_float_1_0": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:ckpt_version:float"
+      ]
+    },
+    "ckpt_version_neg_int": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:ckpt_version:int"
+      ]
+    },
+    "ckpt_version_str_1": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:ckpt_version:str"
+      ]
+    },
+    "journal_len_bool_true": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:journal_len:bool"
+      ]
+    },
+    "journal_len_float_1_0": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:journal_len:float"
+      ]
+    },
+    "journal_len_neg_int": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:journal_len:int"
+      ]
+    },
+    "journal_len_str_1": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:journal_len:str"
+      ]
+    },
+    "auth_rev_bool_true": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:auth_rev:bool"
+      ]
+    },
+    "auth_rev_float_1_0": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:auth_rev:float"
+      ]
+    },
+    "auth_rev_neg_int": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:auth_rev:int"
+      ]
+    },
+    "auth_rev_str_1": {
+      "ok": false,
+      "reasons": [
+        "invalid_type:auth_rev:str"
+      ]
+    }
+  },
+  "storage": {
+    "positive": {
+      "ok": true,
+      "reasons": []
+    },
+    "neg_bump_0001": {
+      "ok": false,
+      "reasons": [
+        "charge_amount_mismatch:p0",
+        "total_charge_mismatch"
+      ]
+    },
+    "neg_extra_res": {
+      "ok": false,
+      "reasons": [
+        "unexpected_reservation:p0_dup",
+        "reservation_set_mismatch",
+        "total_charge_mismatch"
+      ]
+    },
+    "neg_missing_p1": {
+      "ok": false,
+      "reasons": [
+        "reservation_set_mismatch",
+        "total_charge_mismatch"
+      ]
+    },
+    "neg_wrong_session": {
+      "ok": false,
+      "reasons": [
+        "wrong_session:p0"
+      ]
+    },
+    "neg_same_total_swap": {
+      "ok": false,
+      "reasons": [
+        "charge_amount_mismatch:p0",
+        "charge_amount_mismatch:p1"
+      ]
+    },
+    "neg_deleted_pub_gen2": {
+      "ok": false,
+      "reasons": [
+        "journal_versions_mismatch",
+        "journal_ops_mismatch"
+      ]
+    },
+    "neg_changed_res_payload_hash": {
+      "ok": false,
+      "reasons": [
+        "payload_hash_mismatch:res_vs_prop:p0",
+        "payload_hash_mismatch:res_vs_pub:p0"
+      ]
+    },
+    "neg_emptied_both_ledgers": {
+      "ok": false,
+      "reasons": [
+        "op_ledger_keys_mismatch",
+        "receipt_ledger_keys_mismatch"
+      ]
+    },
+    "neg_deleted_proposal_p1": {
+      "ok": false,
+      "reasons": [
+        "proposal_set_mismatch"
+      ]
+    },
+    "neg_both_receipts_gen99": {
+      "ok": false,
+      "reasons": [
+        "receipt_gen_mismatch:p1:99"
+      ]
+    },
+    "neg_both_receipts_op_sha": {
+      "ok": false,
+      "reasons": [
+        "receipt_op_sha_mismatch:p0"
+      ]
+    },
+    "neg_pub_fid_99": {
+      "ok": false,
+      "reasons": [
+        "journal_fact_id_mismatch:p0:99!=0",
+        "journal_record_json_mismatch:p0"
+      ]
+    },
+    "neg_journal_ver_2_5": {
+      "ok": false,
+      "reasons": [
+        "invalid_journal_version_type:p1:float",
+        "journal_versions_mismatch",
+        "journal_ops_mismatch"
+      ]
+    },
+    "neg_res_text_nan": {
+      "ok": false,
+      "reasons": [
+        "nonfinite_or_nonnumeric_charge:p0:str",
+        "total_charge_mismatch"
+      ]
+    }
+  },
+  "all_ok": true
+}
