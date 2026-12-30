@@ -24,7 +24,20 @@
   - `concurrent_lock_reclamation`: `16` concurrent waiters (`acquired=9`, `timed_out=7`), **`retained_locks=0`**.
   - `strict_response_provenance`: `pos=True`, **`8/8` negative controls rejected** (`float_doc_id`, `bool_doc_id`, `dup_doc_id`, `oor_doc_id`, `wrong_mem_ver`, `wrong_fact_revs`, `wrong_store`, `bool_auth_rev`).
 
+## Part 3 — 10-Seed Hierarchical Replication & Latency Decomposition (`#31–#32, #35`, `research_round261_part3_10seed_decomp.py`)
+
+- **Script:** `research_round261_part3_10seed_decomp.py`
+- **Results:** `runs_v3/research_round261_part3_10seed_decomp/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=66s` range)
+- **Hierarchical summary (`scidocs`, `minilm_l6`, `10` seeds `26101..26110`, `equal_byte`, `K256 - K128`):**
+  - `Δp50_mean = +0.001 ms` (`between_seed_sd=0.041 ms`, `3/10` seeds faster for `K=256`).
+  - `Δp99_mean = -0.010 ms` (`between_seed_sd=0.126 ms`, `5/10` seeds faster for `K=256`).
+  - `within_seed_query_diff_sd = 0.163 ms`.
+- **Stage decomposition (`ms/query`) explaining exact tie at `equal_byte`:**
+  - `K=128`: `route=0.0145`, `decode=1.0425`, `select=0.4909`, `rerank=0.0204` (`total=1.5683 ms`).
+  - `K=256`: `route=0.0261`, `decode=1.0957`, `select=0.4384`, `rerank=0.0205` (`total=1.5807 ms`).
+  - Extra list-dispatch/decode cost (`+0.0532 ms`) almost exactly cancels fewer-rows `select` savings (`-0.0525 ms`).
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` and Part 2.
-- Remaining items in the 50-point Round 261 research programme (`#16–#50`).
+- Remaining items in the 50-point Round 261 research programme (`#16–#30, #33–#34, #36–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

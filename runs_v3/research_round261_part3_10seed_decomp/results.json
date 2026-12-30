@@ -1,0 +1,108 @@
+{
+  "round": "261_part3_10seed_decomp",
+  "commit": "8d4a55e7aa22ad434af739b8344f1d422ff273f4",
+  "review_commit": "c1fd54b",
+  "script_sha256": "6b757a0387e594e9253737f7ac9c90cc7249604ad3ed67afa6780fb75b308119",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "corpus": "scidocs",
+  "encoder": "minilm_l6",
+  "n_seeds": 10,
+  "n_eval": 500,
+  "elapsed_s": 65.15,
+  "hierarchical_summary": {
+    "dp50_mean_ms": 0.001,
+    "dp50_between_seed_sd_ms": 0.041,
+    "dp99_mean_ms": -0.01,
+    "dp99_between_seed_sd_ms": 0.126,
+    "mean_within_seed_query_diff_sd_ms": 0.163,
+    "k256_faster_p50_seeds": 3,
+    "k256_faster_p99_seeds": 5
+  },
+  "stage_latency_decomposition_ms": {
+    "K128": {
+      "route": 0.0145,
+      "decode": 1.0425,
+      "select": 0.4909,
+      "rerank": 0.0204
+    },
+    "K256": {
+      "route": 0.0261,
+      "decode": 1.0957,
+      "select": 0.4384,
+      "rerank": 0.0205
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 26101,
+      "p256": 54,
+      "dp50_ms": -0.038,
+      "dp99_ms": -0.007,
+      "query_diff_sd_ms": 0.161
+    },
+    {
+      "seed": 26102,
+      "p256": 56,
+      "dp50_ms": -0.006,
+      "dp99_ms": 0.004,
+      "query_diff_sd_ms": 0.196
+    },
+    {
+      "seed": 26103,
+      "p256": 54,
+      "dp50_ms": 0.051,
+      "dp99_ms": 0.169,
+      "query_diff_sd_ms": 0.187
+    },
+    {
+      "seed": 26104,
+      "p256": 59,
+      "dp50_ms": -0.1,
+      "dp99_ms": -0.348,
+      "query_diff_sd_ms": 0.362
+    },
+    {
+      "seed": 26105,
+      "p256": 53,
+      "dp50_ms": 0.002,
+      "dp99_ms": 0.075,
+      "query_diff_sd_ms": 0.124
+    },
+    {
+      "seed": 26106,
+      "p256": 52,
+      "dp50_ms": 0.017,
+      "dp99_ms": 0.051,
+      "query_diff_sd_ms": 0.121
+    },
+    {
+      "seed": 26107,
+      "p256": 54,
+      "dp50_ms": 0.028,
+      "dp99_ms": -0.0,
+      "query_diff_sd_ms": 0.116
+    },
+    {
+      "seed": 26108,
+      "p256": 54,
+      "dp50_ms": 0.039,
+      "dp99_ms": 0.006,
+      "query_diff_sd_ms": 0.123
+    },
+    {
+      "seed": 26109,
+      "p256": 53,
+      "dp50_ms": 0.013,
+      "dp99_ms": -0.009,
+      "query_diff_sd_ms": 0.143
+    },
+    {
+      "seed": 26110,
+      "p256": 52,
+      "dp50_ms": 0.004,
+      "dp99_ms": -0.037,
+      "query_diff_sd_ms": 0.102
+    }
+  ],
+  "all_ok": true
+}
