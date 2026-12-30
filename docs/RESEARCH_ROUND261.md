@@ -119,7 +119,26 @@
   - `pearson(list_cv_k128, scanned_rows_cv) = +0.6160`
   - `pearson(list_cv_k128, p50_ms) = +0.0504` (list skew drives scan variance, not median latency).
 
+## Part 10 — Continuous K Frontier, Effective Bandwidth & Authenticated CPU/GPU Crossover (`#33–#34, #37–#38`, `research_round261_part10_frontier_crossover.py`)
+
+- **Script:** `research_round261_part10_frontier_crossover.py`
+- **Results:** `runs_v3/research_round261_part10_frontier_crossover/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=5.06`)
+- **Continuous `K` frontier (`#33, #34, #37`, `25k` real `fiqa+tcov` MiniLM docs, `25%` probe fraction, held-out `Q[100:300]`):**
+  - `K=32`: `p50=1.349 ms`, `p99=2.320 ms`, `recall@10=96.00%`, `drift=+0.22%`, `7.41 GB/s`
+  - `K=64`: `p50=1.478 ms`, `p99=2.298 ms`, `recall@10=98.70%`, `drift=+4.45%`, `7.28 GB/s`
+  - `K=96`: `p50=1.313 ms`, `p99=2.040 ms`, `recall@10=98.90%`, `drift=+1.54%`, `7.83 GB/s`
+  - `K=128`: `p50=1.409 ms`, `p99=2.222 ms`, `recall@10=98.90%`, `drift=+1.94%`, `7.44 GB/s`
+  - `K=192`: `p50=1.355 ms`, `p99=2.247 ms`, `recall@10=99.05%`, `drift=+1.21%`, `7.70 GB/s`
+  - **`K=256`:** `p50=1.255 ms`, `p99=1.994 ms`, **`recall@10=99.35%`**, `drift=+3.72%`, **`7.91 GB/s`**
+  - `K=384`: `p50=1.420 ms`, `p99=2.511 ms`, `recall@10=99.30%`, `drift=+1.67%`, `7.18 GB/s`
+- **Authenticated CPU vs GPU crossover (`#38`, masked exact top-10 incl. sync + host copy):**
+  - `N=1k`: CPU `0.030 ms` vs GPU `2.248 ms` (`0.01×`)
+  - `N=10k`: CPU `0.202 ms` vs GPU `2.298 ms` (`0.09×`)
+  - `N=25k`: CPU `1.263 ms` vs GPU `2.371 ms` (`0.53×`)
+  - **`N=50k` (crossover):** CPU `3.305 ms` vs GPU **`2.475 ms`** (**`1.34×`**)
+  - **`N=100k`:** CPU `7.317 ms` (`p99=9.667`) vs GPU **`2.681 ms` (`p99=2.889`)** (**`2.73×`**)
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Remaining items in the 50-point Round 261 research programme (`#29, #33–#34, #36–#40, #44–#45, #48–#50`).
+- Remaining items in the 50-point Round 261 research programme (`#29, #36, #39–#40, #44–#45, #48–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
