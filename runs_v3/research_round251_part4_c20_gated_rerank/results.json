@@ -1,0 +1,38 @@
+{
+  "round": "251_part4_c20_gated_rerank",
+  "commit": "9ac0d9f0cb94c034935a669bc88628f8aeac66bb",
+  "review_commit": "9295f1f",
+  "script_sha256": "27947dd6b757972a99d77838e939af8518b08e79ddeabb9f1b27d07b229719b9",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": 28.084,
+  "gated_c": 20,
+  "boundary_tie_control_ok": true,
+  "scales": [
+    {
+      "n_docs": 100000,
+      "corpus_provenance": "real_100k_fiqa_tcov_minilm",
+      "gated_c": 20,
+      "peak_vram_mb": 106.48,
+      "p50_ms": 0.69,
+      "p99_ms": 3.814,
+      "top10_set_pct": 100.0,
+      "exact_ordered_pct": 100.0,
+      "exact_matches": "128/128",
+      "disclosures": 0
+    },
+    {
+      "n_docs": 1000000,
+      "corpus_provenance": "sign_flipped_augmentation_of_real_100k",
+      "gated_c": 20,
+      "peak_vram_mb": 769.19,
+      "p50_ms": 2.481,
+      "p99_ms": 3.048,
+      "top10_set_pct": 100.0,
+      "exact_ordered_pct": 100.0,
+      "exact_matches": "128/128",
+      "disclosures": 0
+    }
+  ],
+  "all_ok": true
+}

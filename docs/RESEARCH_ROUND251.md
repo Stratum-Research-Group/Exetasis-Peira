@@ -40,7 +40,17 @@
   - `fiqa | bge_small`: `K=128` `45.64%` / `6.005 MB` / `99.83%` (`ni=True`) vs `K=256` `27.32%` / `3.942 MB` / `99.07%` (`ni=True`), `Δ(256-128)=-0.00295`.
 - **Key finding:** On all `4/4` pairs, doubling `K: 128 → 256` shrinks `probe_frac` by ~`33–41%` and produces a small negative `Δ(256-128)` (`-0.00027` to `-0.00295`). Crucially, `fiqa | minilm_l6` fails at **both** `K=128` and `K=256` — showing the root cause is the low probed fraction (`5.4–9.2%`) on isotropic MiniLM in the broader FiQA domain, compounded by higher `K`.
 
+## Part 4 — Explicitly `C=20`-Gated Mixed-Precision Rerank (`#15`, `research_round251_part4_c20_gated_rerank.py`)
+
+- **Script:** `research_round251_part4_c20_gated_rerank.py`
+- **Results:** `runs_v3/research_round251_part4_c20_gated_rerank/results.json` (`sha256=19616adf4869aee3e908dc061ce7e4be1c0a1ec0f96f0827587cbbf7b6cdf0de`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Explicitly gates **`C = 20`** (fixing R250p2's gate which checked `C=50`) against an independent deterministic CPU FP32 `np.lexsort((ids, -sc32))` reference:
+  - 51-way exact boundary-tie control: **`PASS`** (`[50..59]`).
+  - `100,000` real cached BEIR MiniLM docs: **`128/128 (100.0%)` exact ordered**, `p50=0.690 ms`, `p99=3.814 ms`, `peak_vram=106.48 MB`, `0` disclosures.
+  - `1,000,000` docs (explicitly labeled `sign_flipped_augmentation_of_real_100k` — no 1M distinct real-doc corpus cached locally): **`128/128 (100.0%)` exact ordered**, `p50=2.481 ms`, `p99=3.048 ms`, `peak_vram=769.19 MB`, `0` disclosures.
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers on Windows (`DELETE`/`WAL` deadline distributions & exact post-commit interruption).
-- Items `#11–#13` & `#15`: Held-out interpolated equal-byte frontier, unseen-seed fallback stability, causal pre-retrieval routing-loss predictor, and `C=20`-gated 1M distinct real-doc mixed-precision benchmark.
+- Items `#11–#13`: Held-out interpolated equal-byte frontier, unseen-seed fallback stability, and causal pre-retrieval routing-loss predictor.
+- Distinct 1M real-doc corpus remains uncached locally.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
