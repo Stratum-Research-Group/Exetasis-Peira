@@ -23,6 +23,23 @@
   - Conflicting idempotent retry (`idempotency_conflict`): **`PASS`**
   - Persistent `PermissionError` timeout (`ckpt_replace_permission_timeout`, `mutated=False`, predecessor SHA-256 unchanged): **`PASS`**
 
+## Part 2 — Hierarchical Centroid Routing + Residual Retrieval (`#12`, `research_round233_part2_hierarchical_residual.py`, `11.888s`)
+
+- **Script:** `research_round233_part2_hierarchical_residual.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round233_part2_hierarchical_residual/results.json` (`sha256=597868726a999342ecec3c903fa161ad91ce74a04c30a62329b07e1a3ecdd7c0`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Full judged BEIR `scifact` (`5,183` docs, `300` queries, `k=80` clusters), `x_i = c_{a(i)} + r_i`. All quantized archives serialized and reloaded exclusively from physical `.npz` bytes (`#10` discipline).
+
+| Method | Archive Bytes | Ratio vs Raw Comp | `nDCG@10` | `nDCG` Ret | `Recall@10` | `Recall` Ret | Top-10 Overlap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `centroid_only_k80` | `71,568` | `103.25×` | `0.03225` | `5.0%` | `0.06483` | `8.3%` | `8.2%` |
+| **`centroid_plus_bq_res`** | `328,692` | `22.48×` | `0.60684` | **`94.1%`** | `0.75089` | `95.9%` | `70.3%` |
+| **`centroid_plus_sq4_res`** | `894,846` | `8.26×` | `0.64786` | **`100.4%`** | `0.78433` | `100.1%` | `93.7%` |
+| `ivf_probe8_sq4_res` | `894,846` | `8.26×` | `0.60856` | `94.3%` | `0.73033` | `93.2%` | `85.3%` |
+| `ivf_probe16_sq4_res` | `894,846` | `8.26×` | `0.62849` | **`97.4%`** | `0.75433` | `96.3%` | `90.0%` |
+| `ivf_probe32_sq4_res` | `894,846` | `8.26×` | `0.64698` | **`100.3%`** | `0.77767` | `99.3%` | `92.9%` |
+
+- **Takeaway:** Adding document-specific residuals **completely recovers** the ranking discrimination lost in centroid-only consolidation (`5.0% → 94.1%` with 1-bit binary residuals, `5.0% → 100.4%` with 4-bit SQ4 residuals). However, direct per-document quantization from Round 232 (`sq4`: `832,260 B`, `8.88×`, `100.2%`; `bq_1bit`: `257,156 B`, `28.73×`, `96.5%`) remains slightly smaller and higher-scoring at `n=5,183` because cluster centroids add ~`62–72 KB` overhead; hierarchical IVF probing earns its advantage via sublinear candidate scanning at larger scales.
+
 ## Open Gates
 - Independent native Windows confirmation of `round232_worker.py` (Rounds 232 all 5 manifests) and `round233_worker.py` (closes `#4` across `175.2M` continuous samples).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

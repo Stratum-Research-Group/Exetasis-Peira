@@ -1,0 +1,149 @@
+{
+  "round": "233_part2_hierarchical_residual",
+  "commit": "c885382fbe8a42a19ffafd8fbacb3255d8e5bb0f",
+  "review_commit": "c23b277",
+  "script_sha256": "45b626c30db03dd6c43b27b7d0d26e51ac7d9df254f41a0211fbb7ee01116b7c",
+  "worker_sha256": "e0d33cbb6bf18602a70bf71efca4c1b451604db695706604b3310ba56040689c",
+  "elapsed_s": 11.888,
+  "dataset": "beir_scifact_full",
+  "k_clusters": 80,
+  "n_docs": 5183,
+  "n_queries": 300,
+  "raw_compressed_bytes": 7389169,
+  "exact_baseline": {
+    "ndcg_at_10": 0.64508,
+    "recall_at_10": 0.78333
+  },
+  "results": [
+    {
+      "method": "centroid_only_k80",
+      "archive_bytes": 71568,
+      "ratio_vs_raw_comp": 103.25,
+      "bytes_per_doc": 13.81,
+      "ndcg_at_10": 0.03225,
+      "recall_at_10": 0.06483,
+      "ndcg_retention_pct": 5.0,
+      "recall_retention_pct": 8.28,
+      "top10_overlap_pct": 8.23
+    },
+    {
+      "method": "centroid_plus_bq_res",
+      "archive_bytes": 328692,
+      "ratio_vs_raw_comp": 22.48,
+      "bytes_per_doc": 63.42,
+      "ndcg_at_10": 0.60684,
+      "recall_at_10": 0.75089,
+      "ndcg_retention_pct": 94.07,
+      "recall_retention_pct": 95.86,
+      "top10_overlap_pct": 70.33
+    },
+    {
+      "method": "centroid_plus_sq4_res",
+      "archive_bytes": 894846,
+      "ratio_vs_raw_comp": 8.26,
+      "bytes_per_doc": 172.65,
+      "ndcg_at_10": 0.64786,
+      "recall_at_10": 0.78433,
+      "ndcg_retention_pct": 100.43,
+      "recall_retention_pct": 100.13,
+      "top10_overlap_pct": 93.67
+    },
+    {
+      "method": "ivf_probe4_exact",
+      "archive_bytes": 7389169,
+      "ratio_vs_raw_comp": 1.0,
+      "bytes_per_doc": 1425.65,
+      "ndcg_at_10": 0.54532,
+      "recall_at_10": 0.6525,
+      "ndcg_retention_pct": 84.54,
+      "recall_retention_pct": 83.3,
+      "top10_overlap_pct": 79.23,
+      "avg_corpus_scored_pct": 5.61
+    },
+    {
+      "method": "ivf_probe4_sq4_res",
+      "archive_bytes": 894846,
+      "ratio_vs_raw_comp": 8.26,
+      "bytes_per_doc": 172.65,
+      "ndcg_at_10": 0.54837,
+      "recall_at_10": 0.6535,
+      "ndcg_retention_pct": 85.01,
+      "recall_retention_pct": 83.43,
+      "top10_overlap_pct": 77.27,
+      "avg_corpus_scored_pct": 5.61
+    },
+    {
+      "method": "ivf_probe8_exact",
+      "archive_bytes": 7389169,
+      "ratio_vs_raw_comp": 1.0,
+      "bytes_per_doc": 1425.65,
+      "ndcg_at_10": 0.60755,
+      "recall_at_10": 0.736,
+      "ndcg_retention_pct": 94.18,
+      "recall_retention_pct": 93.96,
+      "top10_overlap_pct": 88.43,
+      "avg_corpus_scored_pct": 11.11
+    },
+    {
+      "method": "ivf_probe8_sq4_res",
+      "archive_bytes": 894846,
+      "ratio_vs_raw_comp": 8.26,
+      "bytes_per_doc": 172.65,
+      "ndcg_at_10": 0.60856,
+      "recall_at_10": 0.73033,
+      "ndcg_retention_pct": 94.34,
+      "recall_retention_pct": 93.23,
+      "top10_overlap_pct": 85.3,
+      "avg_corpus_scored_pct": 11.11
+    },
+    {
+      "method": "ivf_probe16_exact",
+      "archive_bytes": 7389169,
+      "ratio_vs_raw_comp": 1.0,
+      "bytes_per_doc": 1425.65,
+      "ndcg_at_10": 0.62831,
+      "recall_at_10": 0.76167,
+      "ndcg_retention_pct": 97.4,
+      "recall_retention_pct": 97.23,
+      "top10_overlap_pct": 94.63,
+      "avg_corpus_scored_pct": 21.6
+    },
+    {
+      "method": "ivf_probe16_sq4_res",
+      "archive_bytes": 894846,
+      "ratio_vs_raw_comp": 8.26,
+      "bytes_per_doc": 172.65,
+      "ndcg_at_10": 0.62849,
+      "recall_at_10": 0.75433,
+      "ndcg_retention_pct": 97.43,
+      "recall_retention_pct": 96.3,
+      "top10_overlap_pct": 90.0,
+      "avg_corpus_scored_pct": 21.6
+    },
+    {
+      "method": "ivf_probe32_exact",
+      "archive_bytes": 7389169,
+      "ratio_vs_raw_comp": 1.0,
+      "bytes_per_doc": 1425.65,
+      "ndcg_at_10": 0.64527,
+      "recall_at_10": 0.78,
+      "ndcg_retention_pct": 100.03,
+      "recall_retention_pct": 99.57,
+      "top10_overlap_pct": 98.7,
+      "avg_corpus_scored_pct": 42.69
+    },
+    {
+      "method": "ivf_probe32_sq4_res",
+      "archive_bytes": 894846,
+      "ratio_vs_raw_comp": 8.26,
+      "bytes_per_doc": 172.65,
+      "ndcg_at_10": 0.64698,
+      "recall_at_10": 0.77767,
+      "ndcg_retention_pct": 100.29,
+      "recall_retention_pct": 99.28,
+      "top10_overlap_pct": 92.93,
+      "avg_corpus_scored_pct": 42.69
+    }
+  ],
+  "all_ok": true
+}
