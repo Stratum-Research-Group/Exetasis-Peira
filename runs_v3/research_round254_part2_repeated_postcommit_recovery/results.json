@@ -1,0 +1,46 @@
+{
+  "round": "254_part2_repeated_postcommit_recovery",
+  "commit": "3c9858c03a5e09231be9df48ed0610a67a3d824b",
+  "review_commit": "2844ff1",
+  "script_sha256": "a9e247751da3356d08e3827163a8669e2ebe8a1f84d327a30e19b56de077d06a",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "worker_v254_sha256": "074d0f3c85e33405bd1b3748ee13d52411a5dc5cfcc59753b31990a03b533db9",
+  "worker_v254b_sha256": "b9592f4dcaf07df889031df7eb26b9bb20f3ccf468532ea20e38368df4397b0f",
+  "sqlite_version": "3.55.0",
+  "elapsed_s": 0.811,
+  "v254_defect_reproduction": {
+    "defect_reproduced": true,
+    "p2_competing_ok": true,
+    "recovery_reported_ok": true,
+    "recovery_reported_noop": true,
+    "oracle_reasons": [
+      "op_ledger_keys_mismatch",
+      "receipt_ledger_keys_mismatch",
+      "op_ledger_missing_entry:p1",
+      "op_receipt_ledger_missing_entry:p1",
+      "pending_state_nonzero"
+    ]
+  },
+  "v254b_fix_verification": {
+    "p1_postcommit_crash_exit": 77,
+    "competing_writer_blocked_safely": true,
+    "competing_writer_reason": "pending_recovery_required",
+    "competing_writer_pending_other": [
+      "p1"
+    ],
+    "competing_writer_missing_receipts": [
+      "p1"
+    ],
+    "recovery_1_crash_exit": 78,
+    "p2_postcommit_crash_exit": 80,
+    "recovery_2_crash_exit": 81,
+    "idempotent_replay_noop": true,
+    "serial_history_validation": {
+      "ok": true,
+      "reasons": []
+    },
+    "negative_control_receipt_gen99_rejected": true,
+    "negative_control_deleted_p2_rejected": true
+  },
+  "all_ok": true
+}

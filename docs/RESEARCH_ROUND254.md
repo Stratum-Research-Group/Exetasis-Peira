@@ -13,6 +13,20 @@
   - 48-trial matrix (`{25, 50, 100, 200} ms × {DELETE, WAL} × {reader, writer} × 3`): **`12` `timely_commit`, `36` `timely_timeout`, `0` `late_commit`, `0` `late_timeout`**.
   - Live `unified_staged_worker_v254`: `clean_commit_ok=True`, `idempotent_replay_ok=True`, `contended_pub_timeout_ok=True` (**`25.06 ms`** against `25.0 ms` budget, `mutated=False`).
 
+## Part 2 — Repeated Post-COMMIT Interruption & Independent Serial-History Fix (`#8–#9`, `research_round254_part2_repeated_postcommit_recovery.py`)
+
+- **New versioned worker:** `round254b_worker.py` (`sha256=b9592f4dcaf07df889031df7eb26b9bb20f3ccf468532ea20e38368df4397b0f`) — leaves both `round241_worker.py` and `round254_worker.py` untouched.
+- **Script:** `research_round254_part2_repeated_postcommit_recovery.py`
+- **Results:** `runs_v3/research_round254_part2_repeated_postcommit_recovery/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.811`)
+- **New P0 Defect Reproduced (`v241` / `v254`):**
+  - When `p1` crashes via `os._exit(77)` immediately after `pub.db` `COMMIT`, `pending_op_digests_json` still contains `{"p1": ...}` and `publications` has `[1, 2]` with no `p1` receipt.
+  - A competing writer `p2` under `v241`/`v254` commits gen 3 **without** recovering `p1`, permanently orphaning `p1`'s receipt (`['p0', 'p2']`) and leaving `pending_state_nonzero`, while subsequent `recover_and_reconcile_v241` reports `ok=True, idempotent_noop=True`.
+- **Verified Fix (`round254b_worker.py`):**
+  - Adds fail-closed `_check_unrecovered_ops_v254b` checking `pending_op_digests_json` and `publications.idempotency_key` membership in both receipt ledgers before invoking `unified_staged_worker_v241`.
+  - Competing writer `p2` fails closed with `reason="pending_recovery_required"`, `pending_other=["p1"]`, `missing_receipts=["p1"]`, `committed=False`, `mutated=False`.
+  - Survives **4 consecutive post-`COMMIT` subprocess crashes** (`p1` `pub.db` exit `77`, recovery #1 `stg.db` exit `78`, `p2` `pub.db` exit `80`, recovery #2 `stg.db` exit `81`), converges cleanly, and returns `idempotent_noop=True` on replay.
+  - Independent serial-history reconstruction (`_validate_storage_v252`, 100% pre-write derived expectations): **`ok=True, reasons=[]`**; both negative controls (receipt gen `99`, deleted `p2` proposal) rejected.
+
 ## Open Gates
-- Independent native Windows verification of `round254_worker.py` (`48`-trial matrix & live contended `COMMIT` test) plus `#8–#9` (repeated post-`COMMIT` interruption).
+- Independent native Windows verification covering Round 253 (`f52a862..e52f239`) and Round 254 (`round254_worker.py` 48-trial matrix, live contended `COMMIT` test, and `round254b_worker.py` `#8–#9` repeated post-`COMMIT` interruption & competing-writer fail-closed gate).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
