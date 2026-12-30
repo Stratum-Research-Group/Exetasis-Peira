@@ -45,6 +45,14 @@
   - Paired $\Delta|\text{err}|$ (`MB-CF - Gaussian`): **`+0.004566`**, **`CI95=[-0.001353, +0.012025]`** (includes zero; point estimate favors plain finite-$N$ Gaussian).
   - **Scientific conclusion:** Confirms review `9652adc`'s caution — Cornish–Fisher is **not** a universal replacement for finite-$N$ Gaussian on unseen domains; the skewness-gated rule (`|g1| > 0.25`) also fails to generalize on `nfcorpus`.
 
+## Part 5 — Concurrent Recovery–Publication & 10k Lock / Multi-Process Resource Reclamation (`#5`, `#9`, `research_round240_part5_concurrent_reclaim.py`)
+
+- **Script:** `research_round240_part5_concurrent_reclaim.py`
+- **Results:** `runs_v3/research_round240_part5_concurrent_reclaim/results.json` (`sha256=2039e3160507054d873b4334bd08557260847cda99d450ad953475ef1d223b43`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **`#5` Concurrent recovery & publication:** After `after_journal` crash on `p1` (gen 2), concurrent writer commits `p2` (gen 3) between `_recover_core_v240` and receipt sync → coherent `ckpt_version=3`, `op_ledger == op_receipt_ledger == ['p0', 'p1', 'p2']`, `pending_count=0`, zero lost writes.
+- **`#9` Resource reclamation:** `10,000` lock lifetimes (`5,000` successful + `5,000` timed-out) → **`fd_delta=0`**.
+- **`#9` Multi-process races (`2`, `8`, `32` independent OS processes racing gen 1):** exactly `1` winner each, matching ledgers, `pending_count=0`.
+
 ## Open Gates
-- Independent native Windows confirmation of `round240_worker.py` (`b0de191a0dfb...`) across all 4 Round 240 manifests (`phaseA`, `part2_scidocs_mbcf`, `part3_cal_byte_matched`, `part4_unseen_evt`).
+- Independent native Windows confirmation of `round240_worker.py` (`b0de191a0dfb...`) across all 5 Round 240 manifests (`phaseA`, `part2_scidocs_mbcf`, `part3_cal_byte_matched`, `part4_unseen_evt`, `part5_concurrent_reclaim`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

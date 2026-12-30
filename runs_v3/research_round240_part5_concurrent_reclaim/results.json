@@ -1,0 +1,67 @@
+{
+  "round": "240_part5_concurrent_reclaim",
+  "commit": "ef803ef1dbc514a8ab5195b58da6cb69fe77760f",
+  "review_commit": "9652adc",
+  "script_sha256": "fa7e62493ed5254eaf8922c3e1409560d819e14a87dc8e3b1d83159db5b8ce98",
+  "worker_sha256": "b0de191a0dfba688f76f56b87f1d9672df13d063c788d40608a793dea9065235",
+  "elapsed_s": 2.131,
+  "item5_concurrent_recovery_pub": {
+    "recovery_ok": true,
+    "recovery_outcome": "recovered",
+    "intervening_p2": {
+      "ok": true,
+      "committed": true,
+      "reason": null
+    },
+    "final_ckpt_version": 3,
+    "ledger_keys": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "ledgers_equal": true,
+    "pending_count": 0,
+    "ok": true
+  },
+  "item9_reclaim_10k_locks": {
+    "successful_locks": 5000,
+    "timeout_locks": 5000,
+    "fd_before": 85,
+    "fd_after": 85,
+    "fd_delta": 0,
+    "rss_kb_before": 1515296,
+    "rss_kb_after": 1515296,
+    "rss_kb_delta": 0,
+    "ok": true
+  },
+  "item9_multiprocess_races": [
+    {
+      "n_processes": 2,
+      "winners": 1,
+      "rejections": 1,
+      "db_version": 1,
+      "ledgers_equal": true,
+      "pending_count": 0,
+      "ok": true
+    },
+    {
+      "n_processes": 8,
+      "winners": 1,
+      "rejections": 7,
+      "db_version": 1,
+      "ledgers_equal": true,
+      "pending_count": 0,
+      "ok": true
+    },
+    {
+      "n_processes": 32,
+      "winners": 1,
+      "rejections": 31,
+      "db_version": 1,
+      "ledgers_equal": true,
+      "pending_count": 0,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}
