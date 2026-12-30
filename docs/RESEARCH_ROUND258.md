@@ -34,6 +34,25 @@
   - **`K=256` (`p=53, 56`)**: `build=0.048s`, `5.473 MB`, `1.598 MB (+0.27%)`, `97.94%`, **`1.455/1.844 ms`**, **`671.8 QPS`**.
 - **Takeaway (4-encoder `scidocs` matrix):** Both `e5-small-v2` (`384`-d, `μ_cos=0.7899`) and `bge-base-en-v1.5` (`768`-d) achieve lower `p50`/`p99` and higher `QPS` at `K=256`, confirming the shift is driven by encoder geometry/anisotropy rather than dimensionality alone.
 
+## Part 4 — `round258_worker.py` Closing All Worker-Side P0 Findings from Review `1ec9996` (`#1–#7`, `research_round258_part4_v258_correctness.py`)
+
+- **New versioned worker:** `round258_worker.py` (`sha256=1b70ec106461892b6f7d617c4c61a6153dbe5a048ca980084c7002c85f18287a`) — leaves `round241_worker.py` through `round257_worker.py` completely untouched.
+- **Script:** `research_round258_part4_v258_correctness.py`
+- **Results:** `runs_v3/research_round258_part4_v258_correctness/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.187`)
+- **Fixes verified:**
+  1. **`prop_id` binding (`#1–#2`):** uses `args[6]` (`prop_id`), NOT `args[5]` (`session_id`). Competing `p2` blocked with `checked_prop_id="p2"`, `pending_other=["p1"]`; direct retry of `p1` is **not** blocked by `pending_recovery_required`; recovery converges cleanly (`generations=[1, 2]`, `p1_reservations=1`).
+  2. **Per-store serialization + op-specific mutation attribution (`#5–#6`):** `2/8/32` simultaneous writers each produce exactly **`1` winner**, **`0` false mutated losers**, and **`0` false recovery losers** (`0/39`, down from `39/39` in `round257_worker.py`).
+  3. **Strict anchored `PRAGMA busy_timeout=<int>` regex (`#7`):** actual PRAGMA clamped to `0`; literal SQL strings containing `"PRAGMA busy_timeout=5000"` and `"busy_timeout=999"` stored unmodified; unrelated callers keep `busy_timeout=3000`.
+
+## Part 5 — Strict Emission Validator, 256 Transitions/Store & Locked Handoff (`#8–#12`, `research_round258_part5_strict_fence_256trans.py`)
+
+- **Script:** `research_round258_part5_strict_fence_256trans.py`
+- **Results:** `runs_v3/research_round258_part5_strict_fence_256trans/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=1.06`)
+- **Verified results:**
+  - `64,000` requests across all **`512` directed `(exec_ep, emit_ep)` transitions** (`256` per store `A`/`B`): `positive_64k: ok=True` (`stale_rankings_caught=8,066`, `unauthorized_transitions_caught=51,879`).
+  - **`4/4` negative controls rejected:** `duplicate_doc_ids` (`duplicate_doc_id`), `reversed_ranking` (`stale_or_wrong_ranking`), `all_qid_zero` (`duplicate_request_id`), `stale_reinstated_ranking` (`stale_or_wrong_ranking`).
+  - Threaded `auth_lock` held through validation + handoff: **`500/500` handoffs, `0` mismatches**.
+
 ## Open Gates
-- Independent native Windows verification of `round257_worker.py` (`#1–#8`) and `research_round257_part2_emission_fence_64k.py` (`#9–#11`).
+- Independent native Windows regression review (`#15`) of `round258_worker.py` and Part 5 (`#8–#12`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

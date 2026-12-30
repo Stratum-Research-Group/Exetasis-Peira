@@ -1,0 +1,32 @@
+{
+  "round": "258_part5_strict_fence_256trans",
+  "commit": "c4a0e7d335925c74299adb65d55f50d801e35f2d",
+  "review_commit": "1ec9996",
+  "script_sha256": "ba95df9ed2c8ef4c0376732a0d2a0a686ea35629a33656e8dd04681b26771ba6",
+  "worker_v258_sha256": "1b70ec106461892b6f7d617c4c61a6153dbe5a048ca980084c7002c85f18287a",
+  "elapsed_s": 1.06,
+  "total_requests": 64000,
+  "directed_transitions_tested": 512,
+  "stale_rankings_caught": 8066,
+  "unauthorized_transitions_caught": 51879,
+  "positive_64k": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "negative_controls": {
+    "duplicate_doc_ids_rejected": true,
+    "duplicate_doc_ids_reason": "duplicate_doc_id",
+    "reversed_ranking_rejected": true,
+    "reversed_ranking_reason": "stale_or_wrong_ranking",
+    "all_qid_zero_rejected": true,
+    "all_qid_zero_reason": "duplicate_request_id",
+    "stale_reinstated_ranking_rejected": true,
+    "stale_reinstated_ranking_reason": "stale_or_wrong_ranking"
+  },
+  "locked_handoff_thread": {
+    "ok": true,
+    "handoffs": 500,
+    "mismatches": 0
+  },
+  "all_ok": true
+}

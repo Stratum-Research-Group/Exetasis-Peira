@@ -1,0 +1,58 @@
+{
+  "round": "258_part4_v258_correctness",
+  "commit": "c4a0e7d335925c74299adb65d55f50d801e35f2d",
+  "review_commit": "1ec9996",
+  "script_sha256": "0eec4f2dc36063924f82aba617f2a10aeb3367a35783d686ad771205009dc2dc",
+  "worker_v258_sha256": "1b70ec106461892b6f7d617c4c61a6153dbe5a048ca980084c7002c85f18287a",
+  "elapsed_s": 0.187,
+  "prop_id_and_self_retry": {
+    "ok": true,
+    "fail_mutated": true,
+    "comp_reason": "pending_recovery_required",
+    "comp_checked_prop_id": "p2",
+    "comp_pending_other": [
+      "p1"
+    ],
+    "direct_retry_reason": "non_contiguous_ckpt_version",
+    "recovery_ok": true,
+    "generations": [
+      1,
+      2
+    ],
+    "p1_reservations": 1
+  },
+  "concurrent_races_2_8_32": {
+    "ok": true,
+    "races": {
+      "n2": {
+        "ok": true,
+        "winners": 1,
+        "losers": 1,
+        "false_mutated_losers": 0,
+        "false_recovery_losers": 0
+      },
+      "n8": {
+        "ok": true,
+        "winners": 1,
+        "losers": 7,
+        "false_mutated_losers": 0,
+        "false_recovery_losers": 0
+      },
+      "n32": {
+        "ok": true,
+        "winners": 1,
+        "losers": 31,
+        "false_mutated_losers": 0,
+        "false_recovery_losers": 0
+      }
+    }
+  },
+  "strict_pragma_regex": {
+    "ok": true,
+    "clamped_busy_timeout": 0,
+    "stored_msgs_exact": true,
+    "after_connect_identical": true,
+    "unrelated_busy_timeout": 3000
+  },
+  "all_ok": true
+}
