@@ -1,0 +1,37 @@
+{
+  "round": "229_part3_equiv_scale",
+  "commit": "79213bd1e3d574398a135b67cc3a9400b616327c",
+  "review_commit": "cf36a5a",
+  "script_sha256": "c1a58a5406466d31cdf7da0f27c3b509c2edf0bed1dada29fe7ef631efef7a77",
+  "worker_sha256": "8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7",
+  "elapsed_s": 0.902,
+  "item6_multi_store_concurrent": {
+    "ok": true,
+    "scales": {
+      "n_2": {
+        "ok": true,
+        "elapsed_ms": 26.21,
+        "errors": 0,
+        "os_replace_restored": true
+      },
+      "n_8": {
+        "ok": true,
+        "elapsed_ms": 75.15,
+        "errors": 0,
+        "os_replace_restored": true
+      },
+      "n_32": {
+        "ok": true,
+        "elapsed_ms": 379.12,
+        "errors": 0,
+        "os_replace_restored": true
+      }
+    }
+  },
+  "item14_live_vs_offline": {
+    "ok": true,
+    "total_checks": 18,
+    "mismatches": 0
+  },
+  "all_ok": true
+}

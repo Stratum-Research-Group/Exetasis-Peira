@@ -42,11 +42,22 @@
 ### `#12` 10-Seed Consolidation Frontier (`2,000 × 384` real MiniLM, complete byte accounting)
 - Reproduces **`k = 80`** as the first `k` passing `medoid ≥ 0.40`: **`medoid = 0.40225 ± 0.00270`**, centroid `0.55561`, raw vector ratio `25.00×`, **true byte ratio `20.92×`**. (`k=76`: `0.39915 ± 0.00271` `< 0.40`.)
 
+## Part 3 — `#6` 2/8/32 Simultaneous Stores & `#14` Live-vs-Offline 6-Policy Equivalence (`research_round229_part3_equiv_scale.py`, `0.902s`)
+
+- **Script:** `research_round229_part3_equiv_scale.py` (`sha256=c1a58a5406466d31cdf7da0f27c3b509c2edf0bed1dada29fe7ef631efef7a77`)
+- **Results:** `runs_v3/research_round229_part3_equiv_scale/results.json` (`sha256=2a8a4b05b8d6665f7c9c658457288112cb83f050b537e2614bd6f5e965065557`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `79213bd1e3d574398a135b67cc3a9400b616327c`
+
+| Item | Result | Key Measurement |
+| --- | --- | --- |
+| `#6` Simultaneous independent stores (`2, 8, 32`) | **`PASS`** | `2` stores: `26.21 ms`; `8` stores: `75.15 ms`; **`32` stores: `379.12 ms`** (`0` errors, `os_replace_restored=true` at all 3 scales). |
+| `#14` Live-vs-offline 6-policy exact ordered equivalence | **`18 / 18 PASS`** | **`0 / 18`** mismatches across all 6 policies (`p=10`, `fixed_7_3`, `p=7`, `p=8`, `p=9`, `p=0`) × 3 layouts (`populated`, `empty_dormant`, `sparse`) with high-scoring dormant doc `15`, validated by `validate_response_oracle_v229`. |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 229 manifests (`phaseA`, `part2_science`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7`.
+- **Manifests & frozen worker:** All **3** Round 229 manifests (`phaseA`, `part2_science`, `part3_equiv_scale`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=8d9f5a3812f51aca3bd4d0e744b239b7ec5375ac6974799d127d087543d462f7`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.585s`).
 - **Open gates:**
   - Independent Round 230 review (including native Windows confirmation of `round229_worker.py` across `9410626..HEAD`).
-  - Cross-corpus replication of `nn_cos_mean` (`#13`) to tighten CIs below `0.0`.
+  - Cross-corpus replication of `nn_cos_mean` (`#13`) to tighten paired 95% CIs strictly below `0.0`.
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
