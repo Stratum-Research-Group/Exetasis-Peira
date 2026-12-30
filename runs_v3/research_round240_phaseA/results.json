@@ -1,0 +1,541 @@
+{
+  "round": "240_phaseA",
+  "commit": "3030c23a21f17c7e2d447b0c0734df9ea916bfc6",
+  "review_commit": "9652adc",
+  "script_sha256": "4bcb85563fa70fdf649bcb2701f2eb9d2bfdfbb905c3e2704d81cc52e0c641f0",
+  "worker_sha256": "b0de191a0dfba688f76f56b87f1d9672df13d063c788d40608a793dea9065235",
+  "elapsed_s": 3.954,
+  "post_preflight_25ms_vs_350ms": {
+    "ok": false,
+    "reason": "sqlite_lock_timeout",
+    "mutated": false,
+    "requires_retry": true,
+    "elapsed_ms": 25.09,
+    "pass": true
+  },
+  "existing_lock_25ms_vs_350ms": {
+    "ok": false,
+    "reason": "sqlite_lock_timeout",
+    "mutated": false,
+    "elapsed_ms": 24.65,
+    "pass": true
+  },
+  "legacy_migration_first": {
+    "ok": true,
+    "mutated": true,
+    "idempotent_noop": false,
+    "pass": true
+  },
+  "legacy_migration_second": {
+    "ok": true,
+    "mutated": false,
+    "idempotent_noop": true,
+    "pass": true
+  },
+  "partial_durable_mutation": {
+    "ok": false,
+    "reason": "sqlite_lock_timeout",
+    "mutated": true,
+    "idempotent_noop": false,
+    "requires_retry": true,
+    "outcome": "pending",
+    "pass": true
+  },
+  "interrupted_recovery_strict": {
+    "passed": 10,
+    "total": 10,
+    "pass": true,
+    "cases": [
+      {
+        "boundary": "after_mem_replace",
+        "recovery_cut": "uninterrupted",
+        "writer_rc": 91,
+        "rec_kill_rc": null,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": true,
+        "rec2_outcome": "predecessor_intact_retry",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 1,
+        "ckpt_sha256": "b3b2a8c5c2bf6036c39103b55a03723c009a1c6e79395bd530d2a0d4f361bfde",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0"
+        ],
+        "pending_count": 1,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "after_mem_replace",
+        "recovery_cut": "before_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 77,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": true,
+        "rec2_outcome": "predecessor_intact_retry",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 1,
+        "ckpt_sha256": "b3b2a8c5c2bf6036c39103b55a03723c009a1c6e79395bd530d2a0d4f361bfde",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0"
+        ],
+        "pending_count": 1,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "after_mem_replace",
+        "recovery_cut": "after_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 78,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": true,
+        "rec2_outcome": "predecessor_intact_retry",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 1,
+        "ckpt_sha256": "b3b2a8c5c2bf6036c39103b55a03723c009a1c6e79395bd530d2a0d4f361bfde",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0"
+        ],
+        "pending_count": 1,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "before_ckpt_replace",
+        "recovery_cut": "uninterrupted",
+        "writer_rc": 91,
+        "rec_kill_rc": null,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": true,
+        "rec2_outcome": "predecessor_intact_retry",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 1,
+        "ckpt_sha256": "b3b2a8c5c2bf6036c39103b55a03723c009a1c6e79395bd530d2a0d4f361bfde",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0"
+        ],
+        "pending_count": 1,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "before_ckpt_replace",
+        "recovery_cut": "before_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 77,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": true,
+        "rec2_outcome": "predecessor_intact_retry",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 1,
+        "ckpt_sha256": "b3b2a8c5c2bf6036c39103b55a03723c009a1c6e79395bd530d2a0d4f361bfde",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0"
+        ],
+        "pending_count": 1,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "before_ckpt_replace",
+        "recovery_cut": "after_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 78,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": true,
+        "rec2_outcome": "predecessor_intact_retry",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 1,
+        "ckpt_sha256": "b3b2a8c5c2bf6036c39103b55a03723c009a1c6e79395bd530d2a0d4f361bfde",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0"
+        ],
+        "pending_count": 1,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "before_ckpt_meta",
+        "recovery_cut": "uninterrupted",
+        "writer_rc": 91,
+        "rec_kill_rc": null,
+        "rec1_ok": true,
+        "rec1_mutated": true,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "before_ckpt_meta",
+        "recovery_cut": "before_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 77,
+        "rec1_ok": true,
+        "rec1_mutated": true,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "before_ckpt_meta",
+        "recovery_cut": "after_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 78,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "after_idx_save",
+        "recovery_cut": "uninterrupted",
+        "writer_rc": 91,
+        "rec_kill_rc": null,
+        "rec1_ok": true,
+        "rec1_mutated": true,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "after_idx_save",
+        "recovery_cut": "before_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 77,
+        "rec1_ok": true,
+        "rec1_mutated": true,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "after_idx_save",
+        "recovery_cut": "after_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 78,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "after_journal",
+        "recovery_cut": "uninterrupted",
+        "writer_rc": 91,
+        "rec_kill_rc": null,
+        "rec1_ok": true,
+        "rec1_mutated": true,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "after_journal",
+        "recovery_cut": "before_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 77,
+        "rec1_ok": true,
+        "rec1_mutated": true,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      },
+      {
+        "boundary": "after_journal",
+        "recovery_cut": "after_ledger_commit",
+        "writer_rc": 91,
+        "rec_kill_rc": 78,
+        "rec1_ok": true,
+        "rec1_mutated": false,
+        "rec2_ok": true,
+        "rec2_mutated": false,
+        "rec2_noop": true,
+        "rec2_requires_retry": false,
+        "rec2_outcome": "unchanged",
+        "retry_p0_ok": true,
+        "retry_p1_ok": true,
+        "ckpt_version": 2,
+        "ckpt_sha256": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "ledgers_equal": true,
+        "ledger_keys": [
+          "p0",
+          "p1"
+        ],
+        "pending_count": 0,
+        "post_ver": 2,
+        "post_sha": "a3d460ed5b3f44b78b973d878d415a3f1818fdf95c51520dea0a72166e8fff36",
+        "post_keys": [
+          "p0",
+          "p1"
+        ],
+        "post_ledgers_equal": true,
+        "post_pending": 0,
+        "parity": true,
+        "pass": true
+      }
+    ]
+  },
+  "all_ok": true
+}
