@@ -1,0 +1,49 @@
+{
+  "round": "239_part3_contention_reclaim",
+  "commit": "174878a28477471ce31c68feff0f2618a12354b1",
+  "review_commit": "f41b639",
+  "script_sha256": "1e2861fb6a275a61693cc81ce4920ac94c1dbbda5c57fa1715f59871c58bc111",
+  "worker_sha256": "79cbdaece7428d1e34d5c539cabff249d0f5f37ae9c9d5be54a0d549f1da140a",
+  "elapsed_s": 0.089,
+  "mixed_deadline_races": [
+    {
+      "n_writers": 2,
+      "winners": 1,
+      "timeouts": 1,
+      "rejections": 0,
+      "db_version": 1,
+      "ledgers_match": true,
+      "pending_remaining": 0,
+      "ok": true
+    },
+    {
+      "n_writers": 8,
+      "winners": 1,
+      "timeouts": 2,
+      "rejections": 5,
+      "db_version": 1,
+      "ledgers_match": true,
+      "pending_remaining": 0,
+      "ok": true
+    },
+    {
+      "n_writers": 32,
+      "winners": 1,
+      "timeouts": 8,
+      "rejections": 23,
+      "db_version": 1,
+      "ledgers_match": true,
+      "pending_remaining": 0,
+      "ok": true
+    }
+  ],
+  "resource_reclamation": {
+    "successful_locks": 1000,
+    "failed_timeouts": 1000,
+    "fd_before": 85,
+    "fd_after": 85,
+    "fd_delta": 0,
+    "ok": true
+  },
+  "all_ok": true
+}

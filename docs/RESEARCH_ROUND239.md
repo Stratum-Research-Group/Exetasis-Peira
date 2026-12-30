@@ -31,6 +31,18 @@
 
 - **Result:** Independently reproduces review `f41b639`'s non-monotonic `bge_small` quantile reversal (`182` reversals) and `minilm_l6` upper-bound violations (`344` points `> 1.0`). **Monotone Bounded CF eliminates all reversals and bound violations through $N=1{,}000{,}000$ with zero RMSE penalty.**
 
+## Part 3 — Mixed-Deadline Contention (`#7`) & Lock FD Reclamation (`#9`, `research_round239_part3_contention_reclaim.py`, `0.089s`)
+
+- **Script:** `research_round239_part3_contention_reclaim.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round239_part3_contention_reclaim/results.json` (`sha256=a60c0384756b411bd1375d0b4c83885d4ad34f66fe77382b168e0daffb1dec68`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **`#7` Mixed-deadline races (`5 ms`, `25 ms`, `100 ms`, `2.0 s`) against generation `1`:**
+  | Writers | Winners | Timeouts | Rejections | `db_version` | Unified Ledgers Match | Pending Remaining |
+  | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+  | `2` | **`1`** | `1` | `0` | `1` | `True` | `0` |
+  | `8` | **`1`** | `2` | `5` | `1` | `True` | `0` |
+  | `32` | **`1`** | `8` | `23` | `1` | `True` | `0` |
+- **`#9` Lock FD reclamation:** `1,000` successful locks + `1,000` failed timeouts → **`fd_before=85`, `fd_after=85`, `delta=0`**.
+
 ## Open Gates
-- Independent native Windows confirmation of `round239_worker.py` (fixes `#1`, `#2`, `#3` from `f41b639`).
+- Independent native Windows confirmation of `round239_worker.py` (all 3 Round 239 manifests: `phaseA`, `part2_monotone_cf`, `part3_contention_reclaim`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
