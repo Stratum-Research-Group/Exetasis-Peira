@@ -1,0 +1,51 @@
+{
+  "round": "261_part6_durability_cache_backup",
+  "commit": "0149cab54582db2e4819024b825c265ab58944f1",
+  "review_commit": "c1fd54b",
+  "script_sha256": "48245ac6cffc23833ad54419cfcece36c8d51350bb8d2332b5bbcbfd74efb17a",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "elapsed_s": 0.035,
+  "inflight_restart_recovery_26": {
+    "total_reqs": 200,
+    "delivered_before_crash": 73,
+    "resumed_missing": 127,
+    "final_delivered": 200,
+    "duplicate_deliveries": 0,
+    "missing_after_recovery": 0,
+    "exact_parity": true
+  },
+  "cold_start_economics_27": {
+    "checkpoint_mb": 4.0,
+    "cold_checkpoint_ms": 1.582,
+    "cold_auth_ms": 1.081,
+    "cold_membership_ms": 0.451,
+    "total_cold_ms": 3.114,
+    "warm_access_ms": 0.00397,
+    "cold_to_warm_ratio": 784.8
+  },
+  "memory_budget_allocation_28": {
+    "total_cache_slots": 64,
+    "n_reqs": 4000,
+    "equal_per_store_32_32": {
+      "store_A_hit_pct": 38.43,
+      "store_B_hit_pct": 98.04,
+      "overall_hit_pct": 44.52
+    },
+    "shared_64": {
+      "store_A_hit_pct": 70.62,
+      "store_B_hit_pct": 76.77,
+      "overall_hit_pct": 71.25
+    }
+  },
+  "live_backup_restoration_30": {
+    "integrity_check": "ok",
+    "restored_journal_gens": [
+      1
+    ],
+    "restored_ledger_ops": [
+      "op1"
+    ],
+    "snapshot_consistent": true
+  },
+  "all_ok": true
+}

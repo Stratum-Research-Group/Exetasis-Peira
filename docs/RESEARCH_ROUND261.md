@@ -67,7 +67,18 @@
 - **Request cancellation semantics (`600` admitted):**
   - `emitted=340`, `cancelled_in_queue=78`, `cancelled_in_exec=87`, `cancelled_in_prep=95`, `leaked_cancelled=0`, `duplicates=0`, `exact_conservation=True`.
 
+## Part 6 — In-Flight Recovery, Cold-Start Economics, Cache Allocation & Live Backup (`#26–#28, #30`, `research_round261_part6_durability_cache_backup.py`)
+
+- **Script:** `research_round261_part6_durability_cache_backup.py`
+- **Results:** `runs_v3/research_round261_part6_durability_cache_backup/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.035`)
+- **In-flight restart recovery (`#26`):** crash after `73/200` durable WAL emissions; resumed `127` missing IDs → `200/200` final, `0` duplicates, `0` missing, `exact_parity=True`.
+- **Cold-start economics (`#27`, `4.0 MB` checkpoint + auth + membership):** `checkpoint=1.582 ms`, `auth=1.081 ms`, `membership=0.451 ms` (`total_cold=3.114 ms` vs `warm=0.00397 ms`, **`784.8×` cold/warm ratio**).
+- **Memory-budget allocation (`#28`, `64` slots, `4,000` req, skewed `90/10` traffic):**
+  - `equal_per_store_32_32`: `A=38.43%`, `B=98.04%`, `overall=44.52%`
+  - `shared_64`: `A=70.62%`, `B=76.77%`, `overall=71.25%` (`+26.73 pp` overall hit rate, trading off `B` isolation).
+- **Live backup restoration (`#30`):** SQLite `Connection.backup()` captured during active WAL publication between gen 1 and gen 2 restored cleanly (`integrity_check="ok"`, `gens=[1]`, `ops=["op1"]`, `snapshot_consistent=True`).
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` and Part 2.
-- Remaining items in the 50-point Round 261 research programme (`#16–#20, #26–#30, #33–#34, #36–#50`).
+- Remaining items in the 50-point Round 261 research programme (`#16–#20, #29, #33–#34, #36–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
