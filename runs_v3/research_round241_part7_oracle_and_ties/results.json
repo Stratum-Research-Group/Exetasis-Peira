@@ -1,0 +1,44 @@
+{
+  "round": "241_part7_oracle_and_ties",
+  "commit": "ee0c1fef9418f846ca71b03f28a88cdaa4e4406e",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "2dffacb3c05e9cc79f708614706ea43c55305a577cafed305057c6b46c421266",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.142,
+  "item7_independent_parity_oracle": {
+    "positive": {
+      "ok": true,
+      "reasons": [],
+      "ckpt_version": 3,
+      "journal_ops": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "ledger_count": 3,
+      "receipt_count": 3
+    },
+    "negative_duplicate_charge": {
+      "ok": false,
+      "reasons": [
+        "receipt_ledger_divergence",
+        "receipt_charge_count_mismatch:4!=3"
+      ],
+      "ckpt_version": 3,
+      "journal_ops": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "ledger_count": 3,
+      "receipt_count": 4
+    },
+    "ok": true
+  },
+  "item10_integrated_hierarchical_ties": {
+    "trials": 100,
+    "exact_ordered_matches": 100,
+    "ok": true
+  },
+  "all_ok": true
+}

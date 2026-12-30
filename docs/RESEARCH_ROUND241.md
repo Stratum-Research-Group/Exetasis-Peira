@@ -63,6 +63,13 @@
   - **LOCO (5 unseen-corpus folds):** **`0.029070`** RMSE (**`80.0%`** acc, `16/20`), beating both `always_mbcf` (`0.030777`) and `always_gaussian` (`0.035236`, **`-17.5%`**; oracle `0.025878`).
   - **LOEO (4 unseen-encoder folds):** **`0.029592`** RMSE (**`65.0%`** acc), beating both `always_mbcf` (`0.030777`) and `always_gaussian` (`0.035236`, **`-16.0%`**).
 
+## Part 7 — Independent Financial/Storage Parity Oracle & Integrated Hierarchical Ties (`#7`, `#10`, `research_round241_part7_oracle_and_ties.py`)
+
+- **Script:** `research_round241_part7_oracle_and_ties.py`
+- **Results:** `runs_v3/research_round241_part7_oracle_and_ties/results.json` (`sha256=5bc796d5526fea5ad5508c2cbb83c32d8ed5f3e1a7374e8517f24db8b7b94f9c`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **`#7` Independent parity oracle:** 3 serial ops (`p0`,`p1`,`p2`) + 3 identical retries → positive check passed (`ckpt_version=3`, physical SHA-256 match, `op_ledger == op_receipt_ledger`, journal `[1,2,3]`, `0` pending intents/digests, `0` duplicate charges). Negative control (synthetic `p0_dup` charge injection) **rejected** (`receipt_ledger_divergence`).
+- **`#10` Integrated hierarchical determinism:** 16-way tied centroids + 51-way tied residuals inside 4 shuffled physical SQ4-residual inverted lists → **`100/100`** exact ordered global-ID matches via tie-safe `lexsort`.
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 6 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`, `part5_cap80_scidocs_ni`, `part6_evt_20pairs`).
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 7 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`, `part5_cap80_scidocs_ni`, `part6_evt_20pairs`, `part7_oracle_and_ties`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
