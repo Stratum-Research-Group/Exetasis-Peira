@@ -63,7 +63,18 @@
   - `bge_small`: `mix=99.33% ([0.417, 0.656] ms)` | `const=99.69% ([0.290, 1.695] ms)` | `ent=99.66% ([0.233, 1.798] ms)` | `Δ(e-c)=-0.00014 (1W/1L/701T)`, `Δp99=+0.104 ms`.
 - **Takeaway across `scifact` + `nfcorpus` + `arguana` (`2,030` fresh eval queries):** Frozen `β=2.0` is budget-feasible with `5W/2L` vs `const_margin` (`CI95` spans `0`), while randomized fixed-probe `mixture` consistently achieves the lowest `p99` tail latency.
 
+## Part 7 — Genuine 1,000,000-Document Original-FP32 Reranking (`#12`, `research_round257_part7_real_1m_orig_fp32.py`)
+
+- **Script:** `research_round257_part7_real_1m_orig_fp32.py`
+- **Results:** `runs_v3/research_round257_part7_real_1m_orig_fp32/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `encode_s=833.11`, `elapsed_s=871.16`, `peak_vram_mb=5005.01`)
+- **Setup:** First **`1,000,000` distinct real BEIR `nq` passages** re-encoded in **original FP32** (`all-MiniLM-L6-v2`, `384`-d) in memory (`cache_align_max_err_first1000=3.66e-4`), evaluated across `128` real `nq` queries on CUDA (`max_quant_abs_err=1.21e-4`, `mean_quant_abs_err=7.13e-6`, `max_score_diff_fp16=3.06e-4`, `max_score_diff_wide_c20=4.89e-5`).
+- **Results vs exact original FP32:**
+  - `fp16_raw`: `113/128` (`88.28%` exact ordered, `99.8438%` recall@10).
+  - `c20_fp16_widened_rerank`: `125/128` (`97.66%` exact ordered, `100.0%` recall@10).
+  - **`c20_orig_fp32_rerank`: `128/128` (`100.00%` exact ordered, `100.00%` recall@10)**.
+  - `c50_fp16_widened_rerank`: `125/128` (`97.66%`); **`c50_orig_fp32_rerank`: `128/128` (`100.00%`)**.
+- **Conclusion:** At full **1M real-document scale**, `C=20` FP16 candidate generation incurs **`0` candidate-selection loss** (`128/128` exact ordered with original FP32 rerank); all `3/128` (`2.34%`) residual order swaps in widened-FP16 rerank are strictly storage-quantization effects.
+
 ## Open Gates
 - Independent native Windows verification of `round257_worker.py` (`#1–#8`) and Part 2 (`#9–#11`).
-- Note on `#12` (1M-doc original FP32 reranking): local 1M `nq` cache is FP16-only (`real_1m_nq_minilm_fp16.npy`); re-encoding 1M original FP32 passages (`1.54 GB`) remains an open offline pass, while `100k` original FP32 (`real_100k_fiqa_tcov_minilm.npz`) already proved `1,000/1,000` (`0` candidate-selection loss) at `C=20` in Round 255 Part 3 (`98b7a20`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
