@@ -64,6 +64,26 @@
 
 - **Key scientific finding:** High centroid/medoid cosine fidelity (`0.6232` / `0.4810` at `k=80`) does **not** translate to judged top-10 retrieval quality (`5.9%` `nDCG@10` retention, `11.0%` `Recall@10` retention). Collapsing clusters to a single shared centroid erases intra-cluster score discrimination, so deterministic tie-breaking selects arbitrary members inside the winning cluster. Direct centroid-only consolidation is viable for coarse cluster routing/summarization, **not** as a drop-in replacement for exact top-10 vector retrieval (requires residual coding / PQ / IVF+rerank).
 
+## Part 5 — Quantization Pareto Frontier (`#10B`, `research_round231_part5_quantization_frontier.py`, `17.856s`)
+
+- **Script:** `research_round231_part5_quantization_frontier.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round231_part5_quantization_frontier/results.json` (`sha256=d961cfb3615f37eb08752cd393757ad815169085f6111e1427878597424322c6`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Same full judged BEIR `scifact` corpus (`5,183` docs, `300` test queries, MiniLM). Every archive includes `int64` provenance `P` plus all scales/codebooks required for exact independent reconstruction.
+
+| Method | Comp Bytes | `B/doc` | Ratio vs Raw Comp | `nDCG@10` | `nDCG` Ret | `Recall@10` | `Recall` Ret |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `fp32_exact` | `7,389,169` | `1425.7` | `1.00×` | `0.64508` | `100.0%` | `0.78333` | `100.0%` |
+| `fp16` | `3,682,346` | `710.5` | `2.01×` | `0.64508` | `100.0%` | `0.78333` | `100.0%` |
+| `sq8` | `1,866,001` | `360.0` | `3.96×` | `0.64510` | `100.0%` | `0.78333` | `100.0%` |
+| **`sq4`** | **`832,260`** | **`160.6`** | **`8.88×`** | **`0.64729`** | **`100.3%`** | **`0.78767`** | **`100.5%`** |
+| **`bq_1bit`** | **`257,156`** | **`49.6`** | **`28.73×`** | **`0.62285`** | **`96.5%`** | **`0.74500`** | **`95.1%`** |
+| `pq_m16` | `271,403` | `52.4` | `27.23×` | `0.49273` | `76.4%` | `0.68172` | `87.0%` |
+| `pq_m32` | `355,255` | `68.5` | `20.80×` | `0.58156` | `90.2%` | `0.73833` | `94.3%` |
+| `pq_m48` | `438,115` | `84.5` | `16.87×` | `0.62837` | `97.4%` | `0.76067` | `97.1%` |
+| **`pq_m64`** | **`521,037`** | **`100.5`** | **`14.18×`** | **`0.64221`** | **`99.5%`** | **`0.77711`** | **`99.2%`** |
+
+- **Takeaway:** Per-document quantization dominates centroid-only consolidation on judged top-10 retrieval. **`bq_1bit`** achieves **`28.73×`** physical compression at **`96.5%`** `nDCG@10` retention (`49.6 B/doc`); **`sq4`** achieves **`8.88×`** at **`100.3%`** retention; **`pq_m64`** achieves **`14.18×`** at **`99.5%`** retention even before amortizing its fixed ~`197 KB` `fp16` codebook (which drops below `2 B/doc` at `100k+` docs).
+
 ## Open Gates
 - Independent native Windows confirmation of `round231_worker.py`.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
