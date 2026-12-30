@@ -55,7 +55,17 @@
   - `bge_base` (`cal_p=24`): eval `2.635` vs `2.486 MB` (drift **`+6.00%`**), ret `99.36%` vs `99.04%`, `Δ=+0.00068, CI95=[-0.000697, +0.002217]`.
 - **Takeaway:** `4/4` encoders show positive held-out `Δ nDCG@10` alongside `+1.91%` to `+6.00%` calibration-to-eval budget drift.
 
+## Part 5 — Multi-Seed Fallback Stability (`#12`, `research_round250_part5_fallback_stability.py`)
+
+- **Script:** `research_round250_part5_fallback_stability.py`
+- **Results:** `runs_v3/research_round250_part5_fallback_stability/results.json` (`sha256=46a589a69ecef3141bc77c36e59f054be0fc0b14b6dea693ccf8ccd5fef3adc7`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **3 clustering seeds (`[101, 202, 303]`) × 4 encoders × 2 corpora (`nfcorpus`, `scifact`)** vs pure `adaptive(1.75σ)` (`0.844 MB` mean):
+  - `p_fb=40`: `0.716±0.0009 MB` (`-15.2%`), `ret=98.25±0.30%`, `worst_mean=96.26%`, `worst_min=95.94%`.
+  - **`p_fb=48`:** `0.776±0.0011 MB` (**`-8.1%`**), `ret=98.74±0.20%`, `worst_mean=97.35%`, `worst_min=96.76%`.
+  - **`p_fb=56`:** `0.835±0.0016 MB` (`-1.1%`), `ret=99.14±0.13%`, `worst_mean=97.85%`, `worst_min=97.32%`.
+  - `p_fb=64`: `0.893±0.0018 MB` (`+5.8%`), `ret=99.34±0.13%`, `worst_mean=97.88%`, `worst_min=97.32%`.
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite `COMMIT` retry loop against competing readers on Windows (`200 ms` budget vs `250 ms` reader hold), cross-platform WAL/DELETE deadline distributions, and multi-generation interrupted recovery convergence.
-- Items `#12–#14`: Multi-seed fallback stability, routing-loss predictor, and queued concurrent adaptive serving.
+- Items `#13–#14`: Routing-loss predictor beyond FiQA `2076`/`10812` and queued concurrent adaptive serving.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

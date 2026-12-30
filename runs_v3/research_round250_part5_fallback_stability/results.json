@@ -1,0 +1,675 @@
+{
+  "round": "250_part5_fallback_stability",
+  "commit": "af72d0d01e7385ec9843cfd62b4ff848739018cd",
+  "review_commit": "a215434",
+  "script_sha256": "7e809ec1b26d9b2d4122497edfcd421db2d084282bd2e05b707466be2bb02c3b",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 176.07,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "pure_adaptive_mb_mean": 0.844,
+  "summary": [
+    {
+      "p_fallback": 40,
+      "mb_mean": 0.716,
+      "mb_std": 0.0009,
+      "bytes_delta_vs_adaptive_pct": -15.2,
+      "ret_mean_pct": 98.25,
+      "ret_std_pct": 0.3,
+      "worst_pair_ret_mean_pct": 96.26,
+      "worst_pair_ret_min_pct": 95.94
+    },
+    {
+      "p_fallback": 48,
+      "mb_mean": 0.776,
+      "mb_std": 0.0011,
+      "bytes_delta_vs_adaptive_pct": -8.1,
+      "ret_mean_pct": 98.74,
+      "ret_std_pct": 0.2,
+      "worst_pair_ret_mean_pct": 97.35,
+      "worst_pair_ret_min_pct": 96.76
+    },
+    {
+      "p_fallback": 56,
+      "mb_mean": 0.835,
+      "mb_std": 0.0016,
+      "bytes_delta_vs_adaptive_pct": -1.1,
+      "ret_mean_pct": 99.14,
+      "ret_std_pct": 0.13,
+      "worst_pair_ret_mean_pct": 97.85,
+      "worst_pair_ret_min_pct": 97.32
+    },
+    {
+      "p_fallback": 64,
+      "mb_mean": 0.893,
+      "mb_std": 0.0018,
+      "bytes_delta_vs_adaptive_pct": 5.8,
+      "ret_mean_pct": 99.34,
+      "ret_std_pct": 0.13,
+      "worst_pair_ret_mean_pct": 97.88,
+      "worst_pair_ret_min_pct": 97.32
+    }
+  ],
+  "pairs": [
+    {
+      "corpus": "nfcorpus",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.2155,
+      "is_isotropic": true,
+      "seeds": [
+        {
+          "seed": 101,
+          "adaptive": {
+            "mb": 0.54,
+            "ret_pct": 97.32
+          },
+          "p40": {
+            "mb": 0.54,
+            "ret_pct": 97.32
+          },
+          "p48": {
+            "mb": 0.54,
+            "ret_pct": 97.32
+          },
+          "p56": {
+            "mb": 0.54,
+            "ret_pct": 97.32
+          },
+          "p64": {
+            "mb": 0.54,
+            "ret_pct": 97.32
+          }
+        },
+        {
+          "seed": 202,
+          "adaptive": {
+            "mb": 0.536,
+            "ret_pct": 97.71
+          },
+          "p40": {
+            "mb": 0.536,
+            "ret_pct": 97.71
+          },
+          "p48": {
+            "mb": 0.536,
+            "ret_pct": 97.71
+          },
+          "p56": {
+            "mb": 0.536,
+            "ret_pct": 97.71
+          },
+          "p64": {
+            "mb": 0.536,
+            "ret_pct": 97.71
+          }
+        },
+        {
+          "seed": 303,
+          "adaptive": {
+            "mb": 0.54,
+            "ret_pct": 99.81
+          },
+          "p40": {
+            "mb": 0.54,
+            "ret_pct": 99.81
+          },
+          "p48": {
+            "mb": 0.54,
+            "ret_pct": 99.81
+          },
+          "p56": {
+            "mb": 0.54,
+            "ret_pct": 99.81
+          },
+          "p64": {
+            "mb": 0.54,
+            "ret_pct": 99.81
+          }
+        }
+      ]
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "minilm_l6",
+      "mu_cos": 0.1288,
+      "is_isotropic": true,
+      "seeds": [
+        {
+          "seed": 101,
+          "adaptive": {
+            "mb": 0.497,
+            "ret_pct": 98.2
+          },
+          "p40": {
+            "mb": 0.497,
+            "ret_pct": 98.2
+          },
+          "p48": {
+            "mb": 0.497,
+            "ret_pct": 98.2
+          },
+          "p56": {
+            "mb": 0.497,
+            "ret_pct": 98.2
+          },
+          "p64": {
+            "mb": 0.497,
+            "ret_pct": 98.2
+          }
+        },
+        {
+          "seed": 202,
+          "adaptive": {
+            "mb": 0.499,
+            "ret_pct": 99.48
+          },
+          "p40": {
+            "mb": 0.499,
+            "ret_pct": 99.48
+          },
+          "p48": {
+            "mb": 0.499,
+            "ret_pct": 99.48
+          },
+          "p56": {
+            "mb": 0.499,
+            "ret_pct": 99.48
+          },
+          "p64": {
+            "mb": 0.499,
+            "ret_pct": 99.48
+          }
+        },
+        {
+          "seed": 303,
+          "adaptive": {
+            "mb": 0.5,
+            "ret_pct": 98.6
+          },
+          "p40": {
+            "mb": 0.5,
+            "ret_pct": 98.6
+          },
+          "p48": {
+            "mb": 0.5,
+            "ret_pct": 98.6
+          },
+          "p56": {
+            "mb": 0.5,
+            "ret_pct": 98.6
+          },
+          "p64": {
+            "mb": 0.5,
+            "ret_pct": 98.6
+          }
+        }
+      ]
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "bge_small",
+      "mu_cos": 0.6787,
+      "is_isotropic": false,
+      "seeds": [
+        {
+          "seed": 101,
+          "adaptive": {
+            "mb": 0.722,
+            "ret_pct": 99.82
+          },
+          "p40": {
+            "mb": 0.55,
+            "ret_pct": 97.64
+          },
+          "p48": {
+            "mb": 0.602,
+            "ret_pct": 98.97
+          },
+          "p56": {
+            "mb": 0.653,
+            "ret_pct": 99.57
+          },
+          "p64": {
+            "mb": 0.704,
+            "ret_pct": 99.53
+          }
+        },
+        {
+          "seed": 202,
+          "adaptive": {
+            "mb": 0.726,
+            "ret_pct": 99.79
+          },
+          "p40": {
+            "mb": 0.558,
+            "ret_pct": 98.51
+          },
+          "p48": {
+            "mb": 0.612,
+            "ret_pct": 99.86
+          },
+          "p56": {
+            "mb": 0.665,
+            "ret_pct": 99.91
+          },
+          "p64": {
+            "mb": 0.716,
+            "ret_pct": 100.07
+          }
+        },
+        {
+          "seed": 303,
+          "adaptive": {
+            "mb": 0.722,
+            "ret_pct": 99.26
+          },
+          "p40": {
+            "mb": 0.547,
+            "ret_pct": 97.03
+          },
+          "p48": {
+            "mb": 0.601,
+            "ret_pct": 98.4
+          },
+          "p56": {
+            "mb": 0.653,
+            "ret_pct": 99.17
+          },
+          "p64": {
+            "mb": 0.703,
+            "ret_pct": 99.79
+          }
+        }
+      ]
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "bge_small",
+      "mu_cos": 0.62849,
+      "is_isotropic": false,
+      "seeds": [
+        {
+          "seed": 101,
+          "adaptive": {
+            "mb": 0.717,
+            "ret_pct": 100.0
+          },
+          "p40": {
+            "mb": 0.641,
+            "ret_pct": 97.45
+          },
+          "p48": {
+            "mb": 0.712,
+            "ret_pct": 98.61
+          },
+          "p56": {
+            "mb": 0.781,
+            "ret_pct": 99.07
+          },
+          "p64": {
+            "mb": 0.85,
+            "ret_pct": 100.0
+          }
+        },
+        {
+          "seed": 202,
+          "adaptive": {
+            "mb": 0.702,
+            "ret_pct": 100.01
+          },
+          "p40": {
+            "mb": 0.629,
+            "ret_pct": 99.13
+          },
+          "p48": {
+            "mb": 0.697,
+            "ret_pct": 99.6
+          },
+          "p56": {
+            "mb": 0.763,
+            "ret_pct": 99.54
+          },
+          "p64": {
+            "mb": 0.829,
+            "ret_pct": 100.0
+          }
+        },
+        {
+          "seed": 303,
+          "adaptive": {
+            "mb": 0.699,
+            "ret_pct": 100.14
+          },
+          "p40": {
+            "mb": 0.623,
+            "ret_pct": 99.21
+          },
+          "p48": {
+            "mb": 0.689,
+            "ret_pct": 99.67
+          },
+          "p56": {
+            "mb": 0.755,
+            "ret_pct": 99.67
+          },
+          "p64": {
+            "mb": 0.822,
+            "ret_pct": 100.13
+          }
+        }
+      ]
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "e5_small",
+      "mu_cos": 0.82034,
+      "is_isotropic": false,
+      "seeds": [
+        {
+          "seed": 101,
+          "adaptive": {
+            "mb": 0.704,
+            "ret_pct": 99.75
+          },
+          "p40": {
+            "mb": 0.529,
+            "ret_pct": 96.52
+          },
+          "p48": {
+            "mb": 0.579,
+            "ret_pct": 96.76
+          },
+          "p56": {
+            "mb": 0.629,
+            "ret_pct": 98.53
+          },
+          "p64": {
+            "mb": 0.679,
+            "ret_pct": 99.16
+          }
+        },
+        {
+          "seed": 202,
+          "adaptive": {
+            "mb": 0.71,
+            "ret_pct": 99.66
+          },
+          "p40": {
+            "mb": 0.535,
+            "ret_pct": 95.94
+          },
+          "p48": {
+            "mb": 0.586,
+            "ret_pct": 97.74
+          },
+          "p56": {
+            "mb": 0.636,
+            "ret_pct": 98.73
+          },
+          "p64": {
+            "mb": 0.686,
+            "ret_pct": 99.15
+          }
+        },
+        {
+          "seed": 303,
+          "adaptive": {
+            "mb": 0.704,
+            "ret_pct": 98.84
+          },
+          "p40": {
+            "mb": 0.534,
+            "ret_pct": 96.31
+          },
+          "p48": {
+            "mb": 0.585,
+            "ret_pct": 97.59
+          },
+          "p56": {
+            "mb": 0.636,
+            "ret_pct": 98.5
+          },
+          "p64": {
+            "mb": 0.686,
+            "ret_pct": 98.68
+          }
+        }
+      ]
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "e5_small",
+      "mu_cos": 0.81276,
+      "is_isotropic": false,
+      "seeds": [
+        {
+          "seed": 101,
+          "adaptive": {
+            "mb": 0.862,
+            "ret_pct": 99.75
+          },
+          "p40": {
+            "mb": 0.63,
+            "ret_pct": 98.85
+          },
+          "p48": {
+            "mb": 0.7,
+            "ret_pct": 99.15
+          },
+          "p56": {
+            "mb": 0.768,
+            "ret_pct": 99.3
+          },
+          "p64": {
+            "mb": 0.835,
+            "ret_pct": 99.29
+          }
+        },
+        {
+          "seed": 202,
+          "adaptive": {
+            "mb": 0.879,
+            "ret_pct": 98.99
+          },
+          "p40": {
+            "mb": 0.637,
+            "ret_pct": 98.67
+          },
+          "p48": {
+            "mb": 0.709,
+            "ret_pct": 98.53
+          },
+          "p56": {
+            "mb": 0.781,
+            "ret_pct": 98.98
+          },
+          "p64": {
+            "mb": 0.85,
+            "ret_pct": 98.98
+          }
+        },
+        {
+          "seed": 303,
+          "adaptive": {
+            "mb": 0.889,
+            "ret_pct": 100.0
+          },
+          "p40": {
+            "mb": 0.639,
+            "ret_pct": 99.35
+          },
+          "p48": {
+            "mb": 0.711,
+            "ret_pct": 98.88
+          },
+          "p56": {
+            "mb": 0.782,
+            "ret_pct": 98.71
+          },
+          "p64": {
+            "mb": 0.852,
+            "ret_pct": 99.02
+          }
+        }
+      ]
+    },
+    {
+      "corpus": "nfcorpus",
+      "encoder": "bge_base",
+      "mu_cos": 0.64803,
+      "is_isotropic": false,
+      "seeds": [
+        {
+          "seed": 101,
+          "adaptive": {
+            "mb": 1.421,
+            "ret_pct": 99.22
+          },
+          "p40": {
+            "mb": 1.114,
+            "ret_pct": 97.68
+          },
+          "p48": {
+            "mb": 1.22,
+            "ret_pct": 99.24
+          },
+          "p56": {
+            "mb": 1.322,
+            "ret_pct": 99.78
+          },
+          "p64": {
+            "mb": 1.42,
+            "ret_pct": 99.98
+          }
+        },
+        {
+          "seed": 202,
+          "adaptive": {
+            "mb": 1.48,
+            "ret_pct": 100.04
+          },
+          "p40": {
+            "mb": 1.13,
+            "ret_pct": 98.88
+          },
+          "p48": {
+            "mb": 1.243,
+            "ret_pct": 98.85
+          },
+          "p56": {
+            "mb": 1.352,
+            "ret_pct": 99.81
+          },
+          "p64": {
+            "mb": 1.457,
+            "ret_pct": 99.85
+          }
+        },
+        {
+          "seed": 303,
+          "adaptive": {
+            "mb": 1.443,
+            "ret_pct": 99.62
+          },
+          "p40": {
+            "mb": 1.125,
+            "ret_pct": 98.25
+          },
+          "p48": {
+            "mb": 1.231,
+            "ret_pct": 98.21
+          },
+          "p56": {
+            "mb": 1.334,
+            "ret_pct": 99.49
+          },
+          "p64": {
+            "mb": 1.434,
+            "ret_pct": 99.66
+          }
+        }
+      ]
+    },
+    {
+      "corpus": "scifact",
+      "encoder": "bge_base",
+      "mu_cos": 0.57771,
+      "is_isotropic": false,
+      "seeds": [
+        {
+          "seed": 101,
+          "adaptive": {
+            "mb": 1.246,
+            "ret_pct": 99.32
+          },
+          "p40": {
+            "mb": 1.218,
+            "ret_pct": 98.92
+          },
+          "p48": {
+            "mb": 1.346,
+            "ret_pct": 99.34
+          },
+          "p56": {
+            "mb": 1.474,
+            "ret_pct": 99.79
+          },
+          "p64": {
+            "mb": 1.602,
+            "ret_pct": 99.79
+          }
+        },
+        {
+          "seed": 202,
+          "adaptive": {
+            "mb": 1.261,
+            "ret_pct": 99.85
+          },
+          "p40": {
+            "mb": 1.202,
+            "ret_pct": 99.44
+          },
+          "p48": {
+            "mb": 1.328,
+            "ret_pct": 99.57
+          },
+          "p56": {
+            "mb": 1.457,
+            "ret_pct": 99.57
+          },
+          "p64": {
+            "mb": 1.585,
+            "ret_pct": 100.02
+          }
+        },
+        {
+          "seed": 303,
+          "adaptive": {
+            "mb": 1.266,
+            "ret_pct": 99.83
+          },
+          "p40": {
+            "mb": 1.228,
+            "ret_pct": 99.12
+          },
+          "p48": {
+            "mb": 1.359,
+            "ret_pct": 99.57
+          },
+          "p56": {
+            "mb": 1.488,
+            "ret_pct": 100.0
+          },
+          "p64": {
+            "mb": 1.617,
+            "ret_pct": 100.0
+          }
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}
