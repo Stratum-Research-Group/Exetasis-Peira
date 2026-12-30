@@ -73,7 +73,16 @@
   - Routing-criterion sanity checks: `centroid_gap` (`AUC=0.9985`, `r=+0.5189`), `centroid_rank` (`AUC=0.9950`, `r=+0.7461`).
   - Intrinsic predictors (non-criterion): **`neg_exact_cos` (`AUC=0.8173`, `r=+0.1549`)**, **`doc_res_norm` / `neg_doc_to_centroid_cos` (`AUC=0.6295`, `r=+0.0702`)**, `neg_n_probes` (`AUC=0.4601`, `r=+0.0031`), `query_top1_cent_cos` (`AUC=0.3145`, `r=-0.0584`).
 
+## Part 7 — Queued Concurrent Authenticated Adaptive Serving (`#14`, `research_round250_part7_concurrent_adaptive_serving.py`)
+
+- **Script:** `research_round250_part7_concurrent_adaptive_serving.py`
+- **Results:** `runs_v3/research_round250_part7_concurrent_adaptive_serving/results.json` (`sha256=df10184663dc1057ed64845130a7c446ce315a2f1c482456e408dab1e0486d52`, `MANIFEST.sha256: OK`, `all_ok=true`, `total_disclosures=0`)
+- **Setup:** Actual inverted-list SQ4 routing policy on BEIR `scidocs` (`25,657` docs, `1,000` real queries burst-submitted into a thread pool, `all-MiniLM-L6-v2`, `k=128`); atomic mask snapshot (`20%` revoked, `250` docs toggled every `10` requests). Pooled end-to-end latency **includes queue wait**:
+  - `conc=1`: `adaptive_1p75s` **`2,091.8 QPS`** (`0.730 MB`, `p99=466.48 ms`, `0` disc) vs `fixed_p48` `520.1 QPS` (`2.198 MB`, `p99=1,897.00 ms`, `0` disc) — **`4.02×` throughput, `4.07×` lower `p99`, `-66.8%` bytes**.
+  - `conc=4`: `adaptive_1p75s` **`1,044.8 QPS`** (`p99=935.94 ms`, `0` disc) vs `fixed_p48` `282.5 QPS` (`p99=3,437.80 ms`, `0` disc) — **`3.70×` throughput**.
+  - `conc=8`: `adaptive_1p75s` **`1,211.8 QPS`** (`p99=791.64 ms`, `0` disc) vs `fixed_p48` `313.4 QPS` (`p99=3,145.99 ms`, `0` disc) — **`3.87×` throughput**.
+  - Note: CPU-bound thread-pool concurrency shows expected Python GIL overhead above `conc=1`; multi-process serving is the natural next step for horizontal scaling.
+
 ## Open Gates
-- Items `#7–#9`: Bounded SQLite `COMMIT` retry loop against competing readers on Windows (`200 ms` budget vs `250 ms` reader hold), cross-platform WAL/DELETE deadline distributions, and multi-generation interrupted recovery convergence.
-- Item `#14`: Queued concurrent adaptive serving under live authorization churn (pooled end-to-end `p99`).
+- Independent native Windows review of Round 250 (`343441f..` — `#1–#6` `36/36` validator controls + `#10–#15` research artifacts) and Windows-only items `#7–#9` (bounded SQLite `COMMIT` retry against competing readers, WAL/DELETE deadline distributions, multi-generation interrupted recovery convergence).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

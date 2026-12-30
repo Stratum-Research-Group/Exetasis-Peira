@@ -1,0 +1,82 @@
+{
+  "round": "250_part7_concurrent_adaptive_serving",
+  "commit": "fdde8e857d27499e523d3460c91fb33b9db597b8",
+  "review_commit": "a215434",
+  "script_sha256": "0d0fa441f5b33724ca374148f5f4aeb71ac146d9366dba5f764037e8556a560c",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 37.094,
+  "corpus": "scidocs",
+  "n_docs": 25657,
+  "n_queries": 1000,
+  "tau_1p75_sigma": 0.1983,
+  "total_disclosures": 0,
+  "runs": [
+    {
+      "concurrency": 1,
+      "mode": "adaptive_1p75s",
+      "n_queries": 1000,
+      "qps": 2091.8,
+      "mean_mb": 0.73,
+      "e2e_p50_ms": 249.261,
+      "e2e_p95_ms": 445.813,
+      "e2e_p99_ms": 466.482,
+      "disclosures": 0
+    },
+    {
+      "concurrency": 1,
+      "mode": "fixed_p48",
+      "n_queries": 1000,
+      "qps": 520.1,
+      "mean_mb": 2.198,
+      "e2e_p50_ms": 1004.048,
+      "e2e_p95_ms": 1827.481,
+      "e2e_p99_ms": 1897.0,
+      "disclosures": 0
+    },
+    {
+      "concurrency": 4,
+      "mode": "adaptive_1p75s",
+      "n_queries": 1000,
+      "qps": 1044.8,
+      "mean_mb": 0.73,
+      "e2e_p50_ms": 458.453,
+      "e2e_p95_ms": 840.827,
+      "e2e_p99_ms": 935.938,
+      "disclosures": 0
+    },
+    {
+      "concurrency": 4,
+      "mode": "fixed_p48",
+      "n_queries": 1000,
+      "qps": 282.5,
+      "mean_mb": 2.198,
+      "e2e_p50_ms": 1934.02,
+      "e2e_p95_ms": 3333.245,
+      "e2e_p99_ms": 3437.799,
+      "disclosures": 0
+    },
+    {
+      "concurrency": 8,
+      "mode": "adaptive_1p75s",
+      "n_queries": 1000,
+      "qps": 1211.8,
+      "mean_mb": 0.73,
+      "e2e_p50_ms": 383.401,
+      "e2e_p95_ms": 738.264,
+      "e2e_p99_ms": 791.638,
+      "disclosures": 0
+    },
+    {
+      "concurrency": 8,
+      "mode": "fixed_p48",
+      "n_queries": 1000,
+      "qps": 313.4,
+      "mean_mb": 2.198,
+      "e2e_p50_ms": 1659.867,
+      "e2e_p95_ms": 3016.408,
+      "e2e_p99_ms": 3145.988,
+      "disclosures": 0
+    }
+  ],
+  "all_ok": true
+}
