@@ -13,6 +13,25 @@
 - Paired `Δ nDCG@10`: `+0.000782`, `CI95=[-0.004444, +0.007062]`.
 - **Per-query distribution (`324` q):** `318` tied (`98.1%`), `2` improved (best `+0.613147`), `4` regressed (worst `-0.386853`), `q05=median=q95=0.0`.
 
+## Part 2 — Non-Circular Financial & Complete Response Oracles (`#1`, `#2`, `#4`, `#5`, `research_round244_part2_noncircular_oracles.py`)
+
+- **Script:** `research_round244_part2_noncircular_oracles.py`
+- **Results:** `runs_v3/research_round244_part2_noncircular_oracles/results.json` (`sha256=84285ed1f1beb6f02ef0eae564173924a1a604ce1197695f95c975127f48182b`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Finding A (`#1`, `#2`):** Expected charges frozen analytically from α-spending schedule $\alpha_j = \alpha / (j(j+1))$ (`α=0.05` → `p0=0.025`, `p1=0.0083333...`) **before** any write executes. Positive check passed; **`5/5` negative controls rejected** (`+0.001` bump on `p0`, extra reservation `p0_dup`, missing `p1`, wrong `session_id`, same-total swap `+0.001/-0.001`).
+- **Finding B (`#4`, `#5`):** Positive check passed; **`3/3` negative controls rejected** (duplicate-tail `tk[-1]=tk[0]`, foreign `store_id`, stale `auth_rev`).
+
+## Part 3 — Exact Covariance Effective Rank & MiniLM-Exclusion Ablation (`#13`, `research_round244_part3_cov_rank_36pairs.py`)
+
+- **Script:** `research_round244_part3_cov_rank_36pairs.py`
+- **Results:** `runs_v3/research_round244_part3_cov_rank_36pairs/results.json` (`sha256=88348ac149636712db285ce8a4a43ea9c8d2b5af13d2cac32726d112085b4121`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Within-corpus Pearson `r` with `rmse_G - rmse_MB` across all 36 pairs (9 corpora × 4 encoders):
+  - **`d_eff_cov` (centered `(tr C)²/tr(C²)`):** **`-0.0395`** (`ex_minilm=+0.0100`, `ex_bge_s=-0.0532`, `ex_e5_s=-0.0015`, `ex_bge_b=-0.0798`) — **zero correlation**, ruling out intrinsic centered dimensionality.
+  - **`d_eff_unc` (uncentered `(tr G)²/tr(G²)`):** **`+0.5928`** (`ex_minilm=-0.1129`, matches `d_proxy=+0.5890`).
+  - **`inv_mu_sq` (`1/μ²`):** **`+0.6765`** (`ex_minilm=-0.1172`, reproduces review `bbf93ec` exactly).
+  - **`d_proxy` (`1/(μ²+σ²)`):** **`+0.5890`** (`ex_minilm=-0.1161`).
+- **Definitive conclusion:** Centered covariance effective rank does **not** drive `MB-CF` advantage. All three uncentered anisotropy metrics track each other closely and collapse when `MiniLM-L6` is excluded, proving the strong positive slope is driven by the regime contrast between isotropic `MiniLM-L6` (`μ≈0.06–0.20`) and the three anisotropic encoders (`μ≈0.54–0.82`).
+
 ## Open Gates
-- Independent native Windows confirmation of Round 243 Parts 1–5 + Round 244 Part 1 and prior open Windows deadline/commit items.
+- Independent native Windows confirmation of Round 244 Parts 1–3 and prior open Windows deadline/commit items.
+- **Native Windows handle-reclamation gate CLOSED** in review `bbf93ec` (`167 → 170 → 167`, `44,520 KiB` flat across 100 cycles).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

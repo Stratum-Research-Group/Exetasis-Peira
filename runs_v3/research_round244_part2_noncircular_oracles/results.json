@@ -1,0 +1,81 @@
+{
+  "round": "244_part2_noncircular_oracles",
+  "commit": "fa2d2f619385d9c350af624daff80a6b81805ad5",
+  "review_commit": "bbf93ec",
+  "script_sha256": "3e4f49eaa07e2c73b7e9440f73751d80a19bfadc3139dc056c19f51431d2d33d",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.065,
+  "frozen_expected_charges": {
+    "p0": 0.025,
+    "p1": 0.008333333333333333
+  },
+  "financial_oracle": {
+    "positive": {
+      "ok": true,
+      "reasons": []
+    },
+    "neg_bump_0001": {
+      "ok": false,
+      "reasons": [
+        "charge_amount_mismatch:p0:0.026000000000000002!=0.025",
+        "total_charge_mismatch:0.034333333333333334!=0.03333333333333333"
+      ]
+    },
+    "neg_extra_res": {
+      "ok": false,
+      "reasons": [
+        "unexpected_reservation:p0_dup",
+        "reservation_set_mismatch:['p0', 'p0_dup', 'p1']!=['p0', 'p1']",
+        "total_charge_mismatch:0.058333333333333334!=0.03333333333333333"
+      ]
+    },
+    "neg_missing_p1": {
+      "ok": false,
+      "reasons": [
+        "reservation_set_mismatch:['p0']!=['p0', 'p1']",
+        "total_charge_mismatch:0.025!=0.03333333333333333"
+      ]
+    },
+    "neg_wrong_session": {
+      "ok": false,
+      "reasons": [
+        "wrong_session:p0:WRONG!=S"
+      ]
+    },
+    "neg_same_total_swap": {
+      "ok": false,
+      "reasons": [
+        "charge_amount_mismatch:p0:0.026000000000000002!=0.025",
+        "charge_amount_mismatch:p1:0.007333333333333333!=0.008333333333333333"
+      ]
+    }
+  },
+  "response_oracle": {
+    "positive": {
+      "ok": true,
+      "reasons": []
+    },
+    "neg_duplicate_tail": {
+      "ok": false,
+      "reasons": [
+        "duplicate_doc_id",
+        "ordered_ids_mismatch"
+      ]
+    },
+    "neg_foreign_store": {
+      "ok": false,
+      "reasons": [
+        "store_id_mismatch"
+      ]
+    },
+    "neg_stale_auth_rev": {
+      "ok": false,
+      "reasons": [
+        "auth_rev_mismatch"
+      ]
+    }
+  },
+  "fin_ok": true,
+  "resp_ok": true,
+  "all_ok": true
+}
