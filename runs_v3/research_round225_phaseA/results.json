@@ -1,0 +1,59 @@
+{
+  "round": "225_phaseA",
+  "commit": "f294f2d9f6ee8a54f834e08d96ec0546ba5f8618",
+  "review_commit": "bf143b7",
+  "script_sha256": "12ce48263b427f81e073f0515c758db67e0e537ac741f8241807a3d1df97cfe3",
+  "worker_sha256": "b70ae4d698678deb6351513098b2cbe85475d892f45d501a545c26a43bf0a75b",
+  "elapsed_s": 13.836,
+  "item2_3_cross_store_isolation": {
+    "ok": true,
+    "writer_b_elapsed_ms": 7.23,
+    "writer_b_ok": true,
+    "writer_b_committed": true,
+    "writer_a_ok": true,
+    "os_replace_restored": true
+  },
+  "item4_truthful_lock_timeout": {
+    "ok": true,
+    "reason": "lock_timeout",
+    "committed": false,
+    "mutated": false,
+    "journal": [
+      1
+    ]
+  },
+  "item5_predecessor_identity": {
+    "ok": true,
+    "cases": {
+      "store_id": {
+        "ok": true,
+        "reason": "unrelated_checkpoint_corruption"
+      },
+      "session_id": {
+        "ok": true,
+        "reason": "unrelated_checkpoint_corruption"
+      }
+    }
+  },
+  "item6_oracle_v225": {
+    "ok": true,
+    "no_sha": "missing_or_invalid_ckpt_sha256",
+    "bool_gen": "invalid_gen_type",
+    "dup_comb": "duplicate_ids_in_comb",
+    "bool_rev": "invalid_revision_entry",
+    "nonempty_ref": "nonempty_refusal"
+  },
+  "item8_500_genuine_exits": {
+    "ok": true,
+    "total_ok": 500,
+    "total_trials": 500,
+    "by_boundary": {
+      "after_mem_replace": 100,
+      "before_ckpt_replace": 100,
+      "before_ckpt_meta": 100,
+      "after_idx_save": 100,
+      "after_journal": 100
+    }
+  },
+  "all_ok": true
+}
