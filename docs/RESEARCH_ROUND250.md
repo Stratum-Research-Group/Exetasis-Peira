@@ -1,0 +1,33 @@
+# Research Round 250
+
+- **Review baseline:** `a215434` (independent Windows review of Round 249)
+- **Frozen worker:** `round241_worker.py` (`sha256=11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc`) — untouched
+
+## Phase A — Consolidated 36-Control Strict Validation Suite (`#1–#6`, `research_round250_phaseA_36controls.py`)
+
+- **Script:** `research_round250_phaseA_36controls.py`
+- **Results:** `runs_v3/research_round250_phaseA_36controls/results.json` (`sha256=a5bce7e89d60aeb11e8b831c4d00aece42732b29be20e91ffb990b724d185a43`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Result:** **`36/36` negative controls rejected** (`12/12` metadata + `24/24` storage); positive controls accepted.
+- **5 newly closed review `a215434` deficiencies:**
+  1. `neg_committed_vec_zeros` — stored `committed_value` extracted, finiteness-checked, re-hashed against `value_sha256`, and matched against original request vector.
+  2. `neg_vec_shape_99` — strict `shape` validation (`list` of positive ints matching both `committed_value` and original request tensor shape).
+  3. `neg_vec_dtype_float32` — strict `dtype == "float64"` check.
+  4. `neg_prev_rev_17` — independent per-fact revision continuity replay (`prev_rev == fact_rev_state[fid]`, `next_rev == prev_rev + 1`) from initial revision `0`.
+  5. `neg_res_alloc_j_99` — strict SQLite `typeof(alloc_j) == 'integer'`, contiguity `1..N`, and analytical α-spending formula check `alpha / (alloc_j * (alloc_j + 1))`.
+- **Upgraded independent provenance:**
+  - `exp_op_sha` derived strictly **before** initial write via canonical `_derive_op_sha(...)` over request inputs.
+  - `exp_ckpt_shas` hashed directly from physical `ck_p` on disk after each generation (not trusting returned `ckpt_sha256`).
+
+## Part 2 — Million-Document Mixed-Precision (`FP16 + Tie-Safe FP32 Rerank`) (`#15`, `research_round250_part2_fp16_rerank.py`)
+
+- **Script:** `research_round250_part2_fp16_rerank.py`
+- **Results:** `runs_v3/research_round250_part2_fp16_rerank/results.json` (`sha256=c43b50fd291c5bf8e1502f814533360c6ef069cf8c5f076c2655879ec4bcbfd4`, `MANIFEST.sha256: OK`, `all_ok=true`, `total_disclosures=0`)
+- **Setup:** `128` real `scifact` test queries (`all-MiniLM-L6-v2`); live authorization churn (`20%` initially revoked, `500` docs toggled per request with H2D transfer timed explicitly).
+- **Result:** Adding tie-safe CPU FP32 reranking over just the top **`C = 20`** FP16 candidates eliminates **100%** of the `16/128` FP16 ordered mismatches observed in Round 249 Part 7 while keeping FP16 VRAM and latency:
+  - **`100,000` real docs (`real_100k_fiqa_tcov_minilm.npz`):** `p50=0.300 ms`, `p99=0.581 ms`, `peak_vram=106.48 MB`, **`100.0%` set, `100.0%` exact ordered (`0/128` mismatches, `0` disclosures)**.
+  - **`1,000,000` docs (sign-flipped augmentation of real 100k):** `p50=2.218 ms`, `p99=2.638 ms`, **`peak_vram=769.19 MB`** (vs `1,505.43 MB` FP32), **`100.0%` set, `100.0%` exact ordered (`0/128` mismatches, `0` disclosures)**.
+
+## Open Gates
+- Items `#7–#9`: Bounded SQLite `COMMIT` retry loop against competing readers on Windows (`200 ms` budget vs `250 ms` reader hold), cross-platform WAL/DELETE deadline distributions, and multi-generation interrupted recovery convergence.
+- Items `#10–#14`: Disjoint `k_σ = 1.75` confirmation on `fiqa`/`scidocs`, held-out calibration equal-byte frontier, multi-seed fallback stability, routing-loss predictor, and queued concurrent adaptive serving.
+- Autonomous permanent writes and shared production serving remain in **shadow mode**.
