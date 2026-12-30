@@ -41,6 +41,14 @@
   - **`adaptive_p25_80`:** `2.308 MB`, **`p50=1.474 ms` (`1.28×` faster vs `fixed_p36`)**, `p99=4.627 ms` (`+0.035 ms` vs `p8_80`), **`99.03%` `nDCG@10` ret**, **`99.07%` overlap**.
   - `fixed_p36`: `2.158 MB`, `p50=1.892 ms`, `p99=2.580 ms`, `98.65%` `nDCG@10` ret, `98.58%` overlap.
 
+## Part 5 — Scale-Normalized Margin `τ = 2.5 · σ_cos` on `bge-small` (`research_round246_part5_sigma_normalized_tau.py`)
+
+- **Script:** `research_round246_part5_sigma_normalized_tau.py`
+- **Results:** `runs_v3/research_round246_part5_sigma_normalized_tau/results.json` (`sha256=4fa909c308d8560a411a7891b7074c42aceaf8800ce05e1ac84d47593ac88c45`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Zero-parameter `τ = 2.5 · σ_cos` vs hardcoded `τ = 0.30` on anisotropic `BAAI/bge-small-en-v1.5` (`k=128`):
+  - **`nfcorpus` (`σ=0.06639`, `τ=0.1660`):** `0.791 MB` (`-0.9%`), `p50=1.045 ms`, **`p99=1.356 ms` (`-25.0%` vs `1.809 ms`)**, **`99.81%` ret** (zero loss).
+  - **`scifact` (`σ=0.06187`, `τ=0.1547`):** **`0.887 MB` (`-6.9%` vs `0.953 MB`)**, `p50=1.159 ms`, **`100.00%` ret** (zero loss).
+
 ## Open Gates
-- Independent native Windows confirmation of Round 246 Parts 1–4 (`f1ecbd7` → this commit) and prior open Windows SQLite deadline/commit items.
+- Independent native Windows confirmation of Round 246 Parts 1–5 (`f1ecbd7` → this commit) and prior open Windows SQLite deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
