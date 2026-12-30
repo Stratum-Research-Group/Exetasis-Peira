@@ -1,0 +1,59 @@
+{
+  "round": "251_part7_causal_miss_predictor",
+  "commit": "ef2fb55bce440c3e348b3efde9a43955ffea2ca8",
+  "review_commit": "9295f1f",
+  "script_sha256": "56caa3eb18b7951c839a19a96f3ed0bc8c0b53558e9e21720d63c3e7803c9414",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 72.281,
+  "n_pooled_queries_with_rel_top10": 856,
+  "n_missed_queries": 36,
+  "miss_rate_pct": 4.21,
+  "per_corpus": {
+    "fiqa": {
+      "n_queries": 324,
+      "n_queries_with_miss": 13
+    },
+    "scidocs": {
+      "n_queries": 1000,
+      "n_queries_with_miss": 23
+    }
+  },
+  "features": {
+    "top1_cent_cos": {
+      "auc": 0.45,
+      "ci95": [
+        0.341,
+        0.5549
+      ]
+    },
+    "gap_1_to_10": {
+      "auc": 0.4491,
+      "ci95": [
+        0.3648,
+        0.5302
+      ]
+    },
+    "cent_score_std": {
+      "auc": 0.3927,
+      "ci95": [
+        0.2944,
+        0.4915
+      ]
+    },
+    "cent_entropy": {
+      "auc": 0.6321,
+      "ci95": [
+        0.5388,
+        0.7216
+      ]
+    },
+    "neg_n_probes": {
+      "auc": 0.4972,
+      "ci95": [
+        0.4143,
+        0.5677
+      ]
+    }
+  },
+  "all_ok": true
+}

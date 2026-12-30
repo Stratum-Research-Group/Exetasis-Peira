@@ -69,8 +69,19 @@
   - `p_fb=56`: `0.842±0.0039 MB`, `ret=99.18±0.15%`, `worst_mean=97.44%`, `worst_min=96.43%` (`floor=False`).
 - **Takeaway:** Mean retention remains strong (`98.80–99.18%`), but worst-case retention on an unlucky unseen seed drops slightly below `97.0%`.
 
+## Part 7 — Causal Pre-Retrieval Routing-Loss Predictor (`#13`, `research_round251_part7_causal_miss_predictor.py`)
+
+- **Script:** `research_round251_part7_causal_miss_predictor.py`
+- **Results:** `runs_v3/research_round251_part7_causal_miss_predictor/results.json` (`sha256=4669ae20864e044fc1e914f4b7895b7c3b6b280d2d3a6742d70c1b7fed7ac7f4`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Strictly causal pre-retrieval features (`cs = cents @ q` only; no doc scores, no `exact_cos`, no qrels) across **`856` pooled queries** (`fiqa` `K=256`: `13` misses; `scidocs` `K=128`: `23` misses; total **`36` missed queries, `4.21%`**):
+  - **`cent_entropy` (`softmax(cs/0.1)`):** **`AUC=0.6321, CI95=[0.5388, 0.7216]`** (statistically significant above `0.50`!).
+  - **`cent_score_std`:** **`AUC=0.3927, CI95=[0.2944, 0.4915]`** (flatter centroid scores → higher miss probability).
+  - `top1_cent_cos`: `AUC=0.4500, CI95=[0.3410, 0.5549]`.
+  - `gap_1_to_10`: `AUC=0.4491, CI95=[0.3648, 0.5302]`.
+  - `neg_n_probes`: `AUC=0.4972, CI95=[0.4143, 0.5677]`.
+- **Takeaway:** Diffuse, high-entropy centroid-score distributions predict routing misses **before** scanning any inverted list, offering a principled signal for entropy-adaptive probing.
+
 ## Open Gates
-- Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers on Windows (`DELETE`/`WAL` deadline distributions & exact post-commit interruption).
-- Item `#13`: Causal pre-retrieval routing-loss predictor with clustered CIs.
+- Independent native Windows review of Round 251 (`fe9d9fe..` — `#1–#6` `44/44` validator controls + `#10–#15` research artifacts) and Windows-only items `#7–#9` (bounded SQLite transactions in a versioned worker, `DELETE`/`WAL` deadline distributions, exact post-commit interruption).
 - Distinct 1M real-doc corpus remains uncached locally.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
