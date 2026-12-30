@@ -46,6 +46,21 @@
   - `decoded=52.2%`, `p50=0.76 ms`, **`nDCG@10` retention = `99.04%`**, `top10_overlap=97.80%`, `exact_set=269/323`.
   - **4 / 4 BEIR corpora** (`fiqa`, `scidocs`, `scifact`, `nfcorpus`) now clear **`>= 99.0%` `nDCG@10` retention** zero-shot with frozen `tau=0.30, C=50`.
 
+## Part 4 — Zero-Shot Out-of-Corpus Test of Naive `μ + κσ√(2 ln N)` (`#14B`, `research_round237_part4_zero_shot_law.py`, `183.212s`)
+
+- **Script:** `research_round237_part4_zero_shot_law.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round237_part4_zero_shot_law/results.json` (`sha256=c08eee13e9ffceec2bdaaebe29dd2665ee39c93d799191f8b12b794b64e8cb61`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Honest negative finding:** Plugging $\mu_{\text{cos}}$ directly in place of the fitted intercept with frozen $\bar{\kappa}=1.3318$ from `scidocs` **systematically overshoots** on unseen `fiqa` (`mean_zero_shot_rmse = 0.15423`, even exceeding `1.0` on `bge_small`):
+
+| Encoder (`dim`) | $\mu_{\text{cos}}$ | $\sigma_{\text{cos}}$ | `zero_shot_rmse` | `N=8k` Obs | `N=8k` Pred |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `minilm_l6` (`384`) | `0.0797` | `0.1072` | `0.10820` | `0.5843` | `0.6849` |
+| `bge_small` (`384`) | `0.5917` | `0.0828` | `0.22705` | `0.8212` | `1.0593` |
+| `e5_small` (`384`) | `0.8017` | `0.0304` | `0.08304` | `0.8871` | `0.9731` |
+| `bge_base` (`768`) | `0.5482` | `0.0791` | `0.19863` | `0.7868` | `0.9950` |
+
+- **Mathematical reason:** The exact Gaussian extreme-value expansion includes the negative centering term $-\sigma(\ln\ln N + \ln 4\pi)/(2\sqrt{2\ln N})$, which shifts the linearized intercept **below** $\mu_{\text{cos}}$. Future zero-shot tests must include the full Gumbel centering term (or calibrate the intercept offset from $\sigma_{\text{cos}}$).
+
 ## Open Gates
-- Independent native Windows confirmation of `round237_worker.py` (all 3 Round 237 manifests).
+- Independent native Windows confirmation of `round237_worker.py` (all 4 Round 237 manifests: `phaseA`, `part2_sigma_slope_law`, `part3_ties_and_nfcorpus`, `part4_zero_shot_law`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
