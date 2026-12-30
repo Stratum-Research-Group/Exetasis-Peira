@@ -1,0 +1,13 @@
+{
+  "round": "236_phaseA",
+  "commit": "33f87f61eed5c7dbc31f0c57eda0be7fe958ee26",
+  "review_commit": "1d13d69",
+  "script_sha256": "074013dd2a066215a883aa54a47ac8aa13b73cdf2dc6b37401ac603fca1ceabf",
+  "worker_sha256": "37e5632909b3806a68a2d9e1ca0471ecffa281ce5f3c818ad79e539c0e53c9dc",
+  "elapsed_s": 0.192,
+  "fix1_auto_legacy_receipt_preserved": true,
+  "fix2_concurrent_migration_serialized": true,
+  "concurrent_migrations_completed": 24,
+  "final_unified_receipt_count": 8,
+  "all_ok": true
+}
