@@ -1,0 +1,82 @@
+{
+  "round": "227_part5_1m_scale",
+  "commit": "49060249faaa8a6edc988a41925661272e16790c",
+  "script_sha256": "5f13a90f64073ad063297cf759d59f3dcd699048e7e2e853bd7ce9e49ee5048a",
+  "worker_sha256": "556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3",
+  "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+  "n_unique_queries_available": 1000,
+  "elapsed_s": 14.305,
+  "scales": {
+    "57638_real": {
+      "N": 57638,
+      "synthetic_added": 0,
+      "matrix_mib": 84.43,
+      "peak_allocated_vram_mib": 129.0,
+      "cold_incl_h2d_ms": 1004.625,
+      "warm_single_p50_ms": 2.4838,
+      "warm_single_p95_ms": 2.9069,
+      "warm_single_p99_ms": 2.94,
+      "batched_1k_qps": 37596.5,
+      "board_power_w": 133.05,
+      "cpu_gpu_recall_at_10_20q": 1.0,
+      "parity_ok": true
+    },
+    "100k_real": {
+      "N": 100000,
+      "synthetic_added": 0,
+      "matrix_mib": 146.48,
+      "peak_allocated_vram_mib": 199.08,
+      "cold_incl_h2d_ms": 14.764,
+      "warm_single_p50_ms": 2.6644,
+      "warm_single_p95_ms": 3.042,
+      "warm_single_p99_ms": 3.0624,
+      "batched_1k_qps": 26621.8,
+      "board_power_w": 133.31,
+      "cpu_gpu_recall_at_10_20q": 1.0,
+      "parity_ok": true
+    },
+    "250k_mixed": {
+      "N": 250000,
+      "synthetic_added": 150000,
+      "matrix_mib": 366.21,
+      "peak_allocated_vram_mib": 447.69,
+      "cold_incl_h2d_ms": 35.78,
+      "warm_single_p50_ms": 3.2421,
+      "warm_single_p95_ms": 3.5903,
+      "warm_single_p99_ms": 3.7584,
+      "batched_1k_qps": 9283.3,
+      "board_power_w": 135.44,
+      "cpu_gpu_recall_at_10_20q": 1.0,
+      "parity_ok": true
+    },
+    "500k_mixed": {
+      "N": 500000,
+      "synthetic_added": 400000,
+      "matrix_mib": 732.42,
+      "peak_allocated_vram_mib": 861.37,
+      "cold_incl_h2d_ms": 61.097,
+      "warm_single_p50_ms": 4.1386,
+      "warm_single_p95_ms": 4.5379,
+      "warm_single_p99_ms": 4.5429,
+      "batched_1k_qps": 4908.7,
+      "board_power_w": 132.1,
+      "cpu_gpu_recall_at_10_20q": 1.0,
+      "parity_ok": true
+    },
+    "1m_mixed": {
+      "N": 1000000,
+      "synthetic_added": 900000,
+      "matrix_mib": 1464.84,
+      "peak_allocated_vram_mib": 1689.05,
+      "cold_incl_h2d_ms": 121.623,
+      "warm_single_p50_ms": 8.5385,
+      "warm_single_p95_ms": 8.7518,
+      "warm_single_p99_ms": 8.795,
+      "batched_1k_qps": 2497.6,
+      "board_power_w": 125.86,
+      "cpu_gpu_recall_at_10_20q": 1.0,
+      "parity_ok": true
+    }
+  },
+  "all_ok": true
+}

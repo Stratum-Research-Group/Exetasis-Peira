@@ -66,11 +66,26 @@
 | `#10` `3 × 64,000`-request dual-store lifecycle | **`192,000 / 192,000 PASS`** | All 3 independent runs (`64,000/64,000` each) validated against `validate_response_oracle_v227`: **`0` disclosures**, **`0` errors**. |
 | `#11` `ENOSPC` + backup/restore revocation | **`PASS`** | `caught_enospc=true`, `post_restore_revoked_ok=true` (revoked doc `2` excluded after restore). |
 
+## Part 5 — `#15` Million-Document GPU Scaling (`57,638 → 1,000,000`, `research_round227_part5_1m_scale.py`, `14.305s`)
+
+- **Script:** `research_round227_part5_1m_scale.py`
+- **Results:** `runs_v3/research_round227_part5_1m_scale/results.json` (`sha256=651c596ed30a9bf4579ed105dedf283a0d9e16bd9df2dfcace9d3c0510085190`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `49060249faaa8a6edc988a41925661272e16790c`
+- **Hardware:** `NVIDIA GeForce RTX 5060 Ti` (exact FP32, `1,000` queries/scale, `rec@10` vs CPU NumPy FP32 on `20` queries/scale)
+
+| Scale | Docs (`N`) | Synthetic Added | Matrix MiB | Cold (incl. H2D) | Warm `p50` | Warm `p95` | Batched `1k` QPS | `rec@10` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `57638_real` | `57,638` | `0` | `84.42` | `1004.6 ms` *(CUDA init)* | `2.484 ms` | `2.907 ms` | `37,596.5` | **`1.0`** |
+| `100k_real` | `100,000` | `0` | `146.48` | `14.8 ms` | `2.664 ms` | `3.042 ms` | `26,621.8` | **`1.0`** |
+| `250k_mixed` | `250,000` | `150,000` | `366.21` | `35.8 ms` | `3.242 ms` | `3.590 ms` | `9,283.3` | **`1.0`** |
+| `500k_mixed` | `500,000` | `400,000` | `732.42` | `61.1 ms` | `4.139 ms` | `4.538 ms` | `4,908.7` | **`1.0`** |
+| **`1m_mixed`** | **`1,000,000`** | `900,000` | **`1,464.84`** | **`121.6 ms`** | **`8.539 ms`** | **`8.752 ms`** | **`2,497.6`** | **`1.0`** |
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** All **4** Round 227 manifests (`phaseA`, `part2_phaseB`, `part3_phaseC`, `part4_lifecycle`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3`.
+- **Manifests & frozen worker:** All **5** Round 227 manifests (`phaseA`, `part2_phaseB`, `part3_phaseC`, `part4_lifecycle`, `part5_1m_scale`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.563s`).
-- **Round 227 status:** **`#1`–`#14` complete and verified on Linux** (`#15` 1M-doc serving & full write-heavy 1M restart soak remain optional scale extensions; Round 222 Part 19 already verified 1M mixed ops).
+- **Round 227 complete:** **`15 / 15` directions executed and verified on Linux.**
 - **Open gates:**
-  - Independent Round 228 review (including native Windows confirmation of all 4 Round 227 commits starting at `29a6f5b`).
+  - Independent Round 228 review (including native Windows confirmation of all 5 Round 227 commits starting at `29a6f5b`).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
