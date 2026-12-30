@@ -1,0 +1,47 @@
+{
+  "round": "241_phaseA",
+  "commit": "fdb24c2d131b4c8261b8201a075176e40c42596c",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "70914989a80808877136b647f92e6aa91a5c4f27d17cf4329c6e7d511a0a67f7",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.976,
+  "item1_journal_lock_25ms": {
+    "ok": false,
+    "reason": "sqlite_lock_timeout",
+    "mutated": false,
+    "elapsed_ms": 24.67,
+    "pass": true
+  },
+  "item1_post_preflight_stg_25ms": {
+    "ok": false,
+    "reason": "sqlite_lock_timeout",
+    "mutated": false,
+    "elapsed_ms": 24.98,
+    "pass": true
+  },
+  "item2_precommit_deadline": {
+    "ok": false,
+    "reason": "sqlite_lock_timeout",
+    "mutated": false,
+    "ledger_keys_after_rollback": [],
+    "pass": true
+  },
+  "item5_migration_followup": {
+    "first_mutated": true,
+    "second_noop": true,
+    "pass": true
+  },
+  "item4_concurrent_gen_response": {
+    "ok": true,
+    "returned_ckpt_version": 3,
+    "recovered_ckpt_version": 2,
+    "concurrent_advance": true,
+    "durable_ledger_keys": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "pass": true
+  },
+  "all_ok": true
+}
