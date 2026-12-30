@@ -41,8 +41,19 @@
   - **`AUC(F_eff) - AUC(H_raw)`:** **`+0.0506, CI95=[+0.0192, +0.0838]`** (strongly significant!)
   - `AUC(F_eff) - AUC(H_norm)`: `+0.0052, CI95=[-0.0029, +0.0136]` (indistinguishable).
 
+## Part 5 — `nfcorpus | e5_small` Worst-Seed Decomposition (`#12`, `research_round253_part5_e5_nfcorpus_decomp.py`)
+
+- **Script:** `research_round253_part5_e5_nfcorpus_decomp.py`
+- **Results:** `runs_v3/research_round253_part5_e5_nfcorpus_decomp/results.json` (`sha256=bafeab34a2bd5a1ef6aa6577ca67c5e7de49aa7a0c4bb4afc04f237685fd2bcd`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Worst seed at `p=64` (`seed=902`, `96.70%` ret): **`23` centroid-routing misses, `0` SQ4 truncation misses, `0` rerank misses** (100% pure routing cutoff).
+- Corrective sweep across all 5 seeds `[901..905]`:
+  - `p=64`: `mean=98.14%`, `min=96.70%` (`meets_97=False`).
+  - **`p=72`:** **`mean=98.45%`, `min=97.29%` (`meets_97=True`)**.
+  - **`p=80`:** **`mean=99.33%`, `min=98.77%` (`meets_97=True`)**.
+  - `p=96`: `mean=100.17%`, `min=99.87%` (`meets_97=True`).
+
 ## Open Gates
 - Item `#1`: Independent pre-write `policy_hash` derivation for both storage validation fixtures.
 - Items `#6–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers (`DELETE`/`WAL` 48-trial deadline matrix & repeated post-`COMMIT` interruption).
-- Items `#10–#12`: Constant-fraction `K`-invariance on `fiqa`, executable equal-cost comparison with CIs, and `nfcorpus | e5_small` rescue decomposition.
+- Items `#10–#11`: Constant-fraction `K`-invariance on `fiqa` and executable equal-cost comparison with CIs.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
