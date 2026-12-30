@@ -1,0 +1,66 @@
+{
+  "round": "255_phaseA_integrated_deadline",
+  "commit": "8c0586add947f72c3a17c97178aa0934400fb11d",
+  "review_commit": "00f3849",
+  "script_sha256": "c8da0bfe1a682179f1ca6f1f04651d932d7179bd2754355ff3b323ebacf23c6a",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "worker_v254_sha256": "074d0f3c85e33405bd1b3748ee13d52411a5dc5cfcc59753b31990a03b533db9",
+  "worker_v254b_sha256": "b9592f4dcaf07df889031df7eb26b9bb20f3ccf468532ea20e38368df4397b0f",
+  "worker_v255_sha256": "0ab955c34027be78a75dd5b862b5d0b66c1f3f6e2561a76206bc503654f8446f",
+  "sqlite_version": "3.55.0",
+  "clock_domain": "time.perf_counter",
+  "elapsed_s": 9.091,
+  "deadline_matrix_48": {
+    "counts": {
+      "timely_commit": 12,
+      "late_commit": 0,
+      "timely_timeout": 36,
+      "late_timeout": 0
+    },
+    "max_overshoot_ms": 0.25
+  },
+  "slow_callback_90ms_vs_50ms": {
+    "ok": true,
+    "reason": "deadline_expired_before_commit",
+    "n_rows": 0,
+    "elapsed_ms": 90.3
+  },
+  "exactly_once_retry_after_partial_insert": {
+    "ok": true,
+    "fn_attempts": 2,
+    "n_rows": 1
+  },
+  "worker_contention_50ms": {
+    "pub_reader": {
+      "ok": true,
+      "unhandled": null,
+      "reason": "sqlite_lock_timeout",
+      "committed": false,
+      "elapsed_ms": 50.123,
+      "pub_versions_after": [
+        1
+      ]
+    },
+    "led_reader": {
+      "ok": true,
+      "unhandled": null,
+      "reason": "sqlite_lock_timeout",
+      "committed": false,
+      "elapsed_ms": 50.108,
+      "pub_versions_after": [
+        1
+      ]
+    },
+    "stg_reader": {
+      "ok": true,
+      "unhandled": null,
+      "reason": "sqlite_lock_timeout",
+      "committed": false,
+      "elapsed_ms": 50.114,
+      "pub_versions_after": [
+        1
+      ]
+    }
+  },
+  "all_ok": true
+}

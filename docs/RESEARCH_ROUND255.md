@@ -1,0 +1,32 @@
+# Research Round 255
+
+- **Review baseline:** `00f3849` (independent Windows review of Round 253 and Round 254 Phase A `3c9858c`)
+- **Frozen prior workers (untouched):**
+  - `round241_worker.py` (`sha256=11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc`)
+  - `round254_worker.py` (`sha256=074d0f3c85e33405bd1b3748ee13d52411a5dc5cfcc59753b31990a03b533db9`)
+  - `round254b_worker.py` (`sha256=b9592f4dcaf07df889031df7eb26b9bb20f3ccf468532ea20e38368df4397b0f`)
+- **New versioned worker:** `round255_worker.py` (`sha256=0ab955c34027be78a75dd5b862b5d0b66c1f3f6e2561a76206bc503654f8446f`)
+
+## Phase A — Integrated `perf_counter()` Bounded Deadline Worker (`#1–#6`, `research_round255_phaseA_integrated_deadline.py`)
+
+- **Script:** `research_round255_phaseA_integrated_deadline.py`
+- **Results:** `runs_v3/research_round255_phaseA_integrated_deadline/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=9.091`)
+- **Fixes for all 4 Windows findings from `00f3849`:**
+  1. Consistent **`time.perf_counter()`** clock domain across deadline creation, retries, admission probes, and elapsed reporting (eliminating Windows `time.monotonic()` `15.625 ms` tick overshoot).
+  2. **Pre-`COMMIT` deadline recheck** immediately after callback `fn(conn)` returns; rolls back expired transactions (`reason="deadline_expired_before_commit"`).
+  3. **Exactly-once callback execution**: rolls back partial SQL writes and resets `in_tx=False` before retrying on lock errors inside `fn(conn)`; retries only `COMMIT` (without re-running `fn(conn)`) on lock errors at `COMMIT`.
+  4. **`BEGIN EXCLUSIVE` admission probe** (detecting competing `DELETE`-mode readers before entering the worker) + **`_ZeroBusyConn`** subclass clamping any inner `PRAGMA busy_timeout=...` back to `0` + structured normalization of all SQLite busy/locked `OperationalError` exceptions.
+  5. Retains the fail-closed competing-writer recovery gate (`pending_recovery_required`) from `round254b_worker.py`.
+- **Linux Results (`sqlite=3.55.0`, `clock_domain="time.perf_counter"`):**
+  - 48-trial deadline matrix: **`12` `timely_commit`, `36` `timely_timeout`, `0` `late_commit`, `0` `late_timeout`**, **`max_overshoot_ms=0.250`**.
+  - Slow callback (`90 ms` vs `50 ms` budget): `ok=True`, `reason="deadline_expired_before_commit"`, `n_rows=0`.
+  - Controlled mid-callback lock error after `INSERT`: `ok=True`, `fn_attempts=2`, **`n_rows=1`** (zero duplicates).
+  - Live `unified_staged_worker_v255` under competing `DELETE`-mode reader (`50 ms` budget):
+    - `pub_reader`: `ok=True`, `sqlite_lock_timeout`, `committed=False`, **`50.123 ms`**, `pub_versions_after=[1]`.
+    - `led_reader`: `ok=True`, `sqlite_lock_timeout`, `committed=False`, **`50.108 ms`**, `pub_versions_after=[1]`.
+    - `stg_reader`: `ok=True`, `sqlite_lock_timeout`, `committed=False`, **`50.114 ms`**, `pub_versions_after=[1]`, `unhandled=null`.
+
+## Open Gates
+- Independent native Windows verification of `round255_worker.py` (`#1–#6`), plus Round 254 Parts 2–4 (`bc8be3a..8c0586a`).
+- Round 255 remaining research items (`#9`, `#11–#15`).
+- Autonomous permanent writes and shared production serving remain in **shadow mode**.
