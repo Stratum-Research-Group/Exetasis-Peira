@@ -1,0 +1,175 @@
+{
+  "round": "238_part3_cornish_fisher_evt",
+  "commit": "c1232d739ad7eaf26f01c7c03ebeab579bb02ad8",
+  "review_commit": "6dd414f",
+  "script_sha256": "5d92d84a52ecc0487e332e3abde8dfbbcd77a60e58db46eba7f02a150f4e9713",
+  "worker_sha256": "25c96d729671b8673db96fe758306785c9c5041d81fcc56f1d24fc844b1a82a1",
+  "elapsed_s": 0.0128,
+  "mean_gauss_rmse": 0.06243,
+  "mean_cf_skew_only_rmse": 0.0385,
+  "mean_cf_full_rmse": 0.033,
+  "mean_error_reduction_pct": 47.14,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "skewness": 0.6594,
+      "excess_kurtosis": 0.7141,
+      "gauss_rmse": 0.08415,
+      "cf_skew_only_rmse": 0.04407,
+      "cf_full_rmse": 0.07146,
+      "cf_full_reduction_pct": 15.09,
+      "by_N": [
+        {
+          "N": 1000,
+          "obs": 0.4931,
+          "gauss": 0.42712,
+          "cf_skew": 0.47016,
+          "cf_full": 0.55169
+        },
+        {
+          "N": 2000,
+          "obs": 0.52464,
+          "gauss": 0.4479,
+          "cf_skew": 0.49065,
+          "cf_full": 0.59086
+        },
+        {
+          "N": 5000,
+          "obs": 0.56627,
+          "gauss": 0.47386,
+          "cf_skew": 0.51467,
+          "cf_full": 0.6417
+        },
+        {
+          "N": 8000,
+          "obs": 0.58428,
+          "gauss": 0.48659,
+          "cf_skew": 0.52575,
+          "cf_full": 0.66744
+        }
+      ]
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "skewness": -0.1695,
+      "excess_kurtosis": -0.1666,
+      "gauss_rmse": 0.07927,
+      "cf_skew_only_rmse": 0.04693,
+      "cf_full_rmse": 0.02693,
+      "cf_full_reduction_pct": 66.02,
+      "by_N": [
+        {
+          "N": 1000,
+          "obs": 0.78695,
+          "gauss": 0.86016,
+          "cf_skew": 0.83404,
+          "cf_full": 0.81934
+        },
+        {
+          "N": 2000,
+          "obs": 0.80004,
+          "gauss": 0.87622,
+          "cf_skew": 0.84631,
+          "cf_full": 0.82824
+        },
+        {
+          "N": 5000,
+          "obs": 0.81413,
+          "gauss": 0.89628,
+          "cf_skew": 0.86124,
+          "cf_full": 0.83834
+        },
+        {
+          "N": 8000,
+          "obs": 0.82115,
+          "gauss": 0.90612,
+          "cf_skew": 0.8684,
+          "cf_full": 0.84286
+        }
+      ]
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "skewness": -0.4447,
+      "excess_kurtosis": 0.3463,
+      "gauss_rmse": 0.02886,
+      "cf_skew_only_rmse": 0.01089,
+      "cf_full_rmse": 0.00592,
+      "cf_full_reduction_pct": 79.49,
+      "by_N": [
+        {
+          "N": 1000,
+          "obs": 0.87281,
+          "gauss": 0.90011,
+          "cf_skew": 0.86938,
+          "cf_full": 0.88058
+        },
+        {
+          "N": 2000,
+          "obs": 0.8776,
+          "gauss": 0.90599,
+          "cf_skew": 0.87039,
+          "cf_full": 0.88415
+        },
+        {
+          "N": 5000,
+          "obs": 0.8835,
+          "gauss": 0.91334,
+          "cf_skew": 0.87105,
+          "cf_full": 0.88849
+        },
+        {
+          "N": 8000,
+          "obs": 0.88712,
+          "gauss": 0.91695,
+          "cf_skew": 0.87112,
+          "cf_full": 0.89058
+        }
+      ]
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "skewness": -0.0332,
+      "excess_kurtosis": -0.2097,
+      "gauss_rmse": 0.05745,
+      "cf_skew_only_rmse": 0.05213,
+      "cf_full_rmse": 0.0277,
+      "cf_full_reduction_pct": 51.77,
+      "by_N": [
+        {
+          "N": 1000,
+          "obs": 0.75242,
+          "gauss": 0.80466,
+          "cf_skew": 0.80032,
+          "cf_full": 0.78264
+        },
+        {
+          "N": 2000,
+          "obs": 0.76435,
+          "gauss": 0.82001,
+          "cf_skew": 0.81507,
+          "cf_full": 0.79334
+        },
+        {
+          "N": 5000,
+          "obs": 0.77957,
+          "gauss": 0.83917,
+          "cf_skew": 0.83344,
+          "cf_full": 0.8059
+        },
+        {
+          "N": 8000,
+          "obs": 0.78676,
+          "gauss": 0.84858,
+          "cf_skew": 0.84244,
+          "cf_full": 0.81172
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}

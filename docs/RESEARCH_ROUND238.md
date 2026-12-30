@@ -35,6 +35,21 @@
   - **`r(excess_kurtosis, signed_resid_in_sigma) = +0.7731`**
 - **Interpretation:** Pairwise cosine **skewness** predicts the exact sign and magnitude of deviations from the finite-$N$ Gaussian extreme-value expectation: positively skewed `minilm_l6` ($q_{0.999}=4.08\sigma$) exceeds Gaussian maxima, while negatively skewed `bge`/`e5` ($q_{0.999}=2.73\text{–}2.92\sigma$) fall below Gaussian maxima.
 
+## Part 3 — Zero-Parameter Cornish–Fisher Finite-$N$ EVT (`#14B`, `research_round238_part3_cornish_fisher_evt.py`, `0.003s`)
+
+- **Script:** `research_round238_part3_cornish_fisher_evt.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round238_part3_cornish_fisher_evt/results.json` (`sha256=553f6fb8b82e0f59c6a4308917fb0a43e46726930280d4a232fcd72daa416317`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Zero-parameter closed-form formula:** Plugs the exact pairwise cosine moments $(\mu, \sigma, \gamma_1, \gamma_2)$ into the Cornish–Fisher quantile expansion integrated over $v = u^N \in (0, 1)$.
+
+| Encoder (`dim`) | Finite-$N$ Gauss RMSE | CF Skew-Only | **CF Full ($\gamma_1, \gamma_2$)** | Error Red vs Gauss | `N=8k` Obs vs CF-Full |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `minilm_l6` (`384`) | `0.08415` | **`0.04407`** | `0.07146` | `-15.1%` (skew: `-47.6%`) | `0.5843` vs `0.6674` |
+| `bge_small` (`384`) | `0.07927` | `0.04693` | **`0.02693`** | **`-66.0%`** | `0.8212` vs `0.8429` |
+| `e5_small` (`384`) | `0.02886` | `0.01089` | **`0.00592`** | **`-79.5%`** | **`0.8871` vs `0.8906`** |
+| `bge_base` (`768`) | `0.05745` | `0.05213` | **`0.02770`** | **`-51.8%`** | `0.7868` vs `0.8117` |
+
+- **Mean zero-parameter RMSE improves on all `4/4` encoders:** `0.15423` (naive R237p4) → `0.06243` (finite-$N$ Gaussian) → **`0.03850`** (CF skew-only, **`-75.0%`**) → **`0.03300`** (CF full, **`-78.6%`**).
+
 ## Open Gates
-- Independent native Windows confirmation of `round238_worker.py` (fixes `#1` & `#2` from `6dd414f`).
+- Independent native Windows confirmation of `round238_worker.py` (all 3 Round 238 manifests: `phaseA`, `part2_skew_kurt_evt`, `part3_cornish_fisher_evt`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
