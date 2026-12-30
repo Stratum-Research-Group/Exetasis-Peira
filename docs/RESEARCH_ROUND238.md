@@ -50,6 +50,22 @@
 
 - **Mean zero-parameter RMSE improves on all `4/4` encoders:** `0.15423` (naive R237p4) → `0.06243` (finite-$N$ Gaussian) → **`0.03850`** (CF skew-only, **`-75.0%`**) → **`0.03300`** (CF full, **`-78.6%`**).
 
+## Part 4 — Two-Corpus Replication: Cornish–Fisher vs Plain Finite-$N$ Gaussian on `scidocs` (`#14C`, `research_round238_part4_cf_scidocs_rep.py`, `55s`)
+
+- **Script:** `research_round238_part4_cf_scidocs_rep.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round238_part4_cf_scidocs_rep/results.json` (`sha256=620068397be84c74666c094be4e9bfea2f09eb78921c764cbeb513b9b44aeae0`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Honest two-corpus refinement:**
+
+| Encoder (`dim`) | `scidocs` $\gamma_1$ | `scidocs` $\gamma_2$ | Finite-$N$ Gauss RMSE | CF Skew-Only | CF Full RMSE | Winner |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `minilm_l6` (`384`) | **`+0.980`** | `+1.289` | `0.10883` | `0.11161` | **`0.08184`** (`-24.8%`) | **CF Full** |
+| `bge_small` (`384`) | `+0.236` | `-0.081` | **`0.00522`** | `0.02680` | `0.01979` | **Gaussian** |
+| `e5_small` (`384`) | `+0.074` | `+0.129` | **`0.00336`** | `0.00507` | `0.00843` | **Gaussian** |
+| `bge_base` (`768`) | `+0.317` | `+0.045` | **`0.00364`** | `0.02726` | `0.03128` | **Gaussian** |
+
+- **Mean RMSE on `scidocs`:** plain finite-$N$ Gaussian **`0.03026`** vs CF full `0.03533` (`+16.8%`).
+- **Unified two-corpus conclusion (`fiqa` + `scidocs`):** Plain finite-$N$ Gaussian achieves **`0.0034–0.0052`** zero-parameter RMSE whenever cosine scores are nearly Gaussian (`bge`/`e5` on `scidocs`), where the asymptotic CF polynomial over-corrects for $z > 3$. When skewness is substantial (`minilm_l6` on both corpora, and negatively skewed `bge`/`e5` on `fiqa`), Cornish–Fisher cuts zero-parameter RMSE by **`15%–80%`**.
+
 ## Open Gates
-- Independent native Windows confirmation of `round238_worker.py` (all 3 Round 238 manifests: `phaseA`, `part2_skew_kurt_evt`, `part3_cornish_fisher_evt`).
+- Independent native Windows confirmation of `round238_worker.py` (all 4 Round 238 manifests: `phaseA`, `part2_skew_kurt_evt`, `part3_cornish_fisher_evt`, `part4_cf_scidocs_rep`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
