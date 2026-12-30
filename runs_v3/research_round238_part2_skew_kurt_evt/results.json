@@ -1,0 +1,68 @@
+{
+  "round": "238_part2_skew_kurt_evt",
+  "commit": "0f5e30e63ec55397ed96554a03c4906b563ec548",
+  "review_commit": "6dd414f",
+  "script_sha256": "fb1e2cbbe81b636e6c3598447f3c34728ba519f5fdf7eccd775f84916fc21583",
+  "worker_sha256": "25c96d729671b8673db96fe758306785c9c5041d81fcc56f1d24fc844b1a82a1",
+  "elapsed_s": 40.111,
+  "finite_N_gauss_E_Zmax": {
+    "1000": 3.241423,
+    "2000": 3.435325,
+    "5000": 3.677547,
+    "8000": 3.796361
+  },
+  "mean_finite_N_gauss_rmse": 0.06243,
+  "pearson_skew_vs_resid_sigma": 0.95844,
+  "pearson_kurt_vs_resid_sigma": 0.77305,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "mu_cos": 0.0797,
+      "sigma_cos": 0.10718,
+      "skewness": 0.6594,
+      "excess_kurtosis": 0.7141,
+      "q999_standardized": 4.0782,
+      "finite_N_gauss_rmse": 0.08415,
+      "mean_signed_resid": 0.0832,
+      "mean_signed_resid_in_sigma": 0.7763
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "mu_cos": 0.59171,
+      "sigma_cos": 0.08282,
+      "skewness": -0.1695,
+      "excess_kurtosis": -0.1666,
+      "q999_standardized": 2.728,
+      "finite_N_gauss_rmse": 0.07927,
+      "mean_signed_resid": -0.07913,
+      "mean_signed_resid_in_sigma": -0.9555
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "mu_cos": 0.80173,
+      "sigma_cos": 0.03035,
+      "skewness": -0.4447,
+      "excess_kurtosis": 0.3463,
+      "q999_standardized": 2.7547,
+      "finite_N_gauss_rmse": 0.02887,
+      "mean_signed_resid": -0.02885,
+      "mean_signed_resid_in_sigma": -0.9506
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "mu_cos": 0.54817,
+      "sigma_cos": 0.07913,
+      "skewness": -0.0332,
+      "excess_kurtosis": -0.2097,
+      "q999_standardized": 2.919,
+      "finite_N_gauss_rmse": 0.05744,
+      "mean_signed_resid": -0.05732,
+      "mean_signed_resid_in_sigma": -0.7244
+    }
+  ],
+  "all_ok": true
+}
