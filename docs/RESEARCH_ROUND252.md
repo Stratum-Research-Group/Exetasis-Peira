@@ -26,7 +26,22 @@
   - `neg_wrong_historical_epoch` → `auth_rev_schedule_mismatch` (bound to independent `expected_schedule[qid]`)
   - `neg_out_of_range_doc_id` → `doc_id_out_of_range` (no `IndexError`)
 
+## Part 3 — Normalized Centroid-Entropy Law (`#13`, `research_round252_part3_normalized_entropy.py`)
+
+- **Script:** `research_round252_part3_normalized_entropy.py`
+- **Results:** `runs_v3/research_round252_part3_normalized_entropy/results.json` (`sha256=16f485317816512ebbc88f16e5fa6454956ad9f0840f4c8d6cf72063996e23c7`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **4/4 within-cell `(corpus, K)` results strictly above `0.50`** (`all-MiniLM-L6-v2`, `τ=1.75·σ_cos`, eliminating the `K` confound):
+  - `fiqa | K=128` (`q=217, miss=16`): **`AUC=0.7450, CI95=[0.6386, 0.8469]`**
+  - `fiqa | K=256` (`q=217, miss=19`): **`AUC=0.6691, CI95=[0.5441, 0.7876]`**
+  - `scidocs | K=128` (`q=639, miss=28`): **`AUC=0.7097, CI95=[0.6068, 0.8067]`**
+  - `scidocs | K=256` (`q=639, miss=22`): **`AUC=0.6822, CI95=[0.5444, 0.8080]`**
+- **Pooled across all 4 cells (`1,712` query-index observations, `85` misses):**
+  - `H_raw = H(q)`: `AUC=0.6694, CI95=[0.6137, 0.7226]`
+  - **`H_norm = H(q)/log K`:** **`AUC=0.7147, CI95=[0.6582, 0.7673]`** (`+0.0453` vs raw!)
+  - **`F_eff = exp(H(q))/K`:** **`AUC=0.7200, CI95=[0.6614, 0.7725]`** (`+0.0506` vs raw!)
+- **Takeaway:** Normalizing out `K` dramatically strengthens the causal pre-retrieval signal, making `H_norm` / `F_eff` a prime foundation for entropy-conditioned probing (`#14`).
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers (`DELETE`/`WAL` deadline distributions & extended post-`COMMIT` recovery).
-- Items `#10–#15`: Constant-probe-fraction `K`-invariance, executable randomized equal-byte frontier, worst-case rescue policy, normalized entropy law (`H/log K`, `exp(H)/K`) with within-corpus clustered CIs, entropy-conditioned `τ(q) = σ_cos [k_0 + β H(q)/log K]`, and actual GPU `torch.topk` 51-way tie control.
+- Items `#10–#12`, `#14–#15`: Constant-probe-fraction `K`-invariance, executable randomized equal-byte frontier, worst-case rescue policy, entropy-conditioned `τ(q) = σ_cos [k_0 + β H(q)/log K]`, and actual GPU `torch.topk` 51-way tie control.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

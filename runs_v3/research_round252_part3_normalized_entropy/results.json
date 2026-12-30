@@ -1,0 +1,86 @@
+{
+  "round": "252_part3_normalized_entropy",
+  "commit": "f8605f932175d323082042f2e5b3aa39299b3460",
+  "review_commit": "e295e82",
+  "script_sha256": "e538aa5defd5425e2e701feacb3b653887f1842810e2ba90137448f8e254f4a6",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 139.428,
+  "cells": [
+    {
+      "corpus": "fiqa",
+      "k": 128,
+      "n_queries": 217,
+      "n_misses": 16,
+      "within_cell_H_norm": {
+        "auc": 0.745,
+        "ci95": [
+          0.6386,
+          0.8469
+        ]
+      }
+    },
+    {
+      "corpus": "fiqa",
+      "k": 256,
+      "n_queries": 217,
+      "n_misses": 19,
+      "within_cell_H_norm": {
+        "auc": 0.6691,
+        "ci95": [
+          0.5441,
+          0.7876
+        ]
+      }
+    },
+    {
+      "corpus": "scidocs",
+      "k": 128,
+      "n_queries": 639,
+      "n_misses": 28,
+      "within_cell_H_norm": {
+        "auc": 0.7097,
+        "ci95": [
+          0.6068,
+          0.8067
+        ]
+      }
+    },
+    {
+      "corpus": "scidocs",
+      "k": 256,
+      "n_queries": 639,
+      "n_misses": 22,
+      "within_cell_H_norm": {
+        "auc": 0.6822,
+        "ci95": [
+          0.5444,
+          0.808
+        ]
+      }
+    }
+  ],
+  "pooled_4_cells": {
+    "H_raw": {
+      "auc": 0.6694,
+      "ci95": [
+        0.6137,
+        0.7226
+      ]
+    },
+    "H_norm": {
+      "auc": 0.7147,
+      "ci95": [
+        0.6582,
+        0.7673
+      ]
+    },
+    "F_eff": {
+      "auc": 0.72,
+      "ci95": [
+        0.6614,
+        0.7725
+      ]
+    }
+  },
+  "all_ok": true
+}
