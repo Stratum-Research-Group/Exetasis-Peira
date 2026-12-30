@@ -24,6 +24,16 @@
   - **`K=256` (`p=50, 57`)**: `build=0.078s`, `10.793 MB`, `3.152 MB (-0.98%)`, **`99.92%`**, **`2.117/2.915 ms`**, **`460.7 QPS`**.
 - **Conclusion:** Unlike 384-d `all-MiniLM-L6-v2` (where `K=128` won `4/4` corpora), 768-d `bge-base-en-v1.5` **reverses to `K=256`** at matched bytes (`+0.42 pp` retention, `1.20×` higher `QPS`, `20%` lower `p99`). Optimal `K*` is encoder-geometry dependent, not a universal constant.
 
+## Part 3 — Anisotropic 384-d `e5-small-v2` on `scidocs` (`research_round258_part3_e5_small_k_scaling.py`)
+
+- **Script:** `research_round258_part3_e5_small_k_scaling.py`
+- **Results:** `runs_v3/research_round258_part3_e5_small_k_scaling/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `mu_cos=0.7899`, `sigma_cos=0.0240`, `elapsed_s=82.27`)
+- **Results (`scidocs`, `25,657` docs, `384`-d `e5-small-v2`, `C=50`, `2` seeds):**
+  - `K=64` (`p=18, 17`): `build=0.035s`, `5.178 MB`, `1.585 MB (-0.52%)`, `96.83%`, `1.595/2.267 ms`, `601.9 QPS`.
+  - `K=128` (`p=32, 32`): `build=0.040s`, `5.277 MB`, `1.593 MB (+0.00%)`, **`98.14%`**, `1.695/2.349 ms`, `578.6 QPS`.
+  - **`K=256` (`p=53, 56`)**: `build=0.048s`, `5.473 MB`, `1.598 MB (+0.27%)`, `97.94%`, **`1.455/1.844 ms`**, **`671.8 QPS`**.
+- **Takeaway (4-encoder `scidocs` matrix):** Both `e5-small-v2` (`384`-d, `μ_cos=0.7899`) and `bge-base-en-v1.5` (`768`-d) achieve lower `p50`/`p99` and higher `QPS` at `K=256`, confirming the shift is driven by encoder geometry/anisotropy rather than dimensionality alone.
+
 ## Open Gates
 - Independent native Windows verification of `round257_worker.py` (`#1–#8`) and `research_round257_part2_emission_fence_64k.py` (`#9–#11`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
