@@ -1,0 +1,53 @@
+{
+  "round": "245_part1_nested_evt_selection",
+  "commit": "467fbf65d03f9728bcd5ce988917aaf302381676",
+  "script_sha256": "91f112a037c27f90cdb16bf05a4e5c45d4c4bf5aa175cb276d1a182c6bb88041",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "source_sha256": "88348ac149636712db285ce8a4a43ea9c8d2b5af13d2cac32726d112085b4121",
+  "elapsed_s": 0.322,
+  "baselines": {
+    "always_gaussian": 0.037484,
+    "always_mbcf": 0.034283,
+    "oracle": 0.028541
+  },
+  "nested_loco": {
+    "mean_rmse": 0.036408,
+    "accuracy": 0.4722,
+    "chosen_feature_sets": {
+      "g1_g2_d_proxy": 2,
+      "g1_g2_d_unc": 3,
+      "abs_g2_only": 1,
+      "g1_g2_only": 2,
+      "g1_g2_inv_mu_sq": 1
+    },
+    "vs_gaussian_mean": -0.001076,
+    "vs_gaussian_cluster_ci95": [
+      -0.005085,
+      0.003234
+    ],
+    "vs_mbcf_mean": 0.002124,
+    "vs_mbcf_cluster_ci95": [
+      -0.003126,
+      0.009435
+    ]
+  },
+  "nested_loeo": {
+    "mean_rmse": 0.031487,
+    "accuracy": 0.6111,
+    "chosen_feature_sets": {
+      "g1_g2_d_unc": 1,
+      "g1_g2_d_proxy": 3
+    },
+    "vs_gaussian_mean": -0.005997,
+    "vs_gaussian_cluster_ci95": [
+      -0.00993,
+      -0.002531
+    ],
+    "vs_mbcf_mean": -0.002797,
+    "vs_mbcf_cluster_ci95": [
+      -0.005922,
+      0.0
+    ]
+  },
+  "all_ok": true
+}
