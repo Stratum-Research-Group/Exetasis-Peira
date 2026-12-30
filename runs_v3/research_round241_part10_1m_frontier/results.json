@@ -1,0 +1,102 @@
+{
+  "round": "241_part10_1m_frontier",
+  "commit": "3c9d4295de9b84d78125fb30deef5cb6bdbdba84",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "141f96c8be97effc162fc37374242c2c3eaa66c12f464f12c74e029048b5fa00",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": 7.131,
+  "total_disclosures": 0,
+  "scales": [
+    {
+      "n_docs": 100000,
+      "revoked_pct": 20.0,
+      "runs": [
+        {
+          "backend": "gpu_fp32",
+          "resident_mb": 146.48,
+          "peak_vram_mb": 179.44,
+          "p50_ms": 0.448,
+          "p95_ms": 0.657,
+          "p99_ms": 1.54,
+          "top10_overlap_pct": 100.0,
+          "disclosures": 0
+        },
+        {
+          "backend": "gpu_fp16",
+          "resident_mb": 73.24,
+          "peak_vram_mb": 106.53,
+          "p50_ms": 0.239,
+          "p95_ms": 0.254,
+          "p99_ms": 0.412,
+          "top10_overlap_pct": 99.53,
+          "disclosures": 0
+        },
+        {
+          "backend": "cpu_fp32",
+          "resident_mb": 146.48,
+          "peak_vram_mb": 0.0,
+          "p50_ms": 6.41,
+          "p95_ms": 6.687,
+          "p99_ms": 6.688,
+          "top10_overlap_pct": 100.0,
+          "disclosures": 0,
+          "n_queries": 16
+        }
+      ]
+    },
+    {
+      "n_docs": 500000,
+      "revoked_pct": 20.0,
+      "runs": [
+        {
+          "backend": "gpu_fp32",
+          "resident_mb": 732.42,
+          "peak_vram_mb": 768.81,
+          "p50_ms": 1.922,
+          "p95_ms": 2.134,
+          "p99_ms": 2.152,
+          "top10_overlap_pct": 100.0,
+          "disclosures": 0
+        },
+        {
+          "backend": "gpu_fp16",
+          "resident_mb": 366.21,
+          "peak_vram_mb": 400.64,
+          "p50_ms": 0.985,
+          "p95_ms": 1.118,
+          "p99_ms": 1.201,
+          "top10_overlap_pct": 99.38,
+          "disclosures": 0
+        }
+      ]
+    },
+    {
+      "n_docs": 1000000,
+      "revoked_pct": 20.0,
+      "runs": [
+        {
+          "backend": "gpu_fp32",
+          "resident_mb": 1464.84,
+          "peak_vram_mb": 1505.52,
+          "p50_ms": 3.872,
+          "p95_ms": 5.878,
+          "p99_ms": 6.233,
+          "top10_overlap_pct": 100.0,
+          "disclosures": 0
+        },
+        {
+          "backend": "gpu_fp16",
+          "resident_mb": 732.42,
+          "peak_vram_mb": 769.24,
+          "p50_ms": 1.913,
+          "p95_ms": 2.026,
+          "p99_ms": 2.155,
+          "top10_overlap_pct": 99.84,
+          "disclosures": 0
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}

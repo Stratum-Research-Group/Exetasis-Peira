@@ -87,6 +87,15 @@
 - Two independent stores (`st-A`, `st-B`, `32,000` requests each = `64,000` total) combining authenticated reads, membership migrations, winning-document revocations, reinstatements, real `unified_staged_worker_v241` writes, and real `recover_and_reconcile_v241` checks:
   - **`64,000/64,000`** accounted, **`0`** disclosures, **`0`** cross-store errors, both stores `ckpt_version=4`, `op_ledger == op_receipt_ledger`, `pending_digests=0` (`0.779 s`).
 
+## Part 10 — Million-Document Authenticated CPU/GPU Frontier (`#15`, `research_round241_part10_1m_frontier.py`)
+
+- **Script:** `research_round241_part10_1m_frontier.py`
+- **Results:** `runs_v3/research_round241_part10_1m_frontier/results.json` (`sha256=2416fa1d815ea4f407a2533414c3274265e3839b9329363fe591664242f0a95e`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Live authorization bitmask (`20%` revoked, **`0` disclosures** across all scales) on `NVIDIA GeForce RTX 5060 Ti` (`d=384`):
+  - **`100,000`:** `FP32` `0.448 ms` (`p99=1.540`, `146 MB`) vs **`FP16`** **`0.239 ms` (`p99=0.412`, `73 MB`, `99.5%` overlap)**
+  - **`500,000`:** `FP32` `1.922 ms` (`p99=2.152`, `732 MB`) vs **`FP16`** **`0.985 ms` (`p99=1.201`, `366 MB`, `99.4%` overlap)**
+  - **`1,000,000`:** `FP32` `3.872 ms` (`p99=6.233`, `1,465 MB`) vs **`FP16`** **`1.913 ms` (`p99=2.155`, `732 MB`, `99.8%` overlap)**
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 9 Round 241 manifests.
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 10 Round 241 manifests (`#9` Windows resource reclamation included).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
