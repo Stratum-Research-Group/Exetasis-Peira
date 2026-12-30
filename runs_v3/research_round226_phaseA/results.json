@@ -1,0 +1,16 @@
+{
+  "round": "226_phaseA",
+  "commit": "17a1cf12e1dc3af4ac38ee8682bfcd99a9bf77b9",
+  "script_sha256": "ec11af2442ad616ea9a054c365bd1d03db5beb579d5934dce79fe6ff79c66dcc",
+  "worker_sha256": "0e8cf295f8489f5c5f75cf653a271fb76d53d7373c7d83254fcadbe6d7c4c117",
+  "elapsed_s": 0.29,
+  "single_lock_ok": true,
+  "oracle_ok": true,
+  "revocation_ok": true,
+  "pending_blocked_ok": true,
+  "lock_timeout_ok": true,
+  "concurrent_ok": true,
+  "concurrent_reads": 40,
+  "concurrent_errors": [],
+  "all_ok": true
+}
