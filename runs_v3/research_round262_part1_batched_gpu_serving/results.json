@@ -1,0 +1,74 @@
+{
+  "round": "262_part1_batched_gpu_serving",
+  "commit": "7935a94d1f926c8c9671e5bdf731b2b4548ad773",
+  "script_sha256": "ac9a2fce5506ff640acbd2a8d7990a542f3e87a926073eed3da580c3e37f32de",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "corpus": "real_100k_fiqa_tcov_minilm",
+  "n_docs": 100000,
+  "dim": 384,
+  "peak_vram_mb": 239.24,
+  "elapsed_s": 2.94,
+  "batches": [
+    {
+      "batch_size": 1,
+      "n_timed_batches": 256,
+      "batch_p50_ms": 2.732,
+      "batch_p99_ms": 3.086,
+      "per_query_p50_ms": 2.7319,
+      "qps_at_p50": 366.0,
+      "parity_vs_b1": "256/256",
+      "parity_pct": 100.0
+    },
+    {
+      "batch_size": 4,
+      "n_timed_batches": 64,
+      "batch_p50_ms": 2.739,
+      "batch_p99_ms": 3.151,
+      "per_query_p50_ms": 0.6847,
+      "qps_at_p50": 1460.4,
+      "parity_vs_b1": "256/256",
+      "parity_pct": 100.0
+    },
+    {
+      "batch_size": 8,
+      "n_timed_batches": 32,
+      "batch_p50_ms": 2.78,
+      "batch_p99_ms": 3.311,
+      "per_query_p50_ms": 0.3475,
+      "qps_at_p50": 2877.3,
+      "parity_vs_b1": "256/256",
+      "parity_pct": 100.0
+    },
+    {
+      "batch_size": 16,
+      "n_timed_batches": 32,
+      "batch_p50_ms": 2.943,
+      "batch_p99_ms": 3.364,
+      "per_query_p50_ms": 0.1839,
+      "qps_at_p50": 5437.4,
+      "parity_vs_b1": "256/256",
+      "parity_pct": 100.0
+    },
+    {
+      "batch_size": 32,
+      "n_timed_batches": 32,
+      "batch_p50_ms": 3.047,
+      "batch_p99_ms": 3.556,
+      "per_query_p50_ms": 0.0952,
+      "qps_at_p50": 10500.8,
+      "parity_vs_b1": "256/256",
+      "parity_pct": 100.0
+    },
+    {
+      "batch_size": 64,
+      "n_timed_batches": 32,
+      "batch_p50_ms": 3.291,
+      "batch_p99_ms": 3.57,
+      "per_query_p50_ms": 0.0514,
+      "qps_at_p50": 19445.1,
+      "parity_vs_b1": "256/256",
+      "parity_pct": 100.0
+    }
+  ],
+  "all_ok": true
+}
