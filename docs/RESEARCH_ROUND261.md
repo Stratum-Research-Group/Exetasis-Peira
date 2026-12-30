@@ -168,7 +168,16 @@
   - **`bge-base-en-v1.5` (768-d, `mean_cos=0.5258`):** `K=64` mean `recall@10=96.66%` vs `K=128` **`98.02%`** (`+1.37 pp`, `3/3` seeds), `Δp50=+0.006 ms`.
 - **Cross-check with Part 11:** higher anisotropy (`e5-small-v2`, `mean_cos=0.7786`) directly shows lower recall (`95.03%` vs `98.02%` on `bge-base-en-v1.5`) at identical probe fraction.
 
+## Part 14 — Double-Held-Out Generalization (`#45`, `research_round261_part14_double_heldout.py`)
+
+- **Script:** `research_round261_part14_double_heldout.py`
+- **Results:** `runs_v3/research_round261_part14_double_heldout/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=26.98`)
+- **Unseen corpus + unseen encoder:** `beir_nfcorpus` (`3,633` docs, `323` queries) + `BAAI/bge-small-en-v1.5` (384-d, `mean_cos=0.5639`, `cov_eff_rank=152.9`, `list_cv=0.606–0.707`).
+- **Both frozen hypotheses transferred:**
+  - `causal_selector_cpu_exact_optimal=True`: `cpu_exact` (`p50=0.064 ms`, `p99=0.129 ms`, `recall@10=100.0%`) beats IVF `K=128` (`mean p50=0.099 ms`, `93.01%`) on both speed and recall.
+  - `k128_beats_k64_recall_all_3_seeds=True`: `K=128, p=32` (`93.00%`, `92.82%`, `93.22%`) beats `K=64, p=16` (`89.60%`, `89.85%`, `88.95%`) on `3/3` seeds.
+
 ## Open Gates
 - Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
-- Remaining extended/GPU items: `#29` (`1M`-op soak extension), `#39` (`299`-query `1M` distinct real BEIR `nq` original-FP32 confirmation), and `#45` (double-held-out unseen corpus+encoder generalization).
+- Final 2 extended items remaining in the 50-point Round 261 programme: `#29` (`1M`-op soak extension) and `#39` (`299`-query `1M` distinct real BEIR `nq` original-FP32 confirmation, ~14 min encode).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
