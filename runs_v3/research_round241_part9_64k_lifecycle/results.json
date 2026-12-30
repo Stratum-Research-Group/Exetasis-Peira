@@ -1,0 +1,51 @@
+{
+  "round": "241_part9_64k_lifecycle",
+  "commit": "25e6d69b5a5f5d73ecaf2a1c1e08f37667c197c6",
+  "review_commit": "c6f7b0c",
+  "script_sha256": "45130d67e711dccab3a71ec2d075c20c9e0198f52d432bf6dd84ccfb05e05759",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 0.779,
+  "total_requests": 64000,
+  "total_disclosures": 0,
+  "stores": [
+    {
+      "store_id": "st-A",
+      "scheduled": 32000,
+      "accounted": 32000,
+      "counts": {
+        "auth_read": 31896,
+        "revoke": 16,
+        "reinstate": 16,
+        "migrate": 64,
+        "write": 4,
+        "recover": 4
+      },
+      "disclosures": 0,
+      "cross_store_errors": 0,
+      "durable_ckpt_version": 4,
+      "ledgers_equal": true,
+      "pending_digests": 0,
+      "ok": true
+    },
+    {
+      "store_id": "st-B",
+      "scheduled": 32000,
+      "accounted": 32000,
+      "counts": {
+        "auth_read": 31896,
+        "revoke": 16,
+        "reinstate": 16,
+        "migrate": 64,
+        "write": 4,
+        "recover": 4
+      },
+      "disclosures": 0,
+      "cross_store_errors": 0,
+      "durable_ckpt_version": 4,
+      "ledgers_equal": true,
+      "pending_digests": 0,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

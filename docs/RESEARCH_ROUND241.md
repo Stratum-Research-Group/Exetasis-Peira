@@ -80,6 +80,13 @@
   - `loco_ridge_minus_mbcf`: `-0.001707`, corpus-cluster `CI95=[-0.005530, +0.003129]` (includes zero).
   - `loeo_ridge_minus_mbcf`: `-0.001185`, encoder-cluster `CI95=[-0.004606, +0.001356]` (includes zero).
 
+## Part 9 — 64,000-Request Dynamic Dual-Store Lifecycle (`#8`, `research_round241_part9_64k_lifecycle.py`)
+
+- **Script:** `research_round241_part9_64k_lifecycle.py`
+- **Results:** `runs_v3/research_round241_part9_64k_lifecycle/results.json` (`sha256=e897f51205e81a86660637407b3007874b004d1f117ad970b9be171d4dc3963a`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Two independent stores (`st-A`, `st-B`, `32,000` requests each = `64,000` total) combining authenticated reads, membership migrations, winning-document revocations, reinstatements, real `unified_staged_worker_v241` writes, and real `recover_and_reconcile_v241` checks:
+  - **`64,000/64,000`** accounted, **`0`** disclosures, **`0`** cross-store errors, both stores `ckpt_version=4`, `op_ledger == op_receipt_ledger`, `pending_digests=0` (`0.779 s`).
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 8 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`, `part5_cap80_scidocs_ni`, `part6_evt_20pairs`, `part7_oracle_and_ties`, `part8_hierarchical_evt_ci`).
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 9 Round 241 manifests.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
