@@ -32,6 +32,15 @@
   - **`rerank` (`2/6`):** `qid=6554` (`-0.008851`, `54` vs `36`) and `qid=7590` (`-0.268800`, `80` vs `36`) — extra non-relevant docs displaced a relevant doc's rank.
 - **Actionable insight:** Raising `p_min` from `8` → `25` targets both routing regressions (`21`, `24` probes) while keeping both big adaptive wins (`80` probes).
 
+## Part 4 — `p_min=25` Routing-Rescue Ablation on `fiqa` (`research_round246_part4_pmin25_ablation.py`)
+
+- **Script:** `research_round246_part4_pmin25_ablation.py`
+- **Results:** `runs_v3/research_round246_part4_pmin25_ablation/results.json` (`sha256=12a0de8435c0bf7a89b4467ef29e7202042ecab309ef3162db598dd4db1a0e88`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Tests Part 3's hypothesis on the exact same 324 held-out `fiqa` queries:
+  - `adaptive_p8_80`: `2.092 MB`, `p50=1.383 ms`, `p99=4.592 ms`, `98.87%` `nDCG@10` ret, `98.89%` overlap.
+  - **`adaptive_p25_80`:** `2.308 MB`, **`p50=1.474 ms` (`1.28×` faster vs `fixed_p36`)**, `p99=4.627 ms` (`+0.035 ms` vs `p8_80`), **`99.03%` `nDCG@10` ret**, **`99.07%` overlap**.
+  - `fixed_p36`: `2.158 MB`, `p50=1.892 ms`, `p99=2.580 ms`, `98.65%` `nDCG@10` ret, `98.58%` overlap.
+
 ## Open Gates
-- Independent native Windows confirmation of Round 246 Parts 1–3 (`f1ecbd7`, `06f87b1`, and this commit) and prior open Windows SQLite deadline/commit items.
+- Independent native Windows confirmation of Round 246 Parts 1–4 (`f1ecbd7` → this commit) and prior open Windows SQLite deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

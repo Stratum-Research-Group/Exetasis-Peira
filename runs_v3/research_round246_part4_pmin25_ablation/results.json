@@ -1,0 +1,41 @@
+{
+  "round": "246_part4_pmin25_ablation",
+  "commit": "44d778e3cf5bdbd4ad087aaa2bb4f6c9e58271c6",
+  "script_sha256": "eb335f77a8057639eb6bbeab933e50ed8a5f88632b03e3028c74aabf67567d5c",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "elapsed_s": 46.555,
+  "n_eval_queries": 324,
+  "results": [
+    {
+      "policy": "adaptive_p8_80",
+      "mean_mb": 2.092,
+      "p50_ms": 1.383,
+      "p95_ms": 4.327,
+      "p99_ms": 4.592,
+      "ndcg_at_10": 0.35994,
+      "ndcg_ret_pct": 98.87,
+      "overlap_pct": 98.89
+    },
+    {
+      "policy": "adaptive_p25_80",
+      "mean_mb": 2.308,
+      "p50_ms": 1.474,
+      "p95_ms": 4.39,
+      "p99_ms": 4.627,
+      "ndcg_at_10": 0.36054,
+      "ndcg_ret_pct": 99.03,
+      "overlap_pct": 99.07
+    },
+    {
+      "policy": "fixed_p36",
+      "mean_mb": 2.158,
+      "p50_ms": 1.892,
+      "p95_ms": 2.184,
+      "p99_ms": 2.58,
+      "ndcg_at_10": 0.35916,
+      "ndcg_ret_pct": 98.65,
+      "overlap_pct": 98.58
+    }
+  ],
+  "all_ok": true
+}
