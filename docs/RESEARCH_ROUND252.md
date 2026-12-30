@@ -49,7 +49,16 @@
   - **`scidocs | K=128`:** monotonic miss reduction **`24 → 21 → 20 → 19 → 18` (`-25%`)** and retention lift **`98.77% → 99.38%`**; at `β=2.0`, **`Δ=+0.00131, CI95=[+0.000137, +0.002763]`** (strictly superior to `β=0`, at `+11.12%` bytes, `p99: 2.167 → 3.265 ms`).
   - **`fiqa | K=256`:** **honest flat result** — misses stay at `22` across all `β` while bytes drift `+2.61%` to `+9.83%` (`β=2.0`: `Δ=-0.00098, CI95=[-0.002903, 0.0]`), showing mean-centering alone does not fix an under-probed base margin.
 
+## Part 5 — Actual GPU `torch.topk` 51-Way Boundary-Tie Determinism (`#15`, `research_round252_part5_gpu_topk_ties.py`)
+
+- **Script:** `research_round252_part5_gpu_topk_ties.py`
+- **Results:** `runs_v3/research_round252_part5_gpu_topk_ties/results.json` (`sha256=1c6adf6a5f4fe981d690c95e1690baf51909a87ddb2a8f0a57a0ae89027d8c8f`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- `100` shuffled permutations of a 51-way exact tie (global IDs `50..100`, with IDs `50..59` revoked → expected top-10 `[60..69]`) passed through **actual GPU `torch.topk` (`C=20`)**:
+  - **Raw GPU `torch.topk(sc_masked, 20)`:** **`0/100`** exact ascending global-ID order (`0` disclosures) — directly confirming review `e295e82`'s warning!
+  - **Tie-safe GPU boundary expansion (`sc_masked >= kth_val` + `np.lexsort((global_ids, -scores))[:10]`):** **`100/100`** exact ascending global-ID order (`0` disclosures).
+
 ## Open Gates
 - Items `#7–#9`: Bounded SQLite transactions in a versioned worker against competing readers/writers (`DELETE`/`WAL` deadline distributions & extended post-`COMMIT` recovery).
-- Items `#10–#12`, `#15`: Constant-probe-fraction `K`-invariance, executable randomized equal-byte frontier, worst-case rescue policy, and actual GPU `torch.topk` 51-way tie control.
+- Items `#10–#12`: Constant-probe-fraction `K`-invariance, executable randomized equal-byte frontier, and worst-case rescue policy.
+- Distinct 1M real-doc corpus remains uncached locally.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

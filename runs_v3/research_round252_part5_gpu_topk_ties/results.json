@@ -1,0 +1,28 @@
+{
+  "round": "252_part5_gpu_topk_ties",
+  "commit": "60f2758d582fbcb3b05bf0b76d0713a862f1e7db",
+  "review_commit": "e295e82",
+  "script_sha256": "6c827cb9898cfb42df28e28b4b7c429a51ff6bfeeb43becb21a77b1043de8ffa",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": 0.986,
+  "n_trials": 100,
+  "gated_c": 20,
+  "expected_top10": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69
+  ],
+  "raw_gpu_topk_exact": "0/100",
+  "raw_gpu_topk_disclosures": 0,
+  "tie_safe_gpu_topk_exact": "100/100",
+  "tie_safe_gpu_topk_disclosures": 0,
+  "all_ok": true
+}
