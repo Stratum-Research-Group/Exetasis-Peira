@@ -1,0 +1,68 @@
+{
+  "round": "261_part7_batchB_auth_lifecycle",
+  "commit": "beeed3f9c15b4eed5bd5e8ed0d8d8722a2a1f4d9",
+  "review_commit": "c1fd54b",
+  "script_sha256": "ac64fd7c02ea642bb068782d1b9f02a9f293e10b23737124030b0eda23e1e500",
+  "worker_v261_sha256": "92b395ef6fa6118346f94fb4dda5b630925d3fd2e27bdda6bab4c1c5f77bb486",
+  "elapsed_s": 0.013,
+  "concurrent_dual_store_lifecycle_16_17_18": {
+    "store_B": {
+      "transitions": 256,
+      "oracle_matches": 256,
+      "emission_log_len": 256,
+      "disclosures": 0,
+      "seed_off": 2
+    },
+    "store_A": {
+      "transitions": 256,
+      "oracle_matches": 256,
+      "emission_log_len": 256,
+      "disclosures": 0,
+      "seed_off": 1
+    }
+  },
+  "continuous_auth_churn_19": {
+    "max_retries": 3,
+    "attempts_made": 4,
+    "emitted": false,
+    "refusal_reason": "auth_churn_retries_exhausted",
+    "disclosures": 0
+  },
+  "exact_ranking_equivalence_20": {
+    "controls": [
+      {
+        "case": "empty_0",
+        "n_returned": 0,
+        "exact_match": true
+      },
+      {
+        "case": "single_1",
+        "n_returned": 1,
+        "exact_match": true
+      },
+      {
+        "case": "sparse_4",
+        "n_returned": 4,
+        "exact_match": true
+      },
+      {
+        "case": "sparse_9",
+        "n_returned": 9,
+        "exact_match": true
+      },
+      {
+        "case": "exact_10",
+        "n_returned": 10,
+        "exact_match": true
+      },
+      {
+        "case": "full_ties_12",
+        "n_returned": 10,
+        "exact_match": true
+      }
+    ],
+    "all_sparse_and_tie_match": true,
+    "reinstatement_restores_rank0": true
+  },
+  "all_ok": true
+}

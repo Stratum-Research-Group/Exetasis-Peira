@@ -78,7 +78,16 @@
   - `shared_64`: `A=70.62%`, `B=76.77%`, `overall=71.25%` (`+26.73 pp` overall hit rate, trading off `B` isolation).
 - **Live backup restoration (`#30`):** SQLite `Connection.backup()` captured during active WAL publication between gen 1 and gen 2 restored cleanly (`integrity_check="ok"`, `gens=[1]`, `ops=["op1"]`, `snapshot_consistent=True`).
 
+## Part 7 — Atomic Publication, Consumer Verification, Dual-Store Lifecycle, Churn & Exact Equivalence (`#16–#20`, `research_round261_part7_batchB_auth_lifecycle.py`)
+
+- **Script:** `research_round261_part7_batchB_auth_lifecycle.py`
+- **Results:** `runs_v3/research_round261_part7_batchB_auth_lifecycle/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.013`)
+- **Concurrent dual-store lifecycle (`#16–#18`):** `store_A` (`256/256`) and `store_B` (`256/256`) directed epoch transitions executed concurrently under per-store `auth_lock`, verified against a zero-shared-code pure-Python exhaustive oracle (`512/512` exact matches, `0` disclosures).
+- **Continuous authorization churn (`#19`):** authority mutated before every handoff across `max_retries=3` (`4` attempts); emitted=`False`, `refusal_reason="auth_churn_retries_exhausted"`, `0` disclosures.
+- **Exact ranking equivalence (`#20`):** `6/6` sparse and tie controls match pure-Python oracle (`empty_0`, `single_1`, `sparse_4`, `sparse_9`, `exact_10`, `full_ties_12`); reinstatement restores doc `0` at rank `0`.
+- **Batch A & B complete:** items `#1–#20` are now implemented and Linux-verified.
+
 ## Open Gates
-- Independent native Windows verification of `round261_worker.py` and Part 2.
-- Remaining items in the 50-point Round 261 research programme (`#16–#20, #29, #33–#34, #36–#50`).
+- Independent native Windows verification of `round261_worker.py` (`781afde`) and Part 2 (`8d4a55e`).
+- Remaining items in the 50-point Round 261 research programme (`#29, #33–#34, #36–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
