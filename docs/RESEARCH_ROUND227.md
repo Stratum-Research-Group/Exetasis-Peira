@@ -31,11 +31,35 @@
 | `#8` Multi-pending queue (`2, 4, 8, 16`) | **`PASS`** | All 4 return `predecessor_intact=true, requires_retry=true, mutated=false`. |
 | `#9` `500` genuine exits + recursive recovery (`d=1,2,4,8,16`) | **`500 / 500 PASS`** | `100/100` at all 5 boundaries (`after_mem_replace`, `before_ckpt_replace`, `before_ckpt_meta`, `after_idx_save`, `after_journal`); all 5 recursive depths converge to `[1, 2]` with `idempotent_noop=true`. |
 
+## Part 3 — Phase C: `#12` Complete Accounting, `#13` Disjoint `d_eff` & `#14` Fresh `climate-fever` 5-Arm Evaluation (`research_round227_part3_phaseC.py`, `105.931s`)
+
+- **Script:** `research_round227_part3_phaseC.py` (`sha256=225c61e2a7d6c550fa45d6413d03a68568cec70084a2500e1777d656dbcd0186`)
+- **Results:** `runs_v3/research_round227_part3_phaseC/results.json` (`sha256=54977d95d853bb92a6efe791b6c4dab11e40c5fa9a6e335ee6c527f1e019ba5b`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `a9c6fb3c22c118e5bad1152264b9cce789d34bc5`
+
+### `#12` Consolidation Complete Storage Accounting (`k=72..96`, `3` seeds, `2,000 × 384` MiniLM)
+- At **`k = 80`** (first `k` passing `medoid ≥ 0.40` at **`0.40375`**, centroid `0.55630`): raw vector-count ratio is `25.00×`; **true byte ratio (vectors + `int32` assignments + `8 B` provenance) is `20.92×`**. (`k=76`: `medoid=0.39941` `< 0.40`.)
+
+### `#13` Disjoint-Pair `d_eff` Prediction (`10` disjoint `5,000`-doc pairs, NO shared docs)
+- **Honest negative result:** `d_eff` linear regression **`MAE = 0.076324`** vs constant training-mean baseline **`MAE = 0.058887`** (**`oos_r2 = -1.82348`**, `deff_beats_baseline=false`). The earlier `-0.884` correlation on contiguous slices does **not** generalize to disjoint pairs as a linear predictor.
+
+### `#14` Independent `climate-fever` Evaluation (fresh seeds `201..205`, `1,535` queries)
+
+| Policy | Mean `nDCG@10` | Mean Active Loss | Max CP 95% Upper | `5%` / `1%` Gate | Mean Dormant Hit@10 |
+| --- | --- | --- | --- | --- | --- |
+| `active_only` (`p=10`) | `0.23218` | `0.0000%` | `0.4210%` | **`PASS` / `PASS`** | `0.000%` |
+| **`protected_p9` (`p=9`)** | **`0.30883`** | **`2.3040%`** | **`4.1674%`** | **`PASS` / `FAIL`** | **`22.606%`** |
+| `protected_p8` (`p=8`) | `0.33056` | `4.9491%` | `7.2709%` | **`FAIL` / `FAIL`** | `32.469%` |
+| `fixed_7_3` (`p=7`) | `0.34264` | `8.5489%` | `11.4514%` | **`FAIL` / `FAIL`** | `39.075%` |
+| `unrestricted` (`p=0`) | `0.35621` | `16.4616%` | `22.8557%` | **`FAIL` / `FAIL`** | `48.169%` |
+
+- **Policy conclusion:** Do **not** adopt `p=8` globally — `p=8` passes `1%` on `nq` (`0.897%`) but fails even `5%` on `climate-fever` (`7.271%`). Keep **`p=9`** as the conservative default.
+
 ## Verification & Open Gates
 
-- **Manifests & frozen worker:** Both Round 227 manifests (`phaseA`, `part2_phaseB`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3`.
+- **Manifests & frozen worker:** All **3** Round 227 manifests (`phaseA`, `part2_phaseB`, `part3_phaseC`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=556e99b15177ed5c00265fe5260a0f50dd90677e295d87d308f166791e989fc3`.
 - **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.563s`).
 - **Open gates:**
-  - Round 227 Phase C (`#10`–`#15`): `3×64k` lifecycle, `ENOSPC`/backup, consolidation accounting (`k=72..96`), independent held-out `d_eff`, preregistered `p=8` confirmation on fresh queries, and scaling.
-  - Independent native Windows confirmation of `round227_worker.py` (`#1`–`#9`).
+  - Independent native Windows confirmation of `round227_worker.py` (`29a6f5b..HEAD`).
+  - Remaining extended endurance items (`#10` `3×64k`, `#11` interrupted backup, `#15` 1M-doc serving).
   - Autonomous permanent writes and shared production serving remain in **shadow mode**.
