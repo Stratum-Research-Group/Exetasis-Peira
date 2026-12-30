@@ -1,0 +1,91 @@
+{
+  "round": "230_part2_pop_law",
+  "commit": "cd9998b7de5d930293a0d12bdf2c8aebdd22f806",
+  "review_commit": "b23edc5",
+  "script_sha256": "d145b37beaf4e34dfe9b9edee2cf20a66d2b8a0b6c1dd5f8b6f2b2f3622554b9",
+  "worker_sha256": "6dd6404fe796b7491a994408922aa1f4406fa1bdbc8abea903b8f5937e74a516",
+  "elapsed_s": 0.949,
+  "q_sample_per_pair": 128,
+  "by_N": [
+    {
+      "N": 250,
+      "reps": 30,
+      "log_N": 5.52146,
+      "mean_M_N": 0.415838,
+      "std_M_N": 0.010578,
+      "mean_nn_cos": 0.413816,
+      "std_nn_cos": 0.008114,
+      "pearson_nn_vs_M_N": 0.54143
+    },
+    {
+      "N": 500,
+      "reps": 30,
+      "log_N": 6.21461,
+      "mean_M_N": 0.454582,
+      "std_M_N": 0.010757,
+      "mean_nn_cos": 0.456574,
+      "std_nn_cos": 0.009486,
+      "pearson_nn_vs_M_N": 0.62784
+    },
+    {
+      "N": 750,
+      "reps": 30,
+      "log_N": 6.62007,
+      "mean_M_N": 0.470966,
+      "std_M_N": 0.008108,
+      "mean_nn_cos": 0.473309,
+      "std_nn_cos": 0.008873,
+      "pearson_nn_vs_M_N": 0.66433
+    },
+    {
+      "N": 1000,
+      "reps": 30,
+      "log_N": 6.90776,
+      "mean_M_N": 0.484394,
+      "std_M_N": 0.011232,
+      "mean_nn_cos": 0.485157,
+      "std_nn_cos": 0.010722,
+      "pearson_nn_vs_M_N": 0.66522
+    },
+    {
+      "N": 1500,
+      "reps": 30,
+      "log_N": 7.31322,
+      "mean_M_N": 0.505693,
+      "std_M_N": 0.010205,
+      "mean_nn_cos": 0.505807,
+      "std_nn_cos": 0.010056,
+      "pearson_nn_vs_M_N": 0.76509
+    },
+    {
+      "N": 2000,
+      "reps": 30,
+      "log_N": 7.6009,
+      "mean_M_N": 0.52007,
+      "std_M_N": 0.009659,
+      "mean_nn_cos": 0.520525,
+      "std_nn_cos": 0.011285,
+      "pearson_nn_vs_M_N": 0.55797
+    },
+    {
+      "N": 5000,
+      "reps": 30,
+      "log_N": 8.51719,
+      "mean_M_N": 0.561657,
+      "std_M_N": 0.011128,
+      "mean_nn_cos": 0.563049,
+      "std_nn_cos": 0.010491,
+      "pearson_nn_vs_M_N": 0.69094
+    }
+  ],
+  "log_N_law": {
+    "slope_b": 0.04939,
+    "intercept_a": 0.144522,
+    "train_r2_N_le_2000": 0.998048,
+    "pred_mean_M_5000": 0.56519,
+    "actual_mean_M_5000": 0.561657,
+    "abs_err_5000": 0.003533,
+    "rel_err_5000_pct": 0.629
+  },
+  "all_ok": true
+}
