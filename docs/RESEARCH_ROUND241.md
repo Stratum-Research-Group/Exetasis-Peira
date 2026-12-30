@@ -53,6 +53,16 @@
   - `adaptive_cap80`: **`1.051 MB`/q (`-18.6%`)**, **`p50=0.820 ms` (`1.86×` faster)**, `p99=4.015 ms`, **`99.16%` `nDCG@10` ret**, `99.11%` overlap.
   - `fixed_p40`: `1.291 MB`/q, `p50=1.523 ms`, `p99=2.543 ms`, `99.56%` `nDCG@10` ret, `99.34%` overlap.
 
+## Part 6 — 5-Corpus, 20-Pair Distribution-Adaptive EVT Geometry Selector (`#14`, `research_round241_part6_evt_20pairs.py`)
+
+- **Script:** `research_round241_part6_evt_20pairs.py`
+- **Results:** `runs_v3/research_round241_part6_evt_20pairs/results.json` (`sha256=f9dde19197e84b71a9786d626c8c98e209a3c5bf2055904210c6fba8c9e233ce`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- Expanded dataset from 3 corpora (`12` pairs) to **5 corpora (`20` pairs)**: added `scifact` and `trec-covid` (4,000-doc deterministic reservoir samples × 4 cached encoders). MB-CF wins **`12/20`** pairs.
+- Univariate correlations with `rmse_G - rmse_MB`: `|excess_kurtosis|` (`r=+0.30435`), `skewness` (`r=-0.23659`), `eff_dim_proxy` (`r=+0.17854`).
+- **Breakthrough out-of-sample result (`ridge_g1_g2_effd` using `g1`, `g2`, `1/(μ²+σ²)`):**
+  - **LOCO (5 unseen-corpus folds):** **`0.029070`** RMSE (**`80.0%`** acc, `16/20`), beating both `always_mbcf` (`0.030777`) and `always_gaussian` (`0.035236`, **`-17.5%`**; oracle `0.025878`).
+  - **LOEO (4 unseen-encoder folds):** **`0.029592`** RMSE (**`65.0%`** acc), beating both `always_mbcf` (`0.030777`) and `always_gaussian` (`0.035236`, **`-16.0%`**).
+
 ## Open Gates
-- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 5 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`, `part5_cap80_scidocs_ni`).
+- Independent native Windows confirmation of `round241_worker.py` (`11382e622462...`) across all 6 Round 241 manifests (`phaseA`, `part2_evt_geometry_selector`, `part3_tail_capped_adaptive`, `part4_timeouts_dirty_crash`, `part5_cap80_scidocs_ni`, `part6_evt_20pairs`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
