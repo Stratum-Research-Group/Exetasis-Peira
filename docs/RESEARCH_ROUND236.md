@@ -61,6 +61,18 @@
 
 - **Takeaway:** Intercept-only recalibration removes `74.9%–90.0%` of frozen R231 error (mean anisotropy shift $\mu_{\text{enc}}$), while the slope $b_{\text{enc}}$ itself varies **`5.7×`** across model families — matching the Gaussian extreme-value form $\mu_{\text{enc}} + \sigma_{\text{enc}}\sqrt{2\ln N}$. Notably, `bge_small` (`384-d`, `b=0.1114`) and `bge_base` (`768-d`, `b=0.1196`) share nearly identical slopes despite doubling dimension, indicating `b` tracks **encoder-family cosine spread**, not embedding dimension alone.
 
+## Part 5 — Exact Analytical Finite-Population Order Statistics (`#13`, `research_round236_part5_exact_order_stats.py`)
+
+- **Script:** `research_round236_part5_exact_order_stats.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round236_part5_exact_order_stats/results.json` (`sha256=9c20095d6a3b0e8a3f7a9dabd1b7b67fa1575c1cd169d8f02f7fcdc1cb791584`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Exact formulas (log-space `gammaln`, $M=99{,}744$, `sum(pmf) == 1.0` across all 9 values of $N$):**
+  - Without replacement: $P(M_N = s_{(j)}) = \binom{j-1}{N-1} / \binom{M}{N}$
+  - With replacement: $P(M_N = s_{(j)}) = (j/M)^N - ((j-1)/M)^N$
+- **Agreement summary across $N \in \{500..95{,}000\}$:**
+  - Exact vs Monte Carlo (without replacement): RMSE = **`0.000626`** (`N=95k`: `0.68592` vs `0.68587`)
+  - Exact vs Monte Carlo (with replacement): RMSE = **`0.000675`** (`N=95k`: `0.66745` vs `0.66783`)
+  - Exact gap vs zero-shot $N_{\text{eff}}$ `sqrt_log_N` approximation: RMSE = **`0.001019`** (`N=500`: `-0.00013` vs `-0.00013`; `N=95k`: `-0.01847` vs `-0.01631`)
+
 ## Open Gates
-- Independent native Windows confirmation of `round236_worker.py` (all 4 Round 236 manifests: `phaseA`, `part2_adaptive_ivf_rerank`, `part3_frozen_adaptive_val`, `part4_slope_recalib`).
+- Independent native Windows confirmation of `round236_worker.py` (all 5 Round 236 manifests).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
