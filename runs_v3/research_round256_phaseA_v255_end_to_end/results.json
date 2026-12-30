@@ -1,0 +1,27 @@
+{
+  "round": "256_phaseA_v255_end_to_end",
+  "commit": "7ef608e947a2ca2bc6b6454b8bd77854cc3641af",
+  "review_commit": "00f3849",
+  "script_sha256": "59070927c31d8943170e5c89db5da0bb748f835dc3c99fb1a6caf19fced35888",
+  "worker_v241_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "worker_v255_sha256": "0ab955c34027be78a75dd5b862b5d0b66c1f3f6e2561a76206bc503654f8446f",
+  "elapsed_s": 0.714,
+  "p1_postcommit_crash_exit": 77,
+  "competing_writer_blocked_safely": true,
+  "recovery_1_crash_exit": 78,
+  "p2_postcommit_crash_exit": 80,
+  "recovery_2_crash_exit": 81,
+  "idempotent_replay_noop": true,
+  "serial_history_validation": {
+    "ok": true,
+    "reasons": []
+  },
+  "negative_control_receipt_gen99_rejected": true,
+  "negative_control_deleted_p2_rejected": true,
+  "post_recovery_writer_timeout_50ms": {
+    "ok": true,
+    "reason": "sqlite_lock_timeout",
+    "elapsed_ms": 50.126
+  },
+  "all_ok": true
+}
