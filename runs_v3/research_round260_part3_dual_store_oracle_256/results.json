@@ -1,0 +1,33 @@
+{
+  "round": "260_part3_dual_store_oracle_256",
+  "commit": "80d261817f99fa9cf7060775b15f5f2124b56fb7",
+  "review_commit": "0753a84",
+  "script_sha256": "f2197cd5e85ce210e40758ccbe17fecb70e1acab385796ea5252fae6c0cdbbc3",
+  "worker_v260_sha256": "938576166e91e3376d31a4498c0671fdc7d4cee488133069a01f37e0a698579c",
+  "elapsed_s": 0.29,
+  "stores": {
+    "A": {
+      "ok": true,
+      "transitions": 256,
+      "total_requests": 4096,
+      "emitted": 4096,
+      "refused": 0,
+      "retries": 3840,
+      "availability_pct": 100.0,
+      "disclosures": 0,
+      "oracle_mismatches": 0
+    },
+    "B": {
+      "ok": true,
+      "transitions": 256,
+      "total_requests": 4096,
+      "emitted": 4096,
+      "refused": 0,
+      "retries": 3840,
+      "availability_pct": 100.0,
+      "disclosures": 0,
+      "oracle_mismatches": 0
+    }
+  },
+  "all_ok": true
+}

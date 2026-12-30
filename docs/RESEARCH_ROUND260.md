@@ -29,6 +29,12 @@
   - `neg_reversed_selector`: **`valid=False`**, **`1,000/1,000` mismatches caught**.
   - `neg_always_empty_selector`: **`valid=False`**, **`1,000/1,000` mismatches caught**.
 
+## Part 3 — Integrated Dual-Store 256-Transition Oracle Lifecycle (`#11`, `research_round260_part3_dual_store_oracle_256.py`)
+
+- **Script:** `research_round260_part3_dual_store_oracle_256.py`
+- **Results:** `runs_v3/research_round260_part3_dual_store_oracle_256/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.29`)
+- **Verified across stores `A` and `B`:** `256` directed transitions each (`512` total), `4,096` requests/store (`8,192` total), `3,840` retries/store, **`100.0%` availability**, **`0` disclosures**, **`0/8,192` pure-Python oracle mismatches**.
+
 ## Open Gates
-- Independent native Windows release verification (`#15`) of `round260_worker.py` and Part 2.
+- Independent native Windows release verification (`#15`) of `round260_worker.py`, Part 2 (`#7–#10`), and Part 3 (`#11`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
