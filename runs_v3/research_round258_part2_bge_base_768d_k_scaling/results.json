@@ -1,0 +1,70 @@
+{
+  "round": "258_part2_bge_base_768d_k_scaling",
+  "commit": "1d886c5af1be565ac4e345c8bad6445c7e7d0a14",
+  "script_sha256": "23e2258cfae658a7462a6b0263a09d53507e2f72878770a7e0f5673c932e2808",
+  "worker_v257_sha256": "60615ae2c1d6ebf441a1a1fdaf8af9cb051619e28723fdb959772e28cde4095c",
+  "corpus": "scidocs",
+  "encoder": "bge_base_en_v1_5",
+  "dim": 768,
+  "n_docs": 25657,
+  "n_eval": 500,
+  "ks": [
+    64,
+    128,
+    256
+  ],
+  "seeds": [
+    25821,
+    25822
+  ],
+  "encode_s": 178.83,
+  "elapsed_s": 188.45,
+  "results": [
+    {
+      "k": 64,
+      "p_matched": [
+        16,
+        19
+      ],
+      "mean_build_s": 0.063,
+      "mean_index_mb": 10.203,
+      "mean_mb": 3.161,
+      "byte_drift_pct": -0.71,
+      "mean_ret_pct": 99.26,
+      "mean_p50_ms": 2.273,
+      "mean_p99_ms": 3.084,
+      "mean_qps": 432.8
+    },
+    {
+      "k": 128,
+      "p_matched": [
+        32,
+        32
+      ],
+      "mean_build_s": 0.065,
+      "mean_index_mb": 10.399,
+      "mean_mb": 3.183,
+      "byte_drift_pct": 0.0,
+      "mean_ret_pct": 99.5,
+      "mean_p50_ms": 2.518,
+      "mean_p99_ms": 3.652,
+      "mean_qps": 383.8
+    },
+    {
+      "k": 256,
+      "p_matched": [
+        50,
+        57
+      ],
+      "mean_build_s": 0.078,
+      "mean_index_mb": 10.793,
+      "mean_mb": 3.152,
+      "byte_drift_pct": -0.98,
+      "mean_ret_pct": 99.92,
+      "mean_p50_ms": 2.117,
+      "mean_p99_ms": 2.915,
+      "mean_qps": 460.7
+    }
+  ],
+  "all_ok": true
+}
