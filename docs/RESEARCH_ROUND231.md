@@ -46,7 +46,24 @@
 
 - **Honest negative finding:** Round 230's apparent cross-corpus transfer gain (`+0.11856` OOS $R^2$) does **not** hold for `nn_src + nn_dst` once the held-out domain is excluded from both source and destination roles (`-0.26678`). Per-domain breakdown shows `arguana` (debate corpus, `nn_within=0.70110`) drives the largest error (`mae_base=0.043041` → `mae_pred=0.119353`); `nn_src_only` beats baseline on the other 5 domains (`fiqa`, `scifact`, `nfcorpus`, `trec-covid`, `scidocs`) but remains only marginally positive overall (`+0.06797`).
 
+## Part 4 — Physical Compression–Fidelity–Retrieval Frontier (`#10`, `research_round231_part4_compression_frontier.py`, `12.501s`)
+
+- **Script:** `research_round231_part4_compression_frontier.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round231_part4_compression_frontier/results.json` (`sha256=d2d112b9cc6fd42e4ca164550202a5f604b7e88754b5fd87a821baaba23c08b2`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Full judged BEIR `scifact` corpus (`5,183` docs, `300` test queries with qrels, MiniLM `all-MiniLM-L6-v2`). Exact baseline: `raw_uncomp=7,961,344 B`, `raw_comp=7,381,120 B`, `nDCG@10=0.64508`, `Recall@10=0.78333`. Consolidated archive includes centroids `C` (`float32`), assignments `A` (`int32`), and provenance `P` (`int64`).
+
+| `k` | Comp Bytes | Ratio vs Raw Comp | Centroid Cos | Medoid Cos | `nDCG@10` | `nDCG` Ret | `Recall@10` | `Recall` Ret |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 | `59,048` | `125.00×` | `0.5737` | `0.4291` | `0.0159` | `2.5%` | `0.0357` | `4.5%` |
+| 48 | `82,450` | `89.52×` | `0.5967` | `0.4524` | `0.0221` | `3.4%` | `0.0447` | `5.7%` |
+| 64 | `105,652` | `69.86×` | `0.6126` | `0.4709` | `0.0256` | `4.0%` | `0.0461` | `5.9%` |
+| 80 | `128,752` | `57.33×` | `0.6232` | `0.4810` | `0.0381` | `5.9%` | `0.0863` | `11.0%` |
+| 96 | `151,733` | `48.65×` | `0.6347` | `0.4964` | `0.0435` | `6.8%` | `0.0847` | `10.8%` |
+| 128 | `197,720` | `37.33×` | `0.6517` | `0.5153` | `0.0550` | `8.5%` | `0.1271` | `16.2%` |
+| 256 | `380,839` | `19.38×` | `0.6924` | `0.5610` | `0.1078` | `16.7%` | `0.2488` | `31.8%` |
+
+- **Key scientific finding:** High centroid/medoid cosine fidelity (`0.6232` / `0.4810` at `k=80`) does **not** translate to judged top-10 retrieval quality (`5.9%` `nDCG@10` retention, `11.0%` `Recall@10` retention). Collapsing clusters to a single shared centroid erases intra-cluster score discrimination, so deterministic tie-breaking selects arbitrary members inside the winning cluster. Direct centroid-only consolidation is viable for coarse cluster routing/summarization, **not** as a drop-in replacement for exact top-10 vector retrieval (requires residual coding / PQ / IVF+rerank).
+
 ## Open Gates
-- Optional Round 231 Part 4 (`#10` physical compression-fidelity frontier: `Recall@10` / `nDCG@10` across `k ∈ {32,48,64,80,96,128,256}`).
 - Independent native Windows confirmation of `round231_worker.py`.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
