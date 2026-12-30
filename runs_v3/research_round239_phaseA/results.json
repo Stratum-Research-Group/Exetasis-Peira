@@ -1,0 +1,28 @@
+{
+  "round": "239_phaseA",
+  "commit": "ffe3223b9d922171b8b0a7947fc6ca1172db62e9",
+  "review_commit": "f41b639",
+  "script_sha256": "b34c13eaac27062ce93da64894256a80f699d0905e228e28a5c68550ceb85e1b",
+  "worker_sha256": "79cbdaece7428d1e34d5c539cabff249d0f5f37ae9c9d5be54a0d549f1da140a",
+  "elapsed_s": 0.395,
+  "deadline_25ms_vs_350ms_lock": {
+    "ok": false,
+    "reason": "sqlite_lock_timeout",
+    "mutated": false,
+    "elapsed_ms": 24.5,
+    "pass": true
+  },
+  "first_migration_recovery": {
+    "ok": true,
+    "mutated": true,
+    "idempotent_noop": false,
+    "pass": true
+  },
+  "second_noop_recovery": {
+    "ok": true,
+    "mutated": false,
+    "idempotent_noop": true,
+    "pass": true
+  },
+  "all_ok": true
+}

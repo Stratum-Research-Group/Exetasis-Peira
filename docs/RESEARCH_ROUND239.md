@@ -1,0 +1,36 @@
+# Round 239 Research Results (Review Baseline `f41b639`)
+
+- **Base commit:** `ffe3223b9d922171b8b0a7947fc6ca1172db62e9`
+- **Review baseline:** `f41b639` (Round 238 independently verified; all 5 manifests & 100/100 tie audits confirmed; 2 remaining deadline/mutation defects flagged)
+- **Status:** **Shadow mode maintained** for autonomous permanent writes and shared production serving pending independent review.
+- **Frozen shared worker:** `round239_worker.py` (`sha256=79cbdaece7428d1e34d5c539cabff249d0f5f37ae9c9d5be54a0d549f1da140a`) — frozen before Phase A completion. **DO NOT edit** so all Round 239 manifests share one SHA-256.
+
+## Phase A — End-to-End SQLite Deadline & Exact Diff Mutation Reporting (`#1`, `#2`, `#3`, `research_round239_phaseA.py`)
+
+- **Script:** `research_round239_phaseA.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round239_phaseA/results.json` (`sha256=f268c1fc2962348dd947b58cb8aaffaedf6657f4530d383fcfbb9503aa2cd976`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.551s`)
+
+| Finding (`f41b639`) | Fix in `round239_worker.py` | Verified Phase A Result |
+| --- | --- | --- |
+| `#1`/`#2` `25 ms` recovery blocked `370.4 ms` on exclusive SQLite lock | Adds `_probe_sqlite_write_deadline(stg_p, rem)` with `timeout=rem` + `PRAGMA busy_timeout` **before** `recover_and_reconcile_v225`, and forwards remaining `lock_timeout_s` | **`PASS`** (`25 ms` vs `350 ms` exclusive lock → **`24.5 ms`**, `ok=False, reason="sqlite_lock_timeout", mutated=False`). |
+| `#3` Legacy migration reports `mutated=False, idempotent_noop=True` | Exact serialized blob diff across `(op_ledger_json, op_receipt_ledger_json, quarantined_receipts_json)` | **`PASS`** (first call importing `p0`: **`mutated=True, idempotent_noop=False`**; second call: **`mutated=False, idempotent_noop=True`**). |
+
+## Part 2 — Monotone Bounded Cornish–Fisher Theory (`#13`, `research_round239_part2_monotone_cf.py`, `0.033s`)
+
+- **Script:** `research_round239_part2_monotone_cf.py` (`sha256` in committed file)
+- **Results:** `runs_v3/research_round239_part2_monotone_cf/results.json` (`sha256=9be58772091e1b57996b64dc83bde8d60487217aa1b640f8be98857360b35664`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Protocol:** Audits upper-tail quantile monotonicity and physical cosine bounds `[-1, 1]` on $z \in [0, 5.5]$ (through $N = 1{,}000{,}000$) across all 4 encoders on `fiqa`, comparing raw CF against cumulative-max isotonization + `[-1, 1]` clipping.
+
+| Encoder (`dim`) | Raw Reversals | Raw Bound Viols | MB Reversals | MB Bound Viols | Raw RMSE | MB RMSE | `N=1M` Pred (MB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `minilm_l6` (`384`) | `0` | **`344`** | **`0`** | **`0`** | `0.07146` | **`0.07143`** | `0.9167` |
+| `bge_small` (`384`) | **`182`** | `0` | **`0`** | **`0`** | `0.02693` | **`0.02693`** | `0.8694` |
+| `e5_small` (`384`) | `0` | `0` | **`0`** | **`0`** | `0.00592` | **`0.00592`** | `0.9080` |
+| `bge_base` (`768`) | `0` | `0` | **`0`** | **`0`** | `0.02770` | **`0.02770`** | `0.8524` |
+
+- **Result:** Independently reproduces review `f41b639`'s non-monotonic `bge_small` quantile reversal (`182` reversals) and `minilm_l6` upper-bound violations (`344` points `> 1.0`). **Monotone Bounded CF eliminates all reversals and bound violations through $N=1{,}000{,}000$ with zero RMSE penalty.**
+
+## Open Gates
+- Independent native Windows confirmation of `round239_worker.py` (fixes `#1`, `#2`, `#3` from `f41b639`).
+- Autonomous permanent writes and shared production serving remain in **shadow mode**.

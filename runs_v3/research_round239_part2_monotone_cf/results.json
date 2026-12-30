@@ -1,0 +1,152 @@
+{
+  "round": "239_part2_monotone_cf",
+  "commit": "ffe3223b9d922171b8b0a7947fc6ca1172db62e9",
+  "review_commit": "f41b639",
+  "script_sha256": "75f4bdd47c052d0765bdb02630202d22f4607d520992be497df3beab0bb7df19",
+  "worker_sha256": "79cbdaece7428d1e34d5c539cabff249d0f5f37ae9c9d5be54a0d549f1da140a",
+  "elapsed_s": 0.033,
+  "all_mb_monotone_and_bounded": true,
+  "encoders": [
+    {
+      "encoder": "minilm_l6",
+      "dim": 384,
+      "skewness": 0.6594,
+      "excess_kurtosis": 0.7141,
+      "raw_tail_reversals": 0,
+      "raw_bound_violations": 344,
+      "mono_tail_reversals": 0,
+      "mb_bound_violations": 0,
+      "fiqa_rmse_raw": 0.07146,
+      "fiqa_rmse_monotone": 0.07145,
+      "fiqa_rmse_monotone_bounded": 0.07143,
+      "extrapolation_to_1M": {
+        "N=1000": {
+          "raw": 0.55169,
+          "monotone": 0.55169,
+          "monotone_bounded": 0.55169
+        },
+        "N=10000": {
+          "raw": 0.67958,
+          "monotone": 0.67958,
+          "monotone_bounded": 0.67953
+        },
+        "N=100000": {
+          "raw": 0.80262,
+          "monotone": 0.80262,
+          "monotone_bounded": 0.80208
+        },
+        "N=1000000": {
+          "raw": 0.92194,
+          "monotone": 0.92194,
+          "monotone_bounded": 0.91667
+        }
+      }
+    },
+    {
+      "encoder": "bge_small",
+      "dim": 384,
+      "skewness": -0.1695,
+      "excess_kurtosis": -0.1666,
+      "raw_tail_reversals": 182,
+      "raw_bound_violations": 0,
+      "mono_tail_reversals": 0,
+      "mb_bound_violations": 0,
+      "fiqa_rmse_raw": 0.02693,
+      "fiqa_rmse_monotone": 0.02693,
+      "fiqa_rmse_monotone_bounded": 0.02693,
+      "extrapolation_to_1M": {
+        "N=1000": {
+          "raw": 0.81934,
+          "monotone": 0.81934,
+          "monotone_bounded": 0.81934
+        },
+        "N=10000": {
+          "raw": 0.84486,
+          "monotone": 0.84486,
+          "monotone_bounded": 0.84486
+        },
+        "N=100000": {
+          "raw": 0.86073,
+          "monotone": 0.86074,
+          "monotone_bounded": 0.86074
+        },
+        "N=1000000": {
+          "raw": 0.86939,
+          "monotone": 0.8694,
+          "monotone_bounded": 0.8694
+        }
+      }
+    },
+    {
+      "encoder": "e5_small",
+      "dim": 384,
+      "skewness": -0.4447,
+      "excess_kurtosis": 0.3463,
+      "raw_tail_reversals": 0,
+      "raw_bound_violations": 0,
+      "mono_tail_reversals": 0,
+      "mb_bound_violations": 0,
+      "fiqa_rmse_raw": 0.00592,
+      "fiqa_rmse_monotone": 0.00592,
+      "fiqa_rmse_monotone_bounded": 0.00592,
+      "extrapolation_to_1M": {
+        "N=1000": {
+          "raw": 0.88058,
+          "monotone": 0.88058,
+          "monotone_bounded": 0.88058
+        },
+        "N=10000": {
+          "raw": 0.89153,
+          "monotone": 0.89153,
+          "monotone_bounded": 0.89153
+        },
+        "N=100000": {
+          "raw": 0.90044,
+          "monotone": 0.90044,
+          "monotone_bounded": 0.90044
+        },
+        "N=1000000": {
+          "raw": 0.90796,
+          "monotone": 0.90796,
+          "monotone_bounded": 0.90796
+        }
+      }
+    },
+    {
+      "encoder": "bge_base",
+      "dim": 768,
+      "skewness": -0.0332,
+      "excess_kurtosis": -0.2097,
+      "raw_tail_reversals": 0,
+      "raw_bound_violations": 0,
+      "mono_tail_reversals": 0,
+      "mb_bound_violations": 0,
+      "fiqa_rmse_raw": 0.0277,
+      "fiqa_rmse_monotone": 0.0277,
+      "fiqa_rmse_monotone_bounded": 0.0277,
+      "extrapolation_to_1M": {
+        "N=1000": {
+          "raw": 0.78264,
+          "monotone": 0.78264,
+          "monotone_bounded": 0.78264
+        },
+        "N=10000": {
+          "raw": 0.81434,
+          "monotone": 0.81434,
+          "monotone_bounded": 0.81434
+        },
+        "N=100000": {
+          "raw": 0.83687,
+          "monotone": 0.83687,
+          "monotone_bounded": 0.83687
+        },
+        "N=1000000": {
+          "raw": 0.85244,
+          "monotone": 0.85244,
+          "monotone_bounded": 0.85244
+        }
+      }
+    }
+  ],
+  "all_ok": true
+}
