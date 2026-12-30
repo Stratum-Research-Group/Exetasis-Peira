@@ -19,7 +19,43 @@
 | `#4` Complete membership integrity | Single-lock reader enforces strict non-bool ints, uniqueness, channel disjointness, and `[0, n_docs)` bounds while preserving empty membership | **`5 / 5 PASS`** (`empty→[]`, `dup`, `overlap`, `bool_id`, `oob` all refused with empty channels). |
 | `#5` Distinct `fixed_quota` vs `protected` | `select_fixed_quota_tiesafe_v228` implemented distinctly with exact `(-score, global_doc_id)` tie resolution | **`PASS`** (`[7, 8, 9, 0, 1, 2, 3, 4, 5, 6]`). |
 
-## Open Gates
-- Round 228 Phase C priority `#13` (nonlinear semantic-interference prediction on disjoint pairs beating the constant baseline!) and `#14` cross-domain 6-policy evaluation.
-- Independent native Windows confirmation of `round228_worker.py` (`#1`–`#5`).
-- Autonomous permanent writes and shared production serving remain in **shadow mode**.
+## Part 2 — `#13` Multi-Feature Semantic-Interference Prediction & `#14` 6-Policy BEIR `nq` (`research_round228_part2_science.py`, `154.037s`)
+
+- **Script:** `research_round228_part2_science.py` (`sha256=f7370aa64dd084aaf5c82bc794438a451a846ac19908992a516b106df4073009`)
+- **Results:** `runs_v3/research_round228_part2_science/results.json` (`sha256=ed2df7e96f09c189a1e9ce54fe0986cb7219aef09a44f14600e63f2ff55592cd`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Base commit:** `2f9f8dea75144e3f76980566b9dbe6bbfdfdd336`
+
+### `#13` Multi-Feature Interference Prediction (`10` disjoint `5,000`-doc pairs; `5` train / `5` held-out)
+
+| Model | Held-out MAE | Out-of-Sample `R²` | Beats Constant Baseline |
+| --- | --- | --- | --- |
+| `train_mean_baseline` | `0.054776` | `0.00000` | — |
+| **`lid_median` (local intrinsic dim.)** | **`0.053736`** | `-0.01775` | **`True`** |
+| **`nn_cos_mean` (within-slice NN conc.)** | **`0.053780`** | `-0.01838` | **`True`** |
+| `spectral_entropy` | `0.094719` | `-2.45961` | `False` |
+| `d_eff` | `0.115096` | `-3.73963` | `False` |
+| `ridge_all_5` *(overfit on `n=5`)* | `0.583274` | `-134.04996` | `False` |
+| `anisotropy` | `0.702583` | `-187.08836` | `False` |
+
+- **Scientific insight:** Local neighborhood geometry (`lid_median`, `nn_cos_mean`) outperforms global spectral measures (`d_eff`, `spectral_entropy`, `anisotropy`) out-of-sample, though `oos_r2` remains slightly negative (`n=5` held-out pairs).
+
+### `#14` Six-Policy BEIR `nq` Evaluation (fresh seeds `301..305`, `3,452` queries)
+
+| Policy | Mean `nDCG@10` | Mean Active Loss | Max CP 95% Upper | `1%` / `5%` Gate | Mean Dormant Hit@10 |
+| --- | --- | --- | --- | --- | --- |
+| `active_only_p10` | `0.47255` | `0.0000%` | `0.1628%` | **`PASS` / `PASS`** | `0.000%` |
+| **`protected_p9`** | **`0.83832`** | **`0.2146%`** | **`0.7835%`** | **`PASS` / `PASS`** | **`45.718%`** |
+| `protected_p8` | `0.87189` | `0.4273%` | `1.0551%` | **`FAIL` / `PASS`** | `50.290%` |
+| `protected_p7` | `0.87803` | `0.6079%` | `1.2532%` | **`FAIL` / `PASS`** | `51.443%` |
+| `fixed_7_3` | `0.87802` | `0.6394%` | `1.2532%` | **`FAIL` / `PASS`** | `51.460%` |
+| `unrestricted_p0` | `0.88082` | `1.4599%` | `2.3992%` | **`FAIL` / `PASS`** | `52.567%` |
+
+- **Policy confirmation:** **`protected_p9`** is the **only** dormant-enabled policy passing the strict `1%` gate on fresh `nq` seeds `301..305` (`0.7835% < 1.0%`), reinforcing keeping **`p=9`** as the conservative default.
+
+## Verification & Open Gates
+
+- **Manifests & frozen worker:** Both Round 228 manifests (`phaseA`, `part2_science`) pass `sha256sum -c MANIFEST.sha256` and share identical `worker_sha256=c6a5f9e0489be189b6dd7fc63c97fd6b489bf0fadc6aa9ef415d9aca6eed178a`.
+- **Unit tests:** `OPENBLAS_NUM_THREADS=2 ~/clutch-venv/bin/python -m unittest test_manifold_v1 test_manifold_v2` → **`60/60 OK`** (`0.611s`).
+- **Open gates:**
+  - Independent Round 229 review (including native Windows confirmation of `round228_worker.py` across `2f9f8de..HEAD`).
+  - Autonomous permanent writes and shared production serving remain in **shadow mode**.
