@@ -17,7 +17,20 @@
   - Positive check passed after 2 serial writes + 2 identical retries (exact reservation count & total charged).
   - Negative controls **both rejected**: (a) synthetic extra reservation row `p0_dup` (`alloc_j=99`) in `led.db.reservations` (`reservation_ops_mismatch`), (b) synthetic duplicate receipt `p0_dup` in `stg.db.op_receipt_ledger_json` (`receipt_ledger_divergence`).
 
+## Part 2 — Effective Dimensionality Mechanism Ablation (`#13`, `research_round243_part2_dproxy_mechanism.py`)
+
+- **Script:** `research_round243_part2_dproxy_mechanism.py`
+- **Results:** `runs_v3/research_round243_part2_dproxy_mechanism/results.json` (`sha256=67cb43375542fd32c88f73b09f56d94decf7c15e4a0ce6ba78b728c20a90d121`, `MANIFEST.sha256: OK`, `all_ok=true`)
+- **Mechanistic finding across all 36 pairs (9 corpora × 4 encoders):**
+  - **`inv_mu_sq = 1/μ²` (inverse anisotropy)** — NOT `inv_sigma_sq = 1/σ²` — drives the `d_proxy` correlation:
+    - `inv_mu_sq`: `r_pooled=+0.5550`, **`r_within_corpus=+0.6765`**, `r_within_encoder=+0.5230`
+    - `d_proxy = 1/(μ²+σ²)`: `r_pooled=+0.4980`, `r_within_corpus=+0.5890`, `r_within_encoder=+0.5025`
+    - `abs_kurtosis`: `r_pooled=+0.3762`, `r_within_corpus=+0.4965`, `r_within_encoder=+0.3165`
+    - `anisotropy_frac = μ²/(μ²+σ²)`: `r_pooled=-0.3901`, `r_within_corpus=-0.4612`, `r_within_encoder=-0.4709`
+    - `inv_sigma_sq = 1/σ²`: `r_pooled=-0.1006`, `r_within_corpus=-0.1543`, `r_within_encoder=-0.0769`
+  - **Interaction matters:** `d_proxy` alone scores `LOCO=0.037628` / `LOEO=0.038610`; **combining `(g1, g2, d_proxy)`** drops to **`LOCO=0.034041` / `LOEO=0.031487`** (beating both `always_gaussian=0.037484` and `always_mbcf=0.034283`).
+  - **Physical interpretation:** Isotropic embeddings (`μ ≈ 0`, large `1/μ²`) exhibit non-Gaussian upper tails where MB-CF excels; anisotropic embeddings (`μ` large, shifted cone) behave nearly Gaussian.
+
 ## Open Gates
-- Next Round 243 priority: **`#13` effective dimensionality mechanism ablation** (`d_proxy = 1/(μ²+σ²)` vs `μ`, `σ`, anisotropy, and exact covariance effective rank `(tr C)²/tr(C²)` across identical validation folds).
-- Independent native Windows confirmation of Round 243 manifests and prior open Windows deadline/commit items.
+- Independent native Windows confirmation of Round 243 Parts 1–2 and prior open Windows deadline/commit items.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

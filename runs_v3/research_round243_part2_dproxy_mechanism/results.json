@@ -1,0 +1,136 @@
+{
+  "round": "243_part2_dproxy_mechanism",
+  "commit": "343b4f6088e3dab66be564f12d6e979d9b2a4a3d",
+  "review_commit": "44c4d5b",
+  "script_sha256": "b79ae8abd1e7f4654f4b2ec4025fc6e77118cec74dacbd9e7f1b775c75ff088c",
+  "worker_sha256": "11382e6224622a511c2ad833f9a53d2ab990756673922fde030115f1f96f68cc",
+  "source_sha256": "d7615520a163b934690fced33b12ef3c36fe58a7a4e39a0edfbdb90dd08ef2bd",
+  "elapsed_s": 0.012,
+  "n_pairs": 36,
+  "baselines": {
+    "always_gaussian": 0.037484,
+    "always_mbcf": 0.034283,
+    "oracle": 0.028541
+  },
+  "univariate_ablation": [
+    {
+      "feature": "inv_mu_sq",
+      "r_pooled": 0.55496,
+      "r_within_corpus": 0.67651,
+      "r_within_encoder": 0.523,
+      "loco_rmse": 0.037652,
+      "loeo_rmse": 0.038192
+    },
+    {
+      "feature": "d_proxy",
+      "r_pooled": 0.49805,
+      "r_within_corpus": 0.58897,
+      "r_within_encoder": 0.50253,
+      "loco_rmse": 0.037628,
+      "loeo_rmse": 0.03861
+    },
+    {
+      "feature": "abs_kurtosis",
+      "r_pooled": 0.37616,
+      "r_within_corpus": 0.4965,
+      "r_within_encoder": 0.31655,
+      "loco_rmse": 0.035951,
+      "loeo_rmse": 0.034811
+    },
+    {
+      "feature": "anisotropy_frac",
+      "r_pooled": -0.39014,
+      "r_within_corpus": -0.46119,
+      "r_within_encoder": -0.47089,
+      "loco_rmse": 0.037912,
+      "loeo_rmse": 0.038458
+    },
+    {
+      "feature": "excess_kurtosis",
+      "r_pooled": 0.28314,
+      "r_within_corpus": 0.38172,
+      "r_within_encoder": 0.19448,
+      "loco_rmse": 0.037252,
+      "loeo_rmse": 0.039594
+    },
+    {
+      "feature": "mu_cos",
+      "r_pooled": -0.2145,
+      "r_within_corpus": -0.24048,
+      "r_within_encoder": -0.09067,
+      "loco_rmse": 0.037143,
+      "loeo_rmse": 0.037934
+    },
+    {
+      "feature": "skewness",
+      "r_pooled": 0.02443,
+      "r_within_corpus": 0.20042,
+      "r_within_encoder": -0.26922,
+      "loco_rmse": 0.039167,
+      "loeo_rmse": 0.039652
+    },
+    {
+      "feature": "inv_sigma_sq",
+      "r_pooled": -0.10059,
+      "r_within_corpus": -0.15429,
+      "r_within_encoder": -0.07688,
+      "loco_rmse": 0.034568,
+      "loeo_rmse": 0.034549
+    },
+    {
+      "feature": "second_moment",
+      "r_pooled": -0.12958,
+      "r_within_corpus": -0.13068,
+      "r_within_encoder": 0.08481,
+      "loco_rmse": 0.037281,
+      "loeo_rmse": 0.037526
+    },
+    {
+      "feature": "mu_sq",
+      "r_pooled": -0.1269,
+      "r_within_corpus": -0.12917,
+      "r_within_encoder": 0.10317,
+      "loco_rmse": 0.037281,
+      "loeo_rmse": 0.037526
+    },
+    {
+      "feature": "sigma_cos",
+      "r_pooled": 0.04011,
+      "r_within_corpus": 0.11004,
+      "r_within_encoder": -0.36096,
+      "loco_rmse": 0.034921,
+      "loeo_rmse": 0.034283
+    },
+    {
+      "feature": "sigma_sq",
+      "r_pooled": -0.01308,
+      "r_within_corpus": 0.05153,
+      "r_within_encoder": -0.40563,
+      "loco_rmse": 0.036917,
+      "loeo_rmse": 0.034283
+    }
+  ],
+  "combinations": {
+    "mu_sq_plus_sigma_sq": {
+      "loco_rmse": 0.037643,
+      "loeo_rmse": 0.036996
+    },
+    "d_proxy_only": {
+      "loco_rmse": 0.037628,
+      "loeo_rmse": 0.03861
+    },
+    "d_proxy_plus_abs_g2": {
+      "loco_rmse": 0.037639,
+      "loeo_rmse": 0.038605
+    },
+    "inv_sigma_sq_plus_abs_g2": {
+      "loco_rmse": 0.036557,
+      "loeo_rmse": 0.035245
+    },
+    "g1_g2_d_proxy": {
+      "loco_rmse": 0.034041,
+      "loeo_rmse": 0.031487
+    }
+  },
+  "all_ok": true
+}
