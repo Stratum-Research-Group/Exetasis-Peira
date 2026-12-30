@@ -1,0 +1,58 @@
+{
+  "round": "258_part7_backpressure_availability",
+  "commit": "7d32b37dc7e2bf7016c240af87b5046463f5af74",
+  "review_commit": "1ec9996",
+  "script_sha256": "952cbd5e5e2683cf8bd9da458da4c20977871c45dacdd83e961d6ce7c080b99c",
+  "worker_v258_sha256": "1b70ec106461892b6f7d617c4c61a6153dbe5a048ca980084c7002c85f18287a",
+  "n_requests_per_regime": 3000,
+  "queue_max": 64,
+  "elapsed_s": 0.205,
+  "regimes": [
+    {
+      "regime": "low_churn_2ms",
+      "churn_sleep_ms": 2.0,
+      "epochs_created": 26,
+      "availability_pct": 100.0,
+      "emitted": 3000,
+      "refused": 0,
+      "retries": 66,
+      "backpressure_blocks": 271,
+      "disclosures": 0,
+      "p50_ms": 0.715,
+      "p95_ms": 3.028,
+      "p99_ms": 4.744,
+      "throughput_qps": 46290.8
+    },
+    {
+      "regime": "med_churn_0.5ms",
+      "churn_sleep_ms": 0.5,
+      "epochs_created": 58,
+      "availability_pct": 100.0,
+      "emitted": 3000,
+      "refused": 0,
+      "retries": 133,
+      "backpressure_blocks": 226,
+      "disclosures": 0,
+      "p50_ms": 0.618,
+      "p95_ms": 1.983,
+      "p99_ms": 2.749,
+      "throughput_qps": 58355.0
+    },
+    {
+      "regime": "high_churn_0.1ms",
+      "churn_sleep_ms": 0.1,
+      "epochs_created": 78,
+      "availability_pct": 99.9,
+      "emitted": 2997,
+      "refused": 3,
+      "retries": 183,
+      "backpressure_blocks": 132,
+      "disclosures": 0,
+      "p50_ms": 0.581,
+      "p95_ms": 3.411,
+      "p99_ms": 11.237,
+      "throughput_qps": 41535.3
+    }
+  ],
+  "all_ok": true
+}

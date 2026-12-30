@@ -62,6 +62,15 @@
   - Recovery #1 repairs `p1` (`rec1_ok=True`); recovery #2 is idempotent (`idempotent_noop=True`); subsequent `p2` commits gen 3 (`ok=True`).
   - Independent serial-history reconstruction (`_validate_storage_v252`): **`ok=True, reasons=[]`**, `generations=[1, 2, 3]`, `reservations=["p0", "p1", "p2"]`.
 
+## Part 7 — Availability & `p99` Under Concurrent Revocation, Reinstatement & Backpressure (`#13`, `research_round258_part7_backpressure_availability.py`)
+
+- **Script:** `research_round258_part7_backpressure_availability.py`
+- **Results:** `runs_v3/research_round258_part7_backpressure_availability/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.205`)
+- **Results (`3,000` req/regime, `4` workers, bounded `queue_max=64`, `auth_lock`-serialized handoff):**
+  - `low_churn_2ms` (`26` epochs): `avail=100.000%`, `ref=0`, `ret=66`, `bp=271`, `disc=0`, `p50/p95/p99=0.715/3.028/4.744 ms`, `46,290.8 QPS`.
+  - `med_churn_0.5ms` (`58` epochs): `avail=100.000%`, `ref=0`, `ret=133`, `bp=226`, `disc=0`, `p50/p95/p99=0.618/1.983/2.749 ms`, `58,355.0 QPS`.
+  - `high_churn_0.1ms` (`78` epochs): `avail=99.900%`, `ref=3`, `ret=183`, `bp=132`, `disc=0`, `p50/p95/p99=0.581/3.411/11.237 ms`, `41,535.3 QPS`.
+
 ## Open Gates
-- Independent native Windows regression review (`#15`) of `round258_worker.py`, Part 5 (`#8–#12`), and Part 6 (`#14`).
+- Independent native Windows regression review (`#15`) of `round258_worker.py`, Part 5 (`#8–#12`), Part 6 (`#14`), and Part 7 (`#13`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
