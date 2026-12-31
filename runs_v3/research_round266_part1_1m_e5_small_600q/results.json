@@ -1,0 +1,85 @@
+{
+  "round": "266_part1_1m_e5_small_600q",
+  "commit": "271c440dd9b08a7cbe79c2348365aab3f450e16b",
+  "script_sha256": "a43f983688b39af123c2985670ad067cff16d940fe1ea90984ddae41be5b6eeb",
+  "worker_v264_sha256": "699ff93ca7cba6fa4ca0f7c6424be64380728b7b63312a8858b39fe527c24e94",
+  "corpus": "beir_nq_first_1m_distinct_passages",
+  "encoder": "intfloat/e5-small-v2",
+  "mean_cos_sample": 0.707,
+  "fresh_query_count": 600,
+  "overlap_duplicates_skipped": 0,
+  "first_fresh_qid": "test640",
+  "last_fresh_qid": "test1239",
+  "encode_s": 1174.17,
+  "elapsed_s": 1260.48,
+  "depth_sweep_arms": [
+    {
+      "arm": "fp16_raw",
+      "exact_ordered_matches": 346,
+      "ordered_misses": 254,
+      "candidate_omission_queries": 62,
+      "order_only_mismatch_queries": 192,
+      "n_queries": 600,
+      "exact_ordered_pct": 57.67,
+      "recall_at_10_pct": 98.9667,
+      "miss_rate_upper_95_pct": 45.7573
+    },
+    {
+      "arm": "c10_orig_fp32_rerank",
+      "exact_ordered_matches": 599,
+      "ordered_misses": 1,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 1,
+      "n_queries": 600,
+      "exact_ordered_pct": 99.83,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.7882
+    },
+    {
+      "arm": "c20_orig_fp32_rerank",
+      "exact_ordered_matches": 600,
+      "ordered_misses": 0,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 0,
+      "n_queries": 600,
+      "exact_ordered_pct": 100.0,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.498
+    },
+    {
+      "arm": "c40_orig_fp32_rerank",
+      "exact_ordered_matches": 600,
+      "ordered_misses": 0,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 0,
+      "n_queries": 600,
+      "exact_ordered_pct": 100.0,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.498
+    },
+    {
+      "arm": "c80_orig_fp32_rerank",
+      "exact_ordered_matches": 600,
+      "ordered_misses": 0,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 0,
+      "n_queries": 600,
+      "exact_ordered_pct": 100.0,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.498
+    },
+    {
+      "arm": "c160_orig_fp32_rerank",
+      "exact_ordered_matches": 600,
+      "ordered_misses": 0,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 0,
+      "n_queries": 600,
+      "exact_ordered_pct": 100.0,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.498
+    }
+  ],
+  "c40_default_holds": true,
+  "all_ok": true
+}
