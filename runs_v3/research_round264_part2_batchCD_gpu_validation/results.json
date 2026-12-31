@@ -1,0 +1,94 @@
+{
+  "round": "264_part2_batchCD_gpu_validation",
+  "commit": "1a92a2fe14ffa26f2bbce5270452e05fb2e3ef5f",
+  "review_commit": "9866f1d",
+  "script_sha256": "2170c741797928ee5839c4d356e5049476f6038cebddaae9b855d45e3eba632b",
+  "worker_v264_sha256": "699ff93ca7cba6fa4ca0f7c6424be64380728b7b63312a8858b39fe527c24e94",
+  "elapsed_s": 4.98,
+  "full_coverage_validation_21_23_30": {
+    "n_queries": 300,
+    "batches": [
+      {
+        "batch_size": 16,
+        "queries_visited": 300,
+        "full_coverage_exact_once": true,
+        "incomplete_final_batch_size": 12,
+        "wall_s": 0.015,
+        "sustained_wall_qps": 20002.0,
+        "exact_ordered_matches": "300/300",
+        "set_matches": "300/300",
+        "all_exact": true
+      },
+      {
+        "batch_size": 32,
+        "queries_visited": 300,
+        "full_coverage_exact_once": true,
+        "incomplete_final_batch_size": 12,
+        "wall_s": 0.0078,
+        "sustained_wall_qps": 38511.3,
+        "exact_ordered_matches": "300/300",
+        "set_matches": "300/300",
+        "all_exact": true
+      },
+      {
+        "batch_size": 64,
+        "queries_visited": 300,
+        "full_coverage_exact_once": true,
+        "incomplete_final_batch_size": 44,
+        "wall_s": 0.005,
+        "sustained_wall_qps": 60139.4,
+        "exact_ordered_matches": "300/300",
+        "set_matches": "300/300",
+        "all_exact": true
+      }
+    ],
+    "all_ok": true
+  },
+  "boundary_ties_rank10_20_27": {
+    "expanded_candidate_count": 30,
+    "exact_oracle_match": true
+  },
+  "symmetrical_retry_crossover_31_32": {
+    "batch_size": 32,
+    "crossover_k": null,
+    "rows": [
+      {
+        "affected_k": 1,
+        "selective_med_ms": 0.465,
+        "full_batch_med_ms": 0.786,
+        "selective_faster": true
+      },
+      {
+        "affected_k": 2,
+        "selective_med_ms": 0.472,
+        "full_batch_med_ms": 0.788,
+        "selective_faster": true
+      },
+      {
+        "affected_k": 4,
+        "selective_med_ms": 0.479,
+        "full_batch_med_ms": 0.787,
+        "selective_faster": true
+      },
+      {
+        "affected_k": 8,
+        "selective_med_ms": 0.51,
+        "full_batch_med_ms": 0.792,
+        "selective_faster": true
+      },
+      {
+        "affected_k": 16,
+        "selective_med_ms": 0.717,
+        "full_batch_med_ms": 0.79,
+        "selective_faster": true
+      },
+      {
+        "affected_k": 32,
+        "selective_med_ms": 1.004,
+        "full_batch_med_ms": 1.026,
+        "selective_faster": true
+      }
+    ]
+  },
+  "all_ok": true
+}
