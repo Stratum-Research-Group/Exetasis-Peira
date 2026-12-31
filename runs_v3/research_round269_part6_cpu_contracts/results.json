@@ -1,0 +1,73 @@
+{
+  "round": "269_part6_cpu_contracts",
+  "commit": "debef1690744054efe6edf2761b32373eb9b5fdd",
+  "review_commit": "08480ce",
+  "script_sha256": "0ba85f8c20cea67b9c12e7536d52d18fd7d27090fdc906a1e8d4f50d6cad4486",
+  "worker_v269_sha256": "59a3baea3488d7e203721a0e9401350e1434680dc280e0d09256c68216064c5d",
+  "elapsed_s": 0.062,
+  "row_and_doc_identity_5_6": {
+    "short_ids_6_of_8": {
+      "ok": false,
+      "reason": "immutable_conflict",
+      "mutated": false
+    },
+    "duplicate_ids": {
+      "ok": false,
+      "reason": "awaiting_evidence",
+      "mutated": true
+    },
+    "reversed_ids": {
+      "ok": true,
+      "reason": null,
+      "mutated": true
+    },
+    "mismatched_xy_rows": {
+      "ok": false,
+      "reason": "invalid_matrix_dimension_XY_mismatch",
+      "mutated": false
+    }
+  },
+  "snapshot_drift_19": {
+    "clean_consistent": true,
+    "drift_caught": true,
+    "drift_reason": "terminal_version_mismatch_ckpt_vs_meta",
+    "all_ok": true
+  },
+  "candidate_policies_31": {
+    "fixed_c40_orig_fp32_v1": {
+      "candidate_depth": 40,
+      "threshold_expansion": false,
+      "rerank_precision": "original_fp32",
+      "tie_break": "lexsort(-score, global_doc_id)"
+    },
+    "threshold_expanded_c40_orig_fp32_v1": {
+      "candidate_depth": 40,
+      "threshold_expansion": true,
+      "rerank_precision": "original_fp32",
+      "tie_break": "lexsort(-score, global_doc_id)"
+    }
+  },
+  "r267_population_manifests_36": {
+    "research_round267_part6_prospective_1804q": {
+      "present": true,
+      "manifest_ok": true,
+      "all_ok": true,
+      "n_queries": null,
+      "paired_query_list_sha256_matches_part6": true
+    },
+    "research_round267_part7_bge_1804q": {
+      "present": true,
+      "manifest_ok": true,
+      "all_ok": false,
+      "n_queries": 1804,
+      "paired_query_list_sha256_matches_part6": true
+    }
+  },
+  "prospective_bounds_40": {
+    "n1804_k0_u95_pct": 0.1659,
+    "n1804_k1_u95_pct": 0.2627,
+    "n2856_k0_u95_pct": 0.1048,
+    "n2856_k1_u95_pct": 0.166
+  },
+  "all_ok": true
+}
