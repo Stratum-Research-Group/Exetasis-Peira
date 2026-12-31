@@ -53,18 +53,18 @@
 
 - **Script:** `research_round269_part6_cpu_contracts.py` (`sha256=0ba85f8c20cea67b9c12e7536d52d18fd7d27090fdc906a1e8d4f50d6cad4486`)
 - **Results:** `runs_v3/research_round269_part6_cpu_contracts/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.062`)
-- **Row & global doc identity (`#5–#6`):**
+- **Row & `bids_all` (`args[14]`) probe (`#5–#6`):**
   - `mismatched_xy_rows`: rejected pre-entry (`invalid_matrix_dimension_XY_mismatch`, `mutated=false`).
   - `short_ids_6_of_8`: rejected pre-entry (`immutable_conflict`, `mutated=false`).
-  - `reversed_ids`: accepted (`ok=true`, `mutated=true`) — requires explicit permutation contract.
-  - **`duplicate_ids` (new finding for next worker version):** passed pre-entry and returned `reason="awaiting_evidence"`, **`mutated=true`**. Should be rejected pre-entry before mutation in `round270_worker.py`.
+  - `reversed_ids`: accepted (`ok=true`, `mutated=true`) — permutation of `bids_all` allowed.
+  - `duplicate_ids` (`[b0]*N`): note that `args[14]` in `unified_staged_worker_v158` is `bids_all` (calibration bucket IDs, not unique document IDs), so collapsing all buckets to one value returned `ok=false`, `reason="awaiting_evidence"`, `mutated=true` downstream during calibration rather than a global doc-ID uniqueness error.
 - **Snapshot drift (`#19`):** `detect_stranded_generation_v269` caught physical checkpoint version drift (`terminal_version_mismatch_ckpt_vs_meta`).
 - **Candidate policy separation (`#31`):** froze distinct specs `fixed_c40_orig_fp32_v1` and `threshold_expanded_c40_orig_fp32_v1`.
 - **Manifest cross-check (`#36`):** both Round 267 Part 6 (`MiniLM 1,804q`) and Part 7 (`BGE 1,804q`) `MANIFEST.sha256` verified OK.
 - **Exact one-sided 95% Clopper-Pearson upper miss bounds (`#40`):** `n=1,804`: `0.1659%` (`k=0`), `0.2627%` (`k=1`); `n=2,856`: `0.1048%` (`k=0`), `0.1660%` (`k=1`).
 
 ## Open Gates
-- Pre-entry rejection of `duplicate_ids` in a future versioned worker (discovered in Part 6).
+- Pre-entry check if degenerate single-bucket `bids_all` should be rejected before calibration mutation.
 - Independent native Windows verification of `round269_worker.py` (`8df2035`) and Parts 4–6.
 - Free GPU VRAM (external `PID 664958` holding `9,882 MiB`; `13,556/16,311 MiB` used) to run [research_round269_part3_e5_1804q.py](file:///home/akarta/Projects/0.WiP/Exetasis%20Peira/research_round269_part3_e5_1804q.py) (`#34–#35`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
