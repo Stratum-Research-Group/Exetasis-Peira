@@ -1,0 +1,31 @@
+{
+  "round": "267_part7_bge_1804q",
+  "commit": "3efa8852f0632a74a8acf0f9a1fa9ad082e842ff",
+  "review_commit": "3df2d24",
+  "script_sha256": "a871c6040d613359784c868cdb6a8704bf5d93932ce41cf57db58d488ef3de47",
+  "worker_v267_sha256": "ad2d3d9e1f57f37ef9e666863fd1f1133c636b97549d49d032907fdd8e528607",
+  "corpus": "beir_nq_first_1m_distinct_passages",
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "paired_query_list_sha256_matches_part6": true,
+  "n_queries": 1804,
+  "encode_s": 2386.61,
+  "elapsed_s": 2715.32,
+  "fp16_raw": {
+    "exact_ordered_matches": 1356,
+    "ordered_misses": 448,
+    "set_omissions": 90,
+    "miss_rate_upper_95_pct": 26.5643
+  },
+  "c40_orig_fp32_rerank": {
+    "exact_ordered_matches": 1803,
+    "ordered_misses": 1,
+    "set_omissions": 0,
+    "order_only_mismatches": 1,
+    "failed_qids": [
+      "test2896"
+    ],
+    "miss_rate_upper_95_pct": 0.2627
+  },
+  "paired_minilm_bge_composite_misses": 1,
+  "all_ok": false
+}

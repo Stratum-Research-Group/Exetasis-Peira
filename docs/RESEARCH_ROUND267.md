@@ -66,7 +66,15 @@
   - **`c40_orig_fp32_rerank`:** **`1,804/1,804` (`100.00%`, `0` misses, `0` set omissions, `0` order-only, `U_95 = 0.1659%` `< 0.1663%` target)**.
 - **Combined across all 4 disjoint MiniLM slices (`[0:3044]`):** **`3,044/3,044` (`0` misses, `U_95 = 0.0984%` `< 0.1%`)**.
 
+## Part 7 — Paired `BAAI/bge-small-en-v1.5` `1,804`-Query Confirmation (`#35`, `research_round267_part7_bge_1804q.py`)
+
+- **Script:** `research_round267_part7_bge_1804q.py`
+- **Results:** `runs_v3/research_round267_part7_bge_1804q/results.json` (`MANIFEST.sha256: OK`, **honest `all_ok=false` preserved**, `encode_s=2386.61`, `elapsed_s=2715.32`)
+- **Exact paired query manifest match:** `paired_query_list_sha256_matches_part6=True` (`test1240..test3043`, `1,804` queries on `1,000,000` distinct real BEIR `nq` passages):
+  - `fp16_raw`: `1,356/1,804` (`448` misses, `90` set omissions, `U_95 = 26.5643%`).
+  - **`c40_orig_fp32_rerank`:** **`1,803/1,804` (`99.945%`, `1` order-only miss: `test2896`, `0` set omissions, `U_95 = 0.2627%`)**.
+- **Paired MiniLM–BGE composite (`test1240..test3043`):** `1,803/1,804` (`1` order-only miss on `BGE-small` `test2896`, `0` misses on `MiniLM`, `0` set omissions on either encoder).
+
 ## Open Gates
-- Independent native Windows verification of `round267_worker.py` (`be773fc`) and Round 267 Parts 2–6.
-- Remaining multi-encoder prospective items: second `1M` corpus replication (`#37`) and `1,804`-query composite replication on `BGE-small` + `E5-small` (`#35–#36`).
+- Independent native Windows verification of `round267_worker.py` (`be773fc`) and Round 267 Parts 2–7.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
