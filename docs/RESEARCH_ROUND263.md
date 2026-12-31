@@ -75,7 +75,18 @@
 - **Batched `1M` FP16 candidate retrieval + `C=20` original-FP32 reranking (`#39`, `peak_vram_mb=1061.29`):**
   - `B=1`: `247.6 QPS` | `B=8`: `1,278.2 QPS` | `B=16`: `2,408.3 QPS` | `B=32`: `4,429.0 QPS` | **`B=64`: `7,769.6 QPS` (`31.4×` vs `B=1`)**.
 
+## Part 6 — BEIR `webis-touche2020` & `climate-fever` Batched GPU Replication + Shadow Scorecard (`#43, #49–#50`, `research_round263_part6_touche_cf_shadow.py`)
+
+- **Script:** `research_round263_part6_touche_cf_shadow.py`
+- **Results:** `runs_v3/research_round263_part6_touche_cf_shadow/results.json` (`MANIFEST.sha256: OK`, **honest `all_ok=false` preserved**, `elapsed_s=25.30`)
+- **`climate-fever` (`10k`, `128` queries, `100` timed batches):**
+  - `B=1`: `460.9 QPS` (`1/1`) | `B=8`: `3,655.8 QPS` (`8/8`) | `B=32`: `14,340.0 QPS` (`32/32`) | **`B=64`: `28,309.7 QPS` (`64/64`, `100%` CPU oracle)**.
+- **`webis-touche2020` (`10k`, `49` queries, `100` timed batches — tie/order divergence preserved!):**
+  - `B=1`: `457.8 QPS` (`1/1`) | `B=8`: `3,656.7 QPS` (**`6/8`**, `cpu_oracle_ok=False`) | `B=32`: `14,262.9 QPS` (**`29/32`**, `cpu_oracle_ok=False`).
+  - Honest negative finding: batched cuBLAS `torch.topk` diverged on `3/32` `webis-touche2020` queries vs CPU `np.argsort(..., kind="stable")` (tie/FP-reduction ordering in `webis-touche2020`).
+- **Shadow scorecard (`#49–#50`):** `5/5` prior Round 263 parts verified `all_ok=true`; `deployment_mode = "shadow_only"`.
+
 ## Open Gates
 - Independent native Windows verification of `round263_worker.py` (`ccd25cb`).
-- Remaining Round 263 programme items (`#7–#8, #14, #18–#30, #32–#33, #40, #43` `climate-fever`/`webis-touche2020`, `#44–#46, #48–#50`).
+- Investigate/decompose the `3/32` `webis-touche2020` batched-GPU vs CPU `np.argsort` order differences (tie-safe reranking / FP64 check).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
