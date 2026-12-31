@@ -1,0 +1,54 @@
+{
+  "round": "269_part2_openloop_serving",
+  "commit": "cc7b74a9117fc73904644fa9f2ea89387f03ab21",
+  "review_commit": "08480ce",
+  "script_sha256": "fb74b22478bb6fd9bb97e1c993f29f94d666214ffdcab5972ce6be56a000b8ef",
+  "worker_v269_sha256": "59a3baea3488d7e203721a0e9401350e1434680dc280e0d09256c68216064c5d",
+  "corpus": "real_100k_fiqa_tcov_minilm",
+  "pipeline": "fp16_c40_gpu_plus_cpu_orig_fp32_rerank",
+  "elapsed_s": 3.9,
+  "open_loop_regimes_42_46": [
+    {
+      "offered_qps": 200,
+      "achieved_qps": 200.7,
+      "p50_ms": 1.589,
+      "p95_ms": 2.829,
+      "p99_ms": 2.915,
+      "p99_9_ms": 2.95,
+      "oracle_verified": "64/64",
+      "oracle_ok": true
+    },
+    {
+      "offered_qps": 1000,
+      "achieved_qps": 985.7,
+      "p50_ms": 3.876,
+      "p95_ms": 5.146,
+      "p99_ms": 5.819,
+      "p99_9_ms": 7.034,
+      "oracle_verified": "64/64",
+      "oracle_ok": true
+    },
+    {
+      "offered_qps": 4000,
+      "achieved_qps": 3766.9,
+      "p50_ms": 3.969,
+      "p95_ms": 5.189,
+      "p99_ms": 5.446,
+      "p99_9_ms": 5.505,
+      "oracle_verified": "64/64",
+      "oracle_ok": true
+    },
+    {
+      "offered_qps": 8000,
+      "achieved_qps": 6317.0,
+      "p50_ms": 13.288,
+      "p95_ms": 18.142,
+      "p99_ms": 18.769,
+      "p99_9_ms": 18.898,
+      "oracle_verified": "64/64",
+      "oracle_ok": true
+    }
+  ],
+  "deployment_mode": "shadow_only",
+  "all_ok": true
+}

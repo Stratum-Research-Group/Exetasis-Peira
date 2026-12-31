@@ -1,0 +1,42 @@
+{
+  "round": "269_phaseA_fixes",
+  "commit": "cc7b74a9117fc73904644fa9f2ea89387f03ab21",
+  "review_commit": "08480ce",
+  "script_sha256": "dd75f357e169299e70ade65dee149f75d71fa96e5c06a77629872c981f223d77",
+  "worker_v267_sha256": "ad2d3d9e1f57f37ef9e666863fd1f1133c636b97549d49d032907fdd8e528607",
+  "worker_v269_sha256": "59a3baea3488d7e203721a0e9401350e1434680dc280e0d09256c68216064c5d",
+  "elapsed_s": 0.359,
+  "checkpoint_admission_1_4_7_8": {
+    "missing_reason": "committed_checkpoint_missing",
+    "truncated_reason": "committed_checkpoint_digest_mismatch",
+    "zero_mutation_preserved": true,
+    "post_restore_write_ok": true,
+    "all_ok": true
+  },
+  "historical_verifier_11_18": {
+    "baseline_consistent": true,
+    "all_5_negative_controls_caught": true,
+    "reasons": {
+      "missing_physical_ckpt_arg": "missing_physical_checkpoint_arg",
+      "vanished_history": "vanished_history_with_durable_generation",
+      "duplicate_version_ownership": "duplicate_version_ownership",
+      "matching_bad_op_sha_vs_bindings": "binding_op_sha_mismatch",
+      "terminal_bad_digest": "terminal_ckpt_digest_mismatch"
+    }
+  },
+  "concurrent_progress_26_29": {
+    "writes_committed": 6,
+    "all_6_writes_committed": true,
+    "concurrent_checks": 53,
+    "consistent_snapshots_seen": 46,
+    "verifier_exceptions": 0,
+    "final_consistent": true
+  },
+  "recovery_and_fp_control_21_25": {
+    "false_positive_control_rejected": true,
+    "rec1_outcome": "unchanged",
+    "rec2_outcome": "unchanged",
+    "second_pass_mutation_free": true
+  },
+  "all_ok": true
+}
