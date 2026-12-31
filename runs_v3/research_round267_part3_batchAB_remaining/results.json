@@ -1,0 +1,36 @@
+{
+  "round": "267_part3_batchAB_remaining",
+  "commit": "6b239a0e37ef04c9e2388ec3585b12643cf3faf1",
+  "review_commit": "3df2d24",
+  "script_sha256": "28ada7c2c70f25f8d2bb2e2ceacda8c659273bc4c697400533a966ba9032d69a",
+  "worker_v267_sha256": "ad2d3d9e1f57f37ef9e666863fd1f1133c636b97549d49d032907fdd8e528607",
+  "elapsed_s": 0.18,
+  "fp_identity_boundaries_9_10": {
+    "signed_zero_rejected_by_exact_eq": true,
+    "nextafter_delta_distinguished": true,
+    "target_roundtrip_same": true,
+    "canonical_note": "Submitted delta tobytes() distinguishes nextafter even when base+delta rounds identically."
+  },
+  "historical_ownership_parity_15_17": {
+    "verifier_consistent": true,
+    "historical_versions_contiguous": true,
+    "ownership_and_receipt_parity": true,
+    "op_generation_bindings_count": 3
+  },
+  "concurrent_reconciliation_19": {
+    "writes_committed": 0,
+    "concurrent_checks": 109,
+    "consistent_snapshots_seen": 108,
+    "verifier_exceptions": 0,
+    "final_consistent": true
+  },
+  "interrupted_recovery_convergence_20": {
+    "enospc_reason": "storage_exhausted",
+    "second_recovery_mutation_free": true,
+    "retry_original_ok": true,
+    "final_consistent": true,
+    "rec1_outcome": "unchanged",
+    "rec2_outcome": "unchanged"
+  },
+  "all_ok": true
+}
