@@ -1,0 +1,32 @@
+{
+  "round": "267_phaseA_fixes",
+  "commit": "ffd80e196bfd8405aad823b8315b268cf39d7da7",
+  "review_commit": "3df2d24",
+  "script_sha256": "d64d9b0665251c453553ff8d006c09ab99212fe72d069034c799ff07a1d9b4e1",
+  "worker_v264_sha256": "699ff93ca7cba6fa4ca0f7c6424be64380728b7b63312a8858b39fe527c24e94",
+  "worker_v267_sha256": "ad2d3d9e1f57f37ef9e666863fd1f1133c636b97549d49d032907fdd8e528607",
+  "elapsed_s": 0.085,
+  "checkpoint_matrix_dims_1_8": {
+    "all_3_rejected_zero_mutation": true,
+    "reasons": {
+      "wrong_X_width_unchanged_Y": "invalid_matrix_dimension_XY_mismatch",
+      "wrong_matching_XY_width": "invalid_matrix_dimension_X_vs_ckpt",
+      "row_count_mismatch": "invalid_matrix_dimension_XY_mismatch"
+    },
+    "subsequent_valid_write_ok": true
+  },
+  "bidirectional_ledger_11_18": {
+    "baseline_consistent": true,
+    "all_7_negative_controls_caught": true,
+    "reasons": {
+      "matching_null_entries": "invalid_ledger_entry_schema",
+      "matching_bad_ckpt_digest": "terminal_ckpt_digest_mismatch",
+      "orphan_extra_entries": "bidirectional_key_mismatch",
+      "deleted_committed_proposal": "bidirectional_key_mismatch",
+      "missing_op_ledger": "missing_op_ledger_json",
+      "missing_receipt_ledger": "missing_op_receipt_ledger_json",
+      "tampered_receipt_content": "receipt_content_mismatch"
+    }
+  },
+  "all_ok": true
+}
