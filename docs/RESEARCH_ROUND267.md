@@ -25,7 +25,23 @@
      - `missing_receipt_ledger` (`missing_op_receipt_ledger_json`)
      - `tampered_receipt_content` (`receipt_content_mismatch`)
 
+## Part 2 — Fixed `C=40` Heterogeneous Batched Serving & Cost Law (`#38–#40, #46`, `research_round267_part2_c40_batched_serving.py`)
+
+- **Script:** `research_round267_part2_c40_batched_serving.py`
+- **Results:** `runs_v3/research_round267_part2_c40_batched_serving/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=6.46`)
+- **Heterogeneous per-query masks inside the SAME batches (`300` queries: `5` empty + `8` sparse-5 + `287` dense-80%, `100k × 384` FP32, independent CPU FP32 oracle):**
+
+| Batch | Visited | Final batch | Wall (s) | Sustained QPS | Exact oracle | Disclosures |
+|---:|---:|---:|---:|---:|---:|---:|
+| `1` | `300` | `0` | `0.9328` | `321.6` | `300/300` | `0` |
+| `8` | `300` | `4` | `0.0995` | `3,015.7` | `300/300` | `0` |
+| `16` | `300` | `12` | `0.0511` | `5,870.1` | `300/300` | `0` |
+| `32` | `300` | `12` | `0.0262` | `11,452.9` | `300/300` | `0` |
+| **`64`** | **`300`** | **`44`** | **`0.0143`** | **`21,028.0` (`65.4×`)** | **`300/300`** | **`0`** |
+
+- **Candidate-expansion cost law (`#46`):** `t_rerank(C) = 0.00432 ms + 0.2816 µs × C` (`C=10: 0.0076 ms`, `C=20: 0.0105 ms`, `C=40: 0.0152 ms`, `C=80: 0.0256 ms`, `C=160: 0.0500 ms`).
+
 ## Open Gates
-- Independent native Windows verification of `round267_worker.py`.
-- Remaining Round 267 research items (e.g., prospective `1,804`-query three-encoder confirmation `#34`, BGE `C=20` exact discrepancy replay `#21`, actual `1M` RAM/`mmap` storage benchmark `#41`).
+- Independent native Windows verification of `round267_worker.py` (`be773fc`) and Round 267 Part 2.
+- Prospective `1,804`-query confirmation (`#34`) if targeting `0.166%` composite upper bound.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
