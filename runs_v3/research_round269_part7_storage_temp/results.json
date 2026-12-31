@@ -1,0 +1,48 @@
+{
+  "round": "269_part7_storage_temp",
+  "commit": "dc32a3a7b793b91d61683d64d1bdd4bebc3b6d4c",
+  "script_sha256": "678978b13ebb6ee85bab07659beb6224f1fa2f2d4617530c91979e2d844e5bac",
+  "corpus_file": "/home/akarta/.cache/exetasis_beir/real_1m_nq_minilm_fp16.npy",
+  "shape": [
+    1000000,
+    384
+  ],
+  "dtype": "float16",
+  "c_depth": 40,
+  "top_k": 10,
+  "ram_load_ms": 116.42,
+  "mmap_first_touch": {
+    "n_queries": 128,
+    "wall_ms": 1006.744,
+    "p50_ms": 0.1745,
+    "p95_ms": 41.2759,
+    "p99_ms": 131.2147,
+    "mean_ms": 7.8641,
+    "minflt_delta": 3942,
+    "majflt_delta": 264
+  },
+  "mmap_warm": {
+    "n_queries": 128,
+    "wall_ms": 4.718,
+    "p50_ms": 0.0334,
+    "p95_ms": 0.0516,
+    "p99_ms": 0.0667,
+    "mean_ms": 0.0365,
+    "minflt_delta": 25,
+    "majflt_delta": 0
+  },
+  "ram_warm": {
+    "n_queries": 128,
+    "wall_ms": 4.981,
+    "p50_ms": 0.0343,
+    "p95_ms": 0.0501,
+    "p99_ms": 0.0739,
+    "mean_ms": 0.0384,
+    "minflt_delta": 14,
+    "majflt_delta": 0
+  },
+  "parity_mmap_first_vs_ram": "128/128",
+  "parity_mmap_warm_vs_ram": "128/128",
+  "elapsed_s": 1.151,
+  "all_ok": true
+}

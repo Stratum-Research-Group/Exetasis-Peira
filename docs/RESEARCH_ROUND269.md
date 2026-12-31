@@ -63,8 +63,20 @@
 - **Manifest cross-check (`#36`):** both Round 267 Part 6 (`MiniLM 1,804q`) and Part 7 (`BGE 1,804q`) `MANIFEST.sha256` verified OK.
 - **Exact one-sided 95% Clopper-Pearson upper miss bounds (`#40`):** `n=1,804`: `0.1659%` (`k=0`), `0.2627%` (`k=1`); `n=2,856`: `0.1048%` (`k=0`), `0.1660%` (`k=1`).
 
+## Part 7 — 1M-Document Storage-Temperature Decomposition (`#47–#48`, `research_round269_part7_storage_temp.py`)
+
+- **Script:** `research_round269_part7_storage_temp.py` (`sha256=678978b13ebb6ee85bab07659beb6224f1fa2f2d4617530c91979e2d844e5bac`)
+- **Results:** `runs_v3/research_round269_part7_storage_temp/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=1.151`)
+- **Dataset:** real cached `real_1m_nq_minilm_fp16.npy` (`1,000,000 × 384` FP16, `128` `C=40` queries, CPU-only, zero GPU VRAM):
+
+| Regime | `p50` (ms) | `p95` (ms) | `p99` (ms) | `minflt` | `majflt` | Parity |
+|---|---:|---:|---:|---:|---:|---:|
+| `mmap_first_touch` | `0.1745` | `41.2759` | `131.2147` | `3,942` | `264` | `128/128` |
+| `mmap_warm` | `0.0334` | `0.0516` | `0.0667` | `25` | `0` | `128/128` |
+| `ram_warm` (`load=116.42 ms`) | `0.0343` | `0.0501` | `0.0739` | `14` | `0` | `128/128` |
+
 ## Open Gates
 - Pre-entry check if degenerate single-bucket `bids_all` should be rejected before calibration mutation.
-- Independent native Windows verification of `round269_worker.py` (`8df2035`) and Parts 4–6.
-- Free GPU VRAM (external `PID 664958` holding `9,882 MiB`; `13,556/16,311 MiB` used) to run [research_round269_part3_e5_1804q.py](file:///home/akarta/Projects/0.WiP/Exetasis%20Peira/research_round269_part3_e5_1804q.py) (`#34–#35`).
+- Independent native Windows verification of `round269_worker.py` (`8df2035`) and Parts 4–7.
+- Free GPU VRAM (external `PID 664958` holding ~9.9 GiB; `13,535/16,311 MiB` used) to run [research_round269_part3_e5_1804q.py](file:///home/akarta/Projects/0.WiP/Exetasis%20Peira/research_round269_part3_e5_1804q.py) (`#34–#35`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
