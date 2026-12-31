@@ -1,0 +1,83 @@
+{
+  "round": "267_part5_batchE_economics",
+  "commit": "d76b976a106b4c56f14199d511c7fa13b032b95f",
+  "review_commit": "3df2d24",
+  "script_sha256": "a29874fa6ad4540b52eb563053b4d84d8ff958210d27b5ae3b107831e5d777bc",
+  "worker_v267_sha256": "ad2d3d9e1f57f37ef9e666863fd1f1133c636b97549d49d032907fdd8e528607",
+  "elapsed_s": 10.56,
+  "physical_1m_ram_vs_mmap_41_45": {
+    "shape": [
+      1000000,
+      384
+    ],
+    "file_bytes_mb": 1536.0,
+    "first_touch_mmap_ms": 0.2363,
+    "ram_p50_p99_ms": [
+      0.0173,
+      0.0276
+    ],
+    "mmap_p50_p99_ms": [
+      0.1444,
+      0.2691
+    ],
+    "mean_diff_mmap_minus_ram_ms": 0.1328,
+    "paired_diff_ci95_ms": [
+      0.1274,
+      0.1382
+    ],
+    "ordered_parity": "128/128",
+    "peak_rss_mb": 2301.2,
+    "major_page_faults": 82,
+    "minor_page_faults": 1052093
+  },
+  "queue_inclusive_gpu_48": {
+    "B32": {
+      "sustained_qps": 12208.7,
+      "e2e_p50_ms": 2.576,
+      "e2e_p99_ms": 2.791
+    },
+    "B64": {
+      "sustained_qps": 23981.3,
+      "e2e_p50_ms": 2.648,
+      "e2e_p99_ms": 2.742
+    }
+  },
+  "cross_encoder_pareto_49": [
+    {
+      "encoder": "all-MiniLM-L6-v2",
+      "fp16_raw_pct": 84.33,
+      "c20_pct": 100.0,
+      "c40_pct": 100.0,
+      "source": "R264 Part 3"
+    },
+    {
+      "encoder": "BAAI/bge-small-en-v1.5",
+      "fp16_raw_pct": 72.83,
+      "c20_pct": 99.83,
+      "c40_pct": 100.0,
+      "source": "R265 Part 1"
+    },
+    {
+      "encoder": "intfloat/e5-small-v2",
+      "fp16_raw_pct": 57.67,
+      "c20_pct": 100.0,
+      "c40_pct": 100.0,
+      "source": "R266 Part 1"
+    }
+  ],
+  "shadow_scorecard_50": {
+    "deployment_mode": "shadow_only",
+    "prior_parts_status": {
+      "research_round267_phaseA_fixes": true,
+      "research_round267_part2_c40_batched_serving": true,
+      "research_round267_part3_batchAB_remaining": true,
+      "research_round267_part4_batchC_numerical_math": true
+    },
+    "open_gates": [
+      "Independent native Windows verification of round267_worker.py (be773fc)",
+      "Prospective 1,804-query 3-encoder composite confirmation (#34-#36)",
+      "Second 1M corpus replication (#37)"
+    ]
+  },
+  "all_ok": true
+}
