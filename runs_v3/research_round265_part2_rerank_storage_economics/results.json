@@ -1,0 +1,57 @@
+{
+  "round": "265_part2_rerank_storage_economics",
+  "commit": "ede1d7b879e3a629fb612bed057c836c58223677",
+  "script_sha256": "f48c9e7e71b2a651bf16a8da544979bbc3c40cbb503ef0b70393c537ef52f65d",
+  "worker_v264_sha256": "699ff93ca7cba6fa4ca0f7c6424be64380728b7b63312a8858b39fe527c24e94",
+  "corpus": "real_100k_fiqa_tcov_minilm",
+  "n_docs": 100000,
+  "dim": 384,
+  "elapsed_s": 0.93,
+  "memory_accounting_100k": {
+    "host_fp32_mb": 153.6,
+    "gpu_fp16_mb": 76.8,
+    "gpu_to_host_ratio": 0.5
+  },
+  "extrapolated_1m_384d": {
+    "host_fp32_mb": 1536.0,
+    "gpu_fp16_mb": 768.0,
+    "c40_rerank_gather_kb_per_query": 60.0
+  },
+  "benchmarks": [
+    {
+      "candidate_depth_C": 20,
+      "fp32_bytes_gathered_per_query": 30720,
+      "resident_ram": {
+        "n_queries": 300,
+        "p50_ms": 0.0069,
+        "p99_ms": 0.0082,
+        "mean_ms": 0.0069
+      },
+      "mmap_file_backed": {
+        "n_queries": 300,
+        "p50_ms": 0.0127,
+        "p99_ms": 0.06,
+        "mean_ms": 0.0183
+      },
+      "mmap_to_ram_p50_ratio": 1.84
+    },
+    {
+      "candidate_depth_C": 40,
+      "fp32_bytes_gathered_per_query": 61440,
+      "resident_ram": {
+        "n_queries": 300,
+        "p50_ms": 0.0105,
+        "p99_ms": 0.0134,
+        "mean_ms": 0.0103
+      },
+      "mmap_file_backed": {
+        "n_queries": 300,
+        "p50_ms": 0.0111,
+        "p99_ms": 0.0211,
+        "mean_ms": 0.0115
+      },
+      "mmap_to_ram_p50_ratio": 1.06
+    }
+  ],
+  "all_ok": true
+}

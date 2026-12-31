@@ -20,6 +20,17 @@
 - **Key scientific finding:** Higher-anisotropy `BAAI/bge-small-en-v1.5` (`mean_cos=0.4272`) exposes **1 order-only miss at `C=20`** (`599/600`, `0` set omissions, `all_ok=false` preserved). **`C=40` and `C=80` both achieve `600/600` (`0.4980%` `< 0.5%` one-sided 95% upper bound)**, establishing **`C=40`** as the **cross-encoder-safe default** at 1M-document scale.
 - **Full-coverage batched `B=64` (incl. incomplete final batch `24`):** `600/600` visited, `600/600` exact ordered matches, **`7,071.6 QPS`** sustained wall-clock (`0.085 s`).
 
+## Part 2 — Original-FP32 `C=20` vs `C=40` Storage Economics & Memory Accounting (`research_round265_part2_rerank_storage_economics.py`)
+
+- **Script:** `research_round265_part2_rerank_storage_economics.py`
+- **Results:** `runs_v3/research_round265_part2_rerank_storage_economics/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.93`)
+- **Reranking cost (`100k × 384` FP32, `300` queries):**
+  - `C=20` (`30.0 KB`/query): RAM `p50=0.0069 ms` (`p99=0.0082 ms`), warm `mmap` `p50=0.0127 ms` (`p99=0.0600 ms`, `1.84×`).
+  - **`C=40` (`60.0 KB`/query):** RAM **`p50=0.0105 ms`** (`p99=0.0134 ms`, only **`+0.0036 ms`** vs `C=20`), warm `mmap` **`p50=0.0111 ms`** (`p99=0.0211 ms`, `1.06×`).
+- **Complete memory footprint (`100k` measured / `1M` extrapolated):**
+  - `100k`: `76.8 MB` GPU FP16 + `153.6 MB` host FP32.
+  - `1M`: `768.0 MB` GPU FP16 + `1,536.0 MB` host FP32 (RAM or `mmap`).
+
 ## Open Gates
 - Independent native Windows verification of `round264_worker.py` (`1a92a2f`) and Round 264 Parts 2–3 (`5b15306`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
