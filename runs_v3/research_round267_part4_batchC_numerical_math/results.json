@@ -1,0 +1,56 @@
+{
+  "round": "267_part4_batchC_numerical_math",
+  "commit": "2be8f3da110cbcce4e3e238a44dd644259876827",
+  "review_commit": "3df2d24",
+  "script_sha256": "efa996e517109e421a481b2ef494e34d8f9efe26a0d69c557c5c820f60424370",
+  "worker_v267_sha256": "ad2d3d9e1f57f37ef9e666863fd1f1133c636b97549d49d032907fdd8e528607",
+  "elapsed_s": 11.48,
+  "precision_oracle_28": {
+    "cpu_fp32_vs_fp64": "128/128",
+    "gpu_fp32_vs_fp64": "128/128",
+    "cpu_fp32_vs_gpu_fp32": "128/128"
+  },
+  "matrix_shape_sensitivity_26": {
+    "max_abs_diff_b1_vs_b8": 0.0,
+    "max_abs_diff_b1_vs_b32": 3.8743019104003906e-07,
+    "max_abs_diff_b1_vs_b64": 3.8743019104003906e-07
+  },
+  "effective_expanded_c20_23": {
+    "mean": 20.08,
+    "max": 21,
+    "min": 20
+  },
+  "factorial_precision_24_25_30": {
+    "single__fixed_20": {
+      "exact_vs_fp64": "128/128",
+      "set_omissions": 0,
+      "order_only": 0
+    },
+    "single__expanded_20": {
+      "exact_vs_fp64": "128/128",
+      "set_omissions": 0,
+      "order_only": 0
+    },
+    "batched__fixed_20": {
+      "exact_vs_fp64": "128/128",
+      "set_omissions": 0,
+      "order_only": 0
+    },
+    "batched__expanded_20": {
+      "exact_vs_fp64": "128/128",
+      "set_omissions": 0,
+      "order_only": 0
+    }
+  },
+  "candidate_permutation_invariance_27": "128/128",
+  "reproducibility_29": {
+    "torch_version": "2.15.0+cu132",
+    "cuda_version": "13.2",
+    "device_name": "NVIDIA GeForce RTX 5060 Ti",
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "numpy_version": "2.5.5",
+    "openblas_num_threads": "2"
+  },
+  "all_ok": true
+}
