@@ -42,7 +42,14 @@
   - Child 2 & Child 3: recovery passes 1 & 2 (`second_pass_mutation_free=True`).
   - Child 4: original `p1` retry → `ok=True`, `final_consistent=True` (`detect_stranded_generation_v269`).
 
+## Part 5 — Live-Writer FP Identity Boundaries & Integrated Scorecard (`#10, #50`, `research_round269_part5_live_fp_scorecard.py`)
+
+- **Script:** `research_round269_part5_live_fp_scorecard.py` (`sha256=acae87823d6eba0934742456b6a4d150f3942c773f7f9663b772205435a41b41`)
+- **Results:** `runs_v3/research_round269_part5_live_fp_scorecard/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.069`)
+- **Live-writer floating-point controls (`#10`):** signed zero (`-0.0` vs `+0.0`) rejected with `mutated=False`; adjacent `nextafter` rejected with `mutated=False`; `store_consistent_after=True`.
+- **Integrated scorecard (`#50`):** `deployment_mode=shadow_only`; all present Round 269 parts (`phaseA_fixes`, `part2_openloop_serving`, `part4_cpu_durability`) report `all_ok=true`.
+
 ## Open Gates
-- Independent native Windows verification of `round269_worker.py` (`8df2035`) and Part 4.
-- Free GPU VRAM (external `PID 664958` holding `9.65 GiB`) to run [research_round269_part3_e5_1804q.py](file:///home/akarta/Projects/0.WiP/Exetasis%20Peira/research_round269_part3_e5_1804q.py) (`#34–#35`).
+- Independent native Windows verification of `round269_worker.py` (`8df2035`) and Parts 4–5.
+- Free GPU VRAM (external `PID 664958` holding `9.65 GiB`; `13,598/16,311 MiB` used) to run [research_round269_part3_e5_1804q.py](file:///home/akarta/Projects/0.WiP/Exetasis%20Peira/research_round269_part3_e5_1804q.py) (`#34–#35`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.

@@ -1,0 +1,31 @@
+{
+  "round": "269_part5_live_fp_scorecard",
+  "commit": "4887b9b895f48bb85cc17064452ec90cce794417",
+  "review_commit": "08480ce",
+  "script_sha256": "acae87823d6eba0934742456b6a4d150f3942c773f7f9663b772205435a41b41",
+  "worker_v269_sha256": "59a3baea3488d7e203721a0e9401350e1434680dc280e0d09256c68216064c5d",
+  "elapsed_s": 0.069,
+  "live_writer_fp_boundaries_10": {
+    "signed_zero_rejected": true,
+    "signed_zero_mutated": false,
+    "nextafter_rejected": true,
+    "nextafter_mutated": false,
+    "store_consistent_after": true,
+    "all_ok": true
+  },
+  "integrated_scorecard_50": {
+    "deployment_mode": "shadow_only",
+    "verified_parts": {
+      "research_round269_phaseA_fixes": true,
+      "research_round269_part2_openloop_serving": true,
+      "research_round269_part4_cpu_durability": true
+    },
+    "all_present_parts_ok": true,
+    "open_gates": [
+      "Independent native Windows verification of round269_worker.py (8df2035) and Parts 4-5",
+      "GPU VRAM contended externally (13,541/16,311 MiB used) blocking research_round269_part3_e5_1804q.py (#34-#35)",
+      "Autonomous permanent writes and shared production serving remain in shadow mode"
+    ]
+  },
+  "all_ok": true
+}
