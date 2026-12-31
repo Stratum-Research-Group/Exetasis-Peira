@@ -41,7 +41,32 @@
 
 - **Candidate-expansion cost law (`#46`):** `t_rerank(C) = 0.00432 ms + 0.2816 µs × C` (`C=10: 0.0076 ms`, `C=20: 0.0105 ms`, `C=40: 0.0152 ms`, `C=80: 0.0256 ms`, `C=160: 0.0500 ms`).
 
+## Part 3 — Remaining Batch A & B Items (`#9–#10, #15–#17, #19–#20`, `research_round267_part3_batchAB_remaining.py`)
+
+- **Commit:** `2be8f3d` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.18`)
+- Signed zeros (`+0.0` vs `-0.0`) & `nextafter` deltas distinguished by exact `tobytes()` identity; contiguous `[1, 2, 3]` history & ownership parity; `109` concurrent snapshots with `0` exceptions; mutation-free 2nd recovery pass after `OSError(28)`.
+
+## Part 4 — Batch C Numerical Mathematics (`#23–#30`, `research_round267_part4_batchC_numerical_math.py`)
+
+- **Commit:** `d76b976` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=11.48`)
+- `cpu_fp32_vs_fp64 = 128/128`, `gpu_fp32_vs_fp64 = 128/128`, `cpu_fp32_vs_gpu_fp32 = 128/128`; `4/4` factorial `{single, batched} × {fixed_20, expanded_20}` = `128/128` vs FP64; `128/128` permutation invariance; `effective_expanded_c20` mean `20.08` (`min=20, max=21`); full BLAS/CUDA/TF32 metadata recorded (`torch=2.15.0+cu132`, `matmul_allow_tf32=False`, `cudnn_allow_tf32=True`).
+
+## Part 5 — Batch E Physical 1M Storage Economics & Scorecard (`#41–#45, #48–#50`, `research_round267_part5_batchE_economics.py`)
+
+- **Commit:** `2888dd5` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=10.56`)
+- Actual physical `1,000,000 × 384` FP32 (`1,536.0 MB`): RAM `p50=0.0173 ms` (`p99=0.0276 ms`) vs `mmap` `p50=0.1444 ms` (`p99=0.2691 ms`, first-touch `0.2363 ms`), paired diff **`+0.1328 ms` (95% CI `[+0.1274, +0.1382] ms`)**, `128/128` parity, `peak_rss=2,301.2 MB`, `82` major page faults.
+- Queue-inclusive `C=40` GPU: `B=32` `12,208.7 QPS` (`e2e p99=2.791 ms`), `B=64` **`23,981.3 QPS` (`e2e p99=2.742 ms`)**.
+
+## Part 6 — Prospective `1,804`-Query Frozen `C=40` Confirmation (`#31–#34`, `research_round267_part6_prospective_1804q.py`)
+
+- **Script:** `research_round267_part6_prospective_1804q.py`
+- **Results:** `runs_v3/research_round267_part6_prospective_1804q/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `encode_s=1202.57`, `elapsed_s=1563.33`)
+- **Population manifest (`#32`):** `test1240..test3043` (**`1,804` strictly independent fresh queries**, `overlap_duplicates_skipped=0`, `query_list_sha256=33b7d36cc2c33b66f70cc487d80bc80fe57f7152db81fc7afb59645830561176`) on `1,000,000` distinct real BEIR `nq` passages (`all-MiniLM-L6-v2`):
+  - `fp16_raw`: `1,551/1,804` (`253` misses, `55` set omissions, `U_95 = 15.4402%`).
+  - **`c40_orig_fp32_rerank`:** **`1,804/1,804` (`100.00%`, `0` misses, `0` set omissions, `0` order-only, `U_95 = 0.1659%` `< 0.1663%` target)**.
+- **Combined across all 4 disjoint MiniLM slices (`[0:3044]`):** **`3,044/3,044` (`0` misses, `U_95 = 0.0984%` `< 0.1%`)**.
+
 ## Open Gates
-- Independent native Windows verification of `round267_worker.py` (`be773fc`) and Round 267 Part 2.
-- Prospective `1,804`-query confirmation (`#34`) if targeting `0.166%` composite upper bound.
+- Independent native Windows verification of `round267_worker.py` (`be773fc`) and Round 267 Parts 2–6.
+- Remaining multi-encoder prospective items: second `1M` corpus replication (`#37`) and `1,804`-query composite replication on `BGE-small` + `E5-small` (`#35–#36`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
