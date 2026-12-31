@@ -1,0 +1,84 @@
+{
+  "round": "263_part5_1m_disjoint_batched",
+  "commit": "28da8ee838660cff90efe07956bc077cb5987f8d",
+  "review_commit": "2f25116",
+  "script_sha256": "ab9bf4badc919e3065bb941159c66ca0f52dbbe9591516d63854b12c32bb1c9f",
+  "worker_v263_sha256": "fc722ef6fd2f2853ee7cbe9c6f202ec62df3ac87c73b1d3a25dd821821e8fddc",
+  "corpus": "beir_nq_first_1m_distinct_passages",
+  "query_slice": "[320:640]_disjoint_from_r257_and_r261",
+  "n_docs": 1000000,
+  "n_queries": 320,
+  "encode_s": 1180.34,
+  "elapsed_s": 1249.01,
+  "disjoint_320q_arms_41_42": [
+    {
+      "arm": "fp16_raw",
+      "exact_ordered_matches": 273,
+      "ordered_misses": 47,
+      "candidate_omission_queries": 5,
+      "order_only_mismatch_queries": 42,
+      "n_queries": 320,
+      "exact_ordered_pct": 85.31,
+      "recall_at_10_pct": 99.8438,
+      "miss_rate_upper_95_pct": 18.3424
+    },
+    {
+      "arm": "c20_fp16_widened_rerank",
+      "exact_ordered_matches": 318,
+      "ordered_misses": 2,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 2,
+      "n_queries": 320,
+      "exact_ordered_pct": 99.38,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 1.9543
+    },
+    {
+      "arm": "c20_orig_fp32_rerank",
+      "exact_ordered_matches": 320,
+      "ordered_misses": 0,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 0,
+      "n_queries": 320,
+      "exact_ordered_pct": 100.0,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.9318
+    }
+  ],
+  "batched_1m_fp16_c20_fp32_rerank_39": {
+    "peak_vram_mb": 1061.29,
+    "batches": [
+      {
+        "batch_size": 1,
+        "timed_batches": 320,
+        "wall_s": 1.292,
+        "sustained_wall_qps": 247.6
+      },
+      {
+        "batch_size": 8,
+        "timed_batches": 40,
+        "wall_s": 0.25,
+        "sustained_wall_qps": 1278.2
+      },
+      {
+        "batch_size": 16,
+        "timed_batches": 20,
+        "wall_s": 0.133,
+        "sustained_wall_qps": 2408.3
+      },
+      {
+        "batch_size": 32,
+        "timed_batches": 16,
+        "wall_s": 0.116,
+        "sustained_wall_qps": 4429.0
+      },
+      {
+        "batch_size": 64,
+        "timed_batches": 16,
+        "wall_s": 0.132,
+        "sustained_wall_qps": 7769.6
+      }
+    ]
+  },
+  "all_ok": true
+}

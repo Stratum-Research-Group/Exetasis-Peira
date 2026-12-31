@@ -59,7 +59,23 @@
   - Selective retry (`Qg[affected]`): `73.279 ms` (`0` disclosures, cold fancy-index launch) vs warm contiguous full-batch retry: **`3.008 ms`** (`0` disclosures, `29` unaffected queries recomputed).
 - **Causal microbatch controller (`#47`):** `low` (`mean B=1.0`) → `bursty` (`21.2`) → `saturated` (`64.0`).
 
+## Part 5 — Disjoint 320-Query 1M NQ Confirmation, Error Decomposition & Batched 1M FP16+C20 FP32 Rerank (`#39, #41–#42`, `research_round263_part5_1m_disjoint_batched.py`)
+
+- **Script:** `research_round263_part5_1m_disjoint_batched.py`
+- **Results:** `runs_v3/research_round263_part5_1m_disjoint_batched/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `encode_s=1180.34`, `elapsed_s=1249.01`)
+- **Corpus:** exact first `1,000,000` distinct real BEIR `nq` passages (`all-MiniLM-L6-v2`, 384-d) × **genuinely disjoint `queries[320:640]`** (zero overlap with Round 257 `[0:128]` and Round 261 `[0:320]`):
+
+| Arm | Exact ordered | Misses | Set omissions | Order-only | Recall@10 % | 95% upper miss bound |
+|---|---:|---:|---:|---:|---:|---:|
+| `fp16_raw` | `273/320` (`85.31%`) | `47` | `5` | `42` | `99.8438%` | `18.3424%` |
+| `c20_fp16_widened_rerank` | `318/320` (`99.38%`) | `2` | `0` | `2` | `100.0000%` | `1.9543%` |
+| **`c20_orig_fp32_rerank`** | **`320/320` (`100.00%`)** | **`0`** | **`0`** | **`0`** | **`100.0000%`** | **`0.9318%`** |
+
+- Combined across both disjoint `320`-query halves (`[0:320]` + `[320:640]` = **`640` distinct real queries**): **`640/640` (`100.00%`, `0` misses, one-sided 95% upper bound `0.467%` `< 0.5%`)**.
+- **Batched `1M` FP16 candidate retrieval + `C=20` original-FP32 reranking (`#39`, `peak_vram_mb=1061.29`):**
+  - `B=1`: `247.6 QPS` | `B=8`: `1,278.2 QPS` | `B=16`: `2,408.3 QPS` | `B=32`: `4,429.0 QPS` | **`B=64`: `7,769.6 QPS` (`31.4×` vs `B=1`)**.
+
 ## Open Gates
 - Independent native Windows verification of `round263_worker.py` (`ccd25cb`).
-- Remaining high-impact Round 263 items (`#41` disjoint 320-query `1M` `nq` confirmation, `#39` `1M` batched FP16+C20 FP32 rerank, `#43` `climate-fever`/`webis-touche2020`).
+- Remaining Round 263 programme items (`#7–#8, #14, #18–#30, #32–#33, #40, #43` `climate-fever`/`webis-touche2020`, `#44–#46, #48–#50`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
