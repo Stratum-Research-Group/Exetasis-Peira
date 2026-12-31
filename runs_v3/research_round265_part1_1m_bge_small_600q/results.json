@@ -1,0 +1,80 @@
+{
+  "round": "265_part1_1m_bge_small_600q",
+  "commit": "5b15306f8cc98aba560b51551a08afad90a687b2",
+  "script_sha256": "f15ac243319b3416fb4a06c3ef50d6132efffe1dddaa97122d52ef682458cd34",
+  "worker_v264_sha256": "699ff93ca7cba6fa4ca0f7c6424be64380728b7b63312a8858b39fe527c24e94",
+  "corpus": "beir_nq_first_1m_distinct_passages",
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "mean_cos_sample": 0.4272,
+  "fresh_query_count": 600,
+  "overlap_duplicates_skipped": 0,
+  "first_fresh_qid": "test640",
+  "last_fresh_qid": "test1239",
+  "encode_s": 2303.0,
+  "elapsed_s": 2407.67,
+  "depth_sweep_arms": [
+    {
+      "arm": "fp16_raw",
+      "exact_ordered_matches": 437,
+      "ordered_misses": 163,
+      "candidate_omission_queries": 29,
+      "order_only_mismatch_queries": 134,
+      "n_queries": 600,
+      "exact_ordered_pct": 72.83,
+      "recall_at_10_pct": 99.5167,
+      "miss_rate_upper_95_pct": 30.3168
+    },
+    {
+      "arm": "c10_orig_fp32_rerank",
+      "exact_ordered_matches": 593,
+      "ordered_misses": 7,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 7,
+      "n_queries": 600,
+      "exact_ordered_pct": 98.83,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 2.1801
+    },
+    {
+      "arm": "c20_orig_fp32_rerank",
+      "exact_ordered_matches": 599,
+      "ordered_misses": 1,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 1,
+      "n_queries": 600,
+      "exact_ordered_pct": 99.83,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.7882
+    },
+    {
+      "arm": "c40_orig_fp32_rerank",
+      "exact_ordered_matches": 600,
+      "ordered_misses": 0,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 0,
+      "n_queries": 600,
+      "exact_ordered_pct": 100.0,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.498
+    },
+    {
+      "arm": "c80_orig_fp32_rerank",
+      "exact_ordered_matches": 600,
+      "ordered_misses": 0,
+      "candidate_omission_queries": 0,
+      "order_only_mismatch_queries": 0,
+      "n_queries": 600,
+      "exact_ordered_pct": 100.0,
+      "recall_at_10_pct": 100.0,
+      "miss_rate_upper_95_pct": 0.498
+    }
+  ],
+  "full_coverage_batched_b64": {
+    "queries_visited": 600,
+    "incomplete_final_batch_size": 24,
+    "wall_s": 0.085,
+    "sustained_wall_qps": 7071.6,
+    "exact_ordered_matches": "600/600"
+  },
+  "all_ok": false
+}
