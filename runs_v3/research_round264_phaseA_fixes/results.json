@@ -1,0 +1,56 @@
+{
+  "round": "264_phaseA_fixes",
+  "commit": "957c6ffa9d52ac77268e32d3611c0772d46aa169",
+  "review_commit": "9866f1d",
+  "script_sha256": "4904af5e67ae44078d1d9b4ae9822288f45300932e1eafc48a3020b97c22cd2e",
+  "worker_v263_sha256": "fc722ef6fd2f2853ee7cbe9c6f202ec62df3ac87c73b1d3a25dd821821e8fddc",
+  "worker_v264_sha256": "699ff93ca7cba6fa4ca0f7c6424be64380728b7b63312a8858b39fe527c24e94",
+  "elapsed_s": 0.123,
+  "dim_validation_1_4": {
+    "all_4_malformed_rejected_zero_mutation": true,
+    "reasons": {
+      "delta_len_1": "invalid_vector_dimension_delta",
+      "delta_len_3": "invalid_vector_dimension_delta",
+      "xq_len_1": "invalid_vector_dimension_x_q",
+      "xq_len_5": "invalid_vector_dimension_x_q"
+    },
+    "subsequent_valid_write_ok": true
+  },
+  "stranded_detector_11_14": {
+    "baseline_consistent": true,
+    "missing_op_ledger_caught": true,
+    "missing_receipt_ledger_caught": true,
+    "missing_both_caught": true,
+    "tampered_receipt_content_caught": true,
+    "all_ok": true
+  },
+  "malformed_stored_json_7_8": {
+    "all_3_structured_reject": true,
+    "cases": {
+      "empty_str": {
+        "reason": "malformed_proposal_record",
+        "detail": "empty_stored_target_json",
+        "structured_reject": true
+      },
+      "whitespace": {
+        "reason": "malformed_proposal_record",
+        "detail": "empty_stored_target_json",
+        "structured_reject": true
+      },
+      "invalid_json": {
+        "reason": "malformed_proposal_record",
+        "detail": "invalid_json_target_json",
+        "structured_reject": true
+      }
+    }
+  },
+  "shortcut_cursors_and_signed_zero_5_6_16_17": {
+    "bt_from_conn_execute_cursor": 0,
+    "bt_from_conn_executemany_cursor": 0,
+    "bt_from_conn_executescript_cursor": 0,
+    "unrelated_bt_preserved": 3000,
+    "signed_zero_distinguished": true,
+    "all_ok": true
+  },
+  "all_ok": true
+}
