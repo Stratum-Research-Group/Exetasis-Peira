@@ -86,7 +86,16 @@
   - Honest negative finding: batched cuBLAS `torch.topk` diverged on `3/32` `webis-touche2020` queries vs CPU `np.argsort(..., kind="stable")` (tie/FP-reduction ordering in `webis-touche2020`).
 - **Shadow scorecard (`#49–#50`):** `5/5` prior Round 263 parts verified `all_ok=true`; `deployment_mode = "shadow_only"`.
 
+## Part 7 — Root-Cause Proof for `webis-touche2020` Divergence (`#42–#43`, `research_round263_part7_touche_rootcause.py`)
+
+- **Script:** `research_round263_part7_touche_rootcause.py`
+- **Results:** `runs_v3/research_round263_part7_touche_rootcause/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=15.46`)
+- **All `3/3` mismatches (`query_idx = 3, 4, 13`) proven to be exact score ties (`set_equal=True`, `has_exact_cpu_score_tie=True`, `max_abs_fp32_score_diff ≤ 4.17e-7`):**
+  - `query 3`: docs `1953`, `1955` tied at `0.630907`
+  - `query 4`: docs `3293`, `3294` tied at `0.573286`
+  - `query 13`: docs `4220`, `4221`, `4222` 3-way tied at `0.615467`
+- **`C=20` tie-safe CPU FP32 `lexsort` reranking restores `32/32` (`100.00%`) exact ordered parity** (`raw_gpu_topk_matches="29/32"` → `c20_tiesafe_rerank_matches="32/32"`).
+
 ## Open Gates
 - Independent native Windows verification of `round263_worker.py` (`ccd25cb`).
-- Investigate/decompose the `3/32` `webis-touche2020` batched-GPU vs CPU `np.argsort` order differences (tie-safe reranking / FP64 check).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
