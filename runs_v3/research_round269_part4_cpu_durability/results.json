@@ -1,0 +1,33 @@
+{
+  "round": "269_part4_cpu_durability",
+  "commit": "8df20353c9109a8991cff090a26fe0bda56b0f78",
+  "review_commit": "08480ce",
+  "script_sha256": "a9cc55cea20b99bc764523a0f33ddf45cf11015f3ed087b716cc81ed86573d12",
+  "worker_v269_sha256": "59a3baea3488d7e203721a0e9401350e1434680dc280e0d09256c68216064c5d",
+  "elapsed_s": 0.698,
+  "gap_and_financial_parity_16_17": {
+    "baseline_3gen_consistent": true,
+    "gap_1_3_caught": true,
+    "gap_reason": "non_contiguous_generation_history",
+    "led_db_tables_present": true,
+    "all_ok": true
+  },
+  "subprocess_interrupted_recovery_20_30": {
+    "child1_enospc": {
+      "reason": "storage_exhausted",
+      "mutated": true,
+      "error": "[Errno 28] No space left on device"
+    },
+    "child2_recover1": {
+      "outcome": "unchanged"
+    },
+    "child3_recover2": {
+      "outcome": "unchanged"
+    },
+    "second_pass_mutation_free": true,
+    "child4_retry_ok": true,
+    "final_consistent": true,
+    "all_ok": true
+  },
+  "all_ok": true
+}

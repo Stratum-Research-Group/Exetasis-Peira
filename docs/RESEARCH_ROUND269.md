@@ -32,7 +32,17 @@
 | **`4,000`** | **`3,766.9`** | **`3.969`** | **`5.189`** | **`5.446`** | **`5.505`** | **`64/64`** |
 | `8,000` (saturated) | `6,317.0` | `13.288` | `18.142` | `18.769` | `18.898` | `64/64` |
 
+## Part 4 — CPU-Only Gap Detection & 4-Subprocess Interrupted Recovery (`#16–#17, #20, #30`, `research_round269_part4_cpu_durability.py`)
+
+- **Script:** `research_round269_part4_cpu_durability.py`
+- **Results:** `runs_v3/research_round269_part4_cpu_durability/results.json` (`MANIFEST.sha256: OK`, `all_ok=true`, `elapsed_s=0.698`)
+- **Gap & financial parity (`#16–#17`):** 3-gen baseline consistent; `[1, 3]` gap caught (`non_contiguous_generation_history`); `led.db` tables present.
+- **4-subprocess interrupted recovery (`#20, #30`):**
+  - Child 1: `OSError(ENOSPC)` → `reason="storage_exhausted"`, `mutated=True`.
+  - Child 2 & Child 3: recovery passes 1 & 2 (`second_pass_mutation_free=True`).
+  - Child 4: original `p1` retry → `ok=True`, `final_consistent=True` (`detect_stranded_generation_v269`).
+
 ## Open Gates
-- Independent native Windows verification of `round269_worker.py` and Round 269 Phase A/Part 2.
-- Remaining Batch D prospective items: `E5-small` `1,804`-query confirmation (`#34`) and exact `test2896` replay (`#33`).
+- Independent native Windows verification of `round269_worker.py` (`8df2035`) and Part 4.
+- Free GPU VRAM (external `PID 664958` holding `9.65 GiB`) to run [research_round269_part3_e5_1804q.py](file:///home/akarta/Projects/0.WiP/Exetasis%20Peira/research_round269_part3_e5_1804q.py) (`#34–#35`).
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
