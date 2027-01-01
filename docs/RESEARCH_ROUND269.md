@@ -75,8 +75,24 @@
 | `mmap_warm` | `0.0334` | `0.0516` | `0.0667` | `25` | `0` | `128/128` |
 | `ram_warm` (`load=116.42 ms`) | `0.0343` | `0.0501` | `0.0739` | `14` | `0` | `128/128` |
 
+## Part 3 — E5-Small 1,804-Query Paired Confirmation (`#34–#35`, `research_round269_part3_e5_1804q.py`)
+
+- **Script:** `research_round269_part3_e5_1804q.py` (`sha256=39ced1f8b08daeceef40d785f8e05dc292d64350a39eb9a5780964ce3bb7cce1`)
+- **Results:** `runs_v3/research_round269_part3_e5_1804q/results.json` (`MANIFEST.sha256: OK`, `all_ok=false` — honest preservation of `1` order-only miss, `elapsed_s=1539.35`, `encode_s=1264.67`)
+- **Paired query manifest:** exact match to Round 267 Part 6/7 (`test1240..test3043`, `query_list_sha256=33b7d36cc2c33b66f70cc487d80bc80fe57f7152db81fc7afb59645830561176`, `1,000,000` distinct real BEIR `nq` passages, declared `query: ` / `passage: ` prefixes).
+
+### Three-Encoder Paired 1,804-Query Summary
+
+| Encoder | `fp16_raw` Exact | `fp16_raw` Set Omissions | `C=40` FP32 Exact | `C=40` Set Omissions | `C=40` Order-Only Failed QIDs | `C=40` `U_95` |
+|---|---:|---:|---:|---:|---|---:|
+| `all-MiniLM-L6-v2` (R267 P6) | — | — | `1,804/1,804` | `0` | `[]` | `0.1659%` |
+| `BAAI/bge-small-en-v1.5` (R267 P7) | `1,356/1,804` | `90` | `1,803/1,804` | `0` | `["test2896"]` | `0.2627%` |
+| `intfloat/e5-small-v2` (R269 P3) | `1,053/1,804` | `183` | `1,803/1,804` | `0` | `["test1879"]` | `0.2627%` |
+
+- **Three-encoder composite union:** `["test1879", "test2896"]` (`2/1,804` order-only misses; **`0` document-set omissions across all `5,412` encoder-query evaluations**).
+
 ## Open Gates
+- Exact numerical replay & FP64 adjudication of discordant pairs `test2896` (BGE) and `test1879` (E5) (`#33, #38–#39`).
 - Pre-entry check if degenerate single-bucket `bids_all` should be rejected before calibration mutation.
-- Independent native Windows verification of `round269_worker.py` (`8df2035`) and Parts 4–7.
-- Free GPU VRAM (external `PID 664958` holding ~9.9 GiB; `13,535/16,311 MiB` used) to run [research_round269_part3_e5_1804q.py](file:///home/akarta/Projects/0.WiP/Exetasis%20Peira/research_round269_part3_e5_1804q.py) (`#34–#35`).
+- Independent native Windows verification of `round269_worker.py` (`8df2035`) and Parts 3–7.
 - Autonomous permanent writes and shared production serving remain in **shadow mode**.
